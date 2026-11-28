@@ -22,7 +22,7 @@ function leftoverSource(plan: MealPlan, entry: MealPlanEntry) {
  * "Lunch card" in "v3 · Hoy": the next meal, big. Photo with the meal tag (and a lock when it's
  * kept when replanning), title, what it takes, and Cocinar / Cambiar.
  */
-export function MealCard({ plan, slot, entry }: { plan: MealPlan; slot: Slot; entry: MealPlanEntry }) {
+export function MealCard({ plan, slot, entry, onChange }: { plan: MealPlan; slot: Slot; entry: MealPlanEntry; onChange: () => void }) {
   const { t, i18n } = useTranslation();
   const recipeHref = useRecipeHref();
   const recipe = entry.recipe;
@@ -79,7 +79,7 @@ export function MealCard({ plan, slot, entry }: { plan: MealPlan; slot: Slot; en
           ) : recipe ? (
             <Button label={t('today.view')} onPress={open} style={{ flex: 1 }} />
           ) : null}
-          <Button label={t('today.change')} tone="secondary" icon={Shuffle} onPress={() => router.navigate('/menu')} style={recipe ? undefined : { flex: 1 }} />
+          <Button label={t('today.change')} tone="secondary" icon={Shuffle} onPress={onChange} style={recipe ? undefined : { flex: 1 }} />
         </View>
       </View>
     </View>

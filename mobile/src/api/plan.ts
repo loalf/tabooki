@@ -11,6 +11,8 @@ export type MealPlan = Schemas['MealPlan-meal_plan.read_recipe.list'];
 export type MealPlanEntry = Schemas['MealPlanEntry-meal_plan.read_recipe.list'];
 export type PlannedRecipe = NonNullable<MealPlanEntry['recipe']>;
 export type Slot = 'lunch' | 'dinner';
+export type SlotChoice = { date: string; slot: Slot; servings?: number };
+export type MealPlanInput = Schemas['MealPlan.MealPlanInput'];
 
 export const planKeys = {
   all: ['meal-plans'] as const,
@@ -78,4 +80,71 @@ export function useOnMenu(): ReadonlyMap<string, string> {
     }
     return dates;
   }, [current.data, next.data, now]);
+}
+
+/** Every action answers with the whole week: it goes straight in the cache. */
+function useWeekMutation<Input>(request: (input: Input) => Promise<{ data?: MealPlan; response: Response }>) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: Input) => {
+      const { data, response } = await request(input);
+      if (!data) throw new ApiError(response.status);
+      return data;
+    },
+    onSuccess: (plan) => {
+      if (plan.weekStart) queryClient.setQueryData(planKeys.week(plan.weekStart), plan);
+      void queryClient.invalidateQueries({ queryKey: ['shopping'] });
+    },
+  });
+}
+
+export function useCreateMealPlan() {
+  return useWeekMutation((body: MealPlanInput) => api.POST('/api/meal-plans', { body }));
+}
+
+/** Plan the week again; locked meals stay. */
+export function useRegenerateMealPlan() {
+  return useWeekMutation((id: string) => api.POST('/api/meal-plans/{id}/regenerate', { params: { path: { id } } }));
+}
+
+/** "Que elija Tabooki": the planner picks another recipe for this meal. */
+export function useSwapMeal() {
+  return useWeekMutation(({ planId, entry }: { planId: string; entry: string }) =>
+    api.POST('/api/meal-plans/{id}/entries/swap', { params: { path: { id: planId } }, body: { entry } }),
+  );
+}
+
+/** "Fuera": the meal comes off the menu (eaten out); useRestoreMeal undoes it. */
+export function useRemoveMeal() {
+  return useWeekMutation(({ planId, entry }: { planId: string; entry: string }) =>
+    api.POST('/api/meal-plans/{id}/entries/remove', { params: { path: { id: planId } }, body: { entry } }),
+  );
+}
+
+export function useRestoreMeal() {
+  return useWeekMutation(({ planId, ...body }: Schemas['MealPlan.MealPlanEntryRestore'] & { planId: string }) =>
+    api.POST('/api/meal-plans/{id}/entries/restore', { params: { path: { id: planId } }, body }),
+  );
+}
+
+/** A wish for this week only (null clears it); the week is planned again. Takes a few seconds (the text model). */
+export function useTweakWeek() {
+  return useWeekMutation(({ planId, tweak }: { planId: string; tweak: string | null }) =>
+    api.POST('/api/meal-plans/{id}/tweak', { params: { path: { id: planId } }, body: { tweak } }),
+  );
+}
+
+export function useDeleteMealPlan() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (plan: MealPlan) => {
+      const { response } = await api.DELETE('/api/meal-plans/{id}', { params: { path: { id: plan.id! } } });
+      if (!response.ok) throw new ApiError(response.status);
+      return plan;
+    },
+    onSuccess: (plan) => {
+      if (plan.weekStart) queryClient.setQueryData(planKeys.week(plan.weekStart), null);
+      void queryClient.invalidateQueries({ queryKey: ['shopping'] });
+    },
+  });
 }

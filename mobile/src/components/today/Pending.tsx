@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { type MealPlan, type MealPlanEntry, useUpdateMeal } from '@/api/plan';
 import { useShoppingList } from '@/api/shopping';
 import { StarRating } from '@/components/StarRating';
+import { toast } from '@/lib/toast';
 import { Thumbnail } from '@/components/Thumbnail';
 import { formatWeek, formatWeekday } from '@/lib/format';
 import { addDays, parseIsoDate, today } from '@/lib/week';
@@ -102,7 +103,25 @@ function RateRow({ plan, entry }: ToRate) {
       <Pressable
         style={styles.notMade}
         disabled={update.isPending}
-        onPress={() => update.mutate({ planId: plan.id!, entry: entry.id!, cooked: false })}
+        onPress={() => {
+          // Its leftovers from today on stop being leftovers (the dish is cooked then instead); the undo links them again.
+          const leftovers = (plan.entries ?? []).filter((e) => e.leftoverOfId === entry.id && e.date! >= today()).map((e) => e.id!);
+          const undo = async () => {
+            await update.mutateAsync({ planId: plan.id!, entry: entry.id!, cooked: null, locked: entry.locked ?? false });
+            for (const id of leftovers) await update.mutateAsync({ planId: plan.id!, entry: id, leftoverOf: entry.id! });
+          };
+          update.mutate(
+            { planId: plan.id!, entry: entry.id!, cooked: false },
+            {
+              onSuccess: () =>
+                toast({
+                  icon: UtensilsCrossed,
+                  title: t('today.notCookedSaved'),
+                  action: { label: t('common.undo'), run: () => void undo().catch(() => toast({ tone: 'error', title: t('plan.restoreError') })) },
+                }),
+            },
+          );
+        }}
         accessibilityRole="button"
         accessibilityLabel={`${t('today.notCooked')}: ${entry.recipe?.title ?? ''}`}>
         <UtensilsCrossed size={16} color={colors.muted} strokeWidth={2.25} />

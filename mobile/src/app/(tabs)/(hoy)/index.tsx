@@ -1,14 +1,14 @@
-import { Flame } from 'lucide-react-native';
+import { CircleAlert, Flame } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { CircleAlert } from 'lucide-react-native';
 
 import { useMe } from '@/api/me';
-import { type MealPlan, type Slot, useMealPlan } from '@/api/plan';
+import { type MealPlanEntry, type Slot, useMealPlan } from '@/api/plan';
 import { AccountSheet } from '@/components/AccountSheet';
 import { Avatar } from '@/components/Avatar';
+import { MealSheet } from '@/components/menu/MealSheet';
 import { Notice } from '@/components/Notice';
 import { Sello } from '@/components/Sello';
 import { MealCard, MealRow, NoMeal } from '@/components/today/Meals';
@@ -16,6 +16,7 @@ import { Rediscover } from '@/components/library/Rediscover';
 import { NoPlanCard } from '@/components/today/NoPlan';
 import { Pending } from '@/components/today/Pending';
 import { formatDayLong, formatNumber } from '@/lib/format';
+import { dayKcal } from '@/lib/kcal';
 import { addDays, mondayOf, today } from '@/lib/week';
 import { colors, fonts } from '@/theme';
 
@@ -37,6 +38,8 @@ export default function Today() {
   const nextWeek = useMealPlan(addDays(thisWeek, 7));
   const [evening] = useState(() => new Date().getHours() >= 16);
   const [refreshing, setRefreshing] = useState(false);
+  const [changing, setChanging] = useState<MealPlanEntry | null>(null);
+  const openMeal = changing ? (plan.data?.entries?.find((e) => e.id === changing.id) ?? null) : null;
 
   const meals = SLOTS.map((slot) => ({ slot, entry: plan.data?.entries?.find((e) => e.date === now && e.slot === slot) }));
   const [first, second] = evening ? [meals[1], meals[0]] : meals;
@@ -89,7 +92,7 @@ export default function Today() {
           </>
         ) : (
           <>
-            {first.entry ? <MealCard plan={plan.data} slot={first.slot} entry={first.entry} /> : <NoMeal slot={first.slot} />}
+            {first.entry ? <MealCard plan={plan.data} slot={first.slot} entry={first.entry} onChange={() => setChanging(first.entry!)} /> : <NoMeal slot={first.slot} />}
             {second.entry ? <MealRow plan={plan.data} slot={second.slot} entry={second.entry} /> : <NoMeal slot={second.slot} />}
           </>
         )}
@@ -102,18 +105,9 @@ export default function Today() {
         />
       </ScrollView>
       <AccountSheet open={account} onClose={() => setAccount(false)} />
+      <MealSheet plan={openMeal ? plan.data! : null} entry={openMeal} onClose={() => setChanging(null)} />
     </SafeAreaView>
   );
-}
-
-/**
- * Calories per person today: the planned dishes' kcal per serving, added up. Only when every one
- * of them has its nutrition worked out, so the number is never a silent underestimate.
- */
-function dayKcal(plan: MealPlan | null | undefined, day: string): number | null {
-  const recipes = (plan?.entries ?? []).filter((e) => e.date === day && e.recipe).map((e) => e.recipe!);
-  if (!recipes.length || recipes.some((r) => r.nutrition?.kcal == null)) return null;
-  return recipes.reduce((sum, r) => sum + r.nutrition!.kcal, 0);
 }
 
 const styles = StyleSheet.create({

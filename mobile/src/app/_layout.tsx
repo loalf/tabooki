@@ -14,6 +14,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { SessionProvider, useSession } from '@/auth/session';
+import { Toaster } from '@/components/Toaster';
 import { colors } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -33,6 +34,7 @@ export default function RootLayout() {
       <SessionProvider>
         <StatusBar style="dark" />
         <Routes fontsReady={fontsLoaded || fontError !== null} />
+        <Toaster />
       </SessionProvider>
     </QueryClientProvider>
   );

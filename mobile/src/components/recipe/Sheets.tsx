@@ -12,7 +12,6 @@ import { PlatformIcon } from '@/components/library/bits';
 import { Segmented } from '@/components/Segmented';
 import { Sheet } from '@/components/Sheet';
 import { scaleLine } from '@/lib/cook';
-import { formatWeekday } from '@/lib/format';
 import { addDays, mondayOf, parseIsoDate, today, weekDays } from '@/lib/week';
 import { colors, fonts, text } from '@/theme';
 

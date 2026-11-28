@@ -129,7 +129,8 @@
       "ago_one": "{{count}} week ago",
       "ago_other": "{{count}} weeks ago"
     },
-    "pullToRetry": "Pull down to try again."
+    "pullToRetry": "Pull down to try again.",
+    "notCookedSaved": "Noted: you didn't make it"
   },
   "recipe": {
     "favorite": "Favorite",
@@ -704,7 +705,52 @@
     "replacesOn": "On {{day}}, for {{meal}}, it replaces {{title}}.",
     "noPlanYet": "{{week}} doesn't have a menu yet. Leave it for the next menu and Tabooki plans the rest around it.",
     "orPickDayShort": "Or pick a day",
-    "week": "Week"
+    "week": "Week",
+    "lastWeek": "Last week",
+    "pastNoPlan": "That week didn't have a menu.",
+    "weekView": {
+      "kcalPerDay": "≈ {{kcal}} kcal/day",
+      "balance": "The week",
+      "tweakNone": "Anything special?",
+      "tweakUnread": "Couldn't apply it",
+      "planIt": "Plan it",
+      "nextPlanned": "Next week",
+      "nextEmpty": "Next week: no menu yet"
+    },
+    "sheet": {
+      "keep": "Keep",
+      "recipe": "Recipe",
+      "perPerson": "≈ {{kcal}} kcal per person"
+    },
+    "setup": {
+      "title": "Plan the week",
+      "sub": "Tap a meal to take it out if you're eating out.",
+      "toPlan_one": "{{count}} to plan",
+      "toPlan_other": "{{count}} to plan",
+      "out_one": "{{count}} out",
+      "out_other": "{{count}} out",
+      "queued": "On the next menu",
+      "queuedHint": "Tabooki puts them where they fit best.",
+      "noLimit": "No limit",
+      "limit": "M-F ≤ {{count}}′",
+      "limitLong": "{{count}} min at most, Monday to Friday",
+      "leftovers": "Leftovers",
+      "tweak": "Anything special this week?",
+      "create_one": "Create menu · {{count}} meal",
+      "create_other": "Create menu · {{count}} meals"
+    },
+    "balance": {
+      "title": "The week",
+      "perDay": "kcal a day per person",
+      "unknown": "This week's calories can't be added up yet.",
+      "notCounted": "{{days}}: a meal out or without figures, not counted in the average.",
+      "max_one": "At most {{count}} a week",
+      "max_other": "At most {{count}} a week",
+      "min_one": "At least {{count}} a week",
+      "min_other": "At least {{count}} a week",
+      "over": "over",
+      "under": "short"
+    }
   },
   "cook": {
     "open": "Cook",

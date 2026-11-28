@@ -1,7 +1,7 @@
 import type { TFunction } from 'i18next';
 
 import type { RecipeSummary } from '@/api/library';
-import { FOOD_GROUPS } from '@/lib/facts';
+import { FOOD_GROUPS, type FoodGroup } from '@/lib/facts';
 
 /** From the web app (frontend/src/lib/taste.ts): only what the recipe screens need. */
 export type TasteConflict = NonNullable<RecipeSummary['tasteConflicts']>[number];
@@ -36,4 +36,30 @@ export function misfit(conflicts: TasteConflict[] | null | undefined, t: TFuncti
 /** The notes' reason in the reader's language ("Laboriosa para entre semana"). */
 export function notesReason(fit: NotesFit | null | undefined, language: string): string | null {
   return fit?.reason?.[lang(language)] ?? null;
+}
+
+/** Whether what the notes say about a recipe is about this meal ("nothing fiddly on weekdays" isn't about Saturday). */
+export function notesApply(fit: NotesFit, slot: 'lunch' | 'dinner', weekday: boolean): boolean {
+  switch (fit.when) {
+    case 'weekdays':
+      return weekday;
+    case 'weekends':
+      return !weekday;
+    case 'lunch':
+    case 'dinner':
+      return fit.when === slot;
+    default:
+      return true;
+  }
+}
+
+const ANIMAL_PROTEIN: FoodGroup[] = ['red_meat', 'pork', 'poultry', 'processed_meat', 'fish', 'shellfish'];
+const same = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
+
+/** A weekly limit's food groups in a few words ("Carne o pescado"), as the web's taste rules say them. */
+export function groupsText(groups: FoodGroup[], t: TFunction): string {
+  if (same(groups, ANIMAL_PROTEIN)) return t('taste.rule.meatOrFish');
+  if (same(groups, [...ANIMAL_PROTEIN, 'egg', 'dairy', 'cheese'])) return t('taste.rule.animalProtein');
+  if (same(groups, ['fish', 'shellfish'])) return t('taste.rule.fishOrShellfish');
+  return groups.map((g) => t(`recipe.facts.group.${g}`)).join(', ');
 }

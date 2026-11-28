@@ -129,7 +129,8 @@
       "ago_one": "hace {{count}} semana",
       "ago_other": "hace {{count}} semanas"
     },
-    "pullToRetry": "Desliza hacia abajo para volver a probar."
+    "pullToRetry": "Desliza hacia abajo para volver a probar.",
+    "notCookedSaved": "Apuntado: no la hicisteis"
   },
   "recipe": {
     "favorite": "Favorita",
@@ -704,7 +705,52 @@
     "replacesOn": "El {{day}}, en la {{meal}}, sustituye a {{title}}.",
     "noPlanYet": "La {{week}} aún no tiene menú. Déjala para el próximo menú y Tabooki planificará el resto alrededor.",
     "orPickDayShort": "O elige un día",
-    "week": "Semana"
+    "week": "Semana",
+    "lastWeek": "Semana pasada",
+    "pastNoPlan": "Esa semana no tuvo menú.",
+    "weekView": {
+      "kcalPerDay": "≈ {{kcal}} kcal/día",
+      "balance": "La semana",
+      "tweakNone": "¿Algo especial?",
+      "tweakUnread": "No se pudo aplicar",
+      "planIt": "Planificar",
+      "nextPlanned": "Semana que viene",
+      "nextEmpty": "Semana que viene: sin menú"
+    },
+    "sheet": {
+      "keep": "Mantener",
+      "recipe": "Receta",
+      "perPerson": "≈ {{kcal}} kcal por persona"
+    },
+    "setup": {
+      "title": "Planifica la semana",
+      "sub": "Toca una comida para quitarla si coméis fuera.",
+      "toPlan_one": "{{count}} a planificar",
+      "toPlan_other": "{{count}} a planificar",
+      "out_one": "{{count}} fuera",
+      "out_other": "{{count}} fuera",
+      "queued": "En el próximo menú",
+      "queuedHint": "Tabooki las pondrá donde mejor encajen.",
+      "noLimit": "Sin límite",
+      "limit": "L-V ≤ {{count}}′",
+      "limitLong": "{{count}} min como mucho, de lunes a viernes",
+      "leftovers": "Sobras",
+      "tweak": "¿Algo especial esta semana?",
+      "create_one": "Crear menú · {{count}} comida",
+      "create_other": "Crear menú · {{count}} comidas"
+    },
+    "balance": {
+      "title": "La semana",
+      "perDay": "kcal al día por persona",
+      "unknown": "Aún no se pueden sumar las calorías de esta semana.",
+      "notCounted": "{{days}}: alguna comida fuera o sin datos, no cuenta en la media.",
+      "max_one": "Como mucho {{count}} por semana",
+      "max_other": "Como mucho {{count}} por semana",
+      "min_one": "Al menos {{count}} por semana",
+      "min_other": "Al menos {{count}} por semana",
+      "over": "se pasa",
+      "under": "faltan"
+    }
   },
   "cook": {
     "open": "Cocinar",
