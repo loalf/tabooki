@@ -23,6 +23,11 @@ final class Quantities
 
     private bool $unmeasured = false;
 
+    /** @param bool $toBuy round up to what you can buy (the list's totals); otherwise to halves (one meal's share: ½ onion) */
+    public function __construct(private readonly bool $toBuy = true)
+    {
+    }
+
     public function add(?float $quantity, ?string $unit): void
     {
         if (null === $quantity || $quantity <= 0) {
@@ -46,7 +51,7 @@ final class Quantities
     {
         $amounts = [];
         foreach ($this->totals as $kind => $total) {
-            $amounts[] = self::display($kind, $total, array_keys($this->units[$kind] ?? []));
+            $amounts[] = self::display($kind, $total, array_keys($this->units[$kind] ?? []), $this->toBuy);
         }
 
         return $amounts;
@@ -67,8 +72,10 @@ final class Quantities
      *
      * @return array{quantity: float, unit: string|null}
      */
-    private static function display(string $kind, float $total, array $units): array
+    private static function display(string $kind, float $total, array $units, bool $toBuy): array
     {
+        $whole = static fn (float $n): float => $toBuy ? max(1.0, ceil($n - 0.01)) : max(0.5, self::up($n, 0.5));
+
         return match ($kind) {
             'mass' => $total >= 1000 ? ['quantity' => self::up($total / 1000, 0.05), 'unit' => 'kg'] : ['quantity' => self::up($total, $total < 100 ? 5 : 10), 'unit' => 'g'],
             'volume' => match (true) {
@@ -78,8 +85,8 @@ final class Quantities
                 $total >= 1000 => ['quantity' => self::up($total / 1000, 0.05), 'unit' => 'l'],
                 default => ['quantity' => self::up($total, $total < 100 ? 5 : 10), 'unit' => 'ml'],
             },
-            'count' => ['quantity' => max(1.0, ceil($total - 0.01)), 'unit' => ['piece'] === $units ? 'piece' : null],
-            default => ['quantity' => max(1.0, ceil($total - 0.01)), 'unit' => $kind],
+            'count' => ['quantity' => $whole($total), 'unit' => ['piece'] === $units ? 'piece' : null],
+            default => ['quantity' => $whole($total), 'unit' => $kind],
         };
     }
 

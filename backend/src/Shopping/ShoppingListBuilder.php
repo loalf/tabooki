@@ -30,8 +30,11 @@ final readonly class ShoppingListBuilder
     ) {
     }
 
-    /** @param \DateTimeImmutable|null $from only meals from this day on (what's left of the week) */
-    public function build(Household $household, \DateTimeImmutable $week, string $locale, ?\DateTimeImmutable $from = null): ShoppingListView
+    /**
+     * @param \DateTimeImmutable|null $from  only meals from this day on (what's left of the week)
+     * @param list<string>|null       $meals only these meals (MealPlanEntry ids): shopping for a couple of them
+     */
+    public function build(Household $household, \DateTimeImmutable $week, string $locale, ?\DateTimeImmutable $from = null, ?array $meals = null): ShoppingListView
     {
         $monday = MealPlan::mondayOf($week);
         $plan = $this->plans->findForWeek($household, $monday);
@@ -42,13 +45,14 @@ final readonly class ShoppingListBuilder
         $view->planned = null !== $plan;
         $view->from = $from?->format('Y-m-d');
 
-        /** @var array<string, array{quantities: Quantities, name: string, language: string, recipes: array<string, string>}> $lines */
+        /** @var array<string, array{quantities: Quantities, name: string, language: string, recipes: array<string, string>, uses: array<string, Quantities>}> $lines */
         $lines = [];
         foreach ($plan?->getEntries() ?? [] as $entry) {
             $recipe = $entry->getRecipe();
-            if (null === $recipe || (null !== $from && $entry->getDateValue() < $from)) {
+            if (null === $recipe || (null !== $from && $entry->getDateValue() < $from) || (null !== $meals && !\in_array($entry->getId()->toRfc4122(), $meals, true))) {
                 continue;
             }
+            $meal = $entry->getId()->toRfc4122();
             ++$view->meals;
             $factor = $entry->getServings() / max(1, $recipe->getServings());
             foreach ($recipe->getIngredients() as $ingredient) {
@@ -61,9 +65,11 @@ final readonly class ShoppingListBuilder
                     'name' => $ingredient->getName() ?? $ingredient->getRawText(),
                     'language' => $recipe->getLanguage()->value,
                     'recipes' => [],
+                    'uses' => [],
                 ];
-                $quantity = $ingredient->getQuantity();
-                $lines[$key]['quantities']->add(null === $quantity ? null : $quantity * $factor, $ingredient->getUnit());
+                $quantity = null === $ingredient->getQuantity() ? null : $ingredient->getQuantity() * $factor;
+                $lines[$key]['quantities']->add($quantity, $ingredient->getUnit());
+                ($lines[$key]['uses'][$meal] ??= new Quantities(toBuy: false))->add($quantity, $ingredient->getUnit());
                 $lines[$key]['recipes'][$recipe->getId()->toRfc4122()] = $recipe->titleIn(Language::ofLocale($locale));
             }
         }
@@ -85,6 +91,10 @@ final readonly class ShoppingListBuilder
             $item->staple = $ingredient?->isStaple() ?? false;
             $item->amounts = $line['quantities']->amounts();
             $item->recipes = array_values(array_unique($line['recipes']));
+            foreach ($line['uses'] as $meal => $quantities) {
+                $item->uses[] = ['entry' => (string) $meal, 'amounts' => $quantities->amounts()];
+            }
+            $item->sorting = null !== $ingredient && !$ingredient->isClassified();
             $item->checked = $list?->isChecked($key) ?? false;
             $item->substitutes = array_map(static fn (array $s): string => $s['name'][$language], $substitutes[$key] ?? []);
             $view->items[] = $item;

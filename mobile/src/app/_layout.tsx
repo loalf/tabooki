@@ -6,13 +6,15 @@ import {
   ZenMaruGothic_500Medium,
   ZenMaruGothic_700Bold,
 } from '@expo-google-fonts/zen-maru-gothic';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { onlineManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
+import * as Network from 'expo-network';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { registerShoppingMutations } from '@/api/shopping';
 import { SessionProvider, useSession } from '@/auth/session';
 import { Toaster } from '@/components/Toaster';
 import { colors } from '@/theme';
@@ -20,6 +22,14 @@ import { colors } from '@/theme';
 SplashScreen.preventAutoHideAsync();
 
 const queryClient = new QueryClient();
+// Ticking things off in the shop works offline: the changes wait, paused, until it's back.
+registerShoppingMutations(queryClient);
+onlineManager.setEventListener((setOnline) => {
+  const online = (state: Network.NetworkState) => setOnline(state.isConnected !== false && state.isInternetReachable !== false);
+  void Network.getNetworkStateAsync().then(online);
+  const subscription = Network.addNetworkStateListener(online);
+  return () => subscription.remove();
+});
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({

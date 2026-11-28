@@ -3289,7 +3289,7 @@ export interface components {
              */
             planned: boolean;
             /**
-             * @description Planned meals counted (with a recipe, from `from` on).
+             * @description Planned meals counted (with a recipe, from `from` on, among `meals`).
              * @default 0
              */
             meals: number;
@@ -3329,7 +3329,7 @@ export interface components {
              */
             planned: boolean;
             /**
-             * @description Planned meals counted (with a recipe, from `from` on).
+             * @description Planned meals counted (with a recipe, from `from` on, among `meals`).
              * @default 0
              */
             meals: number;
@@ -3375,6 +3375,20 @@ export interface components {
             }[];
             /** @description titles of the recipes that need it */
             recipes?: string[];
+            uses?: {
+                /** Format: uuid */
+                entry: string;
+                amounts: {
+                    quantity: number;
+                    /** @enum {string|null} */
+                    unit: "g" | "kg" | "ml" | "l" | "tsp" | "tbsp" | "pinch" | "clove" | "can" | "slice" | "bunch" | "sprig" | "piece" | "pack" | null;
+                }[];
+            }[];
+            /**
+             * @description New to the catalog and still being sorted into an aisle: shown apart until it is.
+             * @default false
+             */
+            sorting: boolean;
             /** @default false */
             checked: boolean;
             /** @description what to buy instead when the shop hasn't got it, best first, in the viewer's language */
@@ -3412,6 +3426,20 @@ export interface components {
             }[];
             /** @description titles of the recipes that need it */
             recipes?: string[];
+            uses?: {
+                /** Format: uuid */
+                entry: string;
+                amounts: {
+                    quantity: number;
+                    /** @enum {string|null} */
+                    unit: "g" | "kg" | "ml" | "l" | "tsp" | "tbsp" | "pinch" | "clove" | "can" | "slice" | "bunch" | "sprig" | "piece" | "pack" | null;
+                }[];
+            }[];
+            /**
+             * @description New to the catalog and still being sorted into an aisle: shown apart until it is.
+             * @default false
+             */
+            sorting: boolean;
             /** @default false */
             checked: boolean;
             /** @description what to buy instead when the shop hasn't got it, best first, in the viewer's language */
@@ -6281,6 +6309,8 @@ export interface operations {
             query?: {
                 /** @description Only meals from this day on (what's left of the week) */
                 from?: string;
+                /** @description Only these meals: their ids, comma-separated */
+                meals?: string;
             };
             header?: never;
             path: {
@@ -6330,6 +6360,8 @@ export interface operations {
             query?: {
                 /** @description Only meals from this day on (what's left of the week) */
                 from?: string;
+                /** @description Only these meals: their ids, comma-separated */
+                meals?: string;
             };
             header?: never;
             path: {
@@ -6396,6 +6428,8 @@ export interface operations {
             query?: {
                 /** @description Only meals from this day on (what's left of the week) */
                 from?: string;
+                /** @description Only these meals: their ids, comma-separated */
+                meals?: string;
             };
             header?: never;
             path: {
@@ -6462,6 +6496,8 @@ export interface operations {
             query?: {
                 /** @description Only meals from this day on (what's left of the week) */
                 from?: string;
+                /** @description Only these meals: their ids, comma-separated */
+                meals?: string;
             };
             header?: never;
             path: {

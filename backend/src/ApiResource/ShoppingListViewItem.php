@@ -9,6 +9,15 @@ use ApiPlatform\Metadata\ApiProperty;
 /** One line of a shopping list. */
 final class ShoppingListViewItem
 {
+    private const array AMOUNT = [
+        'type' => 'object',
+        'required' => ['quantity', 'unit'],
+        'properties' => [
+            'quantity' => ['type' => 'number'],
+            'unit' => ['type' => ['string', 'null'], 'enum' => ['g', 'kg', 'ml', 'l', 'tsp', 'tbsp', 'pinch', 'clove', 'can', 'slice', 'bunch', 'sprig', 'piece', 'pack', null]],
+        ],
+    ];
+
     /** Identifies the line for checking it off: the ingredient key, or "item:<id>". */
     public string $key = '';
 
@@ -33,21 +42,33 @@ final class ShoppingListViewItem
      *
      * @var list<array{quantity: float, unit: string|null}>
      */
-    #[ApiProperty(schema: [
-        'type' => 'array',
-        'items' => [
-            'type' => 'object',
-            'required' => ['quantity', 'unit'],
-            'properties' => [
-                'quantity' => ['type' => 'number'],
-                'unit' => ['type' => ['string', 'null'], 'enum' => ['g', 'kg', 'ml', 'l', 'tsp', 'tbsp', 'pinch', 'clove', 'can', 'slice', 'bunch', 'sprig', 'piece', 'pack', null]],
-            ],
-        ],
-    ])]
+    #[ApiProperty(schema: ['type' => 'array', 'items' => self::AMOUNT])]
     public array $amounts = [];
 
     /** @var list<string> titles of the recipes that need it */
     public array $recipes = [];
+
+    /**
+     * The planned meals that need it (MealPlanEntry ids), and how much each: one meal's share,
+     * rounded to halves rather than to what you can buy.
+     *
+     * @var list<array{entry: string, amounts: list<array{quantity: float, unit: string|null}>}>
+     */
+    #[ApiProperty(schema: [
+        'type' => 'array',
+        'items' => [
+            'type' => 'object',
+            'required' => ['entry', 'amounts'],
+            'properties' => [
+                'entry' => ['type' => 'string', 'format' => 'uuid'],
+                'amounts' => ['type' => 'array', 'items' => self::AMOUNT],
+            ],
+        ],
+    ])]
+    public array $uses = [];
+
+    /** New to the catalog and still being sorted into an aisle: shown apart until it is. */
+    public bool $sorting = false;
 
     public bool $checked = false;
 

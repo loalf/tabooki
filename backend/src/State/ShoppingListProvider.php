@@ -24,14 +24,21 @@ final readonly class ShoppingListProvider implements ProviderInterface
 
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): ShoppingListView
     {
-        $from = $this->requests->getCurrentRequest()?->query->get('from');
+        $query = $this->requests->getCurrentRequest()?->query;
 
         return $this->builder->build(
             $this->current->household(),
             self::day($uriVariables['week'] ?? null) ?? throw new NotFoundHttpException('Weeks are YYYY-MM-DD.'),
             $this->current->user()->getLocale(),
-            self::day($from),
+            self::day($query?->get('from')),
+            self::meals($query?->get('meals')),
         );
+    }
+
+    /** @return list<string>|null "id,id" as a list; null (all of them) when absent */
+    public static function meals(mixed $value): ?array
+    {
+        return \is_string($value) ? array_values(array_filter(array_map(trim(...), explode(',', $value)), static fn (string $id): bool => '' !== $id)) : null;
     }
 
     public static function day(mixed $value): ?\DateTimeImmutable

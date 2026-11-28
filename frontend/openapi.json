@@ -3763,6 +3763,18 @@
                         },
                         "style": "form",
                         "explode": true
+                    },
+                    {
+                        "name": "meals",
+                        "in": "query",
+                        "description": "Only these meals: their ids, comma-separated",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
                     }
                 ]
             }
@@ -3878,6 +3890,18 @@
                         "schema": {
                             "type": "string",
                             "format": "date"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "meals",
+                        "in": "query",
+                        "description": "Only these meals: their ids, comma-separated",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
                         },
                         "style": "form",
                         "explode": true
@@ -4015,6 +4039,18 @@
                         },
                         "style": "form",
                         "explode": true
+                    },
+                    {
+                        "name": "meals",
+                        "in": "query",
+                        "description": "Only these meals: their ids, comma-separated",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
                     }
                 ],
                 "requestBody": {
@@ -4146,6 +4182,18 @@
                         "schema": {
                             "type": "string",
                             "format": "date"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "meals",
+                        "in": "query",
+                        "description": "Only these meals: their ids, comma-separated",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
                         },
                         "style": "form",
                         "explode": true
@@ -13768,7 +13816,7 @@
                         "type": "boolean"
                     },
                     "meals": {
-                        "description": "Planned meals counted (with a recipe, from `from` on).",
+                        "description": "Planned meals counted (with a recipe, from `from` on, among `meals`).",
                         "default": 0,
                         "type": "integer"
                     },
@@ -13843,7 +13891,7 @@
                                 "type": "boolean"
                             },
                             "meals": {
-                                "description": "Planned meals counted (with a recipe, from `from` on).",
+                                "description": "Planned meals counted (with a recipe, from `from` on, among `meals`).",
                                 "default": 0,
                                 "type": "integer"
                             },
@@ -13960,6 +14008,65 @@
                             "type": "string"
                         }
                     },
+                    "uses": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "entry",
+                                "amounts"
+                            ],
+                            "properties": {
+                                "entry": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                },
+                                "amounts": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "required": [
+                                            "quantity",
+                                            "unit"
+                                        ],
+                                        "properties": {
+                                            "quantity": {
+                                                "type": "number"
+                                            },
+                                            "unit": {
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ],
+                                                "enum": [
+                                                    "g",
+                                                    "kg",
+                                                    "ml",
+                                                    "l",
+                                                    "tsp",
+                                                    "tbsp",
+                                                    "pinch",
+                                                    "clove",
+                                                    "can",
+                                                    "slice",
+                                                    "bunch",
+                                                    "sprig",
+                                                    "piece",
+                                                    "pack",
+                                                    null
+                                                ]
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "sorting": {
+                        "description": "New to the catalog and still being sorted into an aisle: shown apart until it is.",
+                        "default": false,
+                        "type": "boolean"
+                    },
                     "checked": {
                         "default": false,
                         "type": "boolean"
@@ -14061,6 +14168,65 @@
                         "items": {
                             "type": "string"
                         }
+                    },
+                    "uses": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "entry",
+                                "amounts"
+                            ],
+                            "properties": {
+                                "entry": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                },
+                                "amounts": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "required": [
+                                            "quantity",
+                                            "unit"
+                                        ],
+                                        "properties": {
+                                            "quantity": {
+                                                "type": "number"
+                                            },
+                                            "unit": {
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ],
+                                                "enum": [
+                                                    "g",
+                                                    "kg",
+                                                    "ml",
+                                                    "l",
+                                                    "tsp",
+                                                    "tbsp",
+                                                    "pinch",
+                                                    "clove",
+                                                    "can",
+                                                    "slice",
+                                                    "bunch",
+                                                    "sprig",
+                                                    "piece",
+                                                    "pack",
+                                                    null
+                                                ]
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "sorting": {
+                        "description": "New to the catalog and still being sorted into an aisle: shown apart until it is.",
+                        "default": false,
+                        "type": "boolean"
                     },
                     "checked": {
                         "default": false,

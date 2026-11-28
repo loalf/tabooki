@@ -24,7 +24,10 @@ use App\State\ShoppingListProvider;
     operations: [
         new Get(
             uriTemplate: '/shopping-lists/{week}',
-            parameters: ['from' => new QueryParameter(schema: ['type' => 'string', 'format' => 'date'], description: 'Only meals from this day on (what\'s left of the week)', castToArray: false)],
+            parameters: [
+                'from' => new QueryParameter(schema: ['type' => 'string', 'format' => 'date'], description: 'Only meals from this day on (what\'s left of the week)', castToArray: false),
+                'meals' => new QueryParameter(schema: ['type' => 'string'], description: 'Only these meals: their ids, comma-separated', castToArray: false),
+            ],
             provider: ShoppingListProvider::class,
         ),
         new Post(
@@ -35,7 +38,10 @@ use App\State\ShoppingListProvider;
             read: false,
             processor: ShoppingListProcessor::class,
             name: 'shopping_list_check',
-            parameters: ['from' => new QueryParameter(schema: ['type' => 'string', 'format' => 'date'], description: 'Only meals from this day on (what\'s left of the week)', castToArray: false)],
+            parameters: [
+                'from' => new QueryParameter(schema: ['type' => 'string', 'format' => 'date'], description: 'Only meals from this day on (what\'s left of the week)', castToArray: false),
+                'meals' => new QueryParameter(schema: ['type' => 'string'], description: 'Only these meals: their ids, comma-separated', castToArray: false),
+            ],
         ),
         new Post(
             uriTemplate: '/shopping-lists/{week}/items',
@@ -45,7 +51,10 @@ use App\State\ShoppingListProvider;
             read: false,
             processor: ShoppingListProcessor::class,
             name: 'shopping_list_add_item',
-            parameters: ['from' => new QueryParameter(schema: ['type' => 'string', 'format' => 'date'], description: 'Only meals from this day on (what\'s left of the week)', castToArray: false)],
+            parameters: [
+                'from' => new QueryParameter(schema: ['type' => 'string', 'format' => 'date'], description: 'Only meals from this day on (what\'s left of the week)', castToArray: false),
+                'meals' => new QueryParameter(schema: ['type' => 'string'], description: 'Only these meals: their ids, comma-separated', castToArray: false),
+            ],
         ),
         new Post(
             uriTemplate: '/shopping-lists/{week}/items/remove',
@@ -55,7 +64,10 @@ use App\State\ShoppingListProvider;
             read: false,
             processor: ShoppingListProcessor::class,
             name: 'shopping_list_remove_item',
-            parameters: ['from' => new QueryParameter(schema: ['type' => 'string', 'format' => 'date'], description: 'Only meals from this day on (what\'s left of the week)', castToArray: false)],
+            parameters: [
+                'from' => new QueryParameter(schema: ['type' => 'string', 'format' => 'date'], description: 'Only meals from this day on (what\'s left of the week)', castToArray: false),
+                'meals' => new QueryParameter(schema: ['type' => 'string'], description: 'Only these meals: their ids, comma-separated', castToArray: false),
+            ],
         ),
     ],
     security: "is_granted('ROLE_USER')",
@@ -69,7 +81,7 @@ final class ShoppingListView
     /** Whether the week has a meal plan. */
     public bool $planned = false;
 
-    /** Planned meals counted (with a recipe, from `from` on). */
+    /** Planned meals counted (with a recipe, from `from` on, among `meals`). */
     public int $meals = 0;
 
     #[ApiProperty(schema: ['type' => ['string', 'null'], 'format' => 'date'])]

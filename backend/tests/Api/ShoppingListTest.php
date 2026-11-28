@@ -22,7 +22,7 @@ use Symfony\Component\HttpClient\Response\JsonMockResponse;
 use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
 
 /**
- * @phpstan-type Item array{key: string, ingredientId?: string|null, name: string, aisle: string, staple: bool, manual: bool, amounts: list<array{quantity: float|int, unit: string|null}>, recipes: list<string>, checked: bool, substitutes: list<string>}
+ * @phpstan-type Item array{key: string, ingredientId?: string|null, name: string, aisle: string, staple: bool, manual: bool, amounts: list<array{quantity: float|int, unit: string|null}>, recipes: list<string>, uses: list<array{entry: string, amounts: list<array{quantity: float|int, unit: string|null}>}>, checked: bool, substitutes: list<string>, sorting: bool}
  * @phpstan-type ListView array{week: string, planned: bool, meals: int, classifying: bool, items: list<Item>}
  */
 final class ShoppingListTest extends ApiTestCase
@@ -70,6 +70,12 @@ final class ShoppingListTest extends ApiTestCase
         // 1 onion ×2 (lentils) + 2 onions ×1 (soup).
         self::assertEquals([['quantity' => 4, 'unit' => null]], $items['onion']['amounts']);
         self::assertSame(['Lentejas', 'Onion soup'], $items['onion']['recipes']);
+        // And meal by meal, for "what is it for".
+        self::assertEquals([
+            ['entry' => $plan['entries'][0]['id'], 'amounts' => [['quantity' => 2, 'unit' => null]]],
+            ['entry' => $plan['entries'][1]['id'], 'amounts' => [['quantity' => 2, 'unit' => null]]],
+        ], $items['onion']['uses']);
+        self::assertTrue($items['onion']['sorting'], 'new to the catalog: not in an aisle yet');
         self::assertSame([], $items['salt']['amounts']);
         self::assertTrue($items['salt']['staple'], 'a known staple');
         self::assertFalse($items['onion']['staple']);
@@ -123,6 +129,7 @@ final class ShoppingListTest extends ApiTestCase
         $this->client->request('PATCH', '/api/me', ['json' => ['locale' => 'en'], 'headers' => ['Content-Type' => 'application/merge-patch+json']]);
         $list = $this->list();
         self::assertFalse($list['classifying']);
+        self::assertSame([false, false], array_column($list['items'], 'sorting'));
         self::assertSame(['lettuce', 'egg'], array_column($list['items'], 'key'), 'produce before dairy and eggs');
         self::assertSame(['lettuce', 'egg'], array_column($list['items'], 'name'), "in the viewer's language");
     }
@@ -185,6 +192,33 @@ final class ShoppingListTest extends ApiTestCase
 
         self::assertSame(1, $list['meals']);
         self::assertSame(['thing_b'], array_column($list['items'], 'key'));
+    }
+
+    public function testOnlySomeMeals(): void
+    {
+        $a = $this->recipe('A', Language::Es, servings: 2, ingredients: [['1 cebolla', 'cebolla', 'onion', 1, null], ['1 a', 'a', 'thing_a', 1, null]]);
+        $b = $this->recipe('B', Language::Es, servings: 2, ingredients: [['1 cebolla', 'cebolla', 'onion', 1, null], ['1 b', 'b', 'thing_b', 1, null]]);
+        $c = $this->recipe('C', Language::Es, servings: 2, ingredients: [['1 c', 'c', 'thing_c', 1, null]]);
+        $plan = $this->plan([['2026-11-23', 'dinner', 1], ['2026-11-26', 'lunch', 2], ['2026-11-28', 'dinner', 2]]);
+        $this->choose($plan, 0, $a);
+        $this->choose($plan, 1, $b);
+        $this->choose($plan, 2, $c);
+        $first = $plan['entries'][0]['id'];
+        $third = $plan['entries'][2]['id'];
+
+        $list = $this->list('?meals='.$first.','.$third);
+
+        self::assertSame(2, $list['meals']);
+        $items = $this->byKey($list);
+        self::assertSame(['thing_a', 'thing_c', 'onion'], array_keys($items), 'by name (a, c, cebolla); B is not on it');
+        // Half an onion for one of two servings: one meal's share is halves, the list buys a whole one.
+        self::assertEquals([['entry' => $first, 'amounts' => [['quantity' => 0.5, 'unit' => null]]]], $items['onion']['uses']);
+        self::assertEquals([['quantity' => 1, 'unit' => null]], $items['onion']['amounts']);
+
+        // Ticking off answers with the same meals.
+        $list = $this->post('check?meals='.$third, ['key' => 'thing_c']);
+        self::assertSame(['thing_c'], array_column($list['items'], 'key'));
+        self::assertTrue($list['items'][0]['checked']);
     }
 
     public function testAWeekWithoutAPlanIsEmptyAndListsArePrivate(): void

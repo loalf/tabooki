@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { type MealPlan, type MealPlanEntry, useUpdateMeal } from '@/api/plan';
 import { useShoppingList } from '@/api/shopping';
 import { StarRating } from '@/components/StarRating';
+import { toBuy, useShoppingWeek } from '@/lib/shopping';
 import { toast } from '@/lib/toast';
 import { Thumbnail } from '@/components/Thumbnail';
 import { formatWeek, formatWeekday } from '@/lib/format';
@@ -22,12 +23,10 @@ export function Pending({
   plans,
   nextWeek,
   thisWeek,
-  planned,
 }: {
   plans: (MealPlan | null | undefined)[];
   nextWeek: MealPlan | null | undefined;
   thisWeek: string;
-  planned: boolean;
 }) {
   const { t } = useTranslation();
   const now = today();
@@ -43,9 +42,11 @@ export function Pending({
   // From Friday on, nudge to plan next week.
   const weekendish = [0, 5, 6].includes(parseIsoDate(now).getDay());
   const nudge = nextWeek === null && weekendish;
-  const list = useShoppingList(thisWeek, { enabled: planned });
-  const items = (list.data?.items ?? []).filter((i) => !i.staple);
-  const shopping = planned && list.data?.planned && items.length > 0;
+  // The same week as Compra: next week's list once this week's is behind us.
+  const shoppingWeek = useShoppingWeek();
+  const list = useShoppingList({ week: shoppingWeek.week }, { live: false, enabled: Boolean(shoppingWeek.plan) });
+  const items = toBuy(list.data?.items ?? []);
+  const shopping = Boolean(shoppingWeek.plan) && list.data?.planned && items.length > 0;
 
   const count = toRate.length + (nudge ? 1 : 0) + (shopping ? 1 : 0);
   if (count === 0) return null;

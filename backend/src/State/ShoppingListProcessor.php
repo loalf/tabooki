@@ -58,9 +58,15 @@ final readonly class ShoppingListProcessor implements ProcessorInterface
         }
 
         $this->entityManager->clear();
-        $from = $this->requests->getCurrentRequest()?->query->get('from');
+        $query = $this->requests->getCurrentRequest()?->query;
 
-        return $this->builder->build($this->current->household(), $week, $this->current->user()->getLocale(), ShoppingListProvider::day($from));
+        return $this->builder->build(
+            $this->current->household(),
+            $week,
+            $this->current->user()->getLocale(),
+            ShoppingListProvider::day($query?->get('from')),
+            ShoppingListProvider::meals($query?->get('meals')),
+        );
     }
 
     /** The week's stored list, created on first use (concurrently safe). */

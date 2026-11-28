@@ -82,7 +82,7 @@ export function registerShoppingMutations(queryClient: QueryClient) {
     onMutate: (vars: AddVars) =>
       optimistic(vars, (list) => ({
         ...list,
-        items: [...(list.items ?? []), { key: vars.tempKey, name: vars.text, manual: true, checked: false, staple: false, aisle: 'other', amounts: [], recipes: [] }],
+        items: [...(list.items ?? []), { key: vars.tempKey, name: vars.text, manual: true, checked: false, staple: false, sorting: false, aisle: 'other', amounts: [], recipes: [] }],
       })),
     onSuccess: (list: ShoppingList, vars: AddVars) => settle(vars, list),
   })

@@ -101,7 +101,6 @@ export default function Today() {
           plans={[lastWeek.data, plan.data]}
           nextWeek={nextWeek.isPending ? undefined : (nextWeek.data ?? null)}
           thisWeek={thisWeek}
-          planned={Boolean(plan.data)}
         />
       </ScrollView>
       <AccountSheet open={account} onClose={() => setAccount(false)} />
