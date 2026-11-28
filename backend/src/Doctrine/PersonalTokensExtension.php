@@ -8,13 +8,14 @@ use ApiPlatform\Doctrine\Orm\Extension\QueryCollectionExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Extension\QueryItemExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
+use App\Entity\AppSession;
 use App\Entity\ShareToken;
 use App\Entity\User;
 use Doctrine\ORM\QueryBuilder;
 use Symfony\Bundle\SecurityBundle\Security;
 
-/** Share tokens are personal: each user only sees (and revokes) their own. */
-final readonly class ShareTokenExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface
+/** Share tokens and signed-in phones are personal: each user only sees (and revokes) their own. */
+final readonly class PersonalTokensExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface
 {
     public function __construct(private Security $security)
     {
@@ -32,7 +33,7 @@ final readonly class ShareTokenExtension implements QueryCollectionExtensionInte
 
     private function restrict(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, string $resourceClass): void
     {
-        if (ShareToken::class !== $resourceClass) {
+        if (!\in_array($resourceClass, [ShareToken::class, AppSession::class], true)) {
             return;
         }
 

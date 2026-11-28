@@ -25,12 +25,12 @@ final readonly class GoogleSignIn
     public const string AUTHORIZE_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
     public const string TOKEN_URL = 'https://oauth2.googleapis.com/token';
     private const string SESSION_KEY = '_google_sign_in';
-    private const array ISSUERS = ['https://accounts.google.com', 'accounts.google.com'];
 
     public function __construct(
         #[Autowire(service: 'google.http_client')]
         private HttpClientInterface $http,
         private UrlGeneratorInterface $urls,
+        private GoogleIdTokens $idTokens,
         #[Autowire('%env(GOOGLE_CLIENT_ID)%')]
         private string $clientId,
         #[Autowire('%env(GOOGLE_CLIENT_SECRET)%')]
@@ -117,28 +117,7 @@ final readonly class GoogleSignIn
 
         // The token comes straight from Google's token endpoint over TLS, so its signature needs
         // no checking (OpenID Connect Core 3.1.3.7, step 6); the claims still do.
-        $claims = self::claims($idToken);
-        $valid = \in_array($claims['iss'] ?? null, self::ISSUERS, true)
-            && ($claims['aud'] ?? null) === $this->clientId
-            && \is_int($claims['exp'] ?? null) && $claims['exp'] > time() - 60
-            && \is_string($claims['nonce'] ?? null) && hash_equals($pending['nonce'], $claims['nonce'])
-            && \is_string($claims['sub'] ?? null) && '' !== $claims['sub']
-            && \is_string($claims['email'] ?? null) && '' !== $claims['email'];
-        if (!$valid) {
-            throw new CustomUserMessageAuthenticationException('Google sent an ID token that is not for this sign-in.');
-        }
-        if (true !== ($claims['email_verified'] ?? false)) {
-            throw new CustomUserMessageAuthenticationException('The Google account has no verified email address.');
-        }
-
-        return new GoogleIdentity(
-            id: $claims['sub'],
-            email: mb_strtolower($claims['email']),
-            name: \is_string($claims['name'] ?? null) ? trim($claims['name']) : '',
-            givenName: \is_string($claims['given_name'] ?? null) ? trim($claims['given_name']) : '',
-            target: $pending['target'],
-            locale: $pending['locale'],
-        );
+        return $this->idTokens->identity(GoogleIdTokens::claims($idToken), $pending['nonce'], $pending['target'], $pending['locale']);
     }
 
     private function redirectUri(): string
@@ -155,20 +134,6 @@ final readonly class GoogleSignIn
         }
 
         return $target;
-    }
-
-    /** @return array<string, mixed> */
-    private static function claims(string $jwt): array
-    {
-        $parts = explode('.', $jwt);
-        if (3 !== \count($parts)) {
-            return [];
-        }
-        $json = base64_decode(strtr($parts[1], '-_', '+/'), true);
-        /** @var array<string, mixed>|null $claims a JSON object */
-        $claims = false === $json ? null : json_decode($json, true);
-
-        return \is_array($claims) ? $claims : [];
     }
 
     private static function random(): string

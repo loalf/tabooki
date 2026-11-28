@@ -19,6 +19,28 @@ security:
             provider: app_user_provider
             access_token:
                 token_handler: App\Security\ShareTokenHandler
+        # The phone app signs in here and gets a token (App\Entity\AppSession) instead of a session.
+        app_sign_in:
+            pattern: ^/api/app/(login|google)$
+            stateless: true
+            provider: app_user_provider
+            json_login:
+                check_path: api_app_login
+                username_path: email
+                password_path: password
+                success_handler: App\Security\AppSignInSuccess
+            custom_authenticators:
+                - App\Security\AppGoogleAuthenticator
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+        # Then it sends "Authorization: Bearer tba_…" to any API endpoint, with no session.
+        app:
+            request_matcher: App\Security\AppTokenRequestMatcher
+            stateless: true
+            provider: app_user_provider
+            access_token:
+                token_handler: App\Security\AppTokenHandler
         main:
             lazy: true
             provider: app_user_provider
@@ -46,6 +68,7 @@ security:
 
     access_control:
         - { path: ^/api/login$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/app/(login|google)$, roles: PUBLIC_ACCESS }
         - { path: ^/api/auth/, roles: PUBLIC_ACCESS }
         - { path: ^/api/password/(forgot|reset)$, roles: PUBLIC_ACCESS }
         - { path: ^/api, roles: IS_AUTHENTICATED }

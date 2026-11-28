@@ -12,6 +12,107 @@
         }
     ],
     "paths": {
+        "/api/app-sessions": {
+            "get": {
+                "operationId": "api_app-sessions_get_collection",
+                "tags": [
+                    "AppSession"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AppSession collection",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "type": "object",
+                                    "description": "AppSession.jsonld-app_session.read collection.",
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/HydraCollectionBaseSchemaNoPagination"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "member"
+                                            ],
+                                            "properties": {
+                                                "member": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/AppSession.jsonld-app_session.read"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AppSession-app_session.read"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Retrieves the collection of AppSession resources.",
+                "description": "Retrieves the collection of AppSession resources.",
+                "parameters": []
+            }
+        },
+        "/api/app-sessions/{id}": {
+            "delete": {
+                "operationId": "api_app-sessions_id_delete",
+                "tags": [
+                    "AppSession"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "AppSession resource deleted"
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Removes the AppSession resource.",
+                "description": "Removes the AppSession resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AppSession identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
         "/api/costs": {
             "get": {
                 "operationId": "api_costs_get",
@@ -5689,6 +5790,65 @@
     },
     "components": {
         "schemas": {
+            "AppSession-app_session.read": {
+                "type": "object",
+                "description": "A phone signed in to the Tabooki app (iOS/Android). The app isn't on the API's origin, so it\ncan't use the session cookie: it signs in at POST /api/app/login or /api/app/google and then\nsends \"Authorization: Bearer tba_\u2026\" (the app firewall in security.yaml). Only the token's\nSHA-256 hash is stored. Like the web's remember-me cookie, it lasts while it's used: a year\nwithout use and it stops working.",
+                "properties": {
+                    "id": {
+                        "readOnly": true,
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "readOnly": true,
+                        "description": "Which phone, as the app reports it, e.g. \"iPhone 17\".",
+                        "type": "string"
+                    },
+                    "createdAt": {
+                        "readOnly": true,
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "lastUsedAt": {
+                        "description": "For tests: pretend it was last used at $when.",
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "AppSession.jsonld-app_session.read": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "readOnly": true,
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            "name": {
+                                "readOnly": true,
+                                "description": "Which phone, as the app reports it, e.g. \"iPhone 17\".",
+                                "type": "string"
+                            },
+                            "createdAt": {
+                                "readOnly": true,
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            "lastUsedAt": {
+                                "description": "For tests: pretend it was last used at $when.",
+                                "type": "string",
+                                "format": "date-time"
+                            }
+                        }
+                    }
+                ],
+                "description": "A phone signed in to the Tabooki app (iOS/Android). The app isn't on the API's origin, so it\ncan't use the session cookie: it signs in at POST /api/app/login or /api/app/google and then\nsends \"Authorization: Bearer tba_\u2026\" (the app firewall in security.yaml). Only the token's\nSHA-256 hash is stored. Like the web's remember-me cookie, it lasts while it's used: a year\nwithout use and it stops working."
+            },
             "ConstraintViolation": {
                 "type": "object",
                 "description": "Unprocessable entity",
@@ -17161,6 +17321,10 @@
         {
             "name": "TasteProfile",
             "description": "What the household likes (docs/PLAN.md \u00a76.1): the questionnaire's answers, the rules the\nplanner follows, the notes and summary, and what the rules do to the library. 404 until the\nhousehold has said."
+        },
+        {
+            "name": "AppSession",
+            "description": "A phone signed in to the Tabooki app (iOS/Android). The app isn't on the API's origin, so it\ncan't use the session cookie: it signs in at POST /api/app/login or /api/app/google and then\nsends \"Authorization: Bearer tba_\u2026\" (the app firewall in security.yaml). Only the token's\nSHA-256 hash is stored. Like the web's remember-me cookie, it lasts while it's used: a year\nwithout use and it stops working."
         },
         {
             "name": "Food",
