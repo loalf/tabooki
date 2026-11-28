@@ -763,13 +763,12 @@
       "unsupported": "This browser can't keep the screen on"
     },
     "prepare": "Get the ingredients ready",
-    "scaled": "Amounts scaled from {{from}} to {{to}} servings. Those marked × couldn't be adjusted: multiply them yourself.",
     "notScaled": "Multiply this amount",
     "stepOf": "Step {{n}} of {{total}}",
     "start": "Start",
     "next": "Next",
     "previous": "Previous",
-    "finish": "Finish",
+    "finish": "Done!",
     "startTimer": "Timer {{time}}",
     "stopTimer": "Stop the {{time}} timer",
     "dismissTimer": "Dismiss the {{time}} alert",
@@ -778,12 +777,21 @@
     "closeIngredients": "Close ingredients",
     "done": "Enjoy!",
     "howWasIt": "How did it turn out?",
-    "thanks": "Saved. The menu will take it into account.",
     "rateError": "Couldn't save the rating.",
     "backToRecipe": "Back to the recipe",
-    "again": "Start over",
-    "after": "Next",
-    "inThisStep": "In this step"
+    "wakeShort": {
+      "on": "Screen on",
+      "off": "Can sleep"
+    },
+    "ready": "{{n}} of {{total}} ready",
+    "forServings_one": "For {{count}} serving",
+    "forServings_other": "For {{count}} servings",
+    "recipeIs_one": "the recipe serves {{count}}",
+    "recipeIs_other": "the recipe serves {{count}}",
+    "adjust": "adjust it",
+    "timerFrom": "{{time}} · step {{n}}",
+    "rateHint": "We'll keep it in mind for the menu.",
+    "saveExit": "Save and close"
   },
   "plan": {
     "removed": "{{meal}} removed",

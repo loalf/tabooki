@@ -9,7 +9,7 @@ import { useMe } from '@/api/me';
 import { type Ingredient, type Recipe, useSimilarRecipes } from '@/api/library';
 import { Chilli } from '@/components/library/bits';
 import { Thumbnail } from '@/components/Thumbnail';
-import { findTimers, scaleLine } from '@/lib/cook';
+import { findTimers, formatDuration, scaleLine } from '@/lib/cook';
 import { type FoodGroup, sortGroups } from '@/lib/facts';
 import { formatNumber } from '@/lib/format';
 import { groupIngredients } from '@/lib/recipeText';
@@ -158,7 +158,7 @@ function Tag({ text: label, allergen = false, optional = false }: { text: string
 
 /** The leading amount of an ingredient line, to set it apart ("300 g" | "lentejas pardinas"). As in the web app. */
 const AMOUNT =
-  /^((?:\d+(?:[.,]\d+)?|\d+\s*\/\s*\d+|[½¼¾⅓⅔])(?:\s*(?:-|–|a)\s*\d+(?:[.,]\d+)?)?\s*(?:(?:kg|g|gr|mg|l|ml|cl|dl|oz|lb|cdas?|cditas?|cdtas?|cucharadas?|cucharaditas?|tazas?|vasos?|dientes?|hojas?|latas?|pizcas?|ramitas?|manojos?|tbsp|tsp|cups?|cloves?|cans?|pinch(?:es)?)\b\.?)?)\s*(.*)$/i;
+  /^((?:\d*[½¼¾⅓⅔]|\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?)(?:\s*(?:-|–|a)\s*\d+(?:[.,]\d+)?)?\s*(?:(?:kg|g|gr|mg|l|ml|cl|dl|oz|lb|cdas?|cditas?|cdtas?|cucharadas?|cucharaditas?|tazas?|vasos?|dientes?|hojas?|latas?|pizcas?|ramitas?|manojos?|tbsp|tsp|cups?|cloves?|cans?|pinch(?:es)?)\b\.?)?)\s*(.*)$/i;
 
 export function splitAmount(line: string): { amount: string; name: string } {
   const match = AMOUNT.exec(line);
@@ -242,16 +242,6 @@ export function Ingredients({
   );
 }
 
-/** "10 min", "1 h 30 min": a step's timer, shorter than the words it came from. */
-function duration(seconds: number): string {
-  const h = Math.floor(seconds / 3600);
-  const m = Math.round((seconds % 3600) / 60);
-  if (h && m) return `${h} h ${m} min`;
-  if (h) return `${h} h`;
-  if (m) return `${m} min`;
-  return `${seconds} s`;
-}
-
 /** "Pasos", numbered, each with the timers it mentions; then the cook's notes. */
 export function Steps({ recipe }: { recipe: Recipe }) {
   const { t } = useTranslation();
@@ -277,7 +267,7 @@ export function Steps({ recipe }: { recipe: Recipe }) {
                 {findTimers(step).map((timer) => (
                   <View key={timer.seconds} style={[styles.tag, styles.row, { gap: 5 }]}>
                     <Timer size={12} color={colors.ink} strokeWidth={2.25} />
-                    <Text style={styles.tagText}>{duration(timer.seconds)}</Text>
+                    <Text style={styles.tagText}>{formatDuration(timer.seconds)}</Text>
                   </View>
                 ))}
               </View>

@@ -13,6 +13,14 @@ import { colors, fonts, tappable, text } from '@/theme';
 
 const SlotIcon = { lunch: Sun, dinner: Moon };
 
+/** Cook mode for a meal: its servings, and the meal to count as cooked and rate at the end. */
+function cookHref(plan: MealPlan, entry: MealPlanEntry) {
+  return {
+    pathname: '/cook/[id]',
+    params: { id: entry.recipe!.id!, servings: String(entry.servings ?? ''), plan: plan.id!, entry: entry.id!, from: 'hoy' },
+  } as const;
+}
+
 /** The meal this entry is leftovers of, if it is. */
 function leftoverSource(plan: MealPlan, entry: MealPlanEntry) {
   return entry.leftoverOfId ? plan.entries?.find((e) => e.id === entry.leftoverOfId) : undefined;
@@ -75,7 +83,7 @@ export function MealCard({ plan, slot, entry, onChange }: { plan: MealPlan; slot
         </View>
         <View style={styles.actions}>
           {recipe && !leftoverOf ? (
-            <Button label={t('today.cook')} icon={ChefHat} onPress={() => router.push(`/cook/${recipe.id}`)} style={{ flex: 1 }} />
+            <Button label={t('today.cook')} icon={ChefHat} onPress={() => router.push(cookHref(plan, entry))} style={{ flex: 1 }} />
           ) : recipe ? (
             <Button label={t('today.view')} onPress={open} style={{ flex: 1 }} />
           ) : null}
@@ -122,7 +130,7 @@ export function MealRow({ plan, slot, entry }: { plan: MealPlan; slot: Slot; ent
       </Pressable>
       {recipe && !leftoverOf ? (
         <Pressable
-          onPress={() => router.push(`/cook/${recipe.id}`)}
+          onPress={() => router.push(cookHref(plan, entry))}
           accessibilityRole="button"
           accessibilityLabel={`${t('today.cook')}: ${recipe.title}`}
           style={({ pressed }) => [styles.cookRound, pressed && styles.pressed]}>

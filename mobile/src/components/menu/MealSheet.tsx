@@ -183,7 +183,7 @@ function Meal({ plan, entry, onClose, onStep }: { plan: MealPlan; entry: MealPla
           disabled={!recipe || Boolean(leftoverOf)}
           onPress={() => {
             onClose();
-            router.push({ pathname: '/cook/[id]', params: { id: recipe!.id!, servings: String(entry.servings ?? '') } });
+            router.push({ pathname: '/cook/[id]', params: { id: recipe!.id!, servings: String(entry.servings ?? ''), plan: plan.id!, entry: entry.id!, from: 'menu' } });
           }}
         />
         <Button

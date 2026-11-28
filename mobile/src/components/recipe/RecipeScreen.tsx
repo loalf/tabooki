@@ -156,7 +156,7 @@ function RecipeView({ recipe }: { recipe: RecipeData }) {
             label={t('recipe.cookFor', { count: servings })}
             icon={ChefHat}
             style={{ flex: 1 }}
-            onPress={() => router.push({ pathname: '/cook/[id]', params: { id, servings: String(servings) } })}
+            onPress={() => router.push({ pathname: '/cook/[id]', params: { id, servings: String(servings), from: 'recipe' } })}
           />
         ) : null}
       </View>
