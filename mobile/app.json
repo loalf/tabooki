@@ -9,14 +9,14 @@
     "userInterfaceStyle": "light",
     "backgroundColor": "#FFF6E6",
     "android": {
+      "package": "app.tabooki",
       "adaptiveIcon": {
         "backgroundColor": "#FFF6E6",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.tabooki"
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "single",
@@ -41,7 +41,7 @@
       "reactCompiler": true
     },
     "ios": {
-      "bundleIdentifier": "com.anonymous.tabooki",
+      "bundleIdentifier": "app.tabooki",
       "infoPlist": {}
     }
   }
