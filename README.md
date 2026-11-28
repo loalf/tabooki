@@ -11,6 +11,8 @@ See [docs/PLAN.md](docs/PLAN.md) for the product and architecture plan, and
 
 - **backend/**: Symfony 7.4 LTS + API Platform, Doctrine/PostgreSQL, Messenger, Mercure,
   served by FrankenPHP (Caddy)
+- **mobile/**: Expo (React Native) app for iOS and Android, and the v3 UI going forward
+  (`make mobile-install`, then `make mobile`)
 - **frontend/**: React + Vite + TypeScript SPA (PWA), TanStack Query, React Router,
   Tailwind CSS, react-i18next (es/en)
 - One origin for everything: Caddy serves `/api/*` from Symfony, `/.well-known/mercure`

@@ -11,7 +11,7 @@ A personal/household meal planner. The household keeps a **library** of recipe l
 | Topic | Decision |
 |---|---|
 | Audience | Just my household (multi-user within one household, no public sign-up) |
-| Platform | Mobile-first web app, installable as a PWA |
+| Platform | Mobile-first web app, installable as a PWA. **Since 2026-11-28: native iPhone and Android apps with Expo (React Native)** in `mobile/`, built with the v3 rebrand; see "Native apps" below |
 | Hosting | **Fully self-hosted** (Docker Compose) |
 | Backend | **PHP + Symfony** (API) |
 | Frontend | **React** SPA (Vite + TypeScript) |
@@ -91,6 +91,29 @@ Everything runs in one `compose.yaml`: **`app`** (FrankenPHP + Symfony + built S
 | Realtime | Native `EventSource` subscribed to Mercure topics, which invalidates TanStack Query caches |
 | Drag & drop (planner) | `dnd-kit` |
 | i18n | **`react-i18next`** with `es` and `en` catalogs. Language follows the user's setting, defaulting to the browser language |
+
+### Native apps: Expo (decided 2026-11-28)
+
+The v3 rebrand rewrites the UI from scratch, and Tabooki is used mainly on phones, so the new UI is
+built once as an **Expo (React Native) app** in `mobile/` for iOS and Android, with Expo's web
+output standing in for the browser version. Capacitor (wrapping the existing React SPA) was the
+first recommendation, but it only won on reusing today's UI, which the rebrand throws away.
+
+| Concern | Choice |
+|---|---|
+| Framework | **Expo SDK 58**, Expo Router (files in `mobile/src/app/`), TypeScript, React Compiler |
+| Styling | Plain `StyleSheet` + `mobile/src/theme.ts`, which mirrors the `o-*` tokens in `tabooki.pen`. NativeWind skipped: Tailwind v4 support is still a release candidate |
+| Fonts | `@expo-google-fonts`: Mochiy Pop One (titles), Zen Maru Gothic (everything else). One family per weight, since Android custom fonts ignore `fontWeight` |
+| Data / types / i18n | Same as the web app: TanStack Query, `openapi-fetch` with types from the same OpenAPI spec (`make api-types` writes both), i18next with `expo-localization` |
+| Builds | **EAS Build** in the cloud, so no local Xcode or Android Studio is required to ship. Local simulators are optional for faster iteration |
+
+Still to do before the apps can talk to the API:
+- ~~**Auth tokens**~~ (done 2026-11-28): the app signs in at `POST /api/app/login` (email + password) or `POST /api/app/google` (the ID token from native Google sign-in, signature checked against Google's certificates) and gets a `tba_…` token (`App\Entity\AppSession`, only its hash stored). It sends `Authorization: Bearer tba_…` to every API endpoint (the `app` firewall, no session or cookie). `POST /api/app/logout` revokes it; `GET`/`DELETE /api/app-sessions` list and sign out a user's phones. A token unused for a year stops working, like the web's remember-me cookie.
+- **Native Google sign-in** in the app (`@react-native-google-signin/google-signin`, needs a development build): configure it with the backend's `GOOGLE_CLIENT_ID` as the web client id, so the ID token's audience is ours; the iOS and Android OAuth clients are created in the same Google Cloud project.
+- **Sign in with Apple** (App Store rule 4.8 when Google sign-in is offered): `POST /api/app/apple` on the same pattern, once there's an Apple Developer account.
+- **Reachability:** production is only on Tailscale. Store reviewers and the public can't reach it, so the API needs a public hostname before App Store / Play review.
+- **Share sheet:** a native share extension (iOS) and intent filter (Android) replace the Apple Shortcut and the Web Share Target.
+- **Realtime:** React Native has no `EventSource`; use `react-native-sse` for Mercure.
 
 Alternatives considered:
 - **Symfony UX (Twig + Turbo + Stimulus/Live Components):** a single PHP codebase with no separate frontend build. A great fit for CRUD, but weaker for an **offline-capable shopping list** and a PWA that feels like an app on the phone. Not recommended here.
