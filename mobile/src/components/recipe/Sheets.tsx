@@ -1,0 +1,409 @@
+import { router } from 'expo-router';
+import { ArrowLeftRight, CalendarCheck, CalendarPlus, Check, ExternalLink, FileText, type LucideIcon, RefreshCw, Sparkles, Trash2 } from 'lucide-react-native';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { type Ingredient, isReextracting, platformLabel, type Recipe, useDeleteRecipe, useReextractRecipe, useUpdateRecipe } from '@/api/library';
+import { useMe } from '@/api/me';
+import { type Slot, useAddMeal, useMealPlan, useUpdateMeal } from '@/api/plan';
+import { Button } from '@/components/Button';
+import { PlatformIcon } from '@/components/library/bits';
+import { Segmented } from '@/components/Segmented';
+import { Sheet } from '@/components/Sheet';
+import { scaleLine } from '@/lib/cook';
+import { formatWeekday } from '@/lib/format';
+import { addDays, mondayOf, parseIsoDate, today, weekDays } from '@/lib/week';
+import { colors, fonts, text } from '@/theme';
+
+import { splitAmount } from './Sections';
+
+/** A second tap within a few seconds confirms (deleting, extracting again). */
+function useConfirm(ms = 4000): [boolean, () => void, () => void] {
+  const [asking, setAsking] = useState(false);
+  useEffect(() => {
+    if (!asking) return;
+    const timer = setTimeout(() => setAsking(false), ms);
+    return () => clearTimeout(timer);
+  }, [asking, ms]);
+  return [asking, () => setAsking(true), () => setAsking(false)];
+}
+
+/**
+ * "v3 · Receta · más opciones (sheet)": extract it again (it replaces the contents, so it asks
+ * twice), see the original text, open it where it came from, delete it (twice too). Editing comes
+ * with the editor screens.
+ */
+export function MoreSheet({ recipe, open, onClose, onOriginal }: { recipe: Recipe; open: boolean; onClose: () => void; onOriginal: () => void }) {
+  const { t } = useTranslation();
+  const { data: me } = useMe();
+  const remove = useDeleteRecipe();
+  const reextract = useReextractRecipe(recipe.id!);
+  const [deleting, askDelete] = useConfirm();
+  const [again, askAgain, dontAgain] = useConfirm(15000);
+  const source = recipe.source;
+  const working = isReextracting(recipe) || reextract.isPending;
+  const models = me?.extractionModels ?? [];
+  const outdated = Boolean(recipe.extractedBy && models.length && !models.includes(recipe.extractedBy));
+
+  return (
+    <Sheet open={open} onClose={onClose} label={t('common.close')}>
+      <Text style={styles.sheetLabel} numberOfLines={1}>
+        {recipe.title}
+      </Text>
+      <View style={styles.rows}>
+        {source ? (
+          <Row
+            icon={RefreshCw}
+            title={again ? t('recipe.reextract.confirm') : t('recipe.reextract.action')}
+            hint={working ? t('recipe.reextract.working') : outdated ? t('recipe.moreSheet.reextractNewer') : t('recipe.moreSheet.reextractHint')}
+            busy={working}
+            strong={again}
+            onPress={() => {
+              if (working) return;
+              if (!again) return askAgain();
+              dontAgain();
+              reextract.mutate();
+            }}
+          />
+        ) : null}
+        {source?.originalText ? (
+          <Row
+            icon={FileText}
+            title={t('recipe.moreSheet.original')}
+            hint={t('recipe.moreSheet.originalHint')}
+            onPress={() => {
+              onClose();
+              onOriginal();
+            }}
+          />
+        ) : null}
+        {source?.url ? (
+          <Row
+            iconNode={<PlatformIcon platform={source.platform} size={17} color={colors.ink} />}
+            title={t('recipe.openOn', { site: platformLabel(source.platform, source.url) })}
+            hint={source.author ?? undefined}
+            trailing={<ExternalLink size={15} color={colors.muted} strokeWidth={2.25} />}
+            onPress={() => Linking.openURL(source.url!)}
+          />
+        ) : null}
+        <Row
+          icon={Trash2}
+          danger
+          title={deleting ? t('common.confirmDelete') : t('recipe.moreSheet.delete')}
+          hint={t('recipe.moreSheet.deleteHint')}
+          busy={remove.isPending}
+          last
+          onPress={() =>
+            deleting
+              ? remove.mutate(recipe.id!, {
+                  onSuccess: () => {
+                    onClose();
+                    router.back();
+                  },
+                })
+              : askDelete()
+          }
+        />
+      </View>
+      {reextract.isError ? <Text style={[text.small, { color: colors.action }]}>{t('recipe.reextract.error')}</Text> : null}
+    </Sheet>
+  );
+}
+
+function Row({
+  icon: Icon,
+  iconNode,
+  title,
+  hint,
+  trailing,
+  danger = false,
+  strong = false,
+  busy = false,
+  last = false,
+  onPress,
+}: {
+  icon?: LucideIcon;
+  iconNode?: React.ReactNode;
+  title: string;
+  hint?: string;
+  trailing?: React.ReactNode;
+  danger?: boolean;
+  strong?: boolean;
+  busy?: boolean;
+  last?: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" style={[styles.row, !last && styles.divider, strong && { backgroundColor: colors.tint }]}>
+      <View style={[styles.rowIcon, danger && { backgroundColor: colors.tint }]}>
+        {busy ? <ActivityIndicator size="small" color={colors.action} /> : (iconNode ?? (Icon ? <Icon size={17} color={danger ? colors.action : colors.ink} strokeWidth={2.25} /> : null))}
+      </View>
+      <View style={{ flex: 1, gap: 1 }}>
+        <Text style={[styles.rowTitle, danger && { color: colors.action }]}>{title}</Text>
+        {hint ? <Text style={styles.rowHint}>{hint}</Text> : null}
+      </View>
+      {trailing}
+    </Pressable>
+  );
+}
+
+/** "Ver el texto original": the caption or page text the recipe was read from, as it was. */
+export function OriginalTextSheet({ recipe, open, onClose }: { recipe: Recipe; open: boolean; onClose: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <Sheet open={open} onClose={onClose} label={t('common.close')}>
+      <Text style={styles.title}>{t('recipe.originalText')}</Text>
+      <Text style={[text.body, { color: colors.muted }]} selectable>
+        {recipe.source?.originalText}
+      </Text>
+    </Sheet>
+  );
+}
+
+/**
+ * "v3 · Receta · sustitutos (sheet)": what can stand in for an ingredient, best first, how it
+ * changes the dish, and how much of it for the servings on screen.
+ */
+export function SubstitutesSheet({
+  recipe,
+  ingredient,
+  factor,
+  onClose,
+}: {
+  recipe: Recipe;
+  ingredient: Ingredient | null;
+  factor: number;
+  onClose: () => void;
+}) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language.startsWith('en') ? 'en' : 'es';
+  const subs = (ingredient?.canonicalKey && recipe.substitutes?.[ingredient.canonicalKey]) || [];
+  const line = ingredient ? scaleLine(ingredient.rawText, ingredient.quantity, factor, i18n.language) : null;
+  const original = line ? splitAmount(line.text) : null;
+  const name = ingredient?.name ?? original?.name ?? '';
+
+  return (
+    <Sheet open={ingredient !== null} onClose={onClose} label={t('common.close')}>
+      <View style={{ gap: 2 }}>
+        <Text style={styles.eyebrow}>{t('recipe.substitutes.insteadOf')}</Text>
+        <Text style={[styles.title, { textTransform: 'none' }]}>{name.charAt(0).toLocaleUpperCase() + name.slice(1)}</Text>
+        {original?.amount ? (
+          <Text style={[text.small, { color: colors.muted }]}>{t('recipe.substitutes.calls', { amount: original.amount, count: Math.round((recipe.servings || 1) * factor) })}</Text>
+        ) : null}
+      </View>
+      {subs.map((s, i) => {
+        const amount = ingredient ? splitAmount(scaleLine(ingredient.rawText, ingredient.quantity, factor * s.ratio, i18n.language).text).amount : '';
+        return (
+          <View key={s.key} style={[styles.subCard, i === 0 && { borderColor: colors.ink }]}>
+            <ArrowLeftRight size={17} color={colors.ink} strokeWidth={2.25} />
+            <View style={{ flex: 1, gap: 1 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <Text style={[text.label, { fontSize: 15 }]}>{s.name[lang].charAt(0).toLocaleUpperCase() + s.name[lang].slice(1)}</Text>
+                {i === 0 ? (
+                  <View style={styles.best}>
+                    <Text style={[styles.rowHint, { color: colors.action, fontFamily: fonts.uiBold }]}>{t('recipe.substitutes.best')}</Text>
+                  </View>
+                ) : null}
+              </View>
+              {s.note ? <Text style={styles.rowHint}>{s.note[lang]}</Text> : null}
+            </View>
+            {amount ? <Text style={text.label}>{amount}</Text> : null}
+          </View>
+        );
+      })}
+    </Sheet>
+  );
+}
+
+const SLOTS: Slot[] = ['lunch', 'dinner'];
+
+/**
+ * "v3 · Añadir al menú (sheet)": leave it for the next menu (the planner fits it in), or put it on a
+ * day and meal of a planned week. A week without a menu yet can't take it on a day: that waits for
+ * planning a week around chosen meals.
+ */
+export function AddToMenuSheet({ recipe, open, onClose }: { recipe: Recipe; open: boolean; onClose: () => void }) {
+  const { t, i18n } = useTranslation();
+  const now = today();
+  const thisWeek = mondayOf(now);
+  const [week, setWeek] = useState(thisWeek);
+  const plan = useMealPlan(week);
+  const days = weekDays(week);
+  const [day, setDay] = useState<string | null>(null);
+  const selectedDay = day && days.includes(day) && day >= now ? day : (days.find((d) => d >= now) ?? days[0]);
+  const entryAt = (slot: Slot) => plan.data?.entries?.find((e) => e.date === selectedDay && e.slot === slot);
+  const suits = (s: Slot) => !recipe.mealTypes?.length || recipe.mealTypes.includes(s);
+  const preferred = SLOTS.find((s) => suits(s) && !entryAt(s)) ?? SLOTS.find(suits) ?? 'dinner';
+  const [slotChoice, setSlot] = useState<Slot | null>(null);
+  const slot = slotChoice ?? preferred;
+  const updateRecipe = useUpdateRecipe(recipe.id!);
+  const add = useAddMeal();
+  const update = useUpdateMeal();
+  const [done, setDone] = useState<{ date: string; slot: Slot } | null>(null);
+  const busy = add.isPending || update.isPending;
+  const entry = entryAt(slot);
+  const already = entry?.recipe?.id === recipe.id;
+  const dayLabel = (date: string) =>
+    new Intl.DateTimeFormat(i18n.language, { weekday: 'long', day: 'numeric' }).format(parseIsoDate(date)).replace(',', '');
+  const where = { day: dayLabel(selectedDay), meal: t(`meal.${slot}`).toLowerCase() };
+
+  const close = () => {
+    setDone(null);
+    setDay(null);
+    setSlot(null);
+    onClose();
+  };
+  const confirm = () => {
+    const planId = plan.data?.id;
+    if (!planId) return;
+    const finish = () => setDone({ date: selectedDay, slot });
+    if (entry) {
+      update.mutate({ planId, entry: entry.id!, recipe: recipe.id! }, { onSuccess: finish });
+      return;
+    }
+    add.mutate(
+      { planId, date: selectedDay, slot },
+      {
+        onSuccess: (next) => {
+          const created = next.entries?.find((e) => e.date === selectedDay && e.slot === slot);
+          if (created) update.mutate({ planId, entry: created.id!, recipe: recipe.id! }, { onSuccess: finish });
+        },
+      },
+    );
+  };
+
+  if (done) {
+    return (
+      <Sheet open={open} onClose={close} label={t('common.close')}>
+        <Text style={styles.title}>{t('menu.added')}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <CalendarCheck size={20} color={colors.action} strokeWidth={2.25} />
+          <Text style={[text.body, { flex: 1 }]}>{t('menu.addedTo', { day: dayLabel(done.date), meal: t(`meal.${done.slot}`).toLowerCase() })}</Text>
+        </View>
+        <Button label={t('menu.ok')} onPress={close} />
+      </Sheet>
+    );
+  }
+
+  return (
+    <Sheet
+      open={open}
+      onClose={close}
+      label={t('common.close')}
+      footer={
+        <Button
+          label={already ? t('menu.already') : t('menu.addToDay', where)}
+          icon={CalendarPlus}
+          busy={busy}
+          disabled={!plan.data || already}
+          onPress={confirm}
+        />
+      }>
+      <Text style={styles.title}>{t('menu.title')}</Text>
+      <Pressable
+        onPress={() => updateRecipe.mutate({ planNext: !recipe.planNext })}
+        accessibilityRole="button"
+        accessibilityState={{ selected: recipe.planNext }}
+        style={[styles.queue, recipe.planNext && { borderColor: colors.ink, borderWidth: 2 }]}>
+        <View style={[styles.queueIcon, recipe.planNext && { backgroundColor: colors.action }]}>
+          {recipe.planNext ? <Check size={18} color={colors.onAction} strokeWidth={2.75} /> : <Sparkles size={18} color={colors.action} strokeWidth={2.25} />}
+        </View>
+        <View style={{ flex: 1, gap: 1 }}>
+          <Text style={[text.label, { fontSize: 15 }]}>{recipe.planNext ? t('menu.queued') : t('menu.queue')}</Text>
+          <Text style={styles.rowHint}>{recipe.planNext ? t('menu.queuedHint') : t('menu.queueHint')}</Text>
+        </View>
+      </Pressable>
+
+      <Text style={styles.eyebrow}>{t('menu.orPickDayShort')}</Text>
+      <Segmented
+        outline
+        label={t('menu.week')}
+        value={week}
+        onChange={(w) => {
+          if (w) setWeek(w);
+          setDay(null);
+          setSlot(null);
+        }}
+        options={[
+          { value: thisWeek, label: t('menu.thisWeek') },
+          { value: addDays(thisWeek, 7), label: t('menu.nextWeek') },
+        ]}
+      />
+      <View style={{ flexDirection: 'row', gap: 6 }}>
+        {days.map((date) => {
+          const past = date < now;
+          const on = date === selectedDay;
+          return (
+            <Pressable
+              key={date}
+              disabled={past}
+              onPress={() => {
+                setDay(date);
+                setSlot(null);
+              }}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: on, disabled: past }}
+              accessibilityLabel={dayLabel(date)}
+              style={[styles.day, on && styles.dayOn, past && { opacity: 0.35 }]}>
+              <Text style={[styles.dayLetter, on && { color: colors.onAction }]}>
+                {new Intl.DateTimeFormat(i18n.language, { weekday: 'narrow' }).format(parseIsoDate(date))}
+              </Text>
+              <Text style={[styles.dayNumber, on && { color: colors.onAction }]}>{parseIsoDate(date).getDate()}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <Segmented outline label={t('menu.meal')} value={slot} onChange={(s) => s && setSlot(s)} options={SLOTS.map((s) => ({ value: s, label: t(`meal.${s}`) }))} />
+
+      {plan.isPending ? (
+        <ActivityIndicator color={colors.action} />
+      ) : (
+        <View style={styles.notice}>
+          <CalendarCheck size={17} color={colors.action} strokeWidth={2.25} />
+          <Text style={[text.small, { flex: 1 }]}>
+            {!plan.data
+              ? t('menu.noPlanYet', { week: week === thisWeek ? t('menu.thisWeek').toLowerCase() : t('menu.nextWeek').toLowerCase() })
+              : already
+                ? t('menu.already')
+                : entry?.recipe
+                  ? t('menu.replacesOn', { title: entry.recipe.title, ...where })
+                  : t('menu.freeOn', where)}
+          </Text>
+        </View>
+      )}
+      {add.isError || update.isError ? <Text style={[text.small, { color: colors.action }]}>{t('plan.error')}</Text> : null}
+    </Sheet>
+  );
+}
+
+const styles = StyleSheet.create({
+  sheetLabel: { fontFamily: fonts.uiBold, fontSize: 15, lineHeight: 22, color: colors.muted },
+  title: { fontFamily: fonts.display, fontSize: 26, lineHeight: 34, color: colors.ink },
+  eyebrow: { fontFamily: fonts.uiBold, fontSize: 11, lineHeight: 16, letterSpacing: 1.2, color: colors.muted, textTransform: 'uppercase' },
+  rows: { backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.line, borderRadius: 18, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14 },
+  divider: { borderBottomWidth: 1.5, borderBottomColor: colors.line },
+  rowIcon: { width: 36, height: 36, borderRadius: 11, backgroundColor: colors.sunk, alignItems: 'center', justifyContent: 'center' },
+  rowTitle: { fontFamily: fonts.uiBold, fontSize: 14, lineHeight: 20, color: colors.ink },
+  rowHint: { fontFamily: fonts.uiMedium, fontSize: 12, lineHeight: 17, color: colors.muted },
+  subCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    backgroundColor: colors.surface,
+    borderWidth: 1.5,
+    borderColor: colors.line,
+    borderRadius: 18,
+  },
+  best: { paddingVertical: 1, paddingHorizontal: 6, borderRadius: 6, backgroundColor: colors.tint },
+  queue: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.line, borderRadius: 18 },
+  queueIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.tint, alignItems: 'center', justifyContent: 'center' },
+  day: { flex: 1, height: 58, borderRadius: 14, borderWidth: 1.5, borderColor: colors.line, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', gap: 2 },
+  dayOn: { backgroundColor: colors.ink, borderColor: colors.ink },
+  dayLetter: { fontFamily: fonts.uiBold, fontSize: 11, lineHeight: 15, color: colors.muted, textTransform: 'uppercase' },
+  dayNumber: { fontFamily: fonts.uiBold, fontSize: 17, lineHeight: 22, color: colors.ink },
+  notice: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, padding: 14, borderRadius: 16, backgroundColor: colors.tint },
+});

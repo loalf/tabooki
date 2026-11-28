@@ -1,4 +1,6 @@
 import { router } from 'expo-router';
+
+import { useRecipeHref } from '@/components/recipe/open';
 import { ChefHat, CornerDownRight, Lock, Moon, Shuffle, Star, Sun } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -22,11 +24,12 @@ function leftoverSource(plan: MealPlan, entry: MealPlanEntry) {
  */
 export function MealCard({ plan, slot, entry }: { plan: MealPlan; slot: Slot; entry: MealPlanEntry }) {
   const { t, i18n } = useTranslation();
+  const recipeHref = useRecipeHref();
   const recipe = entry.recipe;
   const leftoverOf = leftoverSource(plan, entry);
   const Icon = SlotIcon[slot];
   const kcal = recipe?.nutrition?.kcal;
-  const open = () => (recipe ? router.push(`/recipe/${recipe.id}`) : router.navigate('/menu'));
+  const open = () => (recipe ? router.push(recipeHref(recipe.id!)) : router.navigate('/menu'));
 
   return (
     <View style={styles.card}>
@@ -86,6 +89,7 @@ export function MealCard({ plan, slot, entry }: { plan: MealPlan; slot: Slot; en
 /** "Dinner row" in "v3 · Hoy": the other meal of the day, small, with a round cook button. */
 export function MealRow({ plan, slot, entry }: { plan: MealPlan; slot: Slot; entry: MealPlanEntry }) {
   const { t, i18n } = useTranslation();
+  const recipeHref = useRecipeHref();
   const recipe = entry.recipe;
   const leftoverOf = leftoverSource(plan, entry);
   const Icon = SlotIcon[slot];
@@ -100,7 +104,7 @@ export function MealRow({ plan, slot, entry }: { plan: MealPlan; slot: Slot; ent
     <View style={styles.row}>
       <Pressable
         style={styles.rowMain}
-        onPress={() => (recipe ? router.push(`/recipe/${recipe.id}`) : router.navigate('/menu'))}
+        onPress={() => (recipe ? router.push(recipeHref(recipe.id!)) : router.navigate('/menu'))}
         accessibilityRole="link">
         <Thumbnail src={recipe?.source?.thumbnail} style={styles.thumb} />
         <View style={styles.rowText}>

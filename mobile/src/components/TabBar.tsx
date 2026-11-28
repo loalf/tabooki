@@ -7,7 +7,7 @@ import { colors, fonts } from '@/theme';
 
 /** Icons per route name, as in "Tab bar v3". */
 const ICONS: Record<string, LucideIcon> = {
-  index: CookingPot,
+  '(hoy)': CookingPot,
   menu: CalendarDays,
   compra: ShoppingBasket,
   recetas: BookOpen,

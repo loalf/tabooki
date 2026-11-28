@@ -19,11 +19,13 @@ export default function TabsLayout() {
   return (
     <Tabs
       tabBar={(props) => <TabBar {...props} />}
+      backBehavior="history"
       screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.bg } }}>
-      <Tabs.Screen name="index" options={{ title: t('tabs.today') }} />
+      <Tabs.Screen name="(hoy)" options={{ title: t('tabs.today'), popToTopOnBlur: true }} />
       <Tabs.Screen name="menu" options={{ title: t('tabs.menu') }} />
       <Tabs.Screen name="compra" options={{ title: t('tabs.shopping') }} />
-      <Tabs.Screen name="recetas" options={{ title: t('tabs.recipes') }} />
+      {/* Leaving a tab drops the recipe open in it, so it opens on its first screen again. */}
+      <Tabs.Screen name="recetas" options={{ title: t('tabs.recipes'), popToTopOnBlur: true }} />
     </Tabs>
   );
 }

@@ -12,7 +12,8 @@ import { Avatar } from '@/components/Avatar';
 import { Notice } from '@/components/Notice';
 import { Sello } from '@/components/Sello';
 import { MealCard, MealRow, NoMeal } from '@/components/today/Meals';
-import { Ideas, NoPlanCard } from '@/components/today/NoPlan';
+import { Rediscover } from '@/components/library/Rediscover';
+import { NoPlanCard } from '@/components/today/NoPlan';
 import { Pending } from '@/components/today/Pending';
 import { formatDayLong, formatNumber } from '@/lib/format';
 import { addDays, mondayOf, today } from '@/lib/week';
@@ -84,7 +85,7 @@ export default function Today() {
         ) : !plan.data ? (
           <>
             <NoPlanCard week={thisWeek} />
-            <Ideas />
+            <Rediscover where="today" />
           </>
         ) : (
           <>
