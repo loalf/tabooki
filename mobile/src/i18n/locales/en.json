@@ -1,7 +1,42 @@
 {
-  "skeleton": {
-    "tagline": "Your recipes, your week, your shopping.",
-    "note": "App skeleton. The v3 screens come once their designs are approved.",
-    "action": "Get started"
-  }
+  "signIn": {
+    "tagline": "Your recipe box, the week's menu and the shopping list.",
+    "google": "Continue with Google",
+    "orEmail": "or with your email",
+    "email": "Email",
+    "password": "Password",
+    "forgot": "Forgot your password?",
+    "submit": "Sign in",
+    "error": {
+      "credentials": {
+        "title": "We don't recognise you",
+        "detail": "Check the email and password. After several failed tries, wait 15 minutes."
+      },
+      "google": { "title": "Google didn't let you in", "detail": "Try again." },
+      "google-limit": {
+        "title": "Too many new accounts",
+        "detail": "Several accounts were already made from here today. Try tomorrow."
+      },
+      "too-many": { "title": "Too many tries", "detail": "Wait a little and try again." },
+      "network": { "title": "Can't reach Tabooki", "detail": "Check your connection and try again." }
+    }
+  },
+  "forgot": {
+    "back": "Back to sign in",
+    "title": "Reset your password",
+    "lead": "Type your email and we'll send you a link to choose a new one.",
+    "send": "Send link",
+    "again": "Send another link",
+    "sent": {
+      "title": "Check your email",
+      "detail": "If {{email}} has a Tabooki account, we've just sent it a link. Check spam too. It works once and expires in an hour."
+    },
+    "error": {
+      "email": { "title": "That email doesn't look right", "detail": "Check it and try again." },
+      "too-many": { "title": "Too many links", "detail": "We've sent several already. Wait an hour and try again." },
+      "network": { "title": "Can't reach Tabooki", "detail": "Check your connection and try again." }
+    }
+  },
+  "tabs": { "today": "Today", "menu": "Menu", "shopping": "Shopping", "recipes": "Recipes" },
+  "placeholder": "This screen is coming soon."
 }

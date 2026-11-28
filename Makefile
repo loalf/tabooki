@@ -70,11 +70,12 @@ api-types: ## Regenerate TypeScript API types (web and mobile) from the OpenAPI 
 mobile-install: ## Install the Expo app's dependencies
 	cd mobile && npm install
 
-mobile: ## Start the Expo dev server (press i / a / w for iOS, Android or web)
-	cd mobile && $(MOBILE_ENV) npx expo start
+mobile: ## Start the Expo dev server and the local API proxy (press i / a / w for iOS, Android or web)
+	-$(ANDROID_HOME)/platform-tools/adb reverse tcp:8081 tcp:8081 && $(ANDROID_HOME)/platform-tools/adb reverse tcp:8090 tcp:8090
+	cd mobile && (node scripts/dev-api-proxy.mjs & trap 'kill $$!' EXIT; $(MOBILE_ENV) npx expo start)
 
 mobile-android: ## Build the app and install it on the Android emulator (then run `make mobile`)
-	cd mobile && $(MOBILE_ENV) npx expo run:android --no-bundler && $(ANDROID_HOME)/platform-tools/adb reverse tcp:8081 tcp:8081
+	cd mobile && $(MOBILE_ENV) npx expo run:android --no-bundler
 
 mobile-ios: ## Build the app and install it on the iOS simulator (needs Xcode 26+)
 	cd mobile && $(MOBILE_ENV) npx expo run:ios --no-bundler

@@ -12,6 +12,13 @@ import { API_URL } from './client-config';
 const KEY = 'tabooki.token';
 
 let cached: string | null | undefined;
+const listeners = new Set<(signedIn: boolean) => void>();
+
+/** Called with whether there's a token whenever it changes (sign-in, sign-out, rejected). */
+export function onTokenChange(listener: (signedIn: boolean) => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
 
 export async function getToken(): Promise<string | null> {
   if (cached === undefined) {
@@ -21,6 +28,7 @@ export async function getToken(): Promise<string | null> {
 }
 
 async function setToken(token: string | null): Promise<void> {
+  const changed = (cached ?? null) !== token;
   cached = token;
   if (Platform.OS === 'web') {
     if (token === null) globalThis.localStorage?.removeItem(KEY);
@@ -30,11 +38,15 @@ async function setToken(token: string | null): Promise<void> {
   } else {
     await SecureStore.setItemAsync(KEY, token);
   }
+  if (changed) listeners.forEach((listener) => listener(token !== null));
 }
 
-/** Why a sign-in didn't work: wrong email/password, Google refused, or too many new accounts. */
+/**
+ * Why it didn't work: wrong email/password (or an invalid email for a reset), Google refused,
+ * too many new Google accounts from here today, too many attempts, or no connection.
+ */
 export class SignInError extends Error {
-  constructor(readonly reason: 'credentials' | 'google' | 'google-limit' | 'network') {
+  constructor(readonly reason: 'credentials' | 'google' | 'google-limit' | 'too-many' | 'network') {
     super(reason);
   }
 }
@@ -50,8 +62,9 @@ async function signIn(path: string, body: Record<string, string>): Promise<void>
   } catch {
     throw new SignInError('network');
   }
-  if (response.status === 429) throw new SignInError('google-limit');
-  if (!response.ok) throw new SignInError(path.endsWith('google') ? 'google' : 'credentials');
+  const google = path.endsWith('google');
+  if (response.status === 429) throw new SignInError(google ? 'google-limit' : 'too-many');
+  if (!response.ok) throw new SignInError(google ? 'google' : 'credentials');
   const { token } = (await response.json()) as { token: string };
   await setToken(token);
 }
@@ -76,5 +89,20 @@ export async function signOut(): Promise<void> {
 
 /** The server said the token is no longer good (revoked from Settings, or a year unused). */
 export async function forgetToken(): Promise<void> {
-  await setToken(null);
+  if ((await getToken()) !== null) await setToken(null);
+}
+
+/** Asks for a link to choose a new password; the API answers the same whether the account exists or not. */
+export async function requestPasswordReset(email: string): Promise<void> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/api/password/forgot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+  } catch {
+    throw new SignInError('network');
+  }
+  if (!response.ok) throw new SignInError(response.status === 429 ? 'too-many' : 'credentials');
 }

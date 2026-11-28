@@ -30,7 +30,7 @@ export const fonts = {
   uiBold: 'ZenMaruGothic_700Bold',
 } as const;
 
-export const radius = { button: 16, card: 20, pill: 999 } as const;
+export const radius = { field: 16, button: 16, card: 18, pill: 999 } as const;
 
 /** Outline plus a hard ink shadow: only on things you can tap. */
 export function tappable(depth: 2 | 3 = 3): ViewStyle {
@@ -41,9 +41,15 @@ export function tappable(depth: 2 | 3 = 3): ViewStyle {
   };
 }
 
+/** Text styles as the .pen uses them (size, family, line height). */
 export const text = {
-  title: { fontFamily: fonts.display, fontSize: 28, color: colors.ink },
-  body: { fontFamily: fonts.ui, fontSize: 16, lineHeight: 22, color: colors.ink },
-  muted: { fontFamily: fonts.ui, fontSize: 14, lineHeight: 20, color: colors.muted },
-  button: { fontFamily: fonts.uiBold, fontSize: 17 },
+  /** Screen titles: "Recupera tu contraseña". */
+  title: { fontFamily: fonts.display, fontSize: 28, lineHeight: 32, color: colors.ink },
+  /** Body copy, mostly muted under a title. */
+  lead: { fontFamily: fonts.uiMedium, fontSize: 15, lineHeight: 21, color: colors.muted },
+  body: { fontFamily: fonts.uiMedium, fontSize: 15, lineHeight: 21, color: colors.ink },
+  small: { fontFamily: fonts.uiMedium, fontSize: 13, lineHeight: 19, color: colors.ink },
+  /** Field labels and small links. */
+  label: { fontFamily: fonts.uiBold, fontSize: 13, lineHeight: 19, color: colors.ink },
+  button: { fontFamily: fonts.uiBold, fontSize: 17, lineHeight: 24 },
 } satisfies Record<string, TextStyle>;

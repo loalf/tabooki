@@ -1,7 +1,42 @@
 {
-  "skeleton": {
-    "tagline": "Tus recetas, tu semana, tu compra.",
-    "note": "Esqueleto de la app. Las pantallas v3 llegan cuando estén aprobadas en el diseño.",
-    "action": "Empezar"
-  }
+  "signIn": {
+    "tagline": "Tu recetario, el menú de la semana y la lista de la compra.",
+    "google": "Continuar con Google",
+    "orEmail": "o con tu email",
+    "email": "Email",
+    "password": "Contraseña",
+    "forgot": "¿Olvidaste la contraseña?",
+    "submit": "Entrar",
+    "error": {
+      "credentials": {
+        "title": "No te reconocemos",
+        "detail": "Revisa el email y la contraseña. Tras varios intentos fallidos, espera 15 minutos."
+      },
+      "google": { "title": "Google no te dejó entrar", "detail": "Vuelve a intentarlo." },
+      "google-limit": {
+        "title": "Demasiadas cuentas nuevas",
+        "detail": "Desde aquí ya se crearon varias cuentas hoy. Prueba mañana."
+      },
+      "too-many": { "title": "Demasiados intentos", "detail": "Espera un poco y vuelve a probar." },
+      "network": { "title": "Sin conexión con Tabooki", "detail": "Comprueba tu conexión y vuelve a probar." }
+    }
+  },
+  "forgot": {
+    "back": "Volver a entrar",
+    "title": "Recupera tu contraseña",
+    "lead": "Escribe tu email y te mandamos un enlace para elegir una nueva.",
+    "send": "Enviar enlace",
+    "again": "Enviar otro enlace",
+    "sent": {
+      "title": "Mira tu correo",
+      "detail": "Si {{email}} tiene cuenta en Tabooki, le acabamos de mandar un enlace. Mira también en spam. Sirve una vez y caduca en una hora."
+    },
+    "error": {
+      "email": { "title": "Ese email no parece válido", "detail": "Revísalo y vuelve a probar." },
+      "too-many": { "title": "Demasiados enlaces", "detail": "Ya te mandamos varios. Espera una hora y vuelve a probar." },
+      "network": { "title": "Sin conexión con Tabooki", "detail": "Comprueba tu conexión y vuelve a probar." }
+    }
+  },
+  "tabs": { "today": "Hoy", "menu": "Menú", "shopping": "Compra", "recipes": "Recetas" },
+  "placeholder": "Esta pantalla llega pronto."
 }

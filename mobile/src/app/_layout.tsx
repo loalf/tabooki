@@ -13,6 +13,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { SessionProvider, useSession } from '@/auth/session';
 import { colors } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -26,19 +27,38 @@ export default function RootLayout() {
     ZenMaruGothic_500Medium,
     ZenMaruGothic_700Bold,
   });
-  const ready = fontsLoaded || fontError !== null;
-
-  useEffect(() => {
-    if (ready) SplashScreen.hideAsync();
-  }, [ready]);
-
-  // Keep the splash up until the fonts are in, so no screen ever flashes the system font.
-  if (!ready) return null;
 
   return (
     <QueryClientProvider client={queryClient}>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
+      <SessionProvider>
+        <StatusBar style="dark" />
+        <Routes fontsReady={fontsLoaded || fontError !== null} />
+      </SessionProvider>
     </QueryClientProvider>
+  );
+}
+
+/** Signed out: only sign-in and its "forgot password". Signed in: the app's tabs. */
+function Routes({ fontsReady }: { fontsReady: boolean }) {
+  const { status } = useSession();
+  const ready = fontsReady && status !== 'loading';
+
+  // Keep the splash up until the fonts and the session are known: no system-font flash, and no
+  // sign-in screen flashing past someone who is already signed in.
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+  if (!ready) return null;
+
+  return (
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
+      <Stack.Protected guard={status === 'signed-in'}>
+        <Stack.Screen name="(tabs)" />
+      </Stack.Protected>
+      <Stack.Protected guard={status === 'signed-out'}>
+        <Stack.Screen name="sign-in" />
+        <Stack.Screen name="forgot-password" />
+      </Stack.Protected>
+    </Stack>
   );
 }
