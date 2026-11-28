@@ -18,15 +18,15 @@ export const api = createClient<paths, 'application/json'>({
   headers: { Accept: 'application/json' },
 });
 
+// Middleware returns nothing when it leaves the request or response as is: openapi-fetch treats
+// a returned object as a replacement, and refuses the same Response handed back.
 api.use({
   async onRequest({ request }) {
     const token = await getToken();
     if (token !== null) request.headers.set('Authorization', `Bearer ${token}`);
-    return request;
   },
   async onResponse({ response }) {
     if (response.status === 401) await forgetToken();
-    return response;
   },
 });
 

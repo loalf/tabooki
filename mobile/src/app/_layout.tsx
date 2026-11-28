@@ -54,6 +54,8 @@ function Routes({ fontsReady }: { fontsReady: boolean }) {
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
       <Stack.Protected guard={status === 'signed-in'}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="recipe/[id]" />
+        <Stack.Screen name="cook/[id]" />
       </Stack.Protected>
       <Stack.Protected guard={status === 'signed-out'}>
         <Stack.Screen name="sign-in" />

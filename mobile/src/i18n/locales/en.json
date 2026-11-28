@@ -12,13 +12,22 @@
         "title": "We don't recognise you",
         "detail": "Check the email and password. After several failed tries, wait 15 minutes."
       },
-      "google": { "title": "Google didn't let you in", "detail": "Try again." },
+      "google": {
+        "title": "Google didn't let you in",
+        "detail": "Try again."
+      },
       "google-limit": {
         "title": "Too many new accounts",
         "detail": "Several accounts were already made from here today. Try tomorrow."
       },
-      "too-many": { "title": "Too many tries", "detail": "Wait a little and try again." },
-      "network": { "title": "Can't reach Tabooki", "detail": "Check your connection and try again." }
+      "too-many": {
+        "title": "Too many tries",
+        "detail": "Wait a little and try again."
+      },
+      "network": {
+        "title": "Can't reach Tabooki",
+        "detail": "Check your connection and try again."
+      }
     }
   },
   "forgot": {
@@ -32,11 +41,88 @@
       "detail": "If {{email}} has a Tabooki account, we've just sent it a link. Check spam too. It works once and expires in an hour."
     },
     "error": {
-      "email": { "title": "That email doesn't look right", "detail": "Check it and try again." },
-      "too-many": { "title": "Too many links", "detail": "We've sent several already. Wait an hour and try again." },
-      "network": { "title": "Can't reach Tabooki", "detail": "Check your connection and try again." }
+      "email": {
+        "title": "That email doesn't look right",
+        "detail": "Check it and try again."
+      },
+      "too-many": {
+        "title": "Too many links",
+        "detail": "We've sent several already. Wait an hour and try again."
+      },
+      "network": {
+        "title": "Can't reach Tabooki",
+        "detail": "Check your connection and try again."
+      }
     }
   },
-  "tabs": { "today": "Today", "menu": "Menu", "shopping": "Shopping", "recipes": "Recipes" },
-  "placeholder": "This screen is coming soon."
+  "tabs": {
+    "today": "Today",
+    "menu": "Menu",
+    "shopping": "Shopping",
+    "recipes": "Recipes"
+  },
+  "placeholder": "This screen is coming soon.",
+  "common": {
+    "back": "Back",
+    "close": "Close",
+    "loading": "Loading"
+  },
+  "languages": {
+    "es": "Español",
+    "en": "English"
+  },
+  "meal": {
+    "lunch": "Lunch",
+    "dinner": "Dinner"
+  },
+  "screens": {
+    "recipe": "Recipe",
+    "cook": "Cook"
+  },
+  "account": {
+    "title": "Your account",
+    "withGoogle": "{{email}} · with Google",
+    "household": "Household",
+    "language": "Language",
+    "signOut": "Sign out"
+  },
+  "today": {
+    "title": "Today we're having",
+    "titleNoPlan": "Today we're having…",
+    "kcal": "≈ {{kcal}} kcal today per person",
+    "noRecipe": "No recipe",
+    "kept": "Stays when replanning",
+    "servings_one": "{{count}} serving",
+    "servings_other": "{{count}} servings",
+    "minutes": "{{count}} min",
+    "lastTime": "{{rating}} last time",
+    "leftoversOf": "{{day}}'s leftovers",
+    "cook": "Cook",
+    "view": "View recipe",
+    "change": "Change",
+    "out": "{{meal}}: eating out",
+    "pending": "To do",
+    "rate": {
+      "yesterday": "How was yesterday's {{meal}}?",
+      "day": "How was {{day}}'s {{meal}}?"
+    },
+    "notCooked": "We didn't make it",
+    "nextWeekEmpty": "Next week has no menu",
+    "plan": "Plan",
+    "shoppingLeft_one": "{{count}} of {{total}} left",
+    "shoppingLeft_other": "{{count}} of {{total}} left",
+    "shoppingDone": "all in the cart",
+    "noPlanThisWeek": "This week doesn't have a menu yet",
+    "planHint": "{{week}}. Two minutes, and the shopping list writes itself.",
+    "planWeek": "Plan the week",
+    "ideas": {
+      "title": "You haven't made these in a while",
+      "sub": "Put one on the menu and the rest is planned around it.",
+      "choose": "Put it on the next menu",
+      "unchoose": "Take it off the next menu",
+      "ago_one": "{{count}} week ago",
+      "ago_other": "{{count}} weeks ago"
+    },
+    "pullToRetry": "Pull down to try again."
+  }
 }

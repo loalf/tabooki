@@ -12,13 +12,22 @@
         "title": "No te reconocemos",
         "detail": "Revisa el email y la contraseña. Tras varios intentos fallidos, espera 15 minutos."
       },
-      "google": { "title": "Google no te dejó entrar", "detail": "Vuelve a intentarlo." },
+      "google": {
+        "title": "Google no te dejó entrar",
+        "detail": "Vuelve a intentarlo."
+      },
       "google-limit": {
         "title": "Demasiadas cuentas nuevas",
         "detail": "Desde aquí ya se crearon varias cuentas hoy. Prueba mañana."
       },
-      "too-many": { "title": "Demasiados intentos", "detail": "Espera un poco y vuelve a probar." },
-      "network": { "title": "Sin conexión con Tabooki", "detail": "Comprueba tu conexión y vuelve a probar." }
+      "too-many": {
+        "title": "Demasiados intentos",
+        "detail": "Espera un poco y vuelve a probar."
+      },
+      "network": {
+        "title": "Sin conexión con Tabooki",
+        "detail": "Comprueba tu conexión y vuelve a probar."
+      }
     }
   },
   "forgot": {
@@ -32,11 +41,88 @@
       "detail": "Si {{email}} tiene cuenta en Tabooki, le acabamos de mandar un enlace. Mira también en spam. Sirve una vez y caduca en una hora."
     },
     "error": {
-      "email": { "title": "Ese email no parece válido", "detail": "Revísalo y vuelve a probar." },
-      "too-many": { "title": "Demasiados enlaces", "detail": "Ya te mandamos varios. Espera una hora y vuelve a probar." },
-      "network": { "title": "Sin conexión con Tabooki", "detail": "Comprueba tu conexión y vuelve a probar." }
+      "email": {
+        "title": "Ese email no parece válido",
+        "detail": "Revísalo y vuelve a probar."
+      },
+      "too-many": {
+        "title": "Demasiados enlaces",
+        "detail": "Ya te mandamos varios. Espera una hora y vuelve a probar."
+      },
+      "network": {
+        "title": "Sin conexión con Tabooki",
+        "detail": "Comprueba tu conexión y vuelve a probar."
+      }
     }
   },
-  "tabs": { "today": "Hoy", "menu": "Menú", "shopping": "Compra", "recipes": "Recetas" },
-  "placeholder": "Esta pantalla llega pronto."
+  "tabs": {
+    "today": "Hoy",
+    "menu": "Menú",
+    "shopping": "Compra",
+    "recipes": "Recetas"
+  },
+  "placeholder": "Esta pantalla llega pronto.",
+  "common": {
+    "back": "Volver",
+    "close": "Cerrar",
+    "loading": "Cargando"
+  },
+  "languages": {
+    "es": "Español",
+    "en": "English"
+  },
+  "meal": {
+    "lunch": "Comida",
+    "dinner": "Cena"
+  },
+  "screens": {
+    "recipe": "Receta",
+    "cook": "Cocinar"
+  },
+  "account": {
+    "title": "Tu cuenta",
+    "withGoogle": "{{email}} · con Google",
+    "household": "Casa",
+    "language": "Idioma",
+    "signOut": "Cerrar sesión"
+  },
+  "today": {
+    "title": "Hoy comemos",
+    "titleNoPlan": "Hoy comemos…",
+    "kcal": "≈ {{kcal}} kcal hoy por persona",
+    "noRecipe": "Sin receta",
+    "kept": "Se queda al replanificar",
+    "servings_one": "{{count}} ración",
+    "servings_other": "{{count}} raciones",
+    "minutes": "{{count}} min",
+    "lastTime": "{{rating}} la última vez",
+    "leftoversOf": "Sobras del {{day}}",
+    "cook": "Cocinar",
+    "view": "Ver receta",
+    "change": "Cambiar",
+    "out": "{{meal}}: fuera de casa",
+    "pending": "Pendiente",
+    "rate": {
+      "yesterday": "¿Qué tal la {{meal}} de ayer?",
+      "day": "¿Qué tal la {{meal}} del {{day}}?"
+    },
+    "notCooked": "No la hicimos",
+    "nextWeekEmpty": "Próxima semana sin menú",
+    "plan": "Planificar",
+    "shoppingLeft_one": "queda {{count}} de {{total}}",
+    "shoppingLeft_other": "quedan {{count}} de {{total}}",
+    "shoppingDone": "todo en el carro",
+    "noPlanThisWeek": "Esta semana aún no tiene menú",
+    "planHint": "{{week}}. Dos minutos, y la lista de la compra sale sola.",
+    "planWeek": "Planificar la semana",
+    "ideas": {
+      "title": "Hace tiempo que no las hacéis",
+      "sub": "Pon una en el menú y el resto se planifica alrededor.",
+      "choose": "Ponerla en el próximo menú",
+      "unchoose": "Quitarla del próximo menú",
+      "ago_one": "hace {{count}} semana",
+      "ago_other": "hace {{count}} semanas"
+    },
+    "pullToRetry": "Desliza hacia abajo para volver a probar."
+  }
 }

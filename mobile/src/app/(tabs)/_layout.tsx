@@ -1,12 +1,21 @@
 import { Tabs } from 'expo-router/tabs';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { useMe } from '@/api/me';
 
 import { TabBar } from '@/components/TabBar';
 import { colors } from '@/theme';
 
 /** The signed-in app: Hoy, Menú, Compra and Recetas, under "Tab bar v3". */
 export default function TabsLayout() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { data: me } = useMe();
+  // Signed in, the account's language wins over the phone's (it's what the recipes come in).
+  useEffect(() => {
+    if (me && i18n.language !== me.locale) void i18n.changeLanguage(me.locale);
+  }, [me, i18n]);
+
   return (
     <Tabs
       tabBar={(props) => <TabBar {...props} />}
