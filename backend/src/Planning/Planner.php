@@ -13,6 +13,7 @@ use App\Repository\SwapFeedbackRepository;
 use App\Repository\TasteProfileRepository;
 use App\Taste\Conflict;
 use App\Taste\Taste;
+use Psr\Clock\ClockInterface;
 use Random\Randomizer;
 
 /**
@@ -62,15 +63,23 @@ final readonly class Planner
         private MealPlanRepository $plans,
         private TasteProfileRepository $tastes,
         private SwapFeedbackRepository $feedback,
+        private ClockInterface $clock,
         ?Randomizer $random = null,
     ) {
         $this->random = $random ?? new Randomizer();
     }
 
-    /** Fills every meal of a new plan, or every unlocked one of an existing plan. */
+    /**
+     * Fills every meal of a new plan, or every unlocked one of an existing plan that is still to
+     * come: a day gone by was eaten (or not) as planned, rated yet or not, so it stays as it was.
+     */
     public function fill(MealPlan $plan): void
     {
-        $this->refill($plan, array_values(array_filter($plan->getEntries(), static fn (MealPlanEntry $e): bool => !$e->isLocked())), samples: self::SAMPLES);
+        $today = $this->clock->now()->setTime(0, 0);
+        $this->refill($plan, array_values(array_filter(
+            $plan->getEntries(),
+            static fn (MealPlanEntry $e): bool => !$e->isLocked() && (null === $e->getRecipe() || $e->getDateValue() >= $today),
+        )), samples: self::SAMPLES);
     }
 
     /** One meal: a new one, or another recipe for an existing one ("swap"). */

@@ -23,6 +23,7 @@ use App\Taste\NotesJudge;
 use App\Taste\Taste;
 use App\Taste\TasteCompiler;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\JsonMockResponse;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -39,6 +40,7 @@ use Symfony\Component\Process\Process;
  */
 final class TasteProfileTest extends ApiTestCase
 {
+    use ClockSensitiveTrait;
     use SignsInUsers;
 
     protected static ?bool $alwaysBootKernel = false;
@@ -53,6 +55,8 @@ final class TasteProfileTest extends ApiTestCase
 
     protected function setUp(): void
     {
+        // The Sunday before WEEK: the whole week is still to come (regenerating leaves past days alone).
+        self::mockTime('2026-11-22 12:00');
         $this->client = self::createClient([], ['headers' => ['Accept' => 'application/json']]);
         // One kernel for the whole test: the Bedrock mock lives in its container.
         $this->client->disableReboot();

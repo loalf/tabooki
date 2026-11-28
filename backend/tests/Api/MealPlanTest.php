@@ -11,6 +11,7 @@ use App\Entity\RecipeIngredient;
 use App\Entity\User;
 use App\Enum\MealType;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 
 /**
  * @phpstan-type Entry array{id: string, date: string, slot: string, servings: int, locked: bool, rating?: int|null, cooked?: bool|null, leftoverOfId?: string|null, reasons?: list<array<string, mixed>>, recipe: array{id: string, title: string}}
@@ -18,6 +19,7 @@ use Doctrine\ORM\EntityManagerInterface;
  */
 final class MealPlanTest extends ApiTestCase
 {
+    use ClockSensitiveTrait;
     use SignsInUsers;
 
     protected static ?bool $alwaysBootKernel = false;
@@ -30,6 +32,8 @@ final class MealPlanTest extends ApiTestCase
 
     protected function setUp(): void
     {
+        // The Sunday before WEEK: the whole week is still to come (regenerating leaves past days alone).
+        self::mockTime('2026-11-22 12:00');
         $this->client = self::createClient([], ['headers' => ['Accept' => 'application/json']]);
         $this->ana = $this->createUser('ana@example.com');
         $this->signIn($this->client, $this->ana);
@@ -119,6 +123,24 @@ final class MealPlanTest extends ApiTestCase
         self::assertTrue($regenerated['entries'][0]['locked']);
         self::assertSame(2, $regenerated['entries'][0]['servings']);
         self::assertSame('Asado lento', $slow->getTitle());
+    }
+
+    public function testRegenerateLeavesTheDaysGoneByAsTheyWere(): void
+    {
+        foreach (range(1, 20) as $i) {
+            $this->recipe('Plato '.$i);
+        }
+        // A week long past: its meals were eaten (or not), rated or not.
+        $plan = $this->createPlan($this->allSlots(week: '2026-11-09'), week: '2026-11-09');
+        self::assertCount(14, $plan['entries']);
+
+        $regenerated = self::plan($this->client->request('POST', '/api/meal-plans/'.$plan['id'].'/regenerate')->toArray());
+
+        self::assertResponseIsSuccessful();
+        self::assertSame(
+            array_map(static fn (array $e): string => $e['recipe']['id'], $this->bySlot($plan)),
+            array_map(static fn (array $e): string => $e['recipe']['id'], $this->bySlot($regenerated)),
+        );
     }
 
     public function testMealsCanBeChosenAddedAndRemoved(): void
