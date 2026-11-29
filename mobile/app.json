@@ -43,6 +43,7 @@
     },
     "ios": {
       "bundleIdentifier": "app.tabooki",
+      "buildNumber": "3",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
