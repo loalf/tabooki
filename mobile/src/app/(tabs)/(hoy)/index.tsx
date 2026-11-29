@@ -1,12 +1,12 @@
 import { CircleAlert, Flame } from 'lucide-react-native';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useMe } from '@/api/me';
 import { type MealPlanEntry, type Slot, useMealPlan } from '@/api/plan';
-import { AccountSheet } from '@/components/AccountSheet';
+import { AccountSheet, useReopenAccount } from '@/components/AccountSheet';
 import { Avatar } from '@/components/Avatar';
 import { MealSheet } from '@/components/menu/MealSheet';
 import { Notice } from '@/components/Notice';
@@ -31,6 +31,7 @@ export default function Today() {
   const { t, i18n } = useTranslation();
   const { data: me } = useMe();
   const [account, setAccount] = useState(false);
+  useReopenAccount(useCallback(() => setAccount(true), []));
   const now = today();
   const thisWeek = mondayOf(now);
   const plan = useMealPlan(thisWeek);

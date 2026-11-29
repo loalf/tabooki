@@ -678,6 +678,49 @@
       "less": "Menos",
       "fewer": "Menos veces",
       "more_": "Más veces"
+    },
+    "v3": {
+      "never": "Sin {{what}}",
+      "avoid": "Mejor sin {{what}}",
+      "allergy": "Alergia",
+      "leavesOut": "Deja fuera {{count}} de {{total}}",
+      "leavesOutFirm": "Alergia · deja fuera {{count}} de {{total}}",
+      "fit_one": "Hay {{count}} que encaja",
+      "fit_other": "Hay {{count}} que encajan",
+      "atMost_one": "{{what}}: {{count}} por semana como mucho",
+      "atMost_other": "{{what}}: {{count}} por semana como mucho",
+      "atLeast_one": "{{what}}: al menos {{count}} por semana",
+      "atLeast_other": "{{what}}: al menos {{count}} por semana",
+      "between": "{{what}}: entre {{min}} y {{max}} por semana",
+      "meal": {
+        "lunch": {
+          "light": "Comidas ligeras",
+          "medium": "Comidas normales",
+          "hearty": "Comidas contundentes"
+        },
+        "dinner": {
+          "light": "Cenas ligeras",
+          "medium": "Cenas normales",
+          "hearty": "Cenas contundentes"
+        }
+      },
+      "spice": {
+        "0": "Nada picante",
+        "1": "Picante suave como mucho"
+      },
+      "understood": "Lo que entendimos",
+      "rules": "Las reglas",
+      "also": "También",
+      "lastStep": "Último paso",
+      "reviewTitle": "Esto es lo que entendimos",
+      "change": "Cambiar",
+      "edit": "Cambiar",
+      "remove": "Quitar esta regla",
+      "removeNotes": "Quitar la nota",
+      "notesHint": "Lo que el menú tiene en cuenta sin ser una regla.",
+      "forgetTitle": "¿Borrar vuestros gustos?",
+      "start": "Empezar las preguntas",
+      "savedRedoHint": "Las comidas fijadas se quedan."
     }
   },
   "menu": {

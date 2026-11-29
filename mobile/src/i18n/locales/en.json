@@ -678,6 +678,49 @@
       "less": "Less",
       "fewer": "Fewer times",
       "more_": "More times"
+    },
+    "v3": {
+      "never": "No {{what}}",
+      "avoid": "Rather without {{what}}",
+      "allergy": "Allergy",
+      "leavesOut": "Leaves out {{count}} of {{total}}",
+      "leavesOutFirm": "Allergy · leaves out {{count}} of {{total}}",
+      "fit_one": "{{count}} recipe fits",
+      "fit_other": "{{count}} recipes fit",
+      "atMost_one": "{{what}}: {{count}} a week at most",
+      "atMost_other": "{{what}}: {{count}} a week at most",
+      "atLeast_one": "{{what}}: at least {{count}} a week",
+      "atLeast_other": "{{what}}: at least {{count}} a week",
+      "between": "{{what}}: {{min}} to {{max}} a week",
+      "meal": {
+        "lunch": {
+          "light": "Light lunches",
+          "medium": "Regular lunches",
+          "hearty": "Hearty lunches"
+        },
+        "dinner": {
+          "light": "Light dinners",
+          "medium": "Regular dinners",
+          "hearty": "Hearty dinners"
+        }
+      },
+      "spice": {
+        "0": "Nothing spicy",
+        "1": "Mildly spicy at most"
+      },
+      "understood": "What we understood",
+      "rules": "The rules",
+      "also": "Also",
+      "lastStep": "Last step",
+      "reviewTitle": "This is what we understood",
+      "change": "Change",
+      "edit": "Change",
+      "remove": "Remove this rule",
+      "removeNotes": "Remove the note",
+      "notesHint": "What the menu keeps in mind without it being a rule.",
+      "forgetTitle": "Delete your tastes?",
+      "start": "Start the questions",
+      "savedRedoHint": "Kept meals stay."
     }
   },
   "menu": {

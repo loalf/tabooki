@@ -1,25 +1,61 @@
-import { Languages, LogOut } from 'lucide-react-native';
-import { useState } from 'react';
+import { type Href, router, useFocusEffect } from 'expo-router';
+import { ChevronRight, HeartHandshake, Languages, LogOut, type LucideIcon } from 'lucide-react-native';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { signOut } from '@/api/auth';
 import { useMe, useUpdateMe } from '@/api/me';
+import { type TasteRules, useTasteProfile } from '@/api/taste';
 import { Avatar } from '@/components/Avatar';
 import { Sheet } from '@/components/Sheet';
 import { LOCALES, type Locale } from '@/i18n';
+import { ruleLines } from '@/lib/taste';
 import { colors, fonts } from '@/theme';
 
+// "← Cuenta" on a screen opened from the sheet goes back to Hoy with the sheet open again.
+let reopen = false;
+
+export function backToAccount() {
+  reopen = true;
+  router.back();
+}
+
+/** On Hoy: opens the sheet again when coming back from one of its screens with "← Cuenta". */
+export function useReopenAccount(open: () => void) {
+  useFocusEffect(
+    useCallback(() => {
+      if (!reopen) return;
+      reopen = false;
+      open();
+    }, [open]),
+  );
+}
+
 /**
- * "v3 · Cuenta (sheet)", from the avatar on Hoy: who you are, your household, the language, and
- * signing out. Members and "Invitar" wait for household invites in the API; the rows for Gustos,
- * Ingredientes, Costes, saving from the phone and the password come with their screens.
+ * "v3 · Cuenta (sheet)", from the avatar on Hoy: who you are, your household, the language, the
+ * household's settings, and signing out. Members and "Invitar" wait for household invites in the
+ * API; the rows for Ingredientes, Costes, saving from the phone and the password come with their
+ * screens.
  */
 export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, i18n } = useTranslation();
   const { data: me } = useMe();
   const updateMe = useUpdateMe();
   const [leaving, setLeaving] = useState(false);
+  const taste = useTasteProfile();
+  const rules = taste.data?.rules as TasteRules | undefined;
+  // "Sin marisco · cenas ligeras · …": the first few rules, as a reminder of what's there.
+  const tasteText = rules
+    ? ruleLines(rules, null, t, i18n.language)
+        .slice(0, 3)
+        .map((line, i) => (i ? line.text.charAt(0).toLocaleLowerCase(i18n.language) + line.text.slice(1) : line.text))
+        .join(' · ') || t('taste.noRules')
+    : t('taste.settingsHint');
+  const go = (href: Href) => {
+    onClose();
+    router.push(href);
+  };
 
   const changeLocale = (locale: Locale) => {
     void i18n.changeLanguage(locale);
@@ -70,6 +106,10 @@ export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => 
               })}
             </View>
           </View>
+
+          <View style={styles.group}>
+            <Row icon={HeartHandshake} title={t('taste.title')} subtitle={tasteText} onPress={() => go('/gustos')} />
+          </View>
         </>
       ) : null}
 
@@ -89,7 +129,32 @@ export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => 
   );
 }
 
+/** A row of the settings group: icon in a cream square, what it is and what it says now, a chevron. */
+function Row({ icon: Icon, title, subtitle, onPress }: { icon: LucideIcon; title: string; subtitle?: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.sunk }]} accessibilityRole="button" accessibilityLabel={[title, subtitle].filter(Boolean).join(', ')}>
+      <View style={styles.rowIcon}>
+        <Icon size={20} color={colors.ink} strokeWidth={2} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.rowTitle}>{title}</Text>
+        {subtitle ? (
+          <Text style={styles.rowSub} numberOfLines={2}>
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
+      <ChevronRight size={19} color={colors.ink} strokeWidth={2.25} />
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  group: { backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.line, borderRadius: 20, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, paddingHorizontal: 14 },
+  rowIcon: { width: 44, height: 44, borderRadius: 12, backgroundColor: colors.sunk, alignItems: 'center', justifyContent: 'center' },
+  rowTitle: { fontFamily: fonts.uiBold, fontSize: 15, lineHeight: 21, color: colors.ink },
+  rowSub: { fontFamily: fonts.uiMedium, fontSize: 13, lineHeight: 19, color: colors.muted },
   me: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   name: { fontFamily: fonts.display, fontSize: 22, lineHeight: 32, color: colors.ink },
   email: { fontFamily: fonts.uiMedium, fontSize: 13, lineHeight: 19, color: colors.muted },

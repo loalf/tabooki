@@ -67,6 +67,7 @@ function Routes({ fontsReady }: { fontsReady: boolean }) {
       <Stack.Protected guard={status === 'signed-in'}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="cook/[id]" />
+        <Stack.Screen name="gustos-preguntas" />
       </Stack.Protected>
       <Stack.Protected guard={status === 'signed-out'}>
         <Stack.Screen name="sign-in" />
