@@ -64,6 +64,8 @@ security:
         - { path: ^/api/app/(login|google)$, roles: PUBLIC_ACCESS }
         - { path: ^/api/auth/, roles: PUBLIC_ACCESS }
         - { path: ^/api/password/(forgot|reset)$, roles: PUBLIC_ACCESS }
+        # Invite links, opened before having an account (accepting one needs to be signed in).
+        - { path: ^/api/invites/[^/]+(/sign-up)?$, roles: PUBLIC_ACCESS }
         - { path: ^/api, roles: IS_AUTHENTICATED }
 
 when@test:

@@ -78,6 +78,43 @@ export function signInWithGoogle(idToken: string, locale: string): Promise<void>
   return signIn('/api/app/google', { idToken, locale });
 }
 
+/**
+ * Why a new account from an invite didn't work: the email has an account already, a field is
+ * wrong, the invite no longer works, too many tries from here, or no connection.
+ */
+export class SignUpError extends Error {
+  constructor(
+    readonly reason: 'email-taken' | 'invalid' | 'gone' | 'too-many' | 'network',
+    readonly fields: string[] = [],
+  ) {
+    super(reason);
+  }
+}
+
+/** A new account in the inviting household (POST /api/invites/{code}/sign-up); this phone is signed in. */
+export async function signUpWithInvite(code: string, body: { displayName: string; email: string; password: string; locale: string }): Promise<void> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/api/invites/${encodeURIComponent(code)}/sign-up`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...body, device: Constants.deviceName ?? Platform.OS }),
+    });
+  } catch {
+    throw new SignUpError('network');
+  }
+  if (response.status === 404) throw new SignUpError('gone');
+  if (response.status === 429) throw new SignUpError('too-many');
+  if (response.status === 422) {
+    const error = (await response.json().catch(() => null)) as { violations?: { propertyPath: string; code?: string }[] } | null;
+    const violations = error?.violations ?? [];
+    throw new SignUpError(violations.some((v) => v.code === 'email-taken') ? 'email-taken' : 'invalid', violations.map((v) => v.propertyPath));
+  }
+  if (!response.ok) throw new SignUpError('network');
+  const { token } = (await response.json()) as { token: string };
+  await setToken(token);
+}
+
 /** Revokes this phone's token on the server (best effort) and forgets it. */
 export async function signOut(): Promise<void> {
   const token = await getToken();

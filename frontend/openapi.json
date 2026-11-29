@@ -803,6 +803,348 @@
                 ]
             }
         },
+        "/api/household/invites": {
+            "get": {
+                "operationId": "api_householdinvites_get_collection",
+                "tags": [
+                    "HouseholdInvite"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "HouseholdInvite collection",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "type": "object",
+                                    "description": "HouseholdInvite.jsonld collection.",
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/HydraCollectionBaseSchemaNoPagination"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "member"
+                                            ],
+                                            "properties": {
+                                                "member": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/HouseholdInvite.jsonld"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/HouseholdInvite"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves the collection of HouseholdInvite resources.",
+                "description": "Retrieves the collection of HouseholdInvite resources.",
+                "parameters": []
+            },
+            "post": {
+                "operationId": "api_householdinvites_post",
+                "tags": [
+                    "HouseholdInvite"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "HouseholdInvite resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HouseholdInvite.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HouseholdInvite"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a HouseholdInvite resource.",
+                "description": "Creates a HouseholdInvite resource.",
+                "parameters": [],
+                "requestBody": {
+                    "description": "The new HouseholdInvite resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HouseholdInvite.HouseholdInviteInput"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HouseholdInvite.HouseholdInviteInput"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/household/invites/{id}": {
+            "delete": {
+                "operationId": "api_householdinvites_id_delete",
+                "tags": [
+                    "HouseholdInvite"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "HouseholdInvite resource deleted"
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Removes the HouseholdInvite resource.",
+                "description": "Removes the HouseholdInvite resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "HouseholdInvite identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/household/invites/{id}/shared": {
+            "post": {
+                "operationId": "household_invite_shared",
+                "tags": [
+                    "HouseholdInvite"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "HouseholdInvite resource created",
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a HouseholdInvite resource.",
+                "description": "Creates a HouseholdInvite resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "HouseholdInvite identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
         "/api/ingredients": {
             "get": {
                 "operationId": "api_ingredients_get_collection",
@@ -1086,6 +1428,261 @@
                         "application/merge-patch+json": {
                             "schema": {
                                 "$ref": "#/components/schemas/Ingredient-ingredient.write.jsonMergePatch"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/invites/{code}": {
+            "get": {
+                "operationId": "api_invites_code_get",
+                "tags": [
+                    "Invite"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Invite resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Invite.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Invite"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves a Invite resource.",
+                "description": "Retrieves a Invite resource.",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Invite identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/invites/{code}/accept": {
+            "post": {
+                "operationId": "invite_accept",
+                "tags": [
+                    "Invite"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Invite resource created",
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a Invite resource.",
+                "description": "Creates a Invite resource.",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Invite identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/invites/{code}/sign-up": {
+            "post": {
+                "operationId": "invite_sign_up",
+                "tags": [
+                    "Invite"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Invite resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Invite.AppToken.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Invite.AppToken"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a Invite resource.",
+                "description": "Creates a Invite resource.",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Invite identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The new Invite resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Invite.InviteSignUpInput"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Invite.InviteSignUpInput"
                             }
                         }
                     },
@@ -8366,6 +8963,131 @@
                     "nameEn"
                 ]
             },
+            "HouseholdInvite": {
+                "type": "object",
+                "description": "Invites not used and not expired yet, newest first.",
+                "properties": {
+                    "id": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "code": {
+                        "description": "\"K7P-2QX\".",
+                        "default": "",
+                        "type": "string"
+                    },
+                    "url": {
+                        "description": "https://tabooki.xyz/unirse/K7P-2QX",
+                        "default": "",
+                        "type": "string"
+                    },
+                    "email": {
+                        "description": "Who it was emailed to, if it was.",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "shared": {
+                        "default": false,
+                        "type": "boolean"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "expiresAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "HouseholdInvite.HouseholdInviteInput": {
+                "type": "object",
+                "description": "Without an email: the link to share (the newest one not shared yet, or a new one). With one: a new invite, emailed there.",
+                "properties": {
+                    "email": {
+                        "format": "email",
+                        "maxLength": 180,
+                        "description": "Email the invite there; without it, the answer is the link to share.",
+                        "externalDocs": {
+                            "url": "https://schema.org/email"
+                        },
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "HouseholdInvite.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "default": "",
+                                "type": "string"
+                            },
+                            "code": {
+                                "description": "\"K7P-2QX\".",
+                                "default": "",
+                                "type": "string"
+                            },
+                            "url": {
+                                "description": "https://tabooki.xyz/unirse/K7P-2QX",
+                                "default": "",
+                                "type": "string"
+                            },
+                            "email": {
+                                "description": "Who it was emailed to, if it was.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "shared": {
+                                "default": false,
+                                "type": "boolean"
+                            },
+                            "createdAt": {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            "expiresAt": {
+                                "type": "string",
+                                "format": "date-time"
+                            }
+                        }
+                    }
+                ],
+                "description": "Invites not used and not expired yet, newest first."
+            },
+            "HouseholdMember-me.read": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": "string"
+                    }
+                }
+            },
+            "HouseholdMember.jsonld-me.read": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": "string"
+                    }
+                }
+            },
             "HydraCollectionBaseSchema": {
                 "allOf": [
                     {
@@ -8902,6 +9624,167 @@
                 ],
                 "description": "The household's catalog of ingredients, one per canonical key (\"onion\", whatever the recipe\nlanguage), so a shopping list can merge them, name them in each viewer's language and put\nthem in the right aisle (docs/PLAN.md \u00a77). New ones are classified by the text model\n(ClassifyIngredientsHandler); a fix made in the app is kept for good. Each points at the shared\nFood with the same key (nutrition, allergens\u2026), or at another one chosen by hand."
             },
+            "Invite": {
+                "type": "object",
+                "description": "Who invites, to which household, and what joining brings along.",
+                "properties": {
+                    "code": {
+                        "description": "\"K7P-2QX\".",
+                        "default": "",
+                        "type": "string"
+                    },
+                    "householdName": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "invitedBy": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "members": {
+                        "description": "Who's in already, oldest first.",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "recipeCount": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "recipesThatMove": {
+                        "description": "Signed in: how many of your recipes would come along (0 when you share your household with others).",
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "alreadyMember": {
+                        "description": "Signed in and already in this household.",
+                        "default": false,
+                        "type": "boolean"
+                    }
+                }
+            },
+            "Invite.AppToken": {
+                "type": "object",
+                "description": "Create an account in the household and sign this phone in: answers an app token, as /api/app/login does.",
+                "properties": {
+                    "token": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Invite.AppToken.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "token": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                ],
+                "description": "Create an account in the household and sign this phone in: answers an app token, as /api/app/login does."
+            },
+            "Invite.InviteSignUpInput": {
+                "type": "object",
+                "description": "Create an account in the household and sign this phone in: answers an app token, as /api/app/login does.",
+                "required": [
+                    "displayName",
+                    "email",
+                    "password"
+                ],
+                "properties": {
+                    "displayName": {
+                        "maxLength": 100,
+                        "default": "",
+                        "type": "string"
+                    },
+                    "email": {
+                        "format": "email",
+                        "maxLength": 180,
+                        "externalDocs": {
+                            "url": "https://schema.org/email"
+                        },
+                        "default": "",
+                        "type": "string"
+                    },
+                    "password": {
+                        "minLength": 8,
+                        "maxLength": 4096,
+                        "default": "",
+                        "type": "string"
+                    },
+                    "locale": {
+                        "enum": [
+                            "es",
+                            "en"
+                        ],
+                        "default": "es",
+                        "type": "string"
+                    },
+                    "device": {
+                        "maxLength": 100,
+                        "description": "Names the phone in \"signed-in devices\", as at sign-in.",
+                        "default": "",
+                        "type": "string"
+                    }
+                }
+            },
+            "Invite.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "code": {
+                                "description": "\"K7P-2QX\".",
+                                "default": "",
+                                "type": "string"
+                            },
+                            "householdName": {
+                                "default": "",
+                                "type": "string"
+                            },
+                            "invitedBy": {
+                                "default": "",
+                                "type": "string"
+                            },
+                            "members": {
+                                "description": "Who's in already, oldest first.",
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "recipeCount": {
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "recipesThatMove": {
+                                "description": "Signed in: how many of your recipes would come along (0 when you share your household with others).",
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "alreadyMember": {
+                                "description": "Signed in and already in this household.",
+                                "default": false,
+                                "type": "boolean"
+                            }
+                        }
+                    }
+                ],
+                "description": "Who invites, to which household, and what joining brings along."
+            },
             "Me-me.read": {
                 "type": "object",
                 "description": "The signed-in user and their household: what the SPA needs to boot.",
@@ -8944,6 +9827,13 @@
                     "defaultServings": {
                         "default": 4,
                         "type": "integer"
+                    },
+                    "members": {
+                        "description": "Everyone in the household, oldest first (this user among them).",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/HouseholdMember-me.read"
+                        }
                     },
                     "extractionModels": {
                         "description": "The models extraction uses now: a recipe extracted with another one (Amazon Nova, an older\nClaude) can be extracted again with them.",
@@ -9042,6 +9932,13 @@
                             "defaultServings": {
                                 "default": 4,
                                 "type": "integer"
+                            },
+                            "members": {
+                                "description": "Everyone in the household, oldest first (this user among them).",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/HouseholdMember.jsonld-me.read"
+                                }
                             },
                             "extractionModels": {
                                 "description": "The models extraction uses now: a recipe extracted with another one (Amazon Nova, an older\nClaude) can be extracted again with them.",
@@ -17135,6 +18032,14 @@
         {
             "name": "Costs",
             "description": "What the household's AI calls have cost (extracting links, sorting ingredients), in USD at\nlist price (config/services.yaml app.llm_prices). Months are calendar months in UTC."
+        },
+        {
+            "name": "HouseholdInvite",
+            "description": "Invites to the signed-in user's household (\"v3 \u00b7 Invitar (sheet)\"). See App\\Household\\Invites."
+        },
+        {
+            "name": "Invite",
+            "description": "An invite link opened by the person invited (\"v3 \u00b7 Unirse a una casa\"), signed in or not.\nA code that is wrong, used or expired answers 404 (\"ya no sirve\")."
         },
         {
             "name": "Me",

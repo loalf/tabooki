@@ -71,7 +71,8 @@
     "confirmDelete": "Tap again to delete",
     "dismiss": "Dismiss",
     "close": "Close",
-    "loading": "Loading"
+    "loading": "Loading",
+    "retry": "Try again"
   },
   "languages": {
     "es": "Español",
@@ -92,7 +93,9 @@
     "language": "Language",
     "signOut": "Sign out",
     "ingredientsSub": "{{count}} · nutrition, allergens and substitutes",
-    "passwordAdd": "You sign in with Google; add one to sign in with your email"
+    "passwordAdd": "You sign in with Google; add one to sign in with your email",
+    "invite": "Invite",
+    "new": "New"
   },
   "today": {
     "title": "Today we're having",
@@ -1379,6 +1382,71 @@
       "placeholder": "For the sauce",
       "remove": "Remove",
       "removeHint": "Its ingredients move to the main list."
+    }
+  },
+  "invite": {
+    "title": "Invite to your home",
+    "lead": "You'll share the recipes, the menu, the shopping list and the home's tastes.",
+    "copy": "Copy",
+    "copied": "Link copied",
+    "share": "Share the link",
+    "shareMessage": "Join \"{{household}}\" on Tabooki: {{url}}",
+    "rule": "Works for one person and expires in 7 days.",
+    "emailPlaceholder": "Or send it by email",
+    "send": "Send",
+    "sent": "Invite sent to {{email}}",
+    "emailInvalid": "That email doesn't look right.",
+    "tooMany": "You've sent a lot today. Share the link instead.",
+    "pending": "Pending",
+    "sharedLink": "Shared link",
+    "when": "{{ago}} · expires {{date}}",
+    "cancel": "Cancel",
+    "cancelled": "Invite cancelled",
+    "error": "That didn't work. Try again."
+  },
+  "join": {
+    "title": "{{name}} invites you to\n\"{{household}}\"",
+    "inside_one": "{{names}} is already in.",
+    "inside_other": "{{names}} are already in.",
+    "sharingLine": "You'll share the recipes, the menu, the shopping list and the tastes.",
+    "sharing": "You'll share",
+    "recipes_one": "The home's recipe",
+    "recipes_other": "The {{count}} recipes",
+    "recipesNone": "The recipes you save",
+    "menu": "Each week's menu",
+    "shopping": "The shopping list, live",
+    "taste": "The home's tastes",
+    "yours_one": "Your recipe joins the home's. Your current menu and list stay behind.",
+    "yours_other": "Your {{count}} recipes join the home's. Your current menu and list stay behind.",
+    "join": "Join the home",
+    "notNow": "Not now",
+    "joined": "You're in \"{{household}}\"",
+    "name": "Your name",
+    "createAccount": "Create account and join",
+    "haveAccount": "Have an account? Sign in",
+    "gone": {
+      "title": "This invite\nno longer works",
+      "detail": "It was used, it expired (it lasts 7 days) or it was cancelled. Ask whoever invited you for a new link.",
+      "go": "Go to Tabooki"
+    },
+    "error": {
+      "email-taken": {
+        "title": "That email has an account",
+        "detail": "Sign in with it and open the link again."
+      },
+      "invalid": {
+        "title": "Check the details",
+        "detail": "It needs your name, a valid email and a password of at least 8 characters."
+      },
+      "too-many": {
+        "title": "Too many tries",
+        "detail": "Wait a bit and try again."
+      },
+      "network": {
+        "title": "No connection to Tabooki",
+        "detail": "Check your connection and try again."
+      },
+      "join": "You couldn't join. Try again."
     }
   }
 }

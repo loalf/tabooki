@@ -127,6 +127,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->household;
     }
 
+    /** Joining another household (App\Household\Invites::accept). */
+    public function moveTo(Household $household): void
+    {
+        $this->household = $household;
+    }
+
     public function getLocale(): string
     {
         return $this->locale;

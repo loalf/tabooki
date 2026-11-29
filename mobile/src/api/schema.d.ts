@@ -184,6 +184,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/household/invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retrieves the collection of HouseholdInvite resources.
+         * @description Retrieves the collection of HouseholdInvite resources.
+         */
+        get: operations["api_householdinvites_get_collection"];
+        put?: never;
+        /**
+         * Creates a HouseholdInvite resource.
+         * @description Creates a HouseholdInvite resource.
+         */
+        post: operations["api_householdinvites_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/household/invites/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Removes the HouseholdInvite resource.
+         * @description Removes the HouseholdInvite resource.
+         */
+        delete: operations["api_householdinvites_id_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/household/invites/{id}/shared": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a HouseholdInvite resource.
+         * @description Creates a HouseholdInvite resource.
+         */
+        post: operations["household_invite_shared"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/ingredients": {
         parameters: {
             query?: never;
@@ -226,6 +290,66 @@ export interface paths {
          * @description Updates the Ingredient resource.
          */
         patch: operations["api_ingredients_id_patch"];
+        trace?: never;
+    };
+    "/api/invites/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retrieves a Invite resource.
+         * @description Retrieves a Invite resource.
+         */
+        get: operations["api_invites_code_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/invites/{code}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a Invite resource.
+         * @description Creates a Invite resource.
+         */
+        post: operations["invite_accept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/invites/{code}/sign-up": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a Invite resource.
+         * @description Creates a Invite resource.
+         */
+        post: operations["invite_sign_up"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/me": {
@@ -1702,6 +1826,68 @@ export interface components {
             noteEs?: string | null;
             noteEn?: string | null;
         };
+        /** @description Invites not used and not expired yet, newest first. */
+        HouseholdInvite: {
+            /** @default  */
+            id: string;
+            /**
+             * @description "K7P-2QX".
+             * @default
+             */
+            code: string;
+            /**
+             * @description https://tabooki.xyz/unirse/K7P-2QX
+             * @default
+             */
+            url: string;
+            /** @description Who it was emailed to, if it was. */
+            email?: string | null;
+            /** @default false */
+            shared: boolean;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+        };
+        /** @description Without an email: the link to share (the newest one not shared yet, or a new one). With one: a new invite, emailed there. */
+        "HouseholdInvite.HouseholdInviteInput": {
+            /**
+             * Format: email
+             * @description Email the invite there; without it, the answer is the link to share.
+             */
+            email?: string | null;
+        };
+        /** @description Invites not used and not expired yet, newest first. */
+        "HouseholdInvite.jsonld": components["schemas"]["HydraItemBaseSchema"] & {
+            /** @default  */
+            id: string;
+            /**
+             * @description "K7P-2QX".
+             * @default
+             */
+            code: string;
+            /**
+             * @description https://tabooki.xyz/unirse/K7P-2QX
+             * @default
+             */
+            url: string;
+            /** @description Who it was emailed to, if it was. */
+            email?: string | null;
+            /** @default false */
+            shared: boolean;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+        };
+        "HouseholdMember-me.read": {
+            id?: string;
+            displayName?: string;
+        };
+        "HouseholdMember.jsonld-me.read": {
+            id?: string;
+            displayName?: string;
+        };
         HydraCollectionBaseSchema: components["schemas"]["HydraCollectionBaseSchemaNoPagination"] & {
             /**
              * @example {
@@ -1919,6 +2105,82 @@ export interface components {
             /** Format: uuid */
             keyFoodId?: string | null;
         };
+        /** @description Who invites, to which household, and what joining brings along. */
+        Invite: {
+            /**
+             * @description "K7P-2QX".
+             * @default
+             */
+            code: string;
+            /** @default  */
+            householdName: string;
+            /** @default  */
+            invitedBy: string;
+            /** @description Who's in already, oldest first. */
+            members?: string[];
+            /** @default 0 */
+            recipeCount: number;
+            /** @description Signed in: how many of your recipes would come along (0 when you share your household with others). */
+            recipesThatMove?: number | null;
+            /**
+             * @description Signed in and already in this household.
+             * @default false
+             */
+            alreadyMember: boolean;
+        };
+        /** @description Create an account in the household and sign this phone in: answers an app token, as /api/app/login does. */
+        "Invite.AppToken": {
+            token?: string;
+        };
+        /** @description Create an account in the household and sign this phone in: answers an app token, as /api/app/login does. */
+        "Invite.AppToken.jsonld": components["schemas"]["HydraItemBaseSchema"] & {
+            token?: string;
+        };
+        /** @description Create an account in the household and sign this phone in: answers an app token, as /api/app/login does. */
+        "Invite.InviteSignUpInput": {
+            /** @default  */
+            displayName: string;
+            /**
+             * Format: email
+             * @default
+             */
+            email: string;
+            /** @default  */
+            password: string;
+            /**
+             * @default es
+             * @enum {string}
+             */
+            locale: "es" | "en";
+            /**
+             * @description Names the phone in "signed-in devices", as at sign-in.
+             * @default
+             */
+            device: string;
+        };
+        /** @description Who invites, to which household, and what joining brings along. */
+        "Invite.jsonld": components["schemas"]["HydraItemBaseSchema"] & {
+            /**
+             * @description "K7P-2QX".
+             * @default
+             */
+            code: string;
+            /** @default  */
+            householdName: string;
+            /** @default  */
+            invitedBy: string;
+            /** @description Who's in already, oldest first. */
+            members?: string[];
+            /** @default 0 */
+            recipeCount: number;
+            /** @description Signed in: how many of your recipes would come along (0 when you share your household with others). */
+            recipesThatMove?: number | null;
+            /**
+             * @description Signed in and already in this household.
+             * @default false
+             */
+            alreadyMember: boolean;
+        };
         /** @description The signed-in user and their household: what the SPA needs to boot. */
         "Me-me.read": {
             /** @default  */
@@ -1946,6 +2208,8 @@ export interface components {
             householdName: string;
             /** @default 4 */
             defaultServings: number;
+            /** @description Everyone in the household, oldest first (this user among them). */
+            members?: components["schemas"]["HouseholdMember-me.read"][];
             /**
              * @description The models extraction uses now: a recipe extracted with another one (Amazon Nova, an older
              *     Claude) can be extracted again with them.
@@ -1999,6 +2263,8 @@ export interface components {
             householdName: string;
             /** @default 4 */
             defaultServings: number;
+            /** @description Everyone in the household, oldest first (this user among them). */
+            members?: components["schemas"]["HouseholdMember.jsonld-me.read"][];
             /**
              * @description The models extraction uses now: a recipe extracted with another one (Amazon Nova, an older
              *     Claude) can be extracted again with them.
@@ -4670,6 +4936,197 @@ export interface operations {
             };
         };
     };
+    api_householdinvites_get_collection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HouseholdInvite collection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["HydraCollectionBaseSchemaNoPagination"] & {
+                        member: components["schemas"]["HouseholdInvite.jsonld"][];
+                    };
+                    "application/json": components["schemas"]["HouseholdInvite"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    api_householdinvites_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The new HouseholdInvite resource */
+        requestBody: {
+            content: {
+                "application/ld+json": components["schemas"]["HouseholdInvite.HouseholdInviteInput"];
+                "application/json": components["schemas"]["HouseholdInvite.HouseholdInviteInput"];
+            };
+        };
+        responses: {
+            /** @description HouseholdInvite resource created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["HouseholdInvite.jsonld"];
+                    "application/json": components["schemas"]["HouseholdInvite"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    api_householdinvites_id_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description HouseholdInvite identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HouseholdInvite resource deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    household_invite_shared: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description HouseholdInvite identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HouseholdInvite resource created */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
     api_ingredients_get_collection: {
         parameters: {
             query?: never;
@@ -4801,6 +5258,147 @@ export interface operations {
             };
             /** @description Not found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    api_invites_code_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invite identifier */
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Invite resource */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Invite.jsonld"];
+                    "application/json": components["schemas"]["Invite"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    invite_accept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invite identifier */
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Invite resource created */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    invite_sign_up: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invite identifier */
+                code: string;
+            };
+            cookie?: never;
+        };
+        /** @description The new Invite resource */
+        requestBody: {
+            content: {
+                "application/ld+json": components["schemas"]["Invite.InviteSignUpInput"];
+                "application/json": components["schemas"]["Invite.InviteSignUpInput"];
+            };
+        };
+        responses: {
+            /** @description Invite resource created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Invite.AppToken.jsonld"];
+                    "application/json": components["schemas"]["Invite.AppToken"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };

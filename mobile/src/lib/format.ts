@@ -32,3 +32,26 @@ export function weeksBetween(from: string, to: string): number {
   const days = Math.round((parseIsoDate(to).getTime() - parseIsoDate(from).getTime()) / 86_400_000);
   return Math.max(1, Math.floor(days / 7));
 }
+
+/** "Ana y Leo", "Ana, Leo y Eva". By hand: Hermes has no Intl.ListFormat. */
+export function formatNames(names: string[], locale: string): string {
+  if (names.length < 2) return names[0] ?? '';
+  const and = locale.startsWith('en') ? 'and' : 'y';
+  return `${names.slice(0, -1).join(', ')} ${and} ${names[names.length - 1]}`;
+}
+
+/** "Hoy", "Ayer", "Hace 3 días": calendar days before today. */
+export function formatDaysAgo(date: Date, locale: string, now = new Date()): string {
+  const day = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const days = Math.max(0, Math.round((day(now) - day(date)) / 86_400_000));
+  // By hand: Hermes has no Intl.RelativeTimeFormat.
+  const en = locale.startsWith('en');
+  if (days === 0) return en ? 'Today' : 'Hoy';
+  if (days === 1) return en ? 'Yesterday' : 'Ayer';
+  return en ? `${days} days ago` : `Hace ${days} días`;
+}
+
+/** "4 dic", "Dec 4". */
+export function formatDayShort(date: Date, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(date).replace('.', '').replace(' de ', ' ');
+}

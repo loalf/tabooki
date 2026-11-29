@@ -11,7 +11,7 @@ import { Chilli } from '@/components/library/bits';
 import { Thumbnail } from '@/components/Thumbnail';
 import { findTimers, formatDuration, scaleLine } from '@/lib/cook';
 import { type FoodGroup, sortGroups } from '@/lib/facts';
-import { formatNumber } from '@/lib/format';
+import { formatNames, formatNumber } from '@/lib/format';
 import { groupIngredients } from '@/lib/recipeText';
 import { conflictText, notesReason } from '@/lib/taste';
 import { colors, fonts, text } from '@/theme';
@@ -354,7 +354,6 @@ export function Similar({ id }: { id: string }) {
   const similar = useSimilarRecipes(id);
   if (!similar.data?.length) return null;
   const lang = i18n.language.startsWith('en') ? 'en' : 'es';
-  const list = new Intl.ListFormat(i18n.language, { type: 'conjunction' });
   return (
     <View style={{ gap: 12 }}>
       <View style={styles.sectionHead}>
@@ -378,7 +377,7 @@ export function Similar({ id }: { id: string }) {
             </Text>
             {recipe.shared?.length ? (
               <Text style={styles.small} numberOfLines={1}>
-                {t('recipe.similar.with', { what: list.format(recipe.shared.slice(0, 2).map((name) => name[lang])) })}
+                {t('recipe.similar.with', { what: formatNames(recipe.shared.slice(0, 2).map((name) => name[lang]), i18n.language) })}
               </Text>
             ) : null}
           </Pressable>

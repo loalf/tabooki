@@ -80,8 +80,9 @@ function Routes({ fontsReady }: { fontsReady: boolean }) {
         <Stack.Screen name="sign-in" />
         <Stack.Screen name="forgot-password" />
       </Stack.Protected>
-      {/* The emailed link opens it, signed in or not. */}
+      {/* Emailed and shared links open these, signed in or not. */}
       <Stack.Screen name="reset-password" />
+      <Stack.Screen name="unirse/[code]" />
     </Stack>
   );
 }

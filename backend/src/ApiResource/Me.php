@@ -10,6 +10,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Dto\ChangePasswordInput;
+use App\Dto\HouseholdMember;
 use App\Entity\User;
 use App\State\MeProcessor;
 use App\State\MeProvider;
@@ -76,6 +77,14 @@ final class Me
     public int $defaultServings = 4;
 
     /**
+     * Everyone in the household, oldest first (this user among them).
+     *
+     * @var list<HouseholdMember>
+     */
+    #[Groups(['me:read'])]
+    public array $members = [];
+
+    /**
      * The models extraction uses now: a recipe extracted with another one (Amazon Nova, an older
      * Claude) can be extracted again with them.
      *
@@ -84,8 +93,11 @@ final class Me
     #[Groups(['me:read'])]
     public array $extractionModels = [];
 
-    /** @param list<string> $extractionModels */
-    public static function fromUser(User $user, array $extractionModels = []): self
+    /**
+     * @param list<string> $extractionModels
+     * @param list<User>   $members
+     */
+    public static function fromUser(User $user, array $extractionModels = [], array $members = []): self
     {
         $me = new self();
         $me->id = $user->getId()->toRfc4122();
@@ -97,6 +109,7 @@ final class Me
         $me->householdName = $user->getHousehold()->getName();
         $me->defaultServings = $user->getHousehold()->getDefaultServings();
         $me->extractionModels = $extractionModels;
+        $me->members = array_map(static fn (User $member): HouseholdMember => new HouseholdMember($member->getId()->toRfc4122(), $member->getDisplayName()), $members);
 
         return $me;
     }

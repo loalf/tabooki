@@ -1,5 +1,5 @@
 import { type Href, router, useFocusEffect } from 'expo-router';
-import { Carrot, ChevronRight, HeartHandshake, KeyRound, Languages, LogOut, type LucideIcon, ReceiptText } from 'lucide-react-native';
+import { Carrot, ChevronRight, HeartHandshake, KeyRound, Languages, LogOut, type LucideIcon, ReceiptText, UserPlus } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -10,11 +10,13 @@ import { useIngredients } from '@/api/ingredients';
 import { useMe, useUpdateMe } from '@/api/me';
 import { type TasteRules, useTasteProfile } from '@/api/taste';
 import { Avatar } from '@/components/Avatar';
+import { InviteSheet } from '@/components/InviteSheet';
 import { PasswordSheet } from '@/components/PasswordSheet';
 import { Sheet } from '@/components/Sheet';
 import { LOCALES, type Locale } from '@/i18n';
+import { formatNames } from '@/lib/format';
 import { ruleLines } from '@/lib/taste';
-import { colors, fonts } from '@/theme';
+import { colors, fonts, tappable } from '@/theme';
 
 // "← Cuenta" on a screen opened from the sheet goes back to Hoy with the sheet open again.
 let reopen = false;
@@ -36,10 +38,8 @@ export function useReopenAccount(open: () => void) {
 }
 
 /**
- * "v3 · Cuenta (sheet)", from the avatar on Hoy: who you are, your household, the language, the
- * household's settings, and signing out. Members and "Invitar" wait for household invites in the
- * API; the rows for Ingredientes, Costes, saving from the phone and the password come with their
- * screens.
+ * "v3 · Cuenta (sheet)", from the avatar on Hoy: who you are, your household with its members and
+ * "Invitar", the language, the household's settings, the password, and signing out.
  */
 export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, i18n } = useTranslation();
@@ -59,11 +59,14 @@ export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => 
         .join(' · ') || t('taste.noRules')
     : t('taste.settingsHint');
   const [password, setPassword] = useState(false);
-  const openPassword = () => {
+  const [invite, setInvite] = useState(false);
+  // One sheet at a time: iOS won't present a modal while another is going away.
+  const after = (open: () => void) => {
     onClose();
-    // One sheet at a time: iOS won't present a modal while another is going away.
-    setTimeout(() => setPassword(true), 350);
+    setTimeout(open, 350);
   };
+  const openPassword = () => after(() => setPassword(true));
+  const members = me?.members ?? [];
   const go = (href: Href) => {
     onClose();
     router.push(href);
@@ -77,6 +80,7 @@ export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => 
   return (
     <>
       <PasswordSheet open={password} onClose={() => setPassword(false)} />
+      <InviteSheet open={invite} onClose={() => setInvite(false)} />
       <Sheet open={open} onClose={onClose} label={t('common.close')}>
         {me ? (
           <>
@@ -92,11 +96,32 @@ export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => 
               </View>
             </View>
 
-            <View style={styles.card}>
-              <Text style={styles.eyebrow}>{t('account.household')}</Text>
-              <Text style={styles.household}>
-                {me.householdName} · {t('today.servings', { count: me.defaultServings })}
-              </Text>
+            <View style={[styles.card, { gap: 12 }]}>
+              <View>
+                <Text style={styles.eyebrow}>{t('account.household')}</Text>
+                <Text style={styles.household}>
+                  {me.householdName} · {t('today.servings', { count: me.defaultServings })}
+                </Text>
+              </View>
+              <View style={styles.membersRow}>
+                <View style={styles.faces}>
+                  {members.slice(0, 4).map((member, index) => (
+                    <View key={member.id ?? index} style={index > 0 ? { marginLeft: -10 } : null}>
+                      <Avatar name={member.displayName ?? ''} size={36} />
+                    </View>
+                  ))}
+                </View>
+                <Text style={styles.memberNames} numberOfLines={2}>
+                  {formatNames(
+                    members.map((m) => m.displayName ?? ''),
+                    i18n.language,
+                  )}
+                </Text>
+                <Pressable onPress={() => after(() => setInvite(true))} accessibilityRole="button" style={({ pressed }) => [styles.invite, pressed && styles.invitePressed]}>
+                  <UserPlus size={17} color={colors.onAction} strokeWidth={2.25} />
+                  <Text style={styles.inviteText}>{t('account.invite')}</Text>
+                </Pressable>
+              </View>
             </View>
 
             <View style={styles.language}>
@@ -196,6 +221,12 @@ const styles = StyleSheet.create({
   card: { padding: 14, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.line, borderRadius: 18 },
   eyebrow: { fontFamily: fonts.uiBold, fontSize: 11, lineHeight: 16, letterSpacing: 1.2, color: colors.muted, textTransform: 'uppercase' },
   household: { fontFamily: fonts.uiBold, fontSize: 15, lineHeight: 22, color: colors.ink },
+  membersRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  faces: { flexDirection: 'row' },
+  memberNames: { flex: 1, fontFamily: fonts.uiMedium, fontSize: 14, lineHeight: 20, color: colors.ink },
+  invite: { ...tappable(2), flexDirection: 'row', alignItems: 'center', gap: 6, height: 38, paddingHorizontal: 14, borderRadius: 999, backgroundColor: colors.action },
+  invitePressed: { transform: [{ translateY: 2 }], boxShadow: 'none' },
+  inviteText: { fontFamily: fonts.uiBold, fontSize: 14, lineHeight: 20, color: colors.onAction },
   language: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   languageLabel: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   languageText: { fontFamily: fonts.uiBold, fontSize: 15, lineHeight: 22, color: colors.ink },

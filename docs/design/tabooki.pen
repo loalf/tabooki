@@ -105166,6 +105166,497 @@
           ]
         }
       ]
+    },
+    {
+      "type": "frame",
+      "id": "RhK1F",
+      "x": 2330,
+      "y": 20200,
+      "name": "v3 · Unirse a una casa · sin cuenta",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "$o-bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "id": "X0TJc",
+          "type": "ref",
+          "ref": "Y4AUBL",
+          "name": "Status bar"
+        },
+        {
+          "type": "frame",
+          "id": "D4vAxQ",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 14,
+          "padding": [
+            28,
+            24,
+            40,
+            24
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "a1NC1b",
+              "name": "Hero",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "PlRs4",
+                  "name": "Avatars",
+                  "width": 110,
+                  "height": 64,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "id": "J6ByuC",
+                      "type": "ref",
+                      "ref": "pNkKY",
+                      "name": "Sello",
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "type": "frame",
+                      "id": "knD00",
+                      "x": 56,
+                      "y": 10,
+                      "name": "Avatar A",
+                      "width": 52,
+                      "height": 52,
+                      "fill": "$o-tint",
+                      "cornerRadius": 26,
+                      "stroke": "$o-ink",
+                      "strokeWidth": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "wkjRi",
+                          "name": "I",
+                          "fill": "$o-ink",
+                          "content": "A",
+                          "fontFamily": "$o-ui",
+                          "fontSize": 20.8,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "bM1TB",
+                  "name": "T",
+                  "fill": "$o-ink",
+                  "content": "Ana te invita a\n«Nuestra casa»",
+                  "lineHeight": 1.2,
+                  "textAlign": "center",
+                  "fontFamily": "$o-display",
+                  "fontSize": 24,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "n6wB4",
+                  "name": "S",
+                  "fill": "$o-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Ana y Leo ya están dentro. Compartiréis las recetas, el menú, la lista de la compra y los gustos.",
+                  "lineHeight": 1.45,
+                  "textAlign": "center",
+                  "fontFamily": "$o-ui",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "G0m8Uj",
+              "name": "Tu nombre",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "i9zYe",
+                  "name": "L",
+                  "fill": "$o-ink",
+                  "content": "Tu nombre",
+                  "fontFamily": "$o-ui",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "B2VrZ",
+                  "name": "Input",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "$o-surface",
+                  "cornerRadius": 16,
+                  "stroke": "$o-ink",
+                  "strokeWidth": 1.5,
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ifY0Z",
+                      "name": "Icon",
+                      "width": 17,
+                      "height": 17,
+                      "icon": "user",
+                      "library": "lucide",
+                      "fill": "$o-muted"
+                    },
+                    {
+                      "type": "text",
+                      "id": "y04GwZ",
+                      "name": "V",
+                      "fill": "$o-ink",
+                      "content": "Leo",
+                      "fontFamily": "$o-ui",
+                      "fontSize": 15,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "my0JK",
+              "name": "Email",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "NBAYZ",
+                  "name": "L",
+                  "fill": "$o-ink",
+                  "content": "Email",
+                  "fontFamily": "$o-ui",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "MbW0H",
+                  "name": "Input",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "$o-surface",
+                  "cornerRadius": 16,
+                  "stroke": "$o-ink",
+                  "strokeWidth": 1.5,
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "IH4Rh",
+                      "name": "Icon",
+                      "width": 17,
+                      "height": 17,
+                      "icon": "mail",
+                      "library": "lucide",
+                      "fill": "$o-muted"
+                    },
+                    {
+                      "type": "text",
+                      "id": "utWhh",
+                      "name": "V",
+                      "fill": "$o-ink",
+                      "content": "leo@ejemplo.com",
+                      "fontFamily": "$o-ui",
+                      "fontSize": 15,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "h0adA",
+              "name": "Contraseña",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "a4Wp8N",
+                  "name": "L",
+                  "fill": "$o-ink",
+                  "content": "Contraseña",
+                  "fontFamily": "$o-ui",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "uv73P",
+                  "name": "Input",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "$o-surface",
+                  "cornerRadius": 16,
+                  "stroke": "$o-ink",
+                  "strokeWidth": 1.5,
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "S5CrsJ",
+                      "name": "Icon",
+                      "width": 17,
+                      "height": 17,
+                      "icon": "lock",
+                      "library": "lucide",
+                      "fill": "$o-muted"
+                    },
+                    {
+                      "type": "text",
+                      "id": "pNgtd",
+                      "name": "V",
+                      "fill": "$o-ink",
+                      "content": "••••••••••",
+                      "fontFamily": "$o-ui",
+                      "fontSize": 15,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "mnEdV",
+                  "name": "Hint",
+                  "fill": "$o-muted",
+                  "content": "Al menos 8 caracteres.",
+                  "fontFamily": "$o-ui",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "DcfNF",
+              "name": "Spacer",
+              "width": "fill_container",
+              "height": "fill_container"
+            },
+            {
+              "id": "N4tC52",
+              "type": "ref",
+              "ref": "whULt",
+              "name": "Unirme",
+              "width": "fill_container",
+              "variant": {
+                "tone": "primary"
+              },
+              "descendants": {
+                "Xlz9v": {
+                  "icon": "user-plus"
+                },
+                "iBs0t": {
+                  "content": "Crear cuenta y unirme"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "A5lBAq",
+              "name": "Ya tengo cuenta",
+              "width": "fill_container",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "BbAWh",
+                  "name": "T",
+                  "fill": "$o-muted",
+                  "content": "¿Ya tienes cuenta? Entra",
+                  "fontFamily": "$o-ui",
+                  "fontSize": 14,
+                  "fontWeight": "700"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 3,
+          "id": "ZPO7V",
+          "layoutPosition": "absolute",
+          "x": 128,
+          "y": 831,
+          "name": "Home indicator",
+          "fill": "$o-ink",
+          "width": 134,
+          "height": 5
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "vnPwq",
+      "x": 2780,
+      "y": 20200,
+      "name": "v3 · Unirse a una casa · ya no sirve",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "$o-bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "id": "BSs9h",
+          "type": "ref",
+          "ref": "Y4AUBL",
+          "name": "Status bar"
+        },
+        {
+          "type": "frame",
+          "id": "HkdcL",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": [
+            28,
+            24,
+            40,
+            24
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "HWhmy",
+              "name": "Hero",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "DSYcn",
+                  "name": "Avatars",
+                  "width": 64,
+                  "height": 64,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "id": "p8GrS9",
+                      "type": "ref",
+                      "ref": "pNkKY",
+                      "name": "Sello",
+                      "x": 0,
+                      "y": 0
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "aIhv7",
+                  "name": "T",
+                  "fill": "$o-ink",
+                  "content": "Esta invitación\nya no sirve",
+                  "lineHeight": 1.2,
+                  "textAlign": "center",
+                  "fontFamily": "$o-display",
+                  "fontSize": 24,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "Ew9GK",
+                  "name": "S",
+                  "fill": "$o-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Ya se usó, caducó (dura 7 días) o la cancelaron. Pide a quien te invitó un enlace nuevo.",
+                  "lineHeight": 1.45,
+                  "textAlign": "center",
+                  "fontFamily": "$o-ui",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "qvRws",
+              "name": "Spacer",
+              "width": "fill_container",
+              "height": "fill_container"
+            },
+            {
+              "id": "p9cVk",
+              "type": "ref",
+              "ref": "whULt",
+              "name": "Ir a Tabooki",
+              "width": "fill_container",
+              "variant": {
+                "tone": "primary"
+              },
+              "descendants": {
+                "Xlz9v": {
+                  "icon": "arrow-right"
+                },
+                "iBs0t": {
+                  "content": "Ir a Tabooki"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 3,
+          "id": "lKClr",
+          "layoutPosition": "absolute",
+          "x": 128,
+          "y": 831,
+          "name": "Home indicator",
+          "fill": "$o-ink",
+          "width": 134,
+          "height": 5
+        }
+      ]
     }
   ],
   "themes": {

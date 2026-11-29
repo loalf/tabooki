@@ -23,6 +23,16 @@ framework:
             policy: sliding_window
             limit: 5
             interval: '1 day'
+        # Opening, accepting or signing up with an invite code, per IP (App\State\InviteProvider).
+        invite_lookup:
+            policy: sliding_window
+            limit: 30
+            interval: '15 minutes'
+        # Invites sent by email, per user (App\State\HouseholdInviteProcessor).
+        invite_email:
+            policy: sliding_window
+            limit: 10
+            interval: '1 day'
 
 when@test:
     framework:

@@ -71,7 +71,8 @@
     "confirmDelete": "Toca otra vez para borrar",
     "dismiss": "Cerrar",
     "close": "Cerrar",
-    "loading": "Cargando"
+    "loading": "Cargando",
+    "retry": "Reintentar"
   },
   "languages": {
     "es": "Español",
@@ -92,7 +93,9 @@
     "language": "Idioma",
     "signOut": "Cerrar sesión",
     "ingredientsSub": "{{count}} · nutrición, alérgenos y sustitutos",
-    "passwordAdd": "Entras con Google; añade una para entrar con tu email"
+    "passwordAdd": "Entras con Google; añade una para entrar con tu email",
+    "invite": "Invitar",
+    "new": "Nuevo"
   },
   "today": {
     "title": "Hoy comemos",
@@ -1379,6 +1382,71 @@
       "placeholder": "Para la salsa",
       "remove": "Quitar",
       "removeHint": "Sus ingredientes pasan a la lista general."
+    }
+  },
+  "invite": {
+    "title": "Invita a tu casa",
+    "lead": "Compartiréis las recetas, el menú, la lista de la compra y los gustos de la casa.",
+    "copy": "Copiar",
+    "copied": "Enlace copiado",
+    "share": "Compartir el enlace",
+    "shareMessage": "Únete a «{{household}}» en Tabooki: {{url}}",
+    "rule": "Sirve para una persona y caduca en 7 días.",
+    "emailPlaceholder": "O mándalo por email",
+    "send": "Enviar",
+    "sent": "Invitación enviada a {{email}}",
+    "emailInvalid": "Ese email no parece válido.",
+    "tooMany": "Hoy ya has mandado muchas. Comparte el enlace.",
+    "pending": "Pendientes",
+    "sharedLink": "Enlace compartido",
+    "when": "{{ago}} · caduca el {{date}}",
+    "cancel": "Cancelar",
+    "cancelled": "Invitación cancelada",
+    "error": "No se ha podido. Inténtalo de nuevo."
+  },
+  "join": {
+    "title": "{{name}} te invita a\n«{{household}}»",
+    "inside_one": "{{names}} ya está dentro.",
+    "inside_other": "{{names}} ya están dentro.",
+    "sharingLine": "Compartiréis las recetas, el menú, la lista de la compra y los gustos.",
+    "sharing": "Compartiréis",
+    "recipes_one": "La receta de la casa",
+    "recipes_other": "Las {{count}} recetas",
+    "recipesNone": "Las recetas que vayáis guardando",
+    "menu": "El menú de cada semana",
+    "shopping": "La lista de la compra, al momento",
+    "taste": "Los gustos de la casa",
+    "yours_one": "Tu receta se suma a las de la casa. Tu menú y tu lista de ahora se quedan atrás.",
+    "yours_other": "Tus {{count}} recetas se suman a las de la casa. Tu menú y tu lista de ahora se quedan atrás.",
+    "join": "Unirme a la casa",
+    "notNow": "Ahora no",
+    "joined": "Ya estás en «{{household}}»",
+    "name": "Tu nombre",
+    "createAccount": "Crear cuenta y unirme",
+    "haveAccount": "¿Ya tienes cuenta? Entra",
+    "gone": {
+      "title": "Esta invitación\nya no sirve",
+      "detail": "Ya se usó, caducó (dura 7 días) o la cancelaron. Pide a quien te invitó un enlace nuevo.",
+      "go": "Ir a Tabooki"
+    },
+    "error": {
+      "email-taken": {
+        "title": "Ese email ya tiene cuenta",
+        "detail": "Entra con él y vuelve a abrir el enlace."
+      },
+      "invalid": {
+        "title": "Revisa los datos",
+        "detail": "Hace falta tu nombre, un email válido y una contraseña de al menos 8 caracteres."
+      },
+      "too-many": {
+        "title": "Demasiados intentos",
+        "detail": "Espera un poco y vuelve a probar."
+      },
+      "network": {
+        "title": "Sin conexión con Tabooki",
+        "detail": "Comprueba tu conexión y vuelve a probar."
+      },
+      "join": "No te has podido unir. Inténtalo de nuevo."
     }
   }
 }
