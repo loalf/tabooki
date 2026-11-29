@@ -114,6 +114,7 @@ Still to do before the apps can talk to the API:
 - **Reachability:** production is only on Tailscale. Store reviewers and the public can't reach it, so the API needs a public hostname before App Store / Play review.
 - **Share sheet (not planned for now):** if saving from the share menu comes back, it's a native share extension (iOS) and intent filter (Android).
 - **Realtime:** React Native has no `EventSource`; use `react-native-sse` for Mercure.
+- ~~**The site**~~ (done 2026-11-29): tabooki.xyz serves the Expo app exported for the web (`backend/Dockerfile`, `spa_build`), in a phone-width column on wide screens, signed in with a token in localStorage. It has `/reset-password` for the emailed links, and a `/sw.js` that removes the old PWA's service worker. Not on the web yet: "Continuar con Google" (the old site's cookie sign-in isn't wired to the app's tokens), installing it as a PWA, and the old site's URLs (`/recipes/…`). `frontend/` is still the dev site at https://localhost.
 - **Recipe editor, left for later** (the editor itself is in the app since 2026-11-29): "En una comida es" (plato único / principal / acompañamiento / entrante) needs a new recipe field and goes with the two-dish menus; dictating a line or a step needs a native recorder (`expo-audio`) and a new build; the weights per line ("Pesos" on the web) aren't in the v3 design yet.
 
 Alternatives considered:

@@ -12,12 +12,14 @@ See [docs/PLAN.md](docs/PLAN.md) for the product and architecture plan, and
 - **backend/**: Symfony 7.4 LTS + API Platform, Doctrine/PostgreSQL, Messenger, Mercure,
   served by FrankenPHP (Caddy)
 - **mobile/**: Expo (React Native) app for iOS and Android, and the v3 UI going forward
-  (`make mobile-install`, then `make mobile`)
-- **frontend/**: React + Vite + TypeScript SPA (PWA), TanStack Query, React Router,
-  Tailwind CSS, react-i18next (es/en)
+  (`make mobile-install`, then `make mobile`). Exported for the web, it is also the site in
+  production (since 2026-11-29)
+- **frontend/**: the old React + Vite + TypeScript SPA (PWA), TanStack Query, React Router,
+  Tailwind CSS, react-i18next (es/en). Still what https://localhost shows in development, and
+  where the OpenAPI spec is written; no longer built for production
 - One origin for everything: Caddy serves `/api/*` from Symfony, `/.well-known/mercure`
-  from the Mercure hub, and every other path from the SPA (Vite dev server in development,
-  static build in production)
+  from the Mercure hub, and every other path from the web app (the Vite dev server in
+  development, the Expo web export in production)
 
 ## Development
 

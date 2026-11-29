@@ -13,12 +13,13 @@ import * as Network from 'expo-network';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Platform, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { registerShoppingMutations } from '@/api/shopping';
 import { SessionProvider, useSession } from '@/auth/session';
 import { Toaster } from '@/components/Toaster';
-import { colors } from '@/theme';
+import { colors, column } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -41,14 +42,16 @@ export default function RootLayout() {
   });
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <QueryClientProvider client={queryClient}>
-        <SessionProvider>
-          <StatusBar style="dark" />
-          <Routes fontsReady={fontsLoaded || fontError !== null} />
-          <Toaster />
-        </SessionProvider>
-      </QueryClientProvider>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: Platform.OS === 'web' ? colors.sunk : colors.bg }}>
+      <View style={[{ flex: 1 }, column]}>
+        <QueryClientProvider client={queryClient}>
+          <SessionProvider>
+            <StatusBar style="dark" />
+            <Routes fontsReady={fontsLoaded || fontError !== null} />
+            <Toaster />
+          </SessionProvider>
+        </QueryClientProvider>
+      </View>
     </GestureHandlerRootView>
   );
 }
@@ -77,6 +80,8 @@ function Routes({ fontsReady }: { fontsReady: boolean }) {
         <Stack.Screen name="sign-in" />
         <Stack.Screen name="forgot-password" />
       </Stack.Protected>
+      {/* The emailed link opens it, signed in or not. */}
+      <Stack.Screen name="reset-password" />
     </Stack>
   );
 }

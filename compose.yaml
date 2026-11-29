@@ -19,7 +19,8 @@ services:
     build:
       context: ./backend
       additional_contexts:
-        frontend: ./frontend
+        # The Expo app (mobile/), built for the web and served as the site.
+        mobile: ./mobile
     restart: unless-stopped
     environment:
       <<: *app-env

@@ -1,21 +1,22 @@
 #syntax=docker/dockerfile:1
 
 # Based on dunglas/symfony-docker, adapted for the tabooki monorepo:
-# - build context is ./backend, with ./frontend passed as the "frontend" additional context
-# - the React SPA is built in a Node stage and served by Caddy from /app/spa in prod
+# - build context is ./backend, with ./mobile passed as the "mobile" additional context
+# - the Expo app is exported for the web in a Node stage and served by Caddy from /app/spa in prod
 
 # Versions
 FROM dunglas/frankenphp:1-php8.5 AS frankenphp_upstream
 FROM node:24-alpine AS node_upstream
 
 
-# React SPA build (production only)
+# The site (production only): the Expo app in mobile/, exported for the web. Its API address is
+# left empty so it calls /api on whatever host serves it.
 FROM node_upstream AS spa_build
 WORKDIR /spa
-COPY --from=frontend package.json package-lock.json ./
+COPY --from=mobile package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
-COPY --from=frontend . ./
-RUN npm run build
+COPY --from=mobile . ./
+RUN EXPO_PUBLIC_API_URL= npx expo export --platform web --output-dir dist
 
 # The different stages of this Dockerfile are meant to be built into separate images
 # https://docs.docker.com/build/building/multi-stage/#stop-at-a-specific-build-stage

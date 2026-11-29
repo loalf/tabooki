@@ -2,7 +2,7 @@
  * Tabooki v3 "olla" tokens, copied from the `o-*` variables in docs/design/tabooki.pen.
  * Keep the names in step with the .pen so a design maps to code one-to-one.
  */
-import type { TextStyle, ViewStyle } from 'react-native';
+import { Platform, type TextStyle, type ViewStyle } from 'react-native';
 
 export const colors = {
   bg: '#FFF6E6',
@@ -29,6 +29,9 @@ export const fonts = {
   uiMedium: 'ZenMaruGothic_500Medium',
   uiBold: 'ZenMaruGothic_700Bold',
 } as const;
+
+/** In a browser the app keeps a phone's width, in the middle of a wide window; sheets too. */
+export const column: ViewStyle = Platform.OS === 'web' ? { width: '100%', maxWidth: 560, alignSelf: 'center' } : {};
 
 export const radius = { field: 16, button: 16, card: 18, pill: 999 } as const;
 

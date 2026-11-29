@@ -1,0 +1,9 @@
+# The web build (backend/Dockerfile, spa_build) only needs the JS sources and assets.
+node_modules/
+ios/
+android/
+dist/
+.expo/
+*.log
+.env.local
+.DS_Store

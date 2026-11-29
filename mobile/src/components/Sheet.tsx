@@ -2,7 +2,7 @@ import { KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, View } 
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors } from '@/theme';
+import { colors, column } from '@/theme';
 
 /**
  * A bottom sheet as the .pen draws them ("v3 · Cuenta (sheet)"): an ink scrim over the screen, a
@@ -34,7 +34,7 @@ export function Sheet({
           <Animated.View
             entering={SlideInDown.duration(240)}
             exiting={SlideOutDown.duration(180)}
-            style={[styles.sheet, { maxHeight: '92%', paddingBottom: footer ? 0 : Math.max(insets.bottom, 16) + 18 + OVERLAP }]}
+            style={[styles.sheet, column, { maxHeight: '92%', paddingBottom: footer ? 0 : Math.max(insets.bottom, 16) + 18 + OVERLAP }]}
             accessibilityViewIsModal>
             <View style={styles.grabberRow}>
               <View style={styles.grabber} />
