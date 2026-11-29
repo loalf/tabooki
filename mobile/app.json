@@ -42,7 +42,9 @@
     },
     "ios": {
       "bundleIdentifier": "app.tabooki",
-      "infoPlist": {}
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     }
   }
 }
