@@ -115,7 +115,7 @@ final class AppSignInTest extends ApiTestCase
     public static function badTokens(): iterable
     {
         yield 'unknown' => ['tba_not-a-real-token'];
-        yield 'a share token' => ['tbk_not-for-the-app'];
+        yield 'not an app token' => ['tbk_not-for-the-app'];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('badTokens')]

@@ -11,7 +11,7 @@ use App\Repository\SourceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 
-/** Saves a link to a household's library, whichever way it arrives (the app, a share sheet). */
+/** Saves a link to a household's library, whichever way it arrives (the web app or the phone app). */
 final readonly class LinkSaver
 {
     public function __construct(
@@ -47,20 +47,5 @@ final readonly class LinkSaver
         $this->bus->dispatch(new FetchSourceMetadata($source->getId()->toRfc4122()));
 
         return [$source, true];
-    }
-
-    /**
-     * The link in a share sheet's text: apps share "Look at this! https://…", sometimes with the
-     * link in the title or text instead of the url field.
-     */
-    public static function findUrl(?string ...$texts): ?string
-    {
-        foreach ($texts as $text) {
-            if (null !== $text && 1 === preg_match('#https?://[^\s<>"]+#i', $text, $match)) {
-                return rtrim($match[0], '.,;:!?)]}');
-            }
-        }
-
-        return null;
     }
 }

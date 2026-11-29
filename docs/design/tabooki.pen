@@ -47806,9 +47806,6 @@
                   "name": "Escribirla tú",
                   "width": "fill_container",
                   "stroke": "$o-line",
-                  "strokeWidth": {
-                    "bottom": 1.5
-                  },
                   "gap": 12,
                   "padding": [
                     12,
@@ -47874,85 +47871,6 @@
                     {
                       "type": "icon",
                       "id": "LCpad",
-                      "name": "Chevron",
-                      "width": 16,
-                      "height": 16,
-                      "icon": "chevron-right",
-                      "library": "lucide",
-                      "fill": "$o-ink"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "wMhOJ",
-                  "name": "Desde Instagram, TikTok o YouTube",
-                  "width": "fill_container",
-                  "gap": 12,
-                  "padding": [
-                    12,
-                    14
-                  ],
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "M8ccE",
-                      "name": "Lead",
-                      "width": 40,
-                      "height": 40,
-                      "fill": "$o-sunk",
-                      "cornerRadius": 12,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "N3t7w",
-                          "name": "Icon",
-                          "width": 18,
-                          "height": 18,
-                          "icon": "share-2",
-                          "library": "lucide",
-                          "fill": "$o-ink"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "StedI",
-                      "name": "Text",
-                      "width": "fill_container",
-                      "layout": "vertical",
-                      "gap": 1,
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "BBiHe",
-                          "name": "T",
-                          "fill": "$o-ink",
-                          "content": "Desde Instagram, TikTok o YouTube",
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "700"
-                        },
-                        {
-                          "type": "text",
-                          "id": "g3PFF0",
-                          "name": "S",
-                          "fill": "$o-muted",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Compártela a Tabooki sin abrir la app. Se configura una vez.",
-                          "fontFamily": "$o-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "icon",
-                      "id": "Xmac2",
                       "name": "Chevron",
                       "width": 16,
                       "height": 16,
@@ -70845,89 +70763,6 @@
               "children": [
                 {
                   "type": "frame",
-                  "id": "FhLNh",
-                  "name": "Guardar desde el móvil",
-                  "width": "fill_container",
-                  "stroke": "$o-line",
-                  "strokeWidth": {
-                    "bottom": 1.5
-                  },
-                  "gap": 12,
-                  "padding": [
-                    12,
-                    14
-                  ],
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "AkqZT",
-                      "name": "Lead",
-                      "width": 36,
-                      "height": 36,
-                      "fill": "$o-sunk",
-                      "cornerRadius": 11,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "K2ij0U",
-                          "name": "Icon",
-                          "width": 17,
-                          "height": 17,
-                          "icon": "share-2",
-                          "library": "lucide",
-                          "fill": "$o-ink"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "I7NZl",
-                      "name": "Text",
-                      "width": "fill_container",
-                      "layout": "vertical",
-                      "gap": 1,
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "f2mHr",
-                          "name": "T",
-                          "fill": "$o-ink",
-                          "content": "Guardar desde el móvil",
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "700"
-                        },
-                        {
-                          "type": "text",
-                          "id": "w18KiD",
-                          "name": "S",
-                          "fill": "$o-muted",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Desde Instagram, TikTok o YouTube",
-                          "fontFamily": "$o-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "text",
-                      "id": "OtDMx",
-                      "name": "R",
-                      "fill": "$o-action",
-                      "content": "Configurar",
-                      "fontFamily": "$o-ui",
-                      "fontSize": 13,
-                      "fontWeight": "700"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
                   "id": "t4LPu",
                   "name": "Contraseña",
                   "width": "fill_container",
@@ -77975,1630 +77810,6 @@
         },
         {
           "id": "kqBQz",
-          "type": "ref",
-          "ref": "x48fq",
-          "name": "Tab bar"
-        }
-      ]
-    },
-    {
-      "type": "frame",
-      "id": "f5kiSN",
-      "x": 1880,
-      "y": 19200,
-      "name": "v3 · Guardar desde el móvil",
-      "clip": true,
-      "width": 390,
-      "height": 844,
-      "fill": "$o-bg",
-      "layout": "vertical",
-      "children": [
-        {
-          "id": "BQXZ2",
-          "type": "ref",
-          "ref": "Y4AUBL",
-          "name": "Status bar"
-        },
-        {
-          "type": "frame",
-          "id": "qUeHN",
-          "name": "Viewport",
-          "clip": true,
-          "width": "fill_container",
-          "height": "fill_container",
-          "layout": "none",
-          "children": [
-            {
-              "type": "frame",
-              "id": "RuJ3X",
-              "x": 0,
-              "y": 0,
-              "name": "Scroll",
-              "width": 390,
-              "layout": "vertical",
-              "gap": 16,
-              "padding": [
-                2,
-                20,
-                32,
-                20
-              ],
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "IXhnC",
-                  "name": "Back",
-                  "height": 36,
-                  "gap": 6,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "ebyZt",
-                      "name": "Icon",
-                      "width": 18,
-                      "height": 18,
-                      "icon": "arrow-left",
-                      "library": "lucide",
-                      "fill": "$o-ink"
-                    },
-                    {
-                      "type": "text",
-                      "id": "V92uc",
-                      "name": "T",
-                      "fill": "$o-ink",
-                      "content": "Cuenta",
-                      "fontFamily": "$o-ui",
-                      "fontSize": 14,
-                      "fontWeight": "700"
-                    }
-                  ]
-                },
-                {
-                  "type": "text",
-                  "id": "bRmW5",
-                  "name": "Title",
-                  "fill": "$o-ink",
-                  "textGrowth": "fixed-width",
-                  "width": "fill_container",
-                  "content": "Guardar desde el móvil",
-                  "lineHeight": 1.15,
-                  "fontFamily": "$o-display",
-                  "fontSize": 28,
-                  "fontWeight": "normal"
-                },
-                {
-                  "type": "text",
-                  "id": "OvSfi",
-                  "name": "Intro",
-                  "fill": "$o-muted",
-                  "textGrowth": "fixed-width",
-                  "width": "fill_container",
-                  "content": "Guarda recetas desde Instagram, TikTok o YouTube sin abrir Tabooki.",
-                  "lineHeight": 1.4,
-                  "fontFamily": "$o-ui",
-                  "fontSize": 14,
-                  "fontWeight": "500"
-                },
-                {
-                  "type": "frame",
-                  "id": "Lmxdz",
-                  "name": "Android",
-                  "width": "fill_container",
-                  "fill": "$o-surface",
-                  "cornerRadius": 18,
-                  "stroke": "$o-line",
-                  "strokeWidth": 1.5,
-                  "gap": 12,
-                  "padding": 14,
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "Q0Y6A",
-                      "name": "Lead",
-                      "width": 36,
-                      "height": 36,
-                      "fill": "$o-sunk",
-                      "cornerRadius": 11,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "kjV0b",
-                          "name": "Icon",
-                          "width": 17,
-                          "height": 17,
-                          "icon": "smartphone",
-                          "library": "lucide",
-                          "fill": "$o-ink"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "JXsuT",
-                      "name": "Text",
-                      "width": "fill_container",
-                      "layout": "vertical",
-                      "gap": 3,
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "NVWqK",
-                          "name": "T",
-                          "fill": "$o-ink",
-                          "content": "Android",
-                          "fontFamily": "$o-ui",
-                          "fontSize": 15,
-                          "fontWeight": "700"
-                        },
-                        {
-                          "type": "text",
-                          "id": "FE1mf",
-                          "name": "S",
-                          "fill": "$o-muted",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Instala Tabooki (menú del navegador → Añadir a pantalla de inicio). Saldrá en «Compartir».",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 13,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "BhlHS",
-                  "name": "iPhone",
-                  "width": "fill_container",
-                  "fill": "$o-surface",
-                  "cornerRadius": 18,
-                  "stroke": "$o-line",
-                  "strokeWidth": 1.5,
-                  "layout": "vertical",
-                  "gap": 12,
-                  "padding": 14,
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "sU7I3",
-                      "name": "Head",
-                      "width": "fill_container",
-                      "gap": 12,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "C7kwv",
-                          "name": "Lead",
-                          "width": 36,
-                          "height": 36,
-                          "fill": "$o-sunk",
-                          "cornerRadius": 11,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "pbjT7",
-                              "name": "Icon",
-                              "width": 17,
-                              "height": 17,
-                              "icon": "smartphone",
-                              "library": "lucide",
-                              "fill": "$o-ink"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "MlclF",
-                          "name": "Text",
-                          "width": "fill_container",
-                          "layout": "vertical",
-                          "gap": 3,
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "ghufi",
-                              "name": "T",
-                              "fill": "$o-ink",
-                              "content": "iPhone",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 15,
-                              "fontWeight": "700"
-                            },
-                            {
-                              "type": "text",
-                              "id": "IT9Dk",
-                              "name": "S",
-                              "fill": "$o-muted",
-                              "textGrowth": "fixed-width",
-                              "width": "fill_container",
-                              "content": "Con un atajo de la app Atajos. Crea una llave para cada iPhone y sigue los pasos.",
-                              "lineHeight": 1.4,
-                              "fontFamily": "$o-ui",
-                              "fontSize": 13,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "text",
-                      "id": "N77Aw5",
-                      "name": "Keys label",
-                      "fill": "$o-muted",
-                      "content": "LLAVES",
-                      "fontFamily": "$o-ui",
-                      "fontSize": 11,
-                      "fontWeight": "700",
-                      "letterSpacing": 1.2
-                    },
-                    {
-                      "type": "frame",
-                      "id": "N2KY7B",
-                      "name": "iPhone de Ana",
-                      "width": "fill_container",
-                      "fill": "$o-sunk",
-                      "cornerRadius": 12,
-                      "gap": 10,
-                      "padding": [
-                        8,
-                        10
-                      ],
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "KdwKD",
-                          "name": "Icon",
-                          "width": 15,
-                          "height": 15,
-                          "icon": "key-round",
-                          "library": "lucide",
-                          "fill": "$o-ink"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "yON8q",
-                          "name": "Text",
-                          "width": "fill_container",
-                          "layout": "vertical",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "l8wUUV",
-                              "name": "T",
-                              "fill": "$o-ink",
-                              "content": "iPhone de Ana",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 13,
-                              "fontWeight": "700"
-                            },
-                            {
-                              "type": "text",
-                              "id": "hV8x6",
-                              "name": "S",
-                              "fill": "$o-muted",
-                              "content": "Usada el 26 nov",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "gMe1c",
-                          "name": "Revoke",
-                          "fill": "$o-action",
-                          "content": "Quitar",
-                          "fontFamily": "$o-ui",
-                          "fontSize": 12,
-                          "fontWeight": "700"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "h3uwdx",
-                      "name": "iPhone de Leo",
-                      "width": "fill_container",
-                      "fill": "$o-sunk",
-                      "cornerRadius": 12,
-                      "gap": 10,
-                      "padding": [
-                        8,
-                        10
-                      ],
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "D2XWK9",
-                          "name": "Icon",
-                          "width": 15,
-                          "height": 15,
-                          "icon": "key-round",
-                          "library": "lucide",
-                          "fill": "$o-ink"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "tGyW1",
-                          "name": "Text",
-                          "width": "fill_container",
-                          "layout": "vertical",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "h0LXP",
-                              "name": "T",
-                              "fill": "$o-ink",
-                              "content": "iPhone de Leo",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 13,
-                              "fontWeight": "700"
-                            },
-                            {
-                              "type": "text",
-                              "id": "ruFPt",
-                              "name": "S",
-                              "fill": "$o-muted",
-                              "content": "Aún sin usar",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "zL1EH",
-                          "name": "Revoke",
-                          "fill": "$o-action",
-                          "content": "Quitar",
-                          "fontFamily": "$o-ui",
-                          "fontSize": 12,
-                          "fontWeight": "700"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "oqsCB",
-                      "type": "ref",
-                      "ref": "whULt",
-                      "variant": {
-                        "tone": "secondary"
-                      },
-                      "name": "Crear llave",
-                      "width": "fill_container",
-                      "descendants": {
-                        "E0qVua": {
-                          "icon": "plus"
-                        },
-                        "Tctvr": {
-                          "content": "Crear una llave"
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "RsDJE",
-                  "name": "Pasos",
-                  "width": "fill_container",
-                  "layout": "vertical",
-                  "gap": 12,
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "h0Xk9I",
-                      "name": "T",
-                      "fill": "$o-ink",
-                      "content": "Los pasos en el iPhone",
-                      "fontFamily": "$o-display",
-                      "fontSize": 18,
-                      "fontWeight": "normal"
-                    },
-                    {
-                      "type": "frame",
-                      "id": "l2vITJ",
-                      "name": "Paso 1",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "ExyjW",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "Te4oQ",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "1",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "XBEZw",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Abre Atajos y crea uno nuevo con +.",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "J3DC1",
-                      "name": "Paso 2",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "cxO7f",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "jyjQk",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "2",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "MTWRz",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Toca ⓘ y activa «Mostrar en hoja de compartir». En Recibe, deja solo URL y Texto.",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "PZO1Q",
-                      "name": "Paso 3",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "KvnY5",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "d60Nt",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "3",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "SG0NY",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Añade «Obtener contenido de URL» con la dirección de abajo y el método POST.",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "J9xuwf",
-                      "name": "Paso 4",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "XgKUF",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "EiH6Y",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "4",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "aj3qJ",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "En Cabeceras, añade Authorization con el valor de tu llave.",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "s51lFg",
-                      "name": "Paso 5",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "vLerj",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "MM3gr",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "5",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "FI3CZ",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "En Cuerpo, elige JSON y añade url con la Entrada del atajo.",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "WIK78",
-                      "name": "Paso 6",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "ZvJYH",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "r6FJqg",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "6",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "Jo1GQ",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Añade «Mostrar notificación» con el mensaje de la respuesta.",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "oWoWb",
-                      "name": "Paso 7",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "CVNxF",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "PceZA",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "7",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "LhxG0",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Llámalo «Guardar en Tabooki».",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "j2eL6",
-                      "name": "Dirección",
-                      "width": "fill_container",
-                      "fill": "$o-sunk",
-                      "cornerRadius": 12,
-                      "gap": 10,
-                      "padding": [
-                        10,
-                        12
-                      ],
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "MRyP0",
-                          "name": "T",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "https://tabooki.xyz/api/ingest",
-                          "fontFamily": "$o-ui",
-                          "fontSize": 13,
-                          "fontWeight": "700"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "hKAbQ",
-                          "name": "Copiar",
-                          "gap": 4,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "V7Nlk",
-                              "name": "Icon",
-                              "width": 14,
-                              "height": 14,
-                              "icon": "copy",
-                              "library": "lucide",
-                              "fill": "$o-action"
-                            },
-                            {
-                              "type": "text",
-                              "id": "T9sNh",
-                              "name": "T",
-                              "fill": "$o-action",
-                              "content": "Copiar",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 12,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "Le1ba",
-          "type": "ref",
-          "ref": "x48fq",
-          "name": "Tab bar"
-        }
-      ]
-    },
-    {
-      "type": "frame",
-      "id": "pHUKm",
-      "x": 2350,
-      "y": 19200,
-      "name": "v3 · Guardar desde el móvil · desplazada",
-      "clip": true,
-      "width": 390,
-      "height": 844,
-      "fill": "$o-bg",
-      "layout": "vertical",
-      "children": [
-        {
-          "id": "N0rcQz",
-          "type": "ref",
-          "ref": "Y4AUBL",
-          "name": "Status bar"
-        },
-        {
-          "type": "frame",
-          "id": "FsaJc",
-          "name": "Viewport",
-          "clip": true,
-          "width": "fill_container",
-          "height": "fill_container",
-          "layout": "none",
-          "children": [
-            {
-              "type": "frame",
-              "id": "xsyAY",
-              "x": 0,
-              "y": -361,
-              "name": "Scroll",
-              "width": 390,
-              "layout": "vertical",
-              "gap": 16,
-              "padding": [
-                2,
-                20,
-                32,
-                20
-              ],
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "h2mIVP",
-                  "name": "Back",
-                  "height": 36,
-                  "gap": 6,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "gh6XD",
-                      "name": "Icon",
-                      "width": 18,
-                      "height": 18,
-                      "icon": "arrow-left",
-                      "library": "lucide",
-                      "fill": "$o-ink"
-                    },
-                    {
-                      "type": "text",
-                      "id": "gR5n8",
-                      "name": "T",
-                      "fill": "$o-ink",
-                      "content": "Cuenta",
-                      "fontFamily": "$o-ui",
-                      "fontSize": 14,
-                      "fontWeight": "700"
-                    }
-                  ]
-                },
-                {
-                  "type": "text",
-                  "id": "qW0fu",
-                  "name": "Title",
-                  "fill": "$o-ink",
-                  "textGrowth": "fixed-width",
-                  "width": "fill_container",
-                  "content": "Guardar desde el móvil",
-                  "lineHeight": 1.15,
-                  "fontFamily": "$o-display",
-                  "fontSize": 28,
-                  "fontWeight": "normal"
-                },
-                {
-                  "type": "text",
-                  "id": "NooxT",
-                  "name": "Intro",
-                  "fill": "$o-muted",
-                  "textGrowth": "fixed-width",
-                  "width": "fill_container",
-                  "content": "Guarda recetas desde Instagram, TikTok o YouTube sin abrir Tabooki.",
-                  "lineHeight": 1.4,
-                  "fontFamily": "$o-ui",
-                  "fontSize": 14,
-                  "fontWeight": "500"
-                },
-                {
-                  "type": "frame",
-                  "id": "pPUU3",
-                  "name": "Android",
-                  "width": "fill_container",
-                  "fill": "$o-surface",
-                  "cornerRadius": 18,
-                  "stroke": "$o-line",
-                  "strokeWidth": 1.5,
-                  "gap": 12,
-                  "padding": 14,
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "AOhIa",
-                      "name": "Lead",
-                      "width": 36,
-                      "height": 36,
-                      "fill": "$o-sunk",
-                      "cornerRadius": 11,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "GaqO6",
-                          "name": "Icon",
-                          "width": 17,
-                          "height": 17,
-                          "icon": "smartphone",
-                          "library": "lucide",
-                          "fill": "$o-ink"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "i4FeDJ",
-                      "name": "Text",
-                      "width": "fill_container",
-                      "layout": "vertical",
-                      "gap": 3,
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "A2K07",
-                          "name": "T",
-                          "fill": "$o-ink",
-                          "content": "Android",
-                          "fontFamily": "$o-ui",
-                          "fontSize": 15,
-                          "fontWeight": "700"
-                        },
-                        {
-                          "type": "text",
-                          "id": "ot7KX",
-                          "name": "S",
-                          "fill": "$o-muted",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Instala Tabooki (menú del navegador → Añadir a pantalla de inicio). Saldrá en «Compartir».",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 13,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "B33tLc",
-                  "name": "iPhone",
-                  "width": "fill_container",
-                  "fill": "$o-surface",
-                  "cornerRadius": 18,
-                  "stroke": "$o-line",
-                  "strokeWidth": 1.5,
-                  "layout": "vertical",
-                  "gap": 12,
-                  "padding": 14,
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "Pg8pj",
-                      "name": "Head",
-                      "width": "fill_container",
-                      "gap": 12,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "U3k1nz",
-                          "name": "Lead",
-                          "width": 36,
-                          "height": 36,
-                          "fill": "$o-sunk",
-                          "cornerRadius": 11,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "mqXZR",
-                              "name": "Icon",
-                              "width": 17,
-                              "height": 17,
-                              "icon": "smartphone",
-                              "library": "lucide",
-                              "fill": "$o-ink"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "qDm96",
-                          "name": "Text",
-                          "width": "fill_container",
-                          "layout": "vertical",
-                          "gap": 3,
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "hKKvb",
-                              "name": "T",
-                              "fill": "$o-ink",
-                              "content": "iPhone",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 15,
-                              "fontWeight": "700"
-                            },
-                            {
-                              "type": "text",
-                              "id": "MHdgk",
-                              "name": "S",
-                              "fill": "$o-muted",
-                              "textGrowth": "fixed-width",
-                              "width": "fill_container",
-                              "content": "Con un atajo de la app Atajos. Crea una llave para cada iPhone y sigue los pasos.",
-                              "lineHeight": 1.4,
-                              "fontFamily": "$o-ui",
-                              "fontSize": 13,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "text",
-                      "id": "HpKod",
-                      "name": "Keys label",
-                      "fill": "$o-muted",
-                      "content": "LLAVES",
-                      "fontFamily": "$o-ui",
-                      "fontSize": 11,
-                      "fontWeight": "700",
-                      "letterSpacing": 1.2
-                    },
-                    {
-                      "type": "frame",
-                      "id": "xnwfO",
-                      "name": "iPhone de Ana",
-                      "width": "fill_container",
-                      "fill": "$o-sunk",
-                      "cornerRadius": 12,
-                      "gap": 10,
-                      "padding": [
-                        8,
-                        10
-                      ],
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "OM8nh",
-                          "name": "Icon",
-                          "width": 15,
-                          "height": 15,
-                          "icon": "key-round",
-                          "library": "lucide",
-                          "fill": "$o-ink"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "R7CRD6",
-                          "name": "Text",
-                          "width": "fill_container",
-                          "layout": "vertical",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "cSzFp",
-                              "name": "T",
-                              "fill": "$o-ink",
-                              "content": "iPhone de Ana",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 13,
-                              "fontWeight": "700"
-                            },
-                            {
-                              "type": "text",
-                              "id": "PSDOl",
-                              "name": "S",
-                              "fill": "$o-muted",
-                              "content": "Usada el 26 nov",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "MHiAx",
-                          "name": "Revoke",
-                          "fill": "$o-action",
-                          "content": "Quitar",
-                          "fontFamily": "$o-ui",
-                          "fontSize": 12,
-                          "fontWeight": "700"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "jjZ64",
-                      "name": "iPhone de Leo",
-                      "width": "fill_container",
-                      "fill": "$o-sunk",
-                      "cornerRadius": 12,
-                      "gap": 10,
-                      "padding": [
-                        8,
-                        10
-                      ],
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "YNIHQ",
-                          "name": "Icon",
-                          "width": 15,
-                          "height": 15,
-                          "icon": "key-round",
-                          "library": "lucide",
-                          "fill": "$o-ink"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "HUC8k",
-                          "name": "Text",
-                          "width": "fill_container",
-                          "layout": "vertical",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "w6kZa",
-                              "name": "T",
-                              "fill": "$o-ink",
-                              "content": "iPhone de Leo",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 13,
-                              "fontWeight": "700"
-                            },
-                            {
-                              "type": "text",
-                              "id": "GOHsq",
-                              "name": "S",
-                              "fill": "$o-muted",
-                              "content": "Aún sin usar",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "LwTZt",
-                          "name": "Revoke",
-                          "fill": "$o-action",
-                          "content": "Quitar",
-                          "fontFamily": "$o-ui",
-                          "fontSize": 12,
-                          "fontWeight": "700"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "x0UGO0",
-                      "type": "ref",
-                      "ref": "whULt",
-                      "name": "Crear llave",
-                      "width": "fill_container",
-                      "variant": {
-                        "tone": "secondary"
-                      },
-                      "descendants": {
-                        "E0qVua": {
-                          "icon": "plus"
-                        },
-                        "Tctvr": {
-                          "content": "Crear una llave"
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "nes2r",
-                  "name": "Pasos",
-                  "width": "fill_container",
-                  "layout": "vertical",
-                  "gap": 12,
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "p4vegZ",
-                      "name": "T",
-                      "fill": "$o-ink",
-                      "content": "Los pasos en el iPhone",
-                      "fontFamily": "$o-display",
-                      "fontSize": 18,
-                      "fontWeight": "normal"
-                    },
-                    {
-                      "type": "frame",
-                      "id": "UvjaW",
-                      "name": "Paso 1",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "y8J4A7",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "ZEV6r",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "1",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "h9Rz3",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Abre Atajos y crea uno nuevo con +.",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "GXkHq",
-                      "name": "Paso 2",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "MK5Du",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "mRZVk",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "2",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "O9Um6",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Toca ⓘ y activa «Mostrar en hoja de compartir». En Recibe, deja solo URL y Texto.",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "myN4x",
-                      "name": "Paso 3",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "pHRHh",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "t9U15r",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "3",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "nx7io",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Añade «Obtener contenido de URL» con la dirección de abajo y el método POST.",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "M4erYc",
-                      "name": "Paso 4",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "ojNFl",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "jQeZX",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "4",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "EZqAd",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "En Cabeceras, añade Authorization con el valor de tu llave.",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "GPhyt",
-                      "name": "Paso 5",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "dylhs",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "kFVSd",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "5",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "ftGFH",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "En Cuerpo, elige JSON y añade url con la Entrada del atajo.",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "b9zBLb",
-                      "name": "Paso 6",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "SfygP",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "U77ge8",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "6",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "e4JdT9",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Añade «Mostrar notificación» con el mensaje de la respuesta.",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "IFYzc",
-                      "name": "Paso 7",
-                      "width": "fill_container",
-                      "gap": 10,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "v8kM3t",
-                          "name": "N",
-                          "width": 24,
-                          "height": 24,
-                          "fill": "$o-ink",
-                          "cornerRadius": 12,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "TzVVy",
-                              "name": "T",
-                              "fill": "$o-on-action",
-                              "content": "7",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 11,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "text",
-                          "id": "m1qfan",
-                          "name": "S",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Llámalo «Guardar en Tabooki».",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$o-ui",
-                          "fontSize": 14,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "I3BTfc",
-                      "name": "Dirección",
-                      "width": "fill_container",
-                      "fill": "$o-sunk",
-                      "cornerRadius": 12,
-                      "gap": 10,
-                      "padding": [
-                        10,
-                        12
-                      ],
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "Y4twQi",
-                          "name": "T",
-                          "fill": "$o-ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "https://tabooki.xyz/api/ingest",
-                          "fontFamily": "$o-ui",
-                          "fontSize": 13,
-                          "fontWeight": "700"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "SJvRn",
-                          "name": "Copiar",
-                          "gap": 4,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "Ui8cQ",
-                              "name": "Icon",
-                              "width": 14,
-                              "height": 14,
-                              "icon": "copy",
-                              "library": "lucide",
-                              "fill": "$o-action"
-                            },
-                            {
-                              "type": "text",
-                              "id": "rDl7a",
-                              "name": "T",
-                              "fill": "$o-action",
-                              "content": "Copiar",
-                              "fontFamily": "$o-ui",
-                              "fontSize": 12,
-                              "fontWeight": "700"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lRSUc",
           "type": "ref",
           "ref": "x48fq",
           "name": "Tab bar"
@@ -99781,7 +97992,8 @@
                       "fill": "#1C1C1E",
                       "content": "q",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -99812,7 +98024,8 @@
                       "fill": "#1C1C1E",
                       "content": "w",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -99843,7 +98056,8 @@
                       "fill": "#1C1C1E",
                       "content": "e",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -99874,7 +98088,8 @@
                       "fill": "#1C1C1E",
                       "content": "r",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -99905,7 +98120,8 @@
                       "fill": "#1C1C1E",
                       "content": "t",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -99936,7 +98152,8 @@
                       "fill": "#1C1C1E",
                       "content": "y",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -99967,7 +98184,8 @@
                       "fill": "#1C1C1E",
                       "content": "u",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -99998,7 +98216,8 @@
                       "fill": "#1C1C1E",
                       "content": "i",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100029,7 +98248,8 @@
                       "fill": "#1C1C1E",
                       "content": "o",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100060,7 +98280,8 @@
                       "fill": "#1C1C1E",
                       "content": "p",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 }
@@ -100101,7 +98322,8 @@
                       "fill": "#1C1C1E",
                       "content": "a",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100132,7 +98354,8 @@
                       "fill": "#1C1C1E",
                       "content": "s",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100163,7 +98386,8 @@
                       "fill": "#1C1C1E",
                       "content": "d",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100194,7 +98418,8 @@
                       "fill": "#1C1C1E",
                       "content": "f",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100225,7 +98450,8 @@
                       "fill": "#1C1C1E",
                       "content": "g",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100256,7 +98482,8 @@
                       "fill": "#1C1C1E",
                       "content": "h",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100287,7 +98514,8 @@
                       "fill": "#1C1C1E",
                       "content": "j",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100318,7 +98546,8 @@
                       "fill": "#1C1C1E",
                       "content": "k",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100349,7 +98578,8 @@
                       "fill": "#1C1C1E",
                       "content": "l",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100380,7 +98610,8 @@
                       "fill": "#1C1C1E",
                       "content": "ñ",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 }
@@ -100453,7 +98684,8 @@
                       "fill": "#1C1C1E",
                       "content": "z",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100484,7 +98716,8 @@
                       "fill": "#1C1C1E",
                       "content": "x",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100515,7 +98748,8 @@
                       "fill": "#1C1C1E",
                       "content": "c",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100546,7 +98780,8 @@
                       "fill": "#1C1C1E",
                       "content": "v",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100577,7 +98812,8 @@
                       "fill": "#1C1C1E",
                       "content": "b",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100608,7 +98844,8 @@
                       "fill": "#1C1C1E",
                       "content": "n",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100639,7 +98876,8 @@
                       "fill": "#1C1C1E",
                       "content": "m",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100712,7 +98950,8 @@
                       "fill": "#1C1C1E",
                       "content": "123",
                       "fontFamily": "Inter",
-                      "fontSize": 15
+                      "fontSize": 15,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100775,7 +99014,8 @@
                       "fill": "#1C1C1E",
                       "content": "espacio",
                       "fontFamily": "Inter",
-                      "fontSize": 15
+                      "fontSize": 15,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -100806,7 +99046,8 @@
                       "fill": "#FFFFFF",
                       "content": "siguiente",
                       "fontFamily": "Inter",
-                      "fontSize": 15
+                      "fontSize": 15,
+                      "fontWeight": "normal"
                     }
                   ]
                 }
@@ -105566,7 +103807,8 @@
                       "fill": "#1C1C1E",
                       "content": "q",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -105597,7 +103839,8 @@
                       "fill": "#1C1C1E",
                       "content": "w",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -105628,7 +103871,8 @@
                       "fill": "#1C1C1E",
                       "content": "e",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -105659,7 +103903,8 @@
                       "fill": "#1C1C1E",
                       "content": "r",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -105690,7 +103935,8 @@
                       "fill": "#1C1C1E",
                       "content": "t",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -105721,7 +103967,8 @@
                       "fill": "#1C1C1E",
                       "content": "y",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -105752,7 +103999,8 @@
                       "fill": "#1C1C1E",
                       "content": "u",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -105783,7 +104031,8 @@
                       "fill": "#1C1C1E",
                       "content": "i",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -105814,7 +104063,8 @@
                       "fill": "#1C1C1E",
                       "content": "o",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -105845,7 +104095,8 @@
                       "fill": "#1C1C1E",
                       "content": "p",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 }
@@ -105886,7 +104137,8 @@
                       "fill": "#1C1C1E",
                       "content": "a",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -105917,7 +104169,8 @@
                       "fill": "#1C1C1E",
                       "content": "s",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -105948,7 +104201,8 @@
                       "fill": "#1C1C1E",
                       "content": "d",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -105979,7 +104233,8 @@
                       "fill": "#1C1C1E",
                       "content": "f",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106010,7 +104265,8 @@
                       "fill": "#1C1C1E",
                       "content": "g",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106041,7 +104297,8 @@
                       "fill": "#1C1C1E",
                       "content": "h",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106072,7 +104329,8 @@
                       "fill": "#1C1C1E",
                       "content": "j",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106103,7 +104361,8 @@
                       "fill": "#1C1C1E",
                       "content": "k",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106134,7 +104393,8 @@
                       "fill": "#1C1C1E",
                       "content": "l",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106165,7 +104425,8 @@
                       "fill": "#1C1C1E",
                       "content": "ñ",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 }
@@ -106238,7 +104499,8 @@
                       "fill": "#1C1C1E",
                       "content": "z",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106269,7 +104531,8 @@
                       "fill": "#1C1C1E",
                       "content": "x",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106300,7 +104563,8 @@
                       "fill": "#1C1C1E",
                       "content": "c",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106331,7 +104595,8 @@
                       "fill": "#1C1C1E",
                       "content": "v",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106362,7 +104627,8 @@
                       "fill": "#1C1C1E",
                       "content": "b",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106393,7 +104659,8 @@
                       "fill": "#1C1C1E",
                       "content": "n",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106424,7 +104691,8 @@
                       "fill": "#1C1C1E",
                       "content": "m",
                       "fontFamily": "Inter",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106497,7 +104765,8 @@
                       "fill": "#1C1C1E",
                       "content": "123",
                       "fontFamily": "Inter",
-                      "fontSize": 15
+                      "fontSize": 15,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106560,7 +104829,8 @@
                       "fill": "#1C1C1E",
                       "content": "espacio",
                       "fontFamily": "Inter",
-                      "fontSize": 15
+                      "fontSize": 15,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -106591,7 +104861,8 @@
                       "fill": "#FFFFFF",
                       "content": "siguiente",
                       "fontFamily": "Inter",
-                      "fontSize": 15
+                      "fontSize": 15,
+                      "fontWeight": "normal"
                     }
                   ]
                 }

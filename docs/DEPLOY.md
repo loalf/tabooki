@@ -187,8 +187,7 @@ logged as `Google sign-in failed` in `docker compose -f compose.yaml -f compose.
 ## Phones
 
 Open https://tabooki.xyz, sign in, and install it: **Share → Add to Home Screen** (iPhone Safari)
-or **⋮ → Install app** (Android Chrome). Then **Settings → Save from your phone** explains the
-Android share menu and the iPhone Shortcut.
+or **⋮ → Install app** (Android Chrome). Links are saved by pasting them in "Añadir receta".
 
 ## Backups (to do before real data goes in)
 

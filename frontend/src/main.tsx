@@ -25,7 +25,6 @@ import { RecipeEditPage } from '@/pages/RecipeEditPage'
 import { RecipePage } from '@/pages/RecipePage'
 import { ResetPasswordPage } from '@/pages/ResetPasswordPage'
 import { SettingsPage } from '@/pages/SettingsPage'
-import { SharePage } from '@/pages/SharePage'
 import { ShoppingPage } from '@/pages/ShoppingPage'
 import { TodayPage } from '@/pages/TodayPage'
 
@@ -90,7 +89,6 @@ const router = createBrowserRouter([
       { path: 'settings/taste', element: <TastePage /> },
       { path: 'settings/ingredients', element: <IngredientsPage /> },
       { path: 'settings/ingredients/:id', element: <IngredientPage /> },
-      { path: 'share', element: <SharePage /> },
     ],
   },
 ])

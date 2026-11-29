@@ -16,7 +16,7 @@ A personal/household meal planner. The household keeps a **library** of recipe l
 | Backend | **PHP + Symfony** (API) |
 | Frontend | **React** SPA (Vite + TypeScript) |
 | Extraction | LLM-based, provider-agnostic. **Amazon Bedrock** (API key) is the provider since M2 (2026-11-19): a text model for captions, transcripts and pages, and Amazon Nova for videos. Gemini could be added behind the same interface. The app is self-hosted, the models stay cloud APIs |
-| Phones | **iPhone and Android**: Web Share Target on Android, Apple Shortcut on iOS |
+| Phones | **iPhone and Android**. Saving from the share menu was dropped on 2026-11-29 (see §8) |
 | Languages | **Spanish and English**: bilingual UI, every recipe in both languages (each reader sees theirs), one shared ingredient catalog |
 | Meals | **Lunch and dinner**, default **4 servings** (adjustable per meal) |
 | Units | **Metric everywhere** (g, ml, °C), with spoons, pinches and countable items kept as they are, original text preserved (see 4.3) |
@@ -112,7 +112,7 @@ Still to do before the apps can talk to the API:
 - **Native Google sign-in** in the app (`@react-native-google-signin/google-signin`, needs a development build): configure it with the backend's `GOOGLE_CLIENT_ID` as the web client id, so the ID token's audience is ours; the iOS and Android OAuth clients are created in the same Google Cloud project.
 - **Sign in with Apple** (App Store rule 4.8 when Google sign-in is offered): `POST /api/app/apple` on the same pattern, once there's an Apple Developer account.
 - **Reachability:** production is only on Tailscale. Store reviewers and the public can't reach it, so the API needs a public hostname before App Store / Play review.
-- **Share sheet:** a native share extension (iOS) and intent filter (Android) replace the Apple Shortcut and the Web Share Target.
+- **Share sheet (not planned for now):** if saving from the share menu comes back, it's a native share extension (iOS) and intent filter (Android).
 - **Realtime:** React Native has no `EventSource`; use `react-native-sse` for Mercure.
 
 Alternatives considered:
@@ -303,6 +303,8 @@ The greedy slot-by-slot pick can't plan ahead for minimums, so it becomes the sa
 6. Manual items can be added. Check-off syncs live between household members (Mercure) and works offline (PWA cache plus TanStack Query's queued mutations, replayed on reconnect).
 
 ## 8. Getting links in from the phone
+
+> **Dropped on 2026-11-29.** The Web Share Target, the Apple Shortcut and its personal keys were removed: we don't need them for now, and links are pasted in "Añadir receta". The plan below is kept for history.
 
 This matters, because most saves happen inside the Instagram and YouTube apps. The household has **both iPhone and Android**, so we build both paths. They share the same backend endpoint, `POST /api/ingest`.
 

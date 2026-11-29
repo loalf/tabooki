@@ -19,7 +19,7 @@ Part 1 lists what exists, screen by screen. Part 2 lists data we have but don't 
 - ✅ Four tabs: **Hoy** (Today), **Recetas** (Recipes), **Menú** (Plan), **Compra** (Shopping).
 - ✅ Settings opens as a sheet from the avatar on Hoy (`/?account`), and the phone's back button closes it.
 - ✅ Bilingual UI (es/en), following the user's setting.
-- ✅ Installable PWA. On Android, Tabooki appears in the system Share menu.
+- ✅ Installable PWA.
 - ✅ Toasts, some with **Undo** (removed meal, removed shopping item) or a link ("Recipe ready · Open").
 - ✅ Placeholders while loading on every main screen.
 
@@ -39,7 +39,7 @@ Part 1 lists what exists, screen by screen. Part 2 lists data we have but don't 
   - Rate meals from the last two days with stars, or **"Didn't make it"** (with undo).
   - "This week / next week doesn't have a menu yet" → plan it.
   - Shopping progress ("Shopping · 9 of 23 left" / "all in the cart").
-- ✅ Account sheet: account, household name, language, Household tastes (with its summary or a nudge), Ingredients, AI costs, "Save from your phone" (collapsed), Password (collapsed), Sign out.
+- ✅ Account sheet: account, household name, language, Household tastes (with its summary or a nudge), Ingredients, AI costs, Password (collapsed), Sign out.
 
 ### Recetas (Library)
 
@@ -59,7 +59,7 @@ Part 1 lists what exists, screen by screen. Part 2 lists data we have but don't 
 - ✅ Sources: recipe blogs (JSON-LD, then readable text), **YouTube, Instagram, TikTok, Facebook** (caption → carousel pictures → video: Whisper transcript plus stills).
 - ✅ Recipes are written in the language of whoever adds them, and **automatically translated** into the other language.
 - ✅ Statuses: pending, extracting, ready, **needs review**, **needs input** (e.g. "recipe in the comments"), failed.
-- ✅ Android share target. **iPhone Shortcut** with personal keys per device: create, see when each was last used, revoke.
+- ❌ Saving from the phone's share menu (Android share target, iPhone Shortcut with personal keys): removed 2026-11-29, not needed for now. Links are pasted in "Añadir receta". If it comes back, it's a native share extension in the app.
 - ✅ Toasts when an import finishes, wherever you are in the app.
 - ✅ After extraction, in the background: recipe facts (heaviness, spice, food groups), grams per line, nutrition, allergens, substitutes, embedding for search, and a check against the household's notes.
 
@@ -158,7 +158,6 @@ These cost no backend work, so they're cheap raw material for the redesign:
 | Who added a recipe | `source.addedBy` | No |
 | When a recipe was created or last edited | `recipe.createdAt`, `updatedAt` | Only "Newest" sort |
 | Food figures' source (BEDCA/USDA/estimated/by hand) | `food.source`, `estimatedFields` | Only on the ingredient page |
-| Device keys and when last used | `share_token` | Settings only |
 
 ---
 
@@ -293,5 +292,5 @@ This is a checklist for the new design system: each one exists today.
 - **Tastes:** intro, 7 questions, dictation, thinking, follow-ups, "what we understood" with warnings, saved view with in-place edits, suggestions, redo menu prompt, delete.
 - **Ingredients:** list, ingredient page, repoint search, correct figures form, substitutes editor.
 - **AI costs:** summary, months, by task or model, latest calls.
-- **Settings:** account, language, save from your phone (Android text, iPhone steps, keys), password (change or add).
+- **Settings:** account, language, password (change or add).
 - **Shared bits:** bottom tab bar, page header with back, sheet, toast (with undo or a link), star rating, tag input, dictate button, week navigation, skeletons, splash, platform badge, thumbnail fallback.

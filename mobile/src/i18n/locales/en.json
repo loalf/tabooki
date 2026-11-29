@@ -420,8 +420,6 @@
       "title": "Add a recipe",
       "write": "Write it yourself",
       "writeHint": "Title, ingredients and steps",
-      "share": "From Instagram, TikTok or YouTube",
-      "shareHint": "Share it to Tabooki without opening the app. Set it up here.",
       "aLink": "A link",
       "inClipboard": "On the clipboard",
       "orType": "Or type another link",

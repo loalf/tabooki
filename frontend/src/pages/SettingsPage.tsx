@@ -1,23 +1,21 @@
 import { Apple, ChevronRight, LogOut, Receipt, Salad } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'react-router'
+import { Link } from 'react-router'
 import { useTasteProfile, useTasteSuggestions } from '@/api/taste'
 import { useLogout, useMe, useUpdateMe } from '@/auth/useAuth'
 import { ChangePassword } from '@/components/ChangePassword'
 import { PageHeader } from '@/components/PageHeader'
-import { ShareSettings } from '@/components/ShareSettings'
 import { Sheet } from '@/components/Sheet'
 import { LOCALES, type Locale } from '@/i18n'
 import { cn } from '@/lib/utils'
 
-/** Deep links (and the share tip in "Añadir receta", to #share) land here; day to day it's the account sheet. */
+/** Deep links land here; day to day it's the account sheet. */
 export function SettingsPage() {
   const { t } = useTranslation()
-  const { hash } = useLocation()
   return (
     <>
       <PageHeader title={t('settings.title')} />
-      <SettingsContent openShare={hash === '#share'} />
+      <SettingsContent />
     </>
   )
 }
@@ -43,8 +41,8 @@ export function Avatar({ name, className }: { name: string; className?: string }
   )
 }
 
-/** What's used day to day first; the one-time setup (phone, password) after, one row each until opened. */
-function SettingsContent({ openShare = false }: { openShare?: boolean }) {
+/** What's used day to day first; the one-time setup (password) after, one row until opened. */
+function SettingsContent() {
   const { t, i18n } = useTranslation()
   const { data: me } = useMe()
   const updateMe = useUpdateMe()
@@ -111,8 +109,6 @@ function SettingsContent({ openShare = false }: { openShare?: boolean }) {
         </span>
         <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
       </Link>
-
-      <ShareSettings defaultOpen={openShare} />
 
       <ChangePassword />
 

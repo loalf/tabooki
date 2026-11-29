@@ -1,4 +1,4 @@
-import { ChevronRight, PenLine, Share2 } from 'lucide-react'
+import { ChevronRight, PenLine } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useInbox } from '@/api/library'
@@ -8,7 +8,7 @@ import { Sheet, SheetRowContent, sheetRowClass } from '@/components/Sheet'
 
 /**
  * One place to add a recipe and to see how the last ones are doing: opened from + or from the
- * inbox banner. The share-sheet tip lives here, where people are trying to add one.
+ * inbox banner.
  */
 export function AddRecipeSheet({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation()
@@ -22,9 +22,6 @@ export function AddRecipeSheet({ onClose }: { onClose: () => void }) {
         <div className="-mt-2 flex flex-col divide-y">
           <Link to="/recipes/new" className={sheetRowClass}>
             <SheetRowContent icon={<PenLine />} title={t('library.add.write')} hint={t('library.add.writeHint')} trailing={chevron} />
-          </Link>
-          <Link to="/settings#share" className={sheetRowClass}>
-            <SheetRowContent icon={<Share2 />} title={t('library.add.share')} hint={t('library.add.shareHint')} trailing={chevron} />
           </Link>
         </div>
         <InboxList sources={sources} />
