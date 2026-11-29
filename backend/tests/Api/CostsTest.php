@@ -50,13 +50,14 @@ final class CostsTest extends ApiTestCase
         $em->persist(new ExtractionRun($other, null, 'classify', 'bedrock', 'eu.anthropic.claude-haiku-5-5', 1, 1, 9.99, true, null, 1));
         $em->flush();
 
-        /** @var array{thisMonth: array{usd: float, calls: int}, lastMonth: array{calls: int}, allTime: array{usd: float, calls: int, inputTokens: int}, months: list<array{month: string, usd: float, calls: int}>, byStep: list<array{name: string, usd: float, calls: int, failed: int}>, byModel: list<array{name: string}>, linksExtracted: int, perLink: float, unpricedCalls: int, recent: list<array{step: string, ok: bool, sourceUrl?: string|null, recipeId?: string|null, error?: string|null}>} $costs */
+        /** @var array{thisMonth: array{usd: float, calls: int, failed: int}, lastMonth: array{calls: int}, allTime: array{usd: float, calls: int, inputTokens: int}, months: list<array{month: string, usd: float, calls: int}>, byStep: list<array{name: string, usd: float, calls: int, failed: int}>, byStepThisMonth: list<array{name: string}>, byModel: list<array{name: string}>, linksExtracted: int, perLink: float, unpricedCalls: int, recent: list<array{step: string, ok: bool, sourceUrl?: string|null, recipeId?: string|null, error?: string|null}>} $costs */
         $costs = $this->client->request('GET', '/api/costs')->toArray();
 
         self::assertEqualsWithDelta(0.0213, $costs['allTime']['usd'], 1e-9);
         self::assertSame(5, $costs['allTime']['calls']);
         self::assertSame(33100, $costs['allTime']['inputTokens']);
         self::assertSame(5, $costs['thisMonth']['calls']);
+        self::assertSame(1, $costs['thisMonth']['failed']);
         self::assertSame(0, $costs['lastMonth']['calls']);
 
         self::assertCount(6, $costs['months']);
@@ -65,6 +66,7 @@ final class CostsTest extends ApiTestCase
 
         self::assertSame(['video', 'text', 'classify'], array_column($costs['byStep'], 'name'), 'most expensive first');
         self::assertSame(1, $costs['byStep'][1]['failed']);
+        self::assertSame(['video', 'text', 'classify'], array_column($costs['byStepThisMonth'], 'name'), 'all of them are from this month');
         self::assertSame('eu.amazon.nova-pro-v1:0', $costs['byModel'][0]['name']);
 
         // The failed link got no recipe, but what it cost counts towards the average.

@@ -60,6 +60,7 @@ final readonly class CostReportProvider implements ProviderInterface
         }
 
         $report->byStep = $this->groups($household, 'step');
+        $report->byStepThisMonth = $this->groups($household, 'step', $thisMonth);
         $report->byModel = $this->groups($household, 'model');
 
         /** @var array{links: int|string, usd: float|string|null} $links */
@@ -117,10 +118,10 @@ final readonly class CostReportProvider implements ProviderInterface
 
     private function total(string $household, ?\DateTimeImmutable $from = null, ?\DateTimeImmutable $until = null): CostTotal
     {
-        /** @var array{usd: float|string, calls: int|string, input_tokens: int|string, output_tokens: int|string} $row */
+        /** @var array{usd: float|string, calls: int|string, failed: int|string, input_tokens: int|string, output_tokens: int|string} $row */
         $row = $this->connection->fetchAssociative(
             <<<'SQL'
-                SELECT COALESCE(SUM(cost_usd), 0) AS usd, COUNT(*) AS calls,
+                SELECT COALESCE(SUM(cost_usd), 0) AS usd, COUNT(*) AS calls, COUNT(*) FILTER (WHERE NOT ok) AS failed,
                        COALESCE(SUM(input_tokens), 0) AS input_tokens, COALESCE(SUM(output_tokens), 0) AS output_tokens
                 FROM extraction_run
                 WHERE household_id = :h AND (CAST(:from AS timestamp) IS NULL OR created_at >= :from)
@@ -131,6 +132,7 @@ final readonly class CostReportProvider implements ProviderInterface
         $total = new CostTotal();
         $total->usd = round((float) $row['usd'], 6);
         $total->calls = (int) $row['calls'];
+        $total->failed = (int) $row['failed'];
         $total->inputTokens = (int) $row['input_tokens'];
         $total->outputTokens = (int) $row['output_tokens'];
 
@@ -142,17 +144,17 @@ final readonly class CostReportProvider implements ProviderInterface
      *
      * @return list<CostGroup> most expensive first
      */
-    private function groups(string $household, string $column): array
+    private function groups(string $household, string $column, ?\DateTimeImmutable $from = null): array
     {
         /** @var list<array{name: string, usd: float|string, calls: int|string, failed: int|string, input_tokens: int|string, output_tokens: int|string}> $rows */
         $rows = $this->connection->fetchAllAssociative(
             <<<SQL
                 SELECT {$column} AS name, COALESCE(SUM(cost_usd), 0) AS usd, COUNT(*) AS calls, COUNT(*) FILTER (WHERE NOT ok) AS failed,
                        COALESCE(SUM(input_tokens), 0) AS input_tokens, COALESCE(SUM(output_tokens), 0) AS output_tokens
-                FROM extraction_run WHERE household_id = :h
+                FROM extraction_run WHERE household_id = :h AND (CAST(:from AS timestamp) IS NULL OR created_at >= :from)
                 GROUP BY {$column} ORDER BY usd DESC, calls DESC
                 SQL,
-            ['h' => $household],
+            ['h' => $household, 'from' => $from?->format('Y-m-d H:i:s')],
         );
 
         return array_map(static function (array $row): CostGroup {

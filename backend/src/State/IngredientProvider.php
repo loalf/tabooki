@@ -71,7 +71,7 @@ final readonly class IngredientProvider implements ProviderInterface
         foreach ($this->recipes->libraryOf($household) as $recipe) {
             foreach ($recipe->getIngredients() as $line) {
                 if ($line->getCanonicalKey() === $ingredient->getCanonicalKey()) {
-                    $recipes[] = ['id' => $recipe->getId()->toRfc4122(), 'title' => $recipe->titleIn($language)];
+                    $recipes[] = ['id' => $recipe->getId()->toRfc4122(), 'title' => $recipe->titleIn($language), 'thumbnail' => $recipe->getSource()?->getThumbnail()];
                     break;
                 }
             }

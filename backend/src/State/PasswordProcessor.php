@@ -11,6 +11,7 @@ use App\Dto\ChangePasswordInput;
 use App\Dto\ForgotPasswordInput;
 use App\Dto\ResetPasswordInput;
 use App\Entity\User;
+use App\Security\AppTokenHandler;
 use App\Security\PasswordReset;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -34,6 +35,7 @@ final readonly class PasswordProcessor implements ProcessorInterface
         private Security $security,
         private RequestStack $requests,
         private RateLimiterFactoryInterface $passwordAttemptLimiter,
+        private AppTokenHandler $appTokens,
     ) {
     }
 
@@ -68,10 +70,15 @@ final readonly class PasswordProcessor implements ProcessorInterface
         if ($user->hasPassword() && !$this->passwords->isCurrentPassword($user, $data->currentPassword)) {
             throw self::invalid($data, 'currentPassword', 'The current password is not correct.', '');
         }
-        $this->passwords->setPassword($user, $data->newPassword);
-        // The session was tied to the old password: sign this device in again (with a fresh
-        // remember-me cookie); the others are signed out.
-        $this->security->login($user, 'json_login', 'main', [new RememberMeBadge()]);
+        // From the phone app: it stays signed in with its token, the other phones are signed out.
+        $authorization = $this->requests->getMainRequest()?->headers->get('Authorization') ?? '';
+        $phone = str_starts_with($authorization, 'Bearer ') ? $this->appTokens->find(substr($authorization, 7)) : null;
+        $this->passwords->setPassword($user, $data->newPassword, keep: $phone);
+        if (null === $phone) {
+            // The session was tied to the old password: sign this device in again (with a fresh
+            // remember-me cookie); the others are signed out.
+            $this->security->login($user, 'json_login', 'main', [new RememberMeBadge()]);
+        }
 
         return null;
     }

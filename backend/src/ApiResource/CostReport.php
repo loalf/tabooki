@@ -35,6 +35,9 @@ final class CostReport
     /** @var list<CostGroup> by step: text, video, classify */
     public array $byStep = [];
 
+    /** @var list<CostGroup> by step, this month only (the app's "Por tarea, este mes") */
+    public array $byStepThisMonth = [];
+
     /** @var list<CostGroup> */
     public array $byModel = [];
 

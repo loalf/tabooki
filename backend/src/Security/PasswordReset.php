@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Security;
 
+use App\Entity\AppSession;
 use App\Entity\PasswordResetToken;
 use App\Entity\User;
 use App\Message\SendPasswordResetLink;
@@ -94,10 +95,21 @@ final readonly class PasswordReset
     }
 
     /** Sets the password, voids every reset link of the user and tells them by email. */
-    public function setPassword(User $user, #[\SensitiveParameter] string $plainPassword): void
+    /**
+     * The phones signed in with the old password are signed out too (their app tokens deleted),
+     * except $keep: the phone that changed it.
+     */
+    public function setPassword(User $user, #[\SensitiveParameter] string $plainPassword, ?AppSession $keep = null): void
     {
         $user->setPassword($this->hasher->hashPassword($user, $plainPassword));
         $this->forget($user);
+        $phones = $this->entityManager->createQueryBuilder()
+            ->delete(AppSession::class, 's')
+            ->where('s.user = :user')->setParameter('user', $user);
+        if (null !== $keep) {
+            $phones->andWhere('s <> :keep')->setParameter('keep', $keep);
+        }
+        $phones->getQuery()->execute();
         $this->entityManager->flush();
 
         $text = self::TEXT[$this->locale($user)];

@@ -6303,6 +6303,11 @@
                         "default": 0,
                         "type": "integer"
                     },
+                    "failed": {
+                        "description": "Calls that failed (they still count, and may have cost something).",
+                        "default": 0,
+                        "type": "integer"
+                    },
                     "inputTokens": {
                         "default": 0,
                         "type": "integer"
@@ -6321,6 +6326,11 @@
                         "type": "number"
                     },
                     "calls": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "failed": {
+                        "description": "Calls that failed (they still count, and may have cost something).",
                         "default": 0,
                         "type": "integer"
                     },
@@ -6360,6 +6370,13 @@
                     },
                     "byStep": {
                         "description": "by step: text, video, classify",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CostGroup"
+                        }
+                    },
+                    "byStepThisMonth": {
+                        "description": "by step, this month only (the app's \"Por tarea, este mes\")",
                         "type": "array",
                         "items": {
                             "$ref": "#/components/schemas/CostGroup"
@@ -6427,6 +6444,13 @@
                             },
                             "byStep": {
                                 "description": "by step: text, video, classify",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/CostGroup.jsonld"
+                                }
+                            },
+                            "byStepThisMonth": {
+                                "description": "by step, this month only (the app's \"Por tarea, este mes\")",
                                 "type": "array",
                                 "items": {
                                     "$ref": "#/components/schemas/CostGroup.jsonld"
@@ -8809,7 +8833,8 @@
                             "type": "object",
                             "required": [
                                 "id",
-                                "title"
+                                "title",
+                                "thumbnail"
                             ],
                             "properties": {
                                 "id": {
@@ -8818,6 +8843,12 @@
                                 },
                                 "title": {
                                     "type": "string"
+                                },
+                                "thumbnail": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
                                 }
                             }
                         }
@@ -9025,7 +9056,8 @@
                                     "type": "object",
                                     "required": [
                                         "id",
-                                        "title"
+                                        "title",
+                                        "thumbnail"
                                     ],
                                     "properties": {
                                         "id": {
@@ -9034,6 +9066,12 @@
                                         },
                                         "title": {
                                             "type": "string"
+                                        },
+                                        "thumbnail": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
                                         }
                                     }
                                 }

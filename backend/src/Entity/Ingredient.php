@@ -85,12 +85,13 @@ class Ingredient implements HouseholdOwned
     private int $recipeCount = 0;
 
     /**
-     * Not stored: the household's recipes that use it, on its own page (IngredientProvider).
+     * Not stored: the household's recipes that use it, on its own page (IngredientProvider), with
+     * their photo for the app's row of thumbnails.
      *
-     * @var list<array{id: string, title: string}>
+     * @var list<array{id: string, title: string, thumbnail: ?string}>
      */
     #[Groups(['ingredient:item'])]
-    #[ApiProperty(schema: ['type' => 'array', 'items' => ['type' => 'object', 'required' => ['id', 'title'], 'properties' => ['id' => ['type' => 'string', 'format' => 'uuid'], 'title' => ['type' => 'string']]]])]
+    #[ApiProperty(schema: ['type' => 'array', 'items' => ['type' => 'object', 'required' => ['id', 'title', 'thumbnail'], 'properties' => ['id' => ['type' => 'string', 'format' => 'uuid'], 'title' => ['type' => 'string'], 'thumbnail' => ['type' => ['string', 'null']]]]])]
     private array $recipes = [];
 
     /** Not stored: the food with its own key, when it points at another one (to go back to it). */
@@ -198,7 +199,7 @@ class Ingredient implements HouseholdOwned
         return $this->recipeCount;
     }
 
-    /** @return list<array{id: string, title: string}> */
+    /** @return list<array{id: string, title: string, thumbnail: ?string}> */
     public function getRecipes(): array
     {
         return $this->recipes;
@@ -209,7 +210,7 @@ class Ingredient implements HouseholdOwned
         return $this->keyFoodId;
     }
 
-    /** @param list<array{id: string, title: string}>|null $recipes null: only the count is known */
+    /** @param list<array{id: string, title: string, thumbnail: ?string}>|null $recipes null: only the count is known */
     public function showUse(int $count, ?array $recipes = null, ?string $keyFoodId = null): void
     {
         $this->recipeCount = $count;

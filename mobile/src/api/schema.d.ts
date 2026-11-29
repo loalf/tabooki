@@ -1184,6 +1184,11 @@ export interface components {
             usd: number;
             /** @default 0 */
             calls: number;
+            /**
+             * @description Calls that failed (they still count, and may have cost something).
+             * @default 0
+             */
+            failed: number;
             /** @default 0 */
             inputTokens: number;
             /** @default 0 */
@@ -1194,6 +1199,11 @@ export interface components {
             usd: number;
             /** @default 0 */
             calls: number;
+            /**
+             * @description Calls that failed (they still count, and may have cost something).
+             * @default 0
+             */
+            failed: number;
             /** @default 0 */
             inputTokens: number;
             /** @default 0 */
@@ -1213,6 +1223,8 @@ export interface components {
             months?: components["schemas"]["CostMonth"][];
             /** @description by step: text, video, classify */
             byStep?: components["schemas"]["CostGroup"][];
+            /** @description by step, this month only (the app's "Por tarea, este mes") */
+            byStepThisMonth?: components["schemas"]["CostGroup"][];
             byModel?: components["schemas"]["CostGroup"][];
             /**
              * @description Links that got at least one recipe from extraction.
@@ -1243,6 +1255,8 @@ export interface components {
             months?: components["schemas"]["CostMonth.jsonld"][];
             /** @description by step: text, video, classify */
             byStep?: components["schemas"]["CostGroup.jsonld"][];
+            /** @description by step, this month only (the app's "Por tarea, este mes") */
+            byStepThisMonth?: components["schemas"]["CostGroup.jsonld"][];
             byModel?: components["schemas"]["CostGroup.jsonld"][];
             /**
              * @description Links that got at least one recipe from extraction.
@@ -1847,6 +1861,7 @@ export interface components {
                 /** Format: uuid */
                 id: string;
                 title: string;
+                thumbnail: string | null;
             }[];
             /** Format: uuid */
             keyFoodId?: string | null;
@@ -1943,6 +1958,7 @@ export interface components {
                 /** Format: uuid */
                 id: string;
                 title: string;
+                thumbnail: string | null;
             }[];
             /** Format: uuid */
             keyFoodId?: string | null;

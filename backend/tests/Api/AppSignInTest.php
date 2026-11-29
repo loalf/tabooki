@@ -61,6 +61,33 @@ final class AppSignInTest extends ApiTestCase
         self::assertSame(hash('sha256', $token), $stored, 'only the hash is stored');
     }
 
+    public function testChangingThePasswordOnAPhoneSignsTheOtherPhonesOut(): void
+    {
+        $this->createUser('ana@example.com');
+        $other = $this->signInWithPassword('ana@example.com', 'secret-password', device: 'iPad');
+        $this->client->getCookieJar()->clear();
+        $mine = $this->signInWithPassword('ana@example.com', 'secret-password', device: 'iPhone');
+
+        $this->asApp($mine)->request('POST', '/api/me/password', ['json' => ['currentPassword' => 'secret-password', 'newPassword' => 'another-password']]);
+
+        self::assertResponseStatusCodeSame(204);
+        self::assertSame([], $this->client->getResponse()?->getHeaders(false)['set-cookie'] ?? [], 'still no session cookie');
+        $this->asApp($mine)->request('GET', '/api/me');
+        self::assertResponseIsSuccessful();
+        $this->asApp($other)->request('GET', '/api/me');
+        self::assertResponseStatusCodeSame(401);
+    }
+
+    public function testResettingThePasswordSignsEveryPhoneOut(): void
+    {
+        $ana = $this->createUser('ana@example.com');
+        $this->signInWithPassword('ana@example.com', 'secret-password');
+
+        self::getContainer()->get(\App\Security\PasswordReset::class)->setPassword($ana, 'another-password');
+
+        self::assertSame(0, $this->countSessions());
+    }
+
     public function testAWrongPasswordGetsNoToken(): void
     {
         $this->createUser('ana@example.com');

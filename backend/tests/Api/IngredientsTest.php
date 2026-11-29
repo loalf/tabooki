@@ -55,6 +55,7 @@ final class IngredientsTest extends ApiTestCase
         /** @var IngredientView $one */
         $one = $this->client->request('GET', '/api/ingredients/'.$chickpeas)->toArray();
         self::assertSame(['Cocido', 'Hummus'], array_column($one['recipes'] ?? [], 'title'));
+        self::assertArrayHasKey('thumbnail', ($one['recipes'] ?? [[]])[0], 'with its photo, for the app');
         self::assertSame('chickpeas_dried', $one['food']['key'] ?? null);
         self::assertSame($ownFood, $one['keyFoodId'] ?? null, 'its own food, to go back to');
 
