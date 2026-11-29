@@ -327,7 +327,9 @@
       "original": "See the original text",
       "originalHint": "The text as it was",
       "reextractHint": "Your corrections are lost.",
-      "reextractNewer": "There is a newer model. Your corrections are lost."
+      "reextractNewer": "There is a newer model. Your corrections are lost.",
+      "edit": "Edit",
+      "editHint": "Title, ingredients and steps"
     }
   },
   "library": {
@@ -1321,6 +1323,62 @@
       "hint": "You sign in with Google. Add a password to sign in with your email too.",
       "open": "Add",
       "submit": "Save password"
+    }
+  },
+  "editor": {
+    "done": "Done",
+    "prep": "Prep (min)",
+    "cook": "Cook (min)",
+    "goodFor": "Good for",
+    "delete": "Delete",
+    "optional": "optional",
+    "addNext": "Add and next",
+    "drag": "Move {{item}}",
+    "discard": {
+      "title": "Discard your changes?",
+      "message": "What you've changed won't be saved.",
+      "confirm": "Discard",
+      "keep": "Keep editing"
+    },
+    "ingredient": {
+      "add": "Add ingredient",
+      "edit": "Ingredient",
+      "inGroup": "in {{group}}",
+      "placeholder": "e.g. 2 cloves garlic, minced",
+      "quantity": "Amount",
+      "unit": "Unit",
+      "name": "Ingredient",
+      "prep": "Prep",
+      "isIt": "Is it…?",
+      "optional": "Optional"
+    },
+    "step": {
+      "add": "Add step",
+      "edit": "Edit the step",
+      "title": "Step {{number}}",
+      "after": "after “{{step}}”",
+      "placeholder": "What to do",
+      "timer": "{{time}} · timer",
+      "hint": "“next” adds it and starts another"
+    },
+    "paste": {
+      "action": "Paste several",
+      "ingredients": "Paste ingredients",
+      "steps": "Paste steps",
+      "ingredientsHint": "One per line. A line ending in “:” starts a group (“For the sauce:”).",
+      "stepsHint": "One step per line.",
+      "ingredientsPlaceholder": "200 g flour\n2 eggs\n\nFor the sauce:\n1 onion",
+      "stepsPlaceholder": "Heat the oven to 180 °C.\nMix the flour with the eggs.",
+      "add_one": "Add {{count}}",
+      "add_other": "Add {{count}}"
+    },
+    "group": {
+      "add": "Add a group (e.g. “For the sauce”)",
+      "new": "New group",
+      "edit": "Group",
+      "placeholder": "For the sauce",
+      "remove": "Remove",
+      "removeHint": "Its ingredients move to the main list."
     }
   }
 }

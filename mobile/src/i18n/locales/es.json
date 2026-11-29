@@ -327,7 +327,9 @@
       "original": "Ver el texto original",
       "originalHint": "El texto tal cual",
       "reextractHint": "Se pierden tus correcciones.",
-      "reextractNewer": "Hay un modelo más nuevo. Se pierden tus correcciones."
+      "reextractNewer": "Hay un modelo más nuevo. Se pierden tus correcciones.",
+      "edit": "Editar",
+      "editHint": "Título, ingredientes y pasos"
     }
   },
   "library": {
@@ -1321,6 +1323,62 @@
       "hint": "Entras con Google. Añade una contraseña para entrar también con tu correo.",
       "open": "Añadir",
       "submit": "Guardar contraseña"
+    }
+  },
+  "editor": {
+    "done": "Hecho",
+    "prep": "Prep (min)",
+    "cook": "Fuego (min)",
+    "goodFor": "Bueno para",
+    "delete": "Borrar",
+    "optional": "opcional",
+    "addNext": "Añadir y seguir",
+    "drag": "Mover {{item}}",
+    "discard": {
+      "title": "¿Descartar los cambios?",
+      "message": "Lo que has cambiado no se guardará.",
+      "confirm": "Descartar",
+      "keep": "Seguir editando"
+    },
+    "ingredient": {
+      "add": "Añadir ingrediente",
+      "edit": "Ingrediente",
+      "inGroup": "en {{group}}",
+      "placeholder": "p. ej. 2 dientes de ajo picado",
+      "quantity": "Cantidad",
+      "unit": "Unidad",
+      "name": "Ingrediente",
+      "prep": "Preparación",
+      "isIt": "¿Es…?",
+      "optional": "Opcional"
+    },
+    "step": {
+      "add": "Añadir paso",
+      "edit": "Editar el paso",
+      "title": "Paso {{number}}",
+      "after": "después de «{{step}}»",
+      "placeholder": "Qué hay que hacer",
+      "timer": "{{time}} · temporizador",
+      "hint": "«siguiente» lo añade y empieza otro"
+    },
+    "paste": {
+      "action": "Pegar varios",
+      "ingredients": "Pegar ingredientes",
+      "steps": "Pegar pasos",
+      "ingredientsHint": "Uno por línea. Una línea que acaba en «:» empieza un grupo («Para la salsa:»).",
+      "stepsHint": "Un paso por línea.",
+      "ingredientsPlaceholder": "200 g de harina\n2 huevos\n\nPara la salsa:\n1 cebolla",
+      "stepsPlaceholder": "Precalienta el horno a 180 °C.\nMezcla la harina con los huevos.",
+      "add_one": "Añadir {{count}}",
+      "add_other": "Añadir {{count}}"
+    },
+    "group": {
+      "add": "Añadir un grupo (p. ej. «Para la salsa»)",
+      "new": "Nuevo grupo",
+      "edit": "Grupo",
+      "placeholder": "Para la salsa",
+      "remove": "Quitar",
+      "removeHint": "Sus ingredientes pasan a la lista general."
     }
   }
 }

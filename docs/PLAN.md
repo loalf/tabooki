@@ -114,6 +114,7 @@ Still to do before the apps can talk to the API:
 - **Reachability:** production is only on Tailscale. Store reviewers and the public can't reach it, so the API needs a public hostname before App Store / Play review.
 - **Share sheet (not planned for now):** if saving from the share menu comes back, it's a native share extension (iOS) and intent filter (Android).
 - **Realtime:** React Native has no `EventSource`; use `react-native-sse` for Mercure.
+- **Recipe editor, left for later** (the editor itself is in the app since 2026-11-29): "En una comida es" (plato único / principal / acompañamiento / entrante) needs a new recipe field and goes with the two-dish menus; dictating a line or a step needs a native recorder (`expo-audio`) and a new build; the weights per line ("Pesos" on the web) aren't in the v3 design yet.
 
 Alternatives considered:
 - **Symfony UX (Twig + Turbo + Stimulus/Live Components):** a single PHP codebase with no separate frontend build. A great fit for CRUD, but weaker for an **offline-capable shopping list** and a PWA that feels like an app on the phone. Not recommended here.

@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ArrowLeftRight, CalendarCheck, CalendarPlus, Check, ExternalLink, FileText, type LucideIcon, RefreshCw, Sparkles, Trash2 } from 'lucide-react-native';
+import { ArrowLeftRight, CalendarCheck, CalendarPlus, Check, ExternalLink, FileText, type LucideIcon, Pencil, RefreshCw, Sparkles, Trash2 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -29,9 +29,8 @@ function useConfirm(ms = 4000): [boolean, () => void, () => void] {
 }
 
 /**
- * "v3 · Receta · más opciones (sheet)": extract it again (it replaces the contents, so it asks
- * twice), see the original text, open it where it came from, delete it (twice too). Editing comes
- * with the editor screens.
+ * "v3 · Receta · más opciones (sheet)": edit it, extract it again (it replaces the contents, so it
+ * asks twice), see the original text, open it where it came from, delete it (twice too).
  */
 export function MoreSheet({ recipe, open, onClose, onOriginal }: { recipe: Recipe; open: boolean; onClose: () => void; onOriginal: () => void }) {
   const { t } = useTranslation();
@@ -51,6 +50,15 @@ export function MoreSheet({ recipe, open, onClose, onOriginal }: { recipe: Recip
         {recipe.title}
       </Text>
       <View style={styles.rows}>
+        <Row
+          icon={Pencil}
+          title={t('recipe.moreSheet.edit')}
+          hint={t('recipe.moreSheet.editHint')}
+          onPress={() => {
+            onClose();
+            router.push({ pathname: '/edit/[id]', params: { id: recipe.id! } });
+          }}
+        />
         {source ? (
           <Row
             icon={RefreshCw}

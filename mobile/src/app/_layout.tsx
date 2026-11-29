@@ -13,6 +13,7 @@ import * as Network from 'expo-network';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { registerShoppingMutations } from '@/api/shopping';
 import { SessionProvider, useSession } from '@/auth/session';
@@ -40,13 +41,15 @@ export default function RootLayout() {
   });
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <SessionProvider>
-        <StatusBar style="dark" />
-        <Routes fontsReady={fontsLoaded || fontError !== null} />
-        <Toaster />
-      </SessionProvider>
-    </QueryClientProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <QueryClientProvider client={queryClient}>
+        <SessionProvider>
+          <StatusBar style="dark" />
+          <Routes fontsReady={fontsLoaded || fontError !== null} />
+          <Toaster />
+        </SessionProvider>
+      </QueryClientProvider>
+    </GestureHandlerRootView>
   );
 }
 
@@ -67,6 +70,7 @@ function Routes({ fontsReady }: { fontsReady: boolean }) {
       <Stack.Protected guard={status === 'signed-in'}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="cook/[id]" />
+        <Stack.Screen name="edit/[id]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
         <Stack.Screen name="gustos-preguntas" />
       </Stack.Protected>
       <Stack.Protected guard={status === 'signed-out'}>

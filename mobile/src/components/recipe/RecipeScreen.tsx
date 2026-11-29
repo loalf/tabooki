@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ArrowLeft, ArrowUpRight, CalendarCheck, CalendarPlus, Check, ChefHat, Ellipsis, Heart, ListChecks, Star } from 'lucide-react-native';
+import { ArrowLeft, ArrowUpRight, CalendarCheck, CalendarPlus, Check, ChefHat, Ellipsis, Heart, ListChecks, Pencil, Star } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -179,14 +179,23 @@ function Review({ recipe }: { recipe: RecipeData }) {
         <ListChecks size={17} color={colors.ink} strokeWidth={2.25} style={{ marginTop: 2 }} />
         <Text style={[text.small, { flex: 1, fontSize: 14, lineHeight: 20 }]}>{t('recipe.review.check')}</Text>
       </View>
-      <Pressable
-        onPress={() => update.mutate({ needsReview: false })}
-        disabled={update.isPending}
-        accessibilityRole="button"
-        style={styles.reviewOk}>
-        <Check size={16} color={colors.onAction} strokeWidth={2.75} />
-        <Text style={[text.label, { color: colors.onAction, fontSize: 14 }]}>{t('recipe.review.looksGood')}</Text>
-      </Pressable>
+      <View style={[styles.row, { gap: 8 }]}>
+        <Pressable
+          onPress={() => update.mutate({ needsReview: false })}
+          disabled={update.isPending}
+          accessibilityRole="button"
+          style={[styles.reviewButton, { backgroundColor: colors.ink }]}>
+          <Check size={16} color={colors.onAction} strokeWidth={2.75} />
+          <Text style={[text.label, { color: colors.onAction, fontSize: 14 }]}>{t('recipe.review.looksGood')}</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => router.push({ pathname: '/edit/[id]', params: { id: recipe.id! } })}
+          accessibilityRole="button"
+          style={[styles.reviewButton, { backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.ink }]}>
+          <Pencil size={15} color={colors.ink} strokeWidth={2.25} />
+          <Text style={[text.label, { fontSize: 14 }]}>{t('recipe.review.fix')}</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -245,5 +254,5 @@ const styles = StyleSheet.create({
     borderTopColor: colors.line,
   },
   review: { gap: 12, padding: 14, borderRadius: 18, backgroundColor: '#FCE7B8', borderWidth: 1.5, borderColor: colors.yolk },
-  reviewOk: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', height: 40, paddingHorizontal: 14, borderRadius: 12, backgroundColor: colors.ink },
+  reviewButton: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 40, paddingHorizontal: 14, borderRadius: 12 },
 });
