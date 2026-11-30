@@ -2170,6 +2170,114 @@
                 }
             }
         },
+        "/api/meal-plans/choose": {
+            "post": {
+                "operationId": "meal_plan_choose",
+                "tags": [
+                    "MealPlan"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "MealPlan resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MealPlan.jsonld-meal_plan.read_recipe.list"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MealPlan-meal_plan.read_recipe.list"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a MealPlan resource.",
+                "description": "Creates a MealPlan resource.",
+                "parameters": [],
+                "requestBody": {
+                    "description": "The new MealPlan resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MealPlan.MealPlanChoiceInput"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MealPlan.MealPlanChoiceInput"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
         "/api/meal-plans/{id}": {
             "get": {
                 "operationId": "api_meal-plans_id_get",
@@ -10078,7 +10186,7 @@
             },
             "MealPlan-meal_plan.read_recipe.list": {
                 "type": "object",
-                "description": "A week's lunches and dinners (docs/PLAN.md \u00a76). Weeks start on Monday. Each planned meal is an\nentry; a meal that isn't planned (eating out) has none. Every action answers with the whole\nplan, so the app redraws the week from one response.",
+                "description": "A week's lunches and dinners (docs/PLAN.md \u00a76). Weeks start on Monday. Each planned meal is an\nentry; a meal that isn't planned (eating out) has none. Every action answers with the whole\nplan, so the app redraws the week from one response.\n\nA week can have meals chosen by hand before it's planned (\"jueves cena: lasa\u00f1a\"): the plan then\nexists without being proposed (proposedAt null), holding only those meals, locked. Planning the\nweek fills the rest around them. Until then the week has no menu: no shopping list, nothing on Hoy.",
                 "properties": {
                     "id": {
                         "readOnly": true,
@@ -10407,6 +10515,49 @@
                         "readOnly": true,
                         "type": "string",
                         "format": "date-time"
+                    },
+                    "proposedAt": {
+                        "readOnly": true,
+                        "description": "When the week was planned; null while it only has meals chosen by hand (it has no menu yet).",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    }
+                }
+            },
+            "MealPlan.MealPlanChoiceInput": {
+                "type": "object",
+                "description": "Put a recipe on a day and meal of any week, planned or not. A week not planned yet keeps it, locked, for when it is.",
+                "required": [
+                    "date",
+                    "recipe"
+                ],
+                "properties": {
+                    "date": {
+                        "externalDocs": {
+                            "url": "https://schema.org/Date"
+                        },
+                        "default": "",
+                        "type": "string"
+                    },
+                    "slot": {
+                        "enum": [
+                            "lunch",
+                            "dinner"
+                        ],
+                        "default": "dinner",
+                        "type": "string"
+                    },
+                    "recipe": {
+                        "format": "uuid",
+                        "description": "Id of a library recipe.",
+                        "externalDocs": {
+                            "url": "https://schema.org/identifier"
+                        },
+                        "default": "",
+                        "type": "string"
                     }
                 }
             },
@@ -11047,11 +11198,20 @@
                                 "readOnly": true,
                                 "type": "string",
                                 "format": "date-time"
+                            },
+                            "proposedAt": {
+                                "readOnly": true,
+                                "description": "When the week was planned; null while it only has meals chosen by hand (it has no menu yet).",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
                             }
                         }
                     }
                 ],
-                "description": "A week's lunches and dinners (docs/PLAN.md \u00a76). Weeks start on Monday. Each planned meal is an\nentry; a meal that isn't planned (eating out) has none. Every action answers with the whole\nplan, so the app redraws the week from one response."
+                "description": "A week's lunches and dinners (docs/PLAN.md \u00a76). Weeks start on Monday. Each planned meal is an\nentry; a meal that isn't planned (eating out) has none. Every action answers with the whole\nplan, so the app redraws the week from one response.\n\nA week can have meals chosen by hand before it's planned (\"jueves cena: lasa\u00f1a\"): the plan then\nexists without being proposed (proposedAt null), holding only those meals, locked. Planning the\nweek fills the rest around them. Until then the week has no menu: no shopping list, nothing on Hoy."
             },
             "MealPlanEntry-meal_plan.read_recipe.list": {
                 "type": "object",
@@ -18466,7 +18626,7 @@
         },
         {
             "name": "MealPlan",
-            "description": "A week's lunches and dinners (docs/PLAN.md \u00a76). Weeks start on Monday. Each planned meal is an\nentry; a meal that isn't planned (eating out) has none. Every action answers with the whole\nplan, so the app redraws the week from one response."
+            "description": "A week's lunches and dinners (docs/PLAN.md \u00a76). Weeks start on Monday. Each planned meal is an\nentry; a meal that isn't planned (eating out) has none. Every action answers with the whole\nplan, so the app redraws the week from one response.\n\nA week can have meals chosen by hand before it's planned (\"jueves cena: lasa\u00f1a\"): the plan then\nexists without being proposed (proposedAt null), holding only those meals, locked. Planning the\nweek fills the rest around them. Until then the week has no menu: no shopping list, nothing on Hoy."
         },
         {
             "name": "Recipe",

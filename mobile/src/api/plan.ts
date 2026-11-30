@@ -19,16 +19,36 @@ export const planKeys = {
   week: (week: string) => ['meal-plans', 'week', week] as const,
 };
 
-/** The plan of the week starting on `week` (a Monday, YYYY-MM-DD), or null if it isn't planned yet. */
+async function fetchWeek(week: string): Promise<MealPlan | null> {
+  const { data, response } = await api.GET('/api/meal-plans', { params: { query: { week } } });
+  if (!data) throw new ApiError(response.status);
+  return data[0] ?? null;
+}
+
+/** Whether a week has a menu, rather than only meals chosen by hand for when it's planned. */
+export const isProposed = (plan: MealPlan | null | undefined): boolean => Boolean(plan?.proposedAt);
+
+const proposedOnly = (plan: MealPlan | null) => (isProposed(plan) ? plan : null);
+
+/**
+ * The menu of the week starting on `week` (a Monday, YYYY-MM-DD), or null if it isn't planned
+ * yet, even when it has meals chosen for it (useWeekPlan has those).
+ */
 export function useMealPlan(week: string) {
-  return useQuery({
-    queryKey: planKeys.week(week),
-    queryFn: async (): Promise<MealPlan | null> => {
-      const { data, response } = await api.GET('/api/meal-plans', { params: { query: { week } } });
-      if (!data) throw new ApiError(response.status);
-      return data[0] ?? null;
-    },
-  });
+  return useQuery({ queryKey: planKeys.week(week), queryFn: () => fetchWeek(week), select: proposedOnly });
+}
+
+/**
+ * The week's plan as it is, planned or not: a week not planned yet may hold meals chosen for it
+ * ("jueves cena: lasaña"), locked, waiting for the rest of the menu. Same cache as useMealPlan.
+ */
+export function useWeekPlan(week: string) {
+  return useQuery({ queryKey: planKeys.week(week), queryFn: () => fetchWeek(week) });
+}
+
+/** The meals chosen by hand for a week not planned yet (none once it's planned). */
+export function chosenMeals(plan: MealPlan | null | undefined): MealPlanEntry[] {
+  return plan && !plan.proposedAt ? (plan.entries ?? []).filter((e) => e.recipe) : [];
 }
 
 /** Rate a meal, say it wasn't cooked, lock it… The answer is the whole week: it goes straight in the cache. */
@@ -46,7 +66,7 @@ export function useUpdateMeal() {
   });
 }
 
-/** Add a meal to a day of a planned week (then set its recipe with useUpdateMeal). */
+/** Add a meal to a day of a planned week; the planner fills it. */
 export function useAddMeal() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -68,8 +88,9 @@ export function useAddMeal() {
 export function useOnMenu(): ReadonlyMap<string, string> {
   const now = today();
   const thisWeek = mondayOf(now);
-  const current = useMealPlan(thisWeek);
-  const next = useMealPlan(addDays(thisWeek, 7));
+  // Meals chosen for a week not planned yet count: they're on its menu-to-be.
+  const current = useWeekPlan(thisWeek);
+  const next = useWeekPlan(addDays(thisWeek, 7));
   return useMemo(() => {
     const dates = new Map<string, string>();
     for (const entry of [...(current.data?.entries ?? []), ...(next.data?.entries ?? [])]) {
@@ -98,6 +119,14 @@ function useWeekMutation<Input>(request: (input: Input) => Promise<{ data?: Meal
       void queryClient.invalidateQueries({ queryKey: ['shopping'] });
     },
   });
+}
+
+/**
+ * "Añadir al menú" on a day: the recipe goes on that meal of any week, planned or not (a side or
+ * starter on a main's meal goes with it). A week not planned yet keeps it, locked, for when it is.
+ */
+export function useChooseMeal() {
+  return useWeekMutation((body: Schemas['MealPlan.MealPlanChoiceInput']) => api.POST('/api/meal-plans/choose', { body }));
 }
 
 export function useCreateMealPlan() {

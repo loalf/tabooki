@@ -3,7 +3,7 @@ import { CalendarPlus, ChevronRight, ShoppingBasket, UtensilsCrossed } from 'luc
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { type MealPlan, type MealPlanEntry, useUpdateMeal } from '@/api/plan';
+import { chosenMeals, type MealPlan, type MealPlanEntry, useUpdateMeal, useWeekPlan } from '@/api/plan';
 import { useShoppingList } from '@/api/shopping';
 import { MealThumb } from '@/components/menu/Week';
 import { StarRating } from '@/components/StarRating';
@@ -137,6 +137,7 @@ function RateRow({ plan, entry }: ToRate) {
 
 function NextWeekRow({ week }: { week: string }) {
   const { t, i18n } = useTranslation();
+  const chosen = chosenMeals(useWeekPlan(week).data).length;
   return (
     <View style={styles.rowInner}>
       <View style={styles.leadIcon}>
@@ -144,7 +145,9 @@ function NextWeekRow({ week }: { week: string }) {
       </View>
       <View style={styles.rowText}>
         <Text style={styles.rowTitle}>{t('today.nextWeekEmpty')}</Text>
-        <Text style={styles.rowSub}>{formatWeek(week, i18n.language)}</Text>
+        <Text style={styles.rowSub}>
+          {chosen ? `${formatWeek(week, i18n.language)} · ${t('today.chosenMeals', { count: chosen })}` : formatWeek(week, i18n.language)}
+        </Text>
       </View>
       <Pressable
         onPress={() => router.navigate({ pathname: '/menu', params: { week } })}

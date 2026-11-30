@@ -11,6 +11,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
+use App\Dto\MealPlanChoiceInput;
 use App\Dto\MealPlanEntryAction;
 use App\Dto\MealPlanEntryRestore;
 use App\Dto\MealPlanInput;
@@ -19,6 +20,7 @@ use App\Dto\MealPlanTweakInput;
 use App\Enum\MealType;
 use App\Filter\MealPlanWeekFilter;
 use App\Repository\MealPlanRepository;
+use App\State\ChooseMealProcessor;
 use App\State\CreateMealPlanProcessor;
 use App\State\MealPlanActionProcessor;
 use App\Taste\TasteRules;
@@ -34,6 +36,10 @@ use Symfony\Component\Uid\Uuid;
  * A week's lunches and dinners (docs/PLAN.md §6). Weeks start on Monday. Each planned meal is an
  * entry; a meal that isn't planned (eating out) has none. Every action answers with the whole
  * plan, so the app redraws the week from one response.
+ *
+ * A week can have meals chosen by hand before it's planned ("jueves cena: lasaña"): the plan then
+ * exists without being proposed (proposedAt null), holding only those meals, locked. Planning the
+ * week fills the rest around them. Until then the week has no menu: no shopping list, nothing on Hoy.
  */
 #[ORM\Entity(repositoryClass: MealPlanRepository::class)]
 #[ORM\UniqueConstraint(name: 'meal_plan_household_week', columns: ['household_id', 'week_start'])]
@@ -58,6 +64,14 @@ use Symfony\Component\Uid\Uuid;
             description: 'Plan a week: the meals to fill and how, filled from the library.',
             input: MealPlanInput::class,
             processor: CreateMealPlanProcessor::class,
+        ),
+        new Post(
+            uriTemplate: '/meal-plans/choose',
+            status: 200,
+            description: 'Put a recipe on a day and meal of any week, planned or not. A week not planned yet keeps it, locked, for when it is.',
+            input: MealPlanChoiceInput::class,
+            processor: ChooseMealProcessor::class,
+            name: 'meal_plan_choose',
         ),
         new Post(
             uriTemplate: '/meal-plans/{id}/regenerate',
@@ -199,6 +213,11 @@ class MealPlan implements HouseholdOwned
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['meal_plan:read'])]
     private \DateTimeImmutable $createdAt;
+
+    /** When the week was planned; null while it only has meals chosen by hand (it has no menu yet). */
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    #[Groups(['meal_plan:read'])]
+    private ?\DateTimeImmutable $proposedAt = null;
 
     public function __construct(Household $household, \DateTimeImmutable $anyDayOfTheWeek)
     {
@@ -361,5 +380,21 @@ class MealPlan implements HouseholdOwned
     public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
+    }
+
+    public function getProposedAt(): ?\DateTimeImmutable
+    {
+        return $this->proposedAt;
+    }
+
+    /** Whether the week has a menu, rather than only meals chosen by hand for when it's planned. */
+    public function isProposed(): bool
+    {
+        return null !== $this->proposedAt;
+    }
+
+    public function markProposed(): void
+    {
+        $this->proposedAt ??= new \DateTimeImmutable();
     }
 }

@@ -20,7 +20,8 @@ use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
 /**
  * Plans a week: creates its meals, reads the week's wish if there is one, and fills them from
- * the library.
+ * the library. Meals already chosen for the week (a plan not proposed yet) stay as they are, and
+ * count for the rest: weekly limits, variety, shared ingredients.
  *
  * @implements ProcessorInterface<MealPlanInput, MealPlan>
  */
@@ -40,11 +41,13 @@ final readonly class CreateMealPlanProcessor implements ProcessorInterface
     {
         $household = $this->current->household();
         $day = self::date($data->weekStart);
-        if (null !== $this->plans->findForWeek($household, $day)) {
+        $plan = $this->plans->findForWeek($household, $day);
+        if ($plan?->isProposed()) {
             throw new ConflictHttpException('This week already has a plan.');
         }
 
-        $plan = new MealPlan($household, $day);
+        $plan ??= new MealPlan($household, $day);
+        $plan->markProposed();
         $plan->setLeftovers($data->leftovers);
         $plan->setWeekdayMaxMinutes($data->weekdayMaxMinutes);
         foreach ($data->slots as $slot) {
@@ -53,8 +56,12 @@ final readonly class CreateMealPlanProcessor implements ProcessorInterface
                 throw new UnprocessableEntityHttpException(\sprintf('%s is not in the week of %s.', $slot->date, $plan->getWeekStart()));
             }
             $type = MealType::from($slot->slot);
-            if (null === $plan->entryAt($date, $type)) {
-                $plan->addEntry(new MealPlanEntry($plan, $date, $type, $slot->servings ?? $household->getDefaultServings()));
+            $servings = $slot->servings ?? $household->getDefaultServings();
+            $chosen = $plan->entryAt($date, $type);
+            if (null === $chosen) {
+                $plan->addEntry(new MealPlanEntry($plan, $date, $type, $servings));
+            } else {
+                $chosen->setServings($servings);
             }
         }
 

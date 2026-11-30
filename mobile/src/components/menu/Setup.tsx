@@ -1,14 +1,17 @@
-import { Check, ChevronDown, Moon, Sparkles, Sun, Timer, Users, X } from 'lucide-react-native';
+import { router } from 'expo-router';
+import { BookOpen, Check, ChevronDown, Ellipsis, Lock, Moon, Sparkles, Sun, Timer, Users, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { type RecipeSummary, useRecipes, useUpdateRecipe } from '@/api/library';
 import { useMe } from '@/api/me';
-import { type MealPlan, type Slot, type SlotChoice, useCreateMealPlan } from '@/api/plan';
+import { chosenMeals, type MealPlan, type MealPlanEntry, type Slot, type SlotChoice, useCreateMealPlan, useRemoveMeal } from '@/api/plan';
 import { Button } from '@/components/Button';
 import { Sheet } from '@/components/Sheet';
+import { useRecipeHref } from '@/components/recipe/open';
 import { Thumbnail } from '@/components/Thumbnail';
+import { mealTitle } from '@/lib/meal';
 import { addDays, parseIsoDate, weekDays } from '@/lib/week';
 import { colors, fonts, text } from '@/theme';
 
@@ -24,13 +27,17 @@ function pattern(plan: MealPlan | null | undefined): Set<string> | null {
   return new Set(plan.entries.map((e) => `${e.slot}@${Math.round((parseIsoDate(e.date!).getTime() - monday) / 86_400_000)}`));
 }
 
+/** "slot@weekday" (0 = Monday) of a meal of the week starting on `week`. */
+const keyOf = (week: string, entry: MealPlanEntry) => `${entry.slot}@${Math.round((parseIsoDate(entry.date!).getTime() - parseIsoDate(week).getTime()) / 86_400_000)}`;
+
 /**
  * "v3 · Menú · semana que viene": choosing a week's meals before planning it, from last week's
  * choices. Tap a meal to leave it out (eaten out); servings, a weekday time limit, leftovers,
- * and a wish for this week. Recipes queued "for the next menu" go first. The design's meals
- * chosen on a given day wait for the backend (FEATURES.md 3.0 B); the button is fixed below.
+ * and a wish for this week. Meals already chosen for a day (`draft`, FEATURES.md 3.0 B) show
+ * their photo and stay, locked; the rest is planned around them. Recipes queued "for the next
+ * menu" go first.
  */
-export function Setup({ week, previous }: { week: string; previous?: MealPlan | null }) {
+export function Setup({ week, previous, draft }: { week: string; previous?: MealPlan | null; draft?: MealPlan | null }) {
   const { t, i18n } = useTranslation();
   const { data: me } = useMe();
   const create = useCreateMealPlan();
@@ -44,8 +51,12 @@ export function Setup({ week, previous }: { week: string; previous?: MealPlan | 
   const [timeSheet, setTimeSheet] = useState(false);
   // Not carried over: a wish is for one week.
   const [tweak, setTweak] = useState('');
+  const [options, setOptions] = useState<MealPlanEntry | null>(null);
   const letter = new Intl.DateTimeFormat(i18n.language, { weekday: 'narrow' });
-  const out = days.length * SLOTS.length - chosen.size;
+  // Meals chosen for a day are always planned, whatever last week did then.
+  const fixed = new Map(chosenMeals(draft).map((entry) => [keyOf(week, entry), entry]));
+  const planned = new Set([...chosen, ...fixed.keys()]);
+  const out = days.length * SLOTS.length - planned.size;
 
   const toggle = (key: string) =>
     setChosen((current) => {
@@ -55,7 +66,7 @@ export function Setup({ week, previous }: { week: string; previous?: MealPlan | 
       return next;
     });
   const submit = () => {
-    const slots: SlotChoice[] = [...chosen].map((key) => {
+    const slots: SlotChoice[] = [...planned].map((key) => {
       const [slot, day] = key.split('@');
       return { date: addDays(week, Number(day)), slot: slot as Slot, servings };
     });
@@ -91,13 +102,27 @@ export function Setup({ week, previous }: { week: string; previous?: MealPlan | 
               {days.map((date, day) => {
                 const key = `${slot}@${day}`;
                 const on = chosen.has(key);
+                const meal = fixed.get(key);
+                const label = `${new Intl.DateTimeFormat(i18n.language, { weekday: 'long', day: 'numeric' }).format(parseIsoDate(date))}, ${t(`meal.${slot}`)}`;
+                if (meal) {
+                  return (
+                    <Pressable
+                      key={key}
+                      onPress={() => setOptions(meal)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${label}: ${mealTitle(meal)}`}
+                      style={styles.cell}>
+                      <Thumbnail src={meal.recipe?.source?.thumbnail} style={[styles.circle, styles.circleChosen]} />
+                    </Pressable>
+                  );
+                }
                 return (
                   <Pressable
                     key={key}
                     onPress={() => toggle(key)}
                     accessibilityRole="checkbox"
                     accessibilityState={{ checked: on }}
-                    accessibilityLabel={`${new Intl.DateTimeFormat(i18n.language, { weekday: 'long', day: 'numeric' }).format(parseIsoDate(date))}, ${t(`meal.${slot}`)}`}
+                    accessibilityLabel={label}
                     style={styles.cell}>
                     <View style={[styles.circle, on ? styles.circleOn : styles.circleOut]}>{on ? null : <X size={14} color={colors.muted} strokeWidth={2.25} />}</View>
                   </Pressable>
@@ -109,15 +134,22 @@ export function Setup({ week, previous }: { week: string; previous?: MealPlan | 
         <View style={styles.legend}>
           <View style={styles.legendItem}>
             <View style={[styles.legendDot, styles.circleOn]} />
-            <Text style={styles.legendText}>{t('menu.setup.toPlan', { count: chosen.size })}</Text>
+            <Text style={styles.legendText}>{t('menu.setup.toPlan', { count: planned.size - fixed.size })}</Text>
           </View>
           <View style={styles.legendItem}>
             <View style={[styles.legendDot, styles.circleOut]} />
             <Text style={styles.legendText}>{t('menu.setup.out', { count: out })}</Text>
           </View>
+          {fixed.size ? (
+            <View style={styles.legendItem}>
+              <Thumbnail src={[...fixed.values()][0].recipe?.source?.thumbnail} style={[styles.legendDot, styles.legendChosen]} />
+              <Text style={styles.legendText}>{t('menu.setup.chosen', { count: fixed.size })}</Text>
+            </View>
+          ) : null}
         </View>
       </View>
 
+      {fixed.size ? <Chosen meals={[...fixed.values()]} onOptions={setOptions} /> : null}
       {queued.length ? <Queued recipes={queued} /> : null}
 
       <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -165,10 +197,10 @@ export function Setup({ week, previous }: { week: string; previous?: MealPlan | 
 
       {create.isError ? <Text style={[text.small, { color: colors.action }]}>{t('plan.error')}</Text> : null}
       <Button
-        label={create.isPending ? (tweak.trim() ? t('plan.tweak.applying') : t('plan.setup.creating')) : t('menu.setup.create', { count: chosen.size })}
+        label={create.isPending ? (tweak.trim() ? t('plan.tweak.applying') : t('plan.setup.creating')) : t('menu.setup.create', { count: planned.size })}
         icon={Sparkles}
         busy={create.isPending}
-        disabled={chosen.size === 0}
+        disabled={planned.size === 0}
         onPress={submit}
       />
 
@@ -191,7 +223,85 @@ export function Setup({ week, previous }: { week: string; previous?: MealPlan | 
           ))}
         </View>
       </Sheet>
+      <ChosenOptions plan={draft} meal={options} onClose={() => setOptions(null)} />
     </View>
+  );
+}
+
+/** Meals chosen for a day of this week (from a recipe's "Añadir al menú"): they stay, locked. */
+function Chosen({ meals, onOptions }: { meals: MealPlanEntry[]; onOptions: (meal: MealPlanEntry) => void }) {
+  const { t, i18n } = useTranslation();
+  const when = new Intl.DateTimeFormat(i18n.language, { weekday: 'long', day: 'numeric' });
+  return (
+    <View style={styles.queued}>
+      {meals.map((meal, i) => (
+        <View key={meal.id} style={[styles.queuedRow, i < meals.length - 1 && styles.divider]}>
+          <Thumbnail src={meal.recipe?.source?.thumbnail} style={styles.queuedThumb} />
+          <View style={{ flex: 1, gap: 1 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+              <Lock size={12} color={colors.action} strokeWidth={2.5} />
+              <Text style={[styles.legendText, styles.eyebrow]} numberOfLines={1}>
+                {`${when.format(parseIsoDate(meal.date!)).replace(',', '')} · ${t(`meal.${meal.slot}`)}`}
+              </Text>
+            </View>
+            <Text style={[text.label, { fontSize: 15 }]} numberOfLines={1}>
+              {mealTitle(meal)}
+            </Text>
+            <Text style={styles.legendText}>{t('menu.setup.chosenStays')}</Text>
+          </View>
+          <Pressable
+            onPress={() => onOptions(meal)}
+            hitSlop={6}
+            accessibilityRole="button"
+            accessibilityLabel={t('menu.setup.chosenOptions', { title: mealTitle(meal) })}
+            style={styles.more}>
+            <Ellipsis size={18} color={colors.ink} strokeWidth={2.25} />
+          </Pressable>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** "…" on a chosen meal: see its recipe, or take it off that day (the day is then planned like the rest). */
+function ChosenOptions({ plan, meal, onClose }: { plan?: MealPlan | null; meal: MealPlanEntry | null; onClose: () => void }) {
+  const { t } = useTranslation();
+  const href = useRecipeHref();
+  const remove = useRemoveMeal();
+  const rows = [
+    {
+      icon: BookOpen,
+      title: t('menu.setup.openRecipe'),
+      onPress: () => {
+        onClose();
+        if (meal?.recipe?.id) router.push(href(meal.recipe.id));
+      },
+    },
+    {
+      icon: X,
+      title: t('menu.setup.unchoose'),
+      hint: t('menu.setup.unchooseHint'),
+      onPress: () => plan?.id && meal?.id && remove.mutate({ planId: plan.id, entry: meal.id }, { onSuccess: onClose }),
+    },
+  ];
+  return (
+    <Sheet open={meal !== null} onClose={onClose} label={t('common.close')}>
+      <Text style={styles.title} numberOfLines={2}>
+        {mealTitle(meal ?? undefined)}
+      </Text>
+      <View style={styles.options}>
+        {rows.map(({ icon: Icon, title, hint, onPress }, i) => (
+          <Pressable key={title} onPress={onPress} accessibilityRole="button" style={[styles.option, { gap: 12 }, i < rows.length - 1 && styles.divider]}>
+            <Icon size={18} color={colors.ink} strokeWidth={2.25} />
+            <View style={{ flex: 1, gap: 1 }}>
+              <Text style={[text.body, { fontFamily: fonts.uiBold }]}>{title}</Text>
+              {hint ? <Text style={styles.legendText}>{hint}</Text> : null}
+            </View>
+          </Pressable>
+        ))}
+      </View>
+      {remove.isError ? <Text style={[text.small, { color: colors.action }]}>{t('plan.error')}</Text> : null}
+    </Sheet>
   );
 }
 
@@ -239,6 +349,10 @@ const styles = StyleSheet.create({
   circle: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
   circleOn: { backgroundColor: colors.tint, borderWidth: 1.5, borderColor: colors.ink },
   circleOut: { borderWidth: 1.5, borderColor: colors.muted, borderStyle: 'dashed' },
+  circleChosen: { borderWidth: 2, borderColor: colors.action },
+  legendChosen: { borderWidth: 1.5, borderColor: colors.action },
+  eyebrow: { color: colors.action, fontFamily: fonts.uiBold, letterSpacing: 1, textTransform: 'uppercase' },
+  more: { width: 40, height: 40, borderRadius: 20, borderWidth: 1.5, borderColor: colors.line, alignItems: 'center', justifyContent: 'center' },
   legend: { flexDirection: 'row', justifyContent: 'space-between', paddingTop: 10, borderTopWidth: 1.5, borderTopColor: colors.line },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   legendDot: { width: 14, height: 14, borderRadius: 7 },

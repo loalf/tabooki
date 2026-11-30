@@ -136,7 +136,10 @@
       "ago_other": "hace {{count}} semanas"
     },
     "pullToRetry": "Desliza hacia abajo para volver a probar.",
-    "notCookedSaved": "Apuntado: no la hicisteis"
+    "notCookedSaved": "Apuntado: no la hicisteis",
+    "chosenMeals_one": "{{count}} comida elegida",
+    "chosenMeals_other": "{{count}} comidas elegidas",
+    "planHintChosen": "{{week}} · {{chosen}}. El resto se planifica alrededor."
   },
   "recipe": {
     "favorite": "Favorita",
@@ -752,7 +755,6 @@
     "addToDay": "Añadir al {{day}}, {{meal}}",
     "freeOn": "El {{day}} la {{meal}} está libre: se queda ahí.",
     "replacesOn": "El {{day}}, en la {{meal}}, sustituye a {{title}}.",
-    "noPlanYet": "La {{week}} aún no tiene menú. Déjala para el próximo menú y Tabooki planificará el resto alrededor.",
     "orPickDayShort": "O elige un día",
     "week": "Semana",
     "lastWeek": "Semana pasada",
@@ -797,7 +799,14 @@
       "leftovers": "Sobras",
       "tweak": "¿Algo especial esta semana?",
       "create_one": "Crear menú · {{count}} comida",
-      "create_other": "Crear menú · {{count}} comidas"
+      "create_other": "Crear menú · {{count}} comidas",
+      "chosen_one": "{{count}} elegida",
+      "chosen_other": "{{count}} elegidas",
+      "chosenStays": "Se queda; el resto va alrededor.",
+      "chosenOptions": "Opciones de {{title}}",
+      "openRecipe": "Ver la receta",
+      "unchoose": "Quitarla de ese día",
+      "unchooseHint": "Ese día se planifica con los demás."
     },
     "balance": {
       "title": "La semana",
@@ -812,7 +821,9 @@
       "under": "faltan"
     },
     "goesWithOn": "El {{day}}, en la {{meal}}, va con {{title}}.",
-    "replacesSideOn": "El {{day}}, en la {{meal}}, va con {{main}} en lugar de {{title}}."
+    "replacesSideOn": "El {{day}}, en la {{meal}}, va con {{main}} en lugar de {{title}}.",
+    "staysUnplanned": "{{noMenu}}. {{title}} se queda el {{day}} en la {{meal}}, y el resto se planifica alrededor.",
+    "nextWeekNoMenu": "La semana que viene aún no tiene menú"
   },
   "cook": {
     "open": "Cocinar",

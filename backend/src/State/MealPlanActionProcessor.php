@@ -44,6 +44,11 @@ final readonly class MealPlanActionProcessor implements ProcessorInterface
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): MealPlan
     {
         $plan = $this->plan($uriVariables['id'] ?? null);
+        // A week not planned yet only has meals chosen by hand: they can be changed or taken off,
+        // but nothing is picked for it until it's planned.
+        if (!$plan->isProposed() && \in_array($operation->getName(), ['meal_plan_regenerate', 'meal_plan_tweak', 'meal_plan_add_entry', 'meal_plan_swap_entry'], true)) {
+            throw new ConflictHttpException('This week is not planned yet.');
+        }
 
         match ($operation->getName()) {
             'meal_plan_regenerate' => $this->planner->fill($plan),

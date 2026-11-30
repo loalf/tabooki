@@ -38,6 +38,8 @@ final readonly class ShoppingListBuilder
     {
         $monday = MealPlan::mondayOf($week);
         $plan = $this->plans->findForWeek($household, $monday);
+        // Meals chosen for a week not planned yet aren't a menu to shop for.
+        $plan = true === $plan?->isProposed() ? $plan : null;
         $list = $this->entityManager->getRepository(ShoppingList::class)->findOneBy(['household' => $household, 'weekStart' => $monday]);
 
         $view = new ShoppingListView();

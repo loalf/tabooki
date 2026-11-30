@@ -136,7 +136,10 @@
       "ago_other": "{{count}} weeks ago"
     },
     "pullToRetry": "Pull down to try again.",
-    "notCookedSaved": "Noted: you didn't make it"
+    "notCookedSaved": "Noted: you didn't make it",
+    "chosenMeals_one": "{{count}} meal chosen",
+    "chosenMeals_other": "{{count}} meals chosen",
+    "planHintChosen": "{{week}} · {{chosen}}. The rest is planned around it."
   },
   "recipe": {
     "favorite": "Favorite",
@@ -752,7 +755,6 @@
     "addToDay": "Add to {{day}}, {{meal}}",
     "freeOn": "{{day}}'s {{meal}} is free: it goes there.",
     "replacesOn": "On {{day}}, for {{meal}}, it replaces {{title}}.",
-    "noPlanYet": "{{week}} doesn't have a menu yet. Leave it for the next menu and Tabooki plans the rest around it.",
     "orPickDayShort": "Or pick a day",
     "week": "Week",
     "lastWeek": "Last week",
@@ -797,7 +799,14 @@
       "leftovers": "Leftovers",
       "tweak": "Anything special this week?",
       "create_one": "Create menu · {{count}} meal",
-      "create_other": "Create menu · {{count}} meals"
+      "create_other": "Create menu · {{count}} meals",
+      "chosen_one": "{{count}} chosen",
+      "chosen_other": "{{count}} chosen",
+      "chosenStays": "It stays; the rest goes around it.",
+      "chosenOptions": "Options for {{title}}",
+      "openRecipe": "See the recipe",
+      "unchoose": "Take it off that day",
+      "unchooseHint": "That day is planned with the others."
     },
     "balance": {
       "title": "The week",
@@ -812,7 +821,9 @@
       "under": "short"
     },
     "goesWithOn": "On {{day}}, at {{meal}}, it goes with {{title}}.",
-    "replacesSideOn": "On {{day}}, at {{meal}}, it goes with {{main}} instead of {{title}}."
+    "replacesSideOn": "On {{day}}, at {{meal}}, it goes with {{main}} instead of {{title}}.",
+    "staysUnplanned": "{{noMenu}}. {{title}} stays on {{day}} for {{meal}}, and the rest is planned around it.",
+    "nextWeekNoMenu": "Next week doesn't have a menu yet"
   },
   "cook": {
     "open": "Cook",

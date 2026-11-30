@@ -6,7 +6,7 @@ import { Pressable, RefreshControl, ScrollView, type ScrollViewInstance, StyleSh
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { NO_FILTERS, useRecipes } from '@/api/library';
-import { type MealPlanEntry, useMealPlan } from '@/api/plan';
+import { type MealPlanEntry, useMealPlan, useWeekPlan } from '@/api/plan';
 import { Button } from '@/components/Button';
 import { MealSheet } from '@/components/menu/MealSheet';
 import { Setup } from '@/components/menu/Setup';
@@ -34,6 +34,8 @@ export default function Menu() {
     if (isValidIsoDate(params.week ?? null)) setWeek(mondayOf(params.week!));
   }
   const plan = useMealPlan(week);
+  // The same week, planned or not: the meals already chosen for it, before it's planned.
+  const draft = useWeekPlan(week);
   const previous = useMealPlan(addDays(week, -7));
   const next = useMealPlan(addDays(week, 7));
   const library = useRecipes(NO_FILTERS);
@@ -149,7 +151,7 @@ export default function Menu() {
           <Text style={text.lead}>{t('menu.pastNoPlan')}</Text>
         ) : previous.isPending ? null : (
           // Keyed by week: the choices start over for each week.
-          <Setup key={week} week={week} previous={previous.data} />
+          <Setup key={week} week={week} previous={previous.data} draft={draft.data} />
         )}
       </ScrollView>
 

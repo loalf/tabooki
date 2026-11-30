@@ -9,13 +9,14 @@ use ApiPlatform\Test\Client;
 use App\Entity\Recipe;
 use App\Entity\RecipeIngredient;
 use App\Entity\User;
+use App\Enum\Course;
 use App\Enum\MealType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 
 /**
- * @phpstan-type Entry array{id: string, date: string, slot: string, servings: int, locked: bool, rating?: int|null, cooked?: bool|null, leftoverOfId?: string|null, reasons?: list<array<string, mixed>>, recipe: array{id: string, title: string}}
- * @phpstan-type Plan array{id: string, weekStart: string, entries: list<Entry>}
+ * @phpstan-type Entry array{id: string, date: string, slot: string, servings: int, locked: bool, rating?: int|null, cooked?: bool|null, leftoverOfId?: string|null, reasons?: list<array<string, mixed>>, recipe: array{id: string, title: string}, side?: array{id: string, title: string}}
+ * @phpstan-type Plan array{id: string, weekStart: string, proposedAt?: string|null, entries: list<Entry>}
  */
 final class MealPlanTest extends ApiTestCase
 {
@@ -399,6 +400,76 @@ final class MealPlanTest extends ApiTestCase
         self::assertSame('2026-11-02', $recipe['lastCookedOn'] ?? null, 'the day it was cooked, not the leftovers');
     }
 
+    public function testAMealChosenForAWeekNotPlannedYetIsKeptWhenItIsPlanned(): void
+    {
+        $this->recipes(14, 'Plato', []);
+        $lasagne = $this->recipe('Lasaña');
+
+        // "Jueves cena: lasaña", before the week has a menu.
+        $chosen = $this->choose('2026-11-26', 'dinner', $lasagne);
+        self::assertResponseIsSuccessful();
+        self::assertSame(self::WEEK, $chosen['weekStart']);
+        self::assertNull($chosen['proposedAt'] ?? null, 'not planned yet');
+        self::assertCount(1, $chosen['entries']);
+        self::assertSame(['2026-11-26', 'dinner', 'Lasaña', true], [$chosen['entries'][0]['date'], $chosen['entries'][0]['slot'], $chosen['entries'][0]['recipe']['title'], $chosen['entries'][0]['locked']]);
+
+        // Until it's planned, the week has no menu: nothing to shop for, nothing picked for it.
+        self::assertFalse($this->client->request('GET', '/api/shopping-lists/'.self::WEEK)->toArray()['planned']);
+        $this->client->request('POST', '/api/meal-plans/'.$chosen['id'].'/regenerate');
+        self::assertResponseStatusCodeSame(409);
+
+        // Choosing again on the same meal replaces it, in the same plan.
+        $this->choose('2026-11-26', 'dinner', $this->recipe('Canelones'));
+        $again = $this->choose('2026-11-26', 'dinner', $lasagne);
+        self::assertSame($chosen['id'], $again['id']);
+        self::assertCount(1, $again['entries']);
+
+        // Planning the week fills the rest around it, at the week's servings.
+        $plan = $this->createPlan(array_map(static fn (array $s): array => $s + ['servings' => 2], $this->allSlots()));
+        self::assertResponseStatusCodeSame(201);
+        self::assertSame($chosen['id'], $plan['id']);
+        self::assertNotNull($plan['proposedAt'] ?? null);
+        self::assertCount(14, $plan['entries']);
+        $thursday = $this->bySlot($plan)['2026-11-26 dinner'];
+        self::assertSame(['Lasaña', true, 2], [$thursday['recipe']['title'], $thursday['locked'], $thursday['servings']]);
+        $titles = array_map(static fn (array $e): string => $e['recipe']['title'], $plan['entries']);
+        self::assertSame(1, array_count_values($titles)['Lasaña'], 'it counts for the week: not planned twice');
+        self::assertTrue($this->client->request('GET', '/api/shopping-lists/'.self::WEEK)->toArray()['planned']);
+
+        // Once planned, the week can't be planned again, and choosing works on it as on any menu.
+        $this->createPlan([['date' => '2026-11-24', 'slot' => 'lunch']]);
+        self::assertResponseStatusCodeSame(409);
+        $picked = $this->choose('2026-11-27', 'lunch', $this->recipe('Gazpacho'));
+        self::assertSame('Gazpacho', $this->bySlot($picked)['2026-11-27 lunch']['recipe']['title']);
+        self::assertFalse($this->bySlot($picked)['2026-11-27 lunch']['locked'], 'in a planned week a choice is a plain change');
+    }
+
+    public function testASideChosenForAMainGoesWithIt(): void
+    {
+        $salmon = $this->recipe('Salmón al horno');
+        $salad = $this->recipe('Ensalada griega');
+        $entityManager = self::getContainer()->get(EntityManagerInterface::class);
+        $entityManager->find(Recipe::class, $salmon->getId())?->setCourse(Course::Main);
+        $entityManager->find(Recipe::class, $salad->getId())?->setCourse(Course::Side);
+        $entityManager->flush();
+
+        $this->choose('2026-11-26', 'dinner', $salmon);
+        $plan = $this->choose('2026-11-26', 'dinner', $salad);
+
+        $entry = $this->bySlot($plan)['2026-11-26 dinner'];
+        self::assertSame('Salmón al horno', $entry['recipe']['title']);
+        self::assertSame('Ensalada griega', $entry['side']['title'] ?? null);
+    }
+
+    public function testOnlyTheHouseholdsRecipesCanBeChosen(): void
+    {
+        $theirs = $this->recipe('Ajeno', household: $this->createUser('leo@example.com', 'Otra casa'));
+
+        $response = $this->client->request('POST', '/api/meal-plans/choose', ['json' => ['date' => '2026-11-26', 'slot' => 'dinner', 'recipe' => $theirs->getId()->toRfc4122()]]);
+        self::assertSame(422, $response->getStatusCode());
+        self::assertSame([], $this->client->request('GET', '/api/meal-plans?week='.self::WEEK)->toArray());
+    }
+
     public function testAnEmptyLibraryLeavesMealsEmpty(): void
     {
         $plan = $this->createPlan([['date' => '2026-11-23', 'slot' => 'dinner']]);
@@ -440,6 +511,16 @@ final class MealPlanTest extends ApiTestCase
             'slots' => $slots,
             'leftovers' => $leftovers,
             'weekdayMaxMinutes' => $weekdayMaxMinutes,
+        ]])->toArray(false));
+    }
+
+    /** @return Plan */
+    private function choose(string $date, string $slot, Recipe $recipe): array
+    {
+        return self::plan($this->client->request('POST', '/api/meal-plans/choose', ['json' => [
+            'date' => $date,
+            'slot' => $slot,
+            'recipe' => $recipe->getId()->toRfc4122(),
         ]])->toArray(false));
     }
 

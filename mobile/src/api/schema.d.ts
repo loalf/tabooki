@@ -420,6 +420,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/meal-plans/choose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a MealPlan resource.
+         * @description Creates a MealPlan resource.
+         */
+        post: operations["meal_plan_choose"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/meal-plans/{id}": {
         parameters: {
             query?: never;
@@ -2295,6 +2315,10 @@ export interface components {
          * @description A week's lunches and dinners (docs/PLAN.md §6). Weeks start on Monday. Each planned meal is an
          *     entry; a meal that isn't planned (eating out) has none. Every action answers with the whole
          *     plan, so the app redraws the week from one response.
+         *
+         *     A week can have meals chosen by hand before it's planned ("jueves cena: lasaña"): the plan then
+         *     exists without being proposed (proposedAt null), holding only those meals, locked. Planning the
+         *     week fills the rest around them. Until then the week has no menu: no shopping list, nothing on Hoy.
          */
         "MealPlan-meal_plan.read_recipe.list": {
             /** Format: uuid */
@@ -2369,6 +2393,27 @@ export interface components {
             entries?: components["schemas"]["MealPlanEntry-meal_plan.read_recipe.list"][];
             /** Format: date-time */
             readonly createdAt?: string;
+            /**
+             * Format: date-time
+             * @description When the week was planned; null while it only has meals chosen by hand (it has no menu yet).
+             */
+            readonly proposedAt?: string | null;
+        };
+        /** @description Put a recipe on a day and meal of any week, planned or not. A week not planned yet keeps it, locked, for when it is. */
+        "MealPlan.MealPlanChoiceInput": {
+            /** @default  */
+            date: string;
+            /**
+             * @default dinner
+             * @enum {string}
+             */
+            slot: "lunch" | "dinner";
+            /**
+             * Format: uuid
+             * @description Id of a library recipe.
+             * @default
+             */
+            recipe: string;
         };
         /** @description Pick another recipe for one meal. */
         "MealPlan.MealPlanEntryAction": {
@@ -2487,6 +2532,10 @@ export interface components {
          * @description A week's lunches and dinners (docs/PLAN.md §6). Weeks start on Monday. Each planned meal is an
          *     entry; a meal that isn't planned (eating out) has none. Every action answers with the whole
          *     plan, so the app redraws the week from one response.
+         *
+         *     A week can have meals chosen by hand before it's planned ("jueves cena: lasaña"): the plan then
+         *     exists without being proposed (proposedAt null), holding only those meals, locked. Planning the
+         *     week fills the rest around them. Until then the week has no menu: no shopping list, nothing on Hoy.
          */
         "MealPlan.jsonld-meal_plan.read_recipe.list": components["schemas"]["HydraItemBaseSchema"] & {
             /** Format: uuid */
@@ -2561,6 +2610,11 @@ export interface components {
             entries?: components["schemas"]["MealPlanEntry.jsonld-meal_plan.read_recipe.list"][];
             /** Format: date-time */
             readonly createdAt?: string;
+            /**
+             * Format: date-time
+             * @description When the week was planned; null while it only has meals chosen by hand (it has no menu yet).
+             */
+            readonly proposedAt?: string | null;
         };
         "MealPlanEntry-meal_plan.read_recipe.list": {
             /** Format: uuid */
@@ -5750,6 +5804,66 @@ export interface operations {
         responses: {
             /** @description MealPlan resource created */
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["MealPlan.jsonld-meal_plan.read_recipe.list"];
+                    "application/json": components["schemas"]["MealPlan-meal_plan.read_recipe.list"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    meal_plan_choose: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The new MealPlan resource */
+        requestBody: {
+            content: {
+                "application/ld+json": components["schemas"]["MealPlan.MealPlanChoiceInput"];
+                "application/json": components["schemas"]["MealPlan.MealPlanChoiceInput"];
+            };
+        };
+        responses: {
+            /** @description MealPlan resource created */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };

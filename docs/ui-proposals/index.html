@@ -73,6 +73,36 @@
 
   <section class="history" aria-labelledby="done-title">
     <h2 id="done-title">Done</h2>
+    <details class="proposal" id="p3-0b">
+      <summary><span class="num">3.0 B · Recetas, Hoy, Menú</span><span class="status done">Built</span><h2>A meal on a day of a week with no menu yet</h2></summary>
+      <div class="flow after">
+        <h3>Built to your frames, from the app (Expo web, throwaway household)</h3>
+        <div class="steps">
+          <figure><figcaption>1 · Añadir al menú, this week with no menu</figcaption><img src="3.0b-chosen-day/1-sheet.png" alt="Añadir al menú sheet on Gazpacho: Esta semana, Wednesday 2, Comida. Notice: 'Esta semana aún no tiene menú. Gazpacho se queda el miércoles 2 en la comida, y el resto se planifica alrededor.' Button: Añadir al miércoles 2, comida." width="500" height="787" loading="lazy"></figure>
+          <figure><figcaption>2 · Hoy: 1 comida elegida</figcaption><img src="3.0b-chosen-day/2-hoy.png" alt="Hoy: 'Esta semana aún no tiene menú', with the line '30 nov – 6 dic · 1 comida elegida. El resto se planifica alrededor.' and Planificar la semana." width="500" height="787" loading="lazy"></figure>
+          <figure><figcaption>3 · Menú, next week: the setup with the lasaña in place</figcaption><img src="3.0b-chosen-day/3-setup.png" alt="Planifica la semana for 7–13 dic: Thursday dinner shows the lasaña's photo; Saturday dinner is out. Legend: 12 a planificar, 1 fuera, 1 elegida. Card: lock, JUEVES 10 · CENA, Lasaña de verduras, 'Se queda; el resto va alrededor.' and a … button. Crear menú · 13 comidas." width="500" height="787" loading="lazy"></figure>
+          <figure><figcaption>4 · "…" on the chosen meal</figcaption><img src="3.0b-chosen-day/4-options.png" alt="Sheet titled Lasaña de verduras with 'Ver la receta' and 'Quitarla de ese día — Ese día se planifica con los demás.'" width="500" height="787" loading="lazy"></figure>
+          <figure><figcaption>5 · After "Crear menú": it stayed, locked</figcaption><img src="3.0b-chosen-day/5-menu.png" alt="This week's menu after planning: Wednesday 2 lunch is Gazpacho with the lock; every other meal was filled around it." width="500" height="787" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="notes">
+        <div>
+          <h3>What changed</h3>
+          <ul>
+            <li>"Añadir al menú" works on any day of this week or next. The "plan the week first" message is gone.</li>
+            <li>In a week with no menu, the meal waits there, locked. Hoy, Compra and the rest still treat the week as having no menu.</li>
+            <li>"Crear menú" fills the other meals around it. It counts the chosen meal for the weekly limits and doesn't plan it twice.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Not in your frames</h3>
+          <ul>
+            <li><b>Hoy's line</b> (2). The same line also appears on the "Próxima semana sin menú" row under Pendiente, from Friday on: "7 – 13 dic · 1 comida elegida".</li>
+            <li><b>The "…" sheet</b> (4). Tapping the photo in the grid opens it too.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
     <details class="proposal" id="pb3">
       <summary><span class="num">B1 + B3 · Hoy, Menú</span><span class="status done">Built</span><h2>Meals remember whether they were cooked</h2></summary>
       <div class="flow after">

@@ -6,7 +6,7 @@ import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'r
 
 import { type Ingredient, isReextracting, platformLabel, type Recipe, useDeleteRecipe, useReextractRecipe, useUpdateRecipe } from '@/api/library';
 import { useMe } from '@/api/me';
-import { type Slot, useAddMeal, useMealPlan, useUpdateMeal } from '@/api/plan';
+import { isProposed, type Slot, useChooseMeal, useWeekPlan } from '@/api/plan';
 import { Button } from '@/components/Button';
 import { PlatformIcon } from '@/components/library/bits';
 import { Segmented } from '@/components/Segmented';
@@ -228,15 +228,16 @@ const SLOTS: Slot[] = ['lunch', 'dinner'];
 
 /**
  * "v3 · Añadir al menú (sheet)": leave it for the next menu (the planner fits it in), or put it on a
- * day and meal of a planned week. A week without a menu yet can't take it on a day: that waits for
- * planning a week around chosen meals.
+ * day and meal, this week or next. A week without a menu yet keeps it there, locked, and the rest
+ * is planned around it (FEATURES.md 3.0 B).
  */
 export function AddToMenuSheet({ recipe, open, onClose }: { recipe: Recipe; open: boolean; onClose: () => void }) {
   const { t, i18n } = useTranslation();
   const now = today();
   const thisWeek = mondayOf(now);
   const [week, setWeek] = useState(thisWeek);
-  const plan = useMealPlan(week);
+  const plan = useWeekPlan(week);
+  const proposed = isProposed(plan.data);
   const days = weekDays(week);
   const [day, setDay] = useState<string | null>(null);
   const selectedDay = day && days.includes(day) && day >= now ? day : (days.find((d) => d >= now) ?? days[0]);
@@ -246,10 +247,8 @@ export function AddToMenuSheet({ recipe, open, onClose }: { recipe: Recipe; open
   const [slotChoice, setSlot] = useState<Slot | null>(null);
   const slot = slotChoice ?? preferred;
   const updateRecipe = useUpdateRecipe(recipe.id!);
-  const add = useAddMeal();
-  const update = useUpdateMeal();
+  const choose = useChooseMeal();
   const [done, setDone] = useState<{ date: string; slot: Slot } | null>(null);
-  const busy = add.isPending || update.isPending;
   const entry = entryAt(slot);
   const already = entry?.recipe?.id === recipe.id || entry?.side?.id === recipe.id;
   // A side or a starter added to a meal whose dish is a main goes with it, rather than replacing it.
@@ -264,24 +263,8 @@ export function AddToMenuSheet({ recipe, open, onClose }: { recipe: Recipe; open
     setSlot(null);
     onClose();
   };
-  const confirm = () => {
-    const planId = plan.data?.id;
-    if (!planId) return;
-    const finish = () => setDone({ date: selectedDay, slot });
-    if (entry) {
-      update.mutate({ planId, entry: entry.id!, ...(asSide ? { side: recipe.id! } : { recipe: recipe.id! }) }, { onSuccess: finish });
-      return;
-    }
-    add.mutate(
-      { planId, date: selectedDay, slot },
-      {
-        onSuccess: (next) => {
-          const created = next.entries?.find((e) => e.date === selectedDay && e.slot === slot);
-          if (created) update.mutate({ planId, entry: created.id!, recipe: recipe.id! }, { onSuccess: finish });
-        },
-      },
-    );
-  };
+  // The server puts a side or starter with a main rather than in its place, like the notice says.
+  const confirm = () => choose.mutate({ date: selectedDay, slot, recipe: recipe.id! }, { onSuccess: () => setDone({ date: selectedDay, slot }) });
 
   if (done) {
     return (
@@ -305,8 +288,8 @@ export function AddToMenuSheet({ recipe, open, onClose }: { recipe: Recipe; open
         <Button
           label={already ? t('menu.already') : t('menu.addToDay', where)}
           icon={CalendarPlus}
-          busy={busy}
-          disabled={!plan.data || already}
+          busy={choose.isPending}
+          disabled={plan.isPending || already}
           onPress={confirm}
         />
       }>
@@ -372,21 +355,21 @@ export function AddToMenuSheet({ recipe, open, onClose }: { recipe: Recipe; open
         <View style={styles.notice}>
           <CalendarCheck size={17} color={colors.action} strokeWidth={2.25} />
           <Text style={[text.small, { flex: 1 }]}>
-            {!plan.data
-              ? t('menu.noPlanYet', { week: week === thisWeek ? t('menu.thisWeek').toLowerCase() : t('menu.nextWeek').toLowerCase() })
-              : already
+            {already
                 ? t('menu.already')
                 : asSide && entry?.recipe
                   ? entry.side
                     ? t('menu.replacesSideOn', { title: entry.side.title, main: entry.recipe.title, ...where })
                     : t('menu.goesWithOn', { title: entry.recipe.title, ...where })
                   : entry?.recipe
-                  ? t('menu.replacesOn', { title: mealTitle(entry), ...where })
-                  : t('menu.freeOn', where)}
+                    ? t('menu.replacesOn', { title: mealTitle(entry), ...where })
+                    : proposed
+                      ? t('menu.freeOn', where)
+                      : t('menu.staysUnplanned', { noMenu: week === thisWeek ? t('today.noPlanThisWeek') : t('menu.nextWeekNoMenu'), title: recipe.title, ...where })}
           </Text>
         </View>
       )}
-      {add.isError || update.isError ? <Text style={[text.small, { color: colors.action }]}>{t('plan.error')}</Text> : null}
+      {choose.isError ? <Text style={[text.small, { color: colors.action }]}>{t('plan.error')}</Text> : null}
     </Sheet>
   );
 }

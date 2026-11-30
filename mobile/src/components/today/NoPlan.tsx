@@ -3,13 +3,16 @@ import { CalendarPlus, Sparkles } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { chosenMeals, useWeekPlan } from '@/api/plan';
 import { Button } from '@/components/Button';
 import { formatWeek } from '@/lib/format';
 import { colors, fonts } from '@/theme';
 
-/** "Sin menú" in "v3 · Hoy · sin menú": this week has no menu yet. */
+/** "Sin menú" in "v3 · Hoy · sin menú": this week has no menu yet (maybe a few meals chosen for it). */
 export function NoPlanCard({ week }: { week: string }) {
   const { t, i18n } = useTranslation();
+  const chosen = chosenMeals(useWeekPlan(week).data).length;
+  const range = formatWeek(week, i18n.language);
   return (
     <View style={styles.card}>
       <View style={styles.head}>
@@ -18,7 +21,9 @@ export function NoPlanCard({ week }: { week: string }) {
         </View>
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={styles.title}>{t('today.noPlanThisWeek')}</Text>
-          <Text style={styles.sub}>{t('today.planHint', { week: formatWeek(week, i18n.language) })}</Text>
+          <Text style={styles.sub}>
+            {chosen ? t('today.planHintChosen', { week: range, chosen: t('today.chosenMeals', { count: chosen }) }) : t('today.planHint', { week: range })}
+          </Text>
         </View>
       </View>
       <Button label={t('today.planWeek')} icon={Sparkles} onPress={() => router.navigate('/menu')} />

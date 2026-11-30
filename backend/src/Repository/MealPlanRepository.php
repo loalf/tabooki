@@ -73,6 +73,7 @@ final class MealPlanRepository extends ServiceEntityRepository
             ->from(MealPlanEntry::class, 'e')
             ->join('e.plan', 'p')
             ->where('p.household = :household')
+            ->andWhere('p.proposedAt IS NOT NULL')
             ->andWhere('e.recipe IS NOT NULL AND e.side IS NOT NULL')
             ->andWhere('e.cooked IS NULL OR e.cooked = true')
             ->groupBy('e.recipe', 'e.side')
@@ -120,6 +121,8 @@ final class MealPlanRepository extends ServiceEntityRepository
             ->from(MealPlanEntry::class, 'e')
             ->join('e.plan', 'p')
             ->where('p.household = :household')
+            // Meals chosen for a week not planned yet aren't on a menu.
+            ->andWhere('p.proposedAt IS NOT NULL')
             ->andWhere('e.recipe IS NOT NULL')
             ->groupBy('e.recipe')
             ->setParameter('household', $household->getId(), 'uuid');
