@@ -16,7 +16,7 @@ import { Rediscover } from '@/components/library/Rediscover';
 import { NoPlanCard } from '@/components/today/NoPlan';
 import { Pending } from '@/components/today/Pending';
 import { formatDayLong, formatNumber } from '@/lib/format';
-import { dayKcal } from '@/lib/kcal';
+import { dayKcal, gapText } from '@/lib/kcal';
 import { addDays, mondayOf, today } from '@/lib/week';
 import { colors, fonts } from '@/theme';
 
@@ -75,7 +75,9 @@ export default function Today() {
           {kcal != null ? (
             <View style={styles.kcal}>
               <Flame size={16} color={colors.paprika} strokeWidth={2.25} />
-              <Text style={styles.kcalText}>{t('today.kcal', { kcal: formatNumber(kcal, i18n.language) })}</Text>
+              <Text style={[styles.kcalText, { flexShrink: 1 }]}>
+                {[t('today.kcal', { kcal: formatNumber(kcal.kcal, i18n.language) }), ...kcal.gaps.map((g) => gapText(g, t, i18n.language))].join(' + ')}
+              </Text>
             </View>
           ) : null}
         </View>

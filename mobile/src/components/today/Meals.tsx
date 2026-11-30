@@ -38,7 +38,7 @@ export function MealCard({ plan, slot, entry, onChange }: { plan: MealPlan; slot
   const recipe = entry.recipe;
   const leftoverOf = leftoverSource(plan, entry);
   const Icon = SlotIcon[slot];
-  const kcal = mealKcalText(entry);
+  const kcal = mealKcalText(entry, i18n.language);
   const minutes = mealMinutes(entry);
   const title = mealTitle(entry) ?? t('today.noRecipe');
   const open = () => (recipe ? router.push(recipeHref(recipe.id!)) : router.navigate('/menu'));
@@ -109,7 +109,7 @@ export function MealRow({ plan, slot, entry }: { plan: MealPlan; slot: Slot; ent
   const title = mealTitle(entry) ?? t('today.noRecipe');
   const meta = leftoverOf
     ? t('today.leftoversOf', { day: formatWeekday(leftoverOf.date!, i18n.language) })
-    : [minutes != null ? t('today.minutes', { count: minutes }) : null, mealKcalText(entry)].filter(Boolean).join(' · ');
+    : [minutes != null ? t('today.minutes', { count: minutes }) : null, mealKcalText(entry, i18n.language)].filter(Boolean).join(' · ');
 
   return (
     <View style={styles.row}>

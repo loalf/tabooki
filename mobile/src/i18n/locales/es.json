@@ -812,7 +812,8 @@
       "title": "La semana",
       "perDay": "kcal al día por persona",
       "unknown": "Aún no se pueden sumar las calorías de esta semana.",
-      "notCounted": "{{days}}: alguna comida fuera o sin datos, no cuenta en la media.",
+      "notCounted_one": "{{days}}: no cuenta en la media.",
+      "notCounted_other": "{{days}}: no cuentan en la media.",
       "max_one": "Como mucho {{count}} por semana",
       "max_other": "Como mucho {{count}} por semana",
       "min_one": "Al menos {{count}} por semana",
@@ -1489,5 +1490,9 @@
       },
       "join": "No te has podido unir. Inténtalo de nuevo."
     }
+  },
+  "kcal": {
+    "out": "{{meal}} fuera",
+    "unknown": "{{meal}} sin datos"
   }
 }

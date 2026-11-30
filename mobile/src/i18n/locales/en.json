@@ -812,7 +812,8 @@
       "title": "The week",
       "perDay": "kcal a day per person",
       "unknown": "This week's calories can't be added up yet.",
-      "notCounted": "{{days}}: a meal out or without figures, not counted in the average.",
+      "notCounted_one": "{{days}}: not counted in the average.",
+      "notCounted_other": "{{days}}: not counted in the average.",
       "max_one": "At most {{count}} a week",
       "max_other": "At most {{count}} a week",
       "min_one": "At least {{count}} a week",
@@ -1489,5 +1490,9 @@
       },
       "join": "You couldn't join. Try again."
     }
+  },
+  "kcal": {
+    "out": "{{meal}} out",
+    "unknown": "{{meal}} unknown"
   }
 }

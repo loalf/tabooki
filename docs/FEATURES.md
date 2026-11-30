@@ -177,13 +177,13 @@ These cost no backend work, so they're cheap raw material for the redesign:
 - **Stored as:** a week's `meal_plan` can exist before it's proposed. `meal_plan.proposedAt` is null while it only holds meals chosen by hand (a draft). `POST /api/meal-plans/choose {date, slot, recipe}` puts a recipe on a meal of any week: it creates the draft if needed and locks the meal in it. A side or starter on a meal whose dish is a main goes with it. "Crear menú" (`POST /api/meal-plans`) proposes the draft instead of answering 409, and keeps its meals. Regenerate, tweak, add and swap answer 409 on a draft. Drafts don't count as history for the planner ("last made", pairings), and Compra treats the week as having no menu.
 - **In the app:** "Añadir al menú" picks any day of this week or next, and in a week with no menu it says "Esta semana aún no tiene menú. Gazpacho se queda el miércoles 2 en la comida, y el resto se planifica alrededor." Menú's setup shows the chosen meal's photo in the grid, "1 elegida" in the legend, and a card ("JUEVES 10 · CENA", lock, "Se queda; el resto va alrededor.") whose "…" offers "Ver la receta" and "Quitarla de ese día". "Crear menú · 13 comidas" counts it. Hoy says "30 nov – 6 dic · 1 comida elegida. El resto se planifica alrededor.", and the "Próxima semana sin menú" row adds "· 1 comida elegida". Recipes show "En el menú" for chosen meals.
 
-**C. 💡 Calories per meal and per day.** Not built, but the data is there: each recipe has per-serving nutrition (`recipe.nutrition`: kcal, protein, carbs, fat…).
+**C. ✅ Calories per meal and per day** (built 2026-11-30). From each recipe's per-serving nutrition (`recipe.nutrition`), added up in the app (`mobile/src/lib/kcal.ts`); nothing new is stored.
 
-- **Per meal:** kcal per person, the dish's serving (or both dishes' together, with A), on the meal row and in the meal sheet.
-- **Per day:** lunch + dinner per person, on each day on Menú and on Hoy ("Today ≈ 1,350 kcal"). A small protein/carbs/fat bar could sit under it.
-- **Per week:** the daily average in the week balance panel (💡 13).
-- **Honest gaps:** a meal "eating out" counts as unknown, not zero, and so does a recipe with no figures (under 50 % of its weight is a known food). A day with an unknown meal shows "≈ 650 kcal + lunch out", never a lower total that looks complete. Leftovers count again on the day they're eaten.
-- **Optional, 🧱:** a daily target to compare against ("about 1,800 kcal"), as `user.dailyKcalTarget`. It's per person, since needs differ. This stays planning, not tracking what each person ate (PLAN.md's non-goal).
+- **Per meal:** kcal per person, the dish's serving (or both dishes', "480 + 210 kcal"), on the meal row, on Hoy, and "Juntos: … ≈ 690 kcal por persona" in the meal sheet.
+- **Per day:** lunch + dinner per person, on each day's title on Menú and on Hoy ("≈ 1.160 kcal hoy por persona").
+- **Per week:** "≈ 1.240 kcal/día" on Menú opens La semana: the daily average, a bar per day, and the weekly limits under it.
+- **Honest gaps:** a meal eaten out (taken off the menu) counts as unknown, not zero, and so does a meal with no recipe or a dish with no figures (under 50 % of its weight is a known food). A day with one shows its known part and names the gap ("≈ 399 kcal + cena fuera", "+ comida sin datos"), never a lower total that looks complete. The average counts only days whose two meals are known. La semana draws the others as dashed bars filled up to what's known, and says which days were left out and why. Leftovers count again on the day they're eaten.
+- **Not built, optional:** a protein/carbs/fat bar under a day, and a daily target to compare against ("about 1,800 kcal") as `user.dailyKcalTarget`, per person since needs differ. This stays planning, not tracking what each person ate (PLAN.md's non-goal).
 
 ### 3.1 💡 With the data we already have
 

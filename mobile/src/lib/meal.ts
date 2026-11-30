@@ -1,4 +1,5 @@
 import type { MealPlanEntry, PlannedRecipe } from '@/api/plan';
+import { formatNumber } from '@/lib/format';
 
 /**
  * A planned meal is one dish, or two: a main and its side or starter (docs/FEATURES.md 3.0 A).
@@ -28,11 +29,11 @@ export function mealKcal(entry: MealPlanEntry | undefined): number | null {
   return dishes.reduce((sum, d) => sum + d.nutrition!.kcal, 0);
 }
 
-/** "480 + 210 kcal", "480 kcal", or null. */
-export function mealKcalText(entry: MealPlanEntry | undefined): string | null {
+/** "480 + 210 kcal", "1.032 kcal", or null. */
+export function mealKcalText(entry: MealPlanEntry | undefined, language: string): string | null {
   const dishes = dishesOf(entry);
   if (!dishes.length || dishes.some((d) => d.nutrition?.kcal == null)) return null;
-  return `${dishes.map((d) => d.nutrition!.kcal).join(' + ')} kcal`;
+  return `${dishes.map((d) => formatNumber(d.nutrition!.kcal, language)).join(' + ')} kcal`;
 }
 
 /** What the second dish is ("side" or "starter"), for its label. */

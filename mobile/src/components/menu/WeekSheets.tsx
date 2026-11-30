@@ -7,8 +7,8 @@ import { type MealPlan, useDeleteMealPlan, useRegenerateMealPlan, useTweakWeek }
 import { useTasteProfile } from '@/api/taste';
 import { Button } from '@/components/Button';
 import { Sheet } from '@/components/Sheet';
-import { formatNumber, formatWeek } from '@/lib/format';
-import { weekKcal } from '@/lib/kcal';
+import { formatNames, formatNumber, formatWeek } from '@/lib/format';
+import { gapText, weekKcal } from '@/lib/kcal';
 import { dishesOf } from '@/lib/meal';
 import { groupsText } from '@/lib/taste';
 import { parseIsoDate, today, weekDays } from '@/lib/week';
@@ -156,7 +156,15 @@ export function WeekBalance({ plan, open, onClose }: { plan: MealPlan; open: boo
   const max = Math.max(...perDay.map((d) => d.kcal ?? 0), average ?? 0, 1);
   const letter = new Intl.DateTimeFormat(i18n.language, { weekday: 'narrow' });
   const now = today();
-  const missing = perDay.filter((d) => !d.complete && (plan.entries ?? []).some((e) => e.date === d.date));
+  // Days left out of the average, each with what it lacks: "Miércoles 25 (cena fuera)".
+  const missing = perDay.filter((d) => !d.complete);
+  const missingText = formatNames(
+    missing.map((d, i) => {
+      const name = dayTitle(d.date, i18n.language);
+      return `${i ? name.toLocaleLowerCase(i18n.language) : name} (${d.gaps.map((g) => gapText(g, t, i18n.language)).join(', ')})`;
+    }),
+    i18n.language,
+  );
   // Each weekly limit: how many meals this week bring that food group (leftovers are the same dish).
   const meals = (plan.entries ?? []).filter((e) => e.recipe && !e.leftoverOfId);
   const limits = (profile?.rules?.weekly ?? []).map((rule) => ({
@@ -182,17 +190,23 @@ export function WeekBalance({ plan, open, onClose }: { plan: MealPlan; open: boo
       <View style={styles.bars} accessibilityRole="summary">
         {average !== null ? <View style={[styles.averageLine, { bottom: 24 + (average / max) * 90 }]} /> : null}
         {perDay.map((d) => {
-          const height = d.kcal !== null ? Math.max(10, (d.kcal / max) * 90) : 30;
+          const height = d.kcal !== null ? Math.max(10, (d.kcal / max) * 90) : 0;
+          // A day with a meal out: a dashed bar the size of an average day, filled up to what's known.
+          const outline = Math.max(height + 6, ((average ?? max) / max) * 90);
+          const fill = d.date === now ? colors.action : '#EFBFA2';
           return (
-            <View key={d.date} style={styles.barCol} accessibilityLabel={`${dayTitle(d.date, i18n.language)}: ${d.kcal !== null ? `${d.kcal} kcal` : '—'}`}>
+            <View
+              key={d.date}
+              style={styles.barCol}
+              accessibilityLabel={`${dayTitle(d.date, i18n.language)}: ${d.kcal !== null ? `${d.kcal} kcal` : '—'}${d.gaps.length ? ` + ${d.gaps.map((g) => gapText(g, t, i18n.language)).join(', ')}` : ''}`}>
               <View style={{ height: 90, alignSelf: 'stretch', justifyContent: 'flex-end' }}>
-                <View
-                  style={[
-                    styles.bar,
-                    { height },
-                    d.date === now ? { backgroundColor: colors.action } : d.complete ? { backgroundColor: '#EFBFA2' } : styles.barPartial,
-                  ]}
-                />
+                {d.complete ? (
+                  <View style={[styles.bar, { height, backgroundColor: fill }]} />
+                ) : (
+                  <View style={[styles.bar, styles.barPartial, { height: outline }]}>
+                    {height ? <View style={[styles.barKnown, { height, backgroundColor: fill }]} /> : null}
+                  </View>
+                )}
               </View>
               <Text style={[styles.barLetter, d.date === now && { color: colors.ink, fontFamily: fonts.uiBold }]}>{letter.format(parseIsoDate(d.date)).toUpperCase()}</Text>
             </View>
@@ -202,7 +216,7 @@ export function WeekBalance({ plan, open, onClose }: { plan: MealPlan; open: boo
       {missing.length ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <View style={styles.legendDashed} />
-          <Text style={[text.small, { color: colors.muted, flex: 1 }]}>{t('menu.balance.notCounted', { days: missing.map((d) => dayTitle(d.date, i18n.language)).join(', ') })}</Text>
+          <Text style={[text.small, { color: colors.muted, flex: 1 }]}>{t('menu.balance.notCounted', { days: missingText, count: missing.length })}</Text>
         </View>
       ) : null}
       {limits.length ? (
@@ -250,7 +264,8 @@ const styles = StyleSheet.create({
   averageLine: { position: 'absolute', left: 0, right: 0, zIndex: 1, borderTopWidth: 1.5, borderStyle: 'dashed', borderColor: colors.ink },
   barCol: { flex: 1, alignItems: 'center', gap: 6 },
   bar: { width: '100%', borderRadius: 8 },
-  barPartial: { borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.muted, backgroundColor: colors.tint },
+  barPartial: { justifyContent: 'flex-end', overflow: 'hidden', borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.muted },
+  barKnown: { width: '100%' },
   barLetter: { fontFamily: fonts.uiMedium, fontSize: 12, lineHeight: 18, color: colors.muted },
   legendDashed: { width: 16, height: 16, borderRadius: 5, borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.muted },
   limitDot: { width: 13, height: 13, borderRadius: 7 },

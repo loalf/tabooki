@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { type MealPlan, type MealPlanEntry, type Slot, useAddMeal } from '@/api/plan';
 import { Thumbnail } from '@/components/Thumbnail';
 import { formatNumber, formatWeekday } from '@/lib/format';
-import { dayKcal } from '@/lib/kcal';
+import { dayKcal, dayKcalText } from '@/lib/kcal';
 import { mealKcalText, mealMinutes, mealTitle } from '@/lib/meal';
 import { firstWarning } from '@/lib/reasons';
 import { parseIsoDate, today, weekDays } from '@/lib/week';
@@ -124,9 +124,9 @@ export function Day({ plan, date, onMeal }: { plan: MealPlan; date: string; onMe
           ) : null}
         </View>
         {kcal !== null ? (
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 1 }}>
             <Flame size={14} color={colors.paprika} strokeWidth={2.25} />
-            <Text style={[text.small, { color: colors.muted }]}>≈ {formatNumber(kcal, i18n.language)} kcal</Text>
+            <Text style={[text.small, { color: colors.muted, flexShrink: 1 }]}>{dayKcalText(kcal, t, i18n.language)}</Text>
           </View>
         ) : null}
       </View>
@@ -148,7 +148,7 @@ function MealRow({ plan, entry, onPress }: { plan: MealPlan; entry: MealPlanEntr
   // Said on Hoy ("No la hicimos"): it stays in the week, but reads as not made; so do its leftovers.
   const notCooked = entry.cooked === false || leftoverOf?.cooked === false;
   const warning = firstWarning(entry);
-  const kcal = mealKcalText(entry);
+  const kcal = mealKcalText(entry, i18n.language);
   const minutes = mealMinutes(entry);
   const meta = [minutes != null ? t('today.minutes', { count: minutes }) : null, kcal].filter(Boolean).join(' · ');
   const title = mealTitle(entry) ?? t('plan.noRecipe');
