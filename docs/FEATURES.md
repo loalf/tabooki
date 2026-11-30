@@ -242,7 +242,7 @@ Ordered by value, highest first. Breakfast, snacks and merienda are left out: Ta
    **Designed in v3 (2026-11-28):** members and "Invitar" on the account sheet. An invite is a link that works for one person and lasts 7 days, shared from the phone or sent by email, and can be cancelled while pending. Whoever opens it sees who invites them, to which household, and what they'll share. The recipes they already have merge into the household's library (decided 2026-11-28).
 2. **Pantry ("at home").** Today only "staple" (always at home) exists. A real pantry would take what you have out of the list and feed "What can I make" (💡 7).
    **Needs:** a `pantry_item` table (household, ingredient, quantity/unit or just "have", updated at), or a simpler `ingredient.inPantry` + date.
-3. **Push notifications.** Needed for timers on a locked screen (UI-IMPROVEMENTS B2), "Next week has no menu" on Sunday, "Recipe ready" when the app is closed, and "Rate yesterday's dinner".
+3. **Push notifications.** Timers on a locked screen are done with local notifications in the app (UI-IMPROVEMENTS B2). Still needs a server: "Next week has no menu" on Sunday, "Recipe ready" when the app is closed, and "Rate yesterday's dinner".
    **Needs:** a `push_subscription` table (user, endpoint, keys, created at), VAPID keys, a scheduled job, and notification preferences per user.
 4. **Meal times per slot.** This makes "Start cooking at 19:20 for dinner at 20:30" possible on Hoy, and properly timed push reminders.
    **Needs:** `household.lunchAt`, `household.dinnerAt` (or one per slot), and optionally per day.

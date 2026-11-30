@@ -847,6 +847,7 @@
     "stopTimer": "Parar el temporizador de {{time}}",
     "dismissTimer": "Quitar el aviso de {{time}}",
     "timeUp": "¡Tiempo!",
+    "timersChannel": "Temporizadores",
     "timers": "Temporizadores",
     "closeIngredients": "Cerrar ingredientes",
     "done": "¡A disfrutar!",

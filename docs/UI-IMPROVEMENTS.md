@@ -207,8 +207,12 @@ Removing a meal unlinks the leftovers that depended on it (`MealPlan::removeEntr
 
 **Done 2026-11-25.** `POST /meal-plans/{id}/entries/restore` puts the meal back with its own id, recipe, reasons, lock, rating and cooked state. It links it again to the meals that were its leftovers, or to the meal it was the leftovers of, while they're still the same dish. "Fuera"'s undo uses it ([useTakeOffMenu.ts](../frontend/src/components/plan/useTakeOffMenu.ts)).
 
-### B2. Timer alerts with the screen locked
+### B2. Timer alerts with the screen locked ☑
 Timers only beep and vibrate while the page is open. Alerts from a locked phone need web push (a service worker, VAPID keys, and a backend that schedules the push for the timer's end).
+
+**Done 2026-11-30, without a backend.** The native app schedules a local notification on the phone when a timer starts, for the moment it ends: "¡Tiempo!" / "Judiones cremosos · 1 min · paso 1" ([timerAlerts.ts](../mobile/src/lib/timerAlerts.ts), `expo-notifications` with remote notifications off). Stopping the timer cancels it, and clearing "¡Tiempo!" in the dock removes it from the notification list. The phone asks for permission the first time a timer starts. With the app open the dock shows "¡Tiempo!" as before, the notification adds only its sound, and coming back to a timer that ended in the background doesn't buzz a second time. Android uses an alarm-clock alarm (exact-alarm permission), so it isn't delayed to save battery. The web app keeps the old behaviour.
+
+**Screens:** [permission](ui-proposals/b2-timer-alerts/1-permission.png) · [the notification](ui-proposals/b2-timer-alerts/2-notification.png) · [back in the app](ui-proposals/b2-timer-alerts/3-back-in-app.png)
 
 ### B3. A "cooked" flag on meals ☑
 "Last cooked" was the latest menu day a recipe appeared on, whether or not it was cooked, and #5 worked around that by removing meals that weren't cooked.

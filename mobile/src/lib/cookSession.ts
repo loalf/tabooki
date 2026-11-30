@@ -1,6 +1,8 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Vibration } from 'react-native';
 
+import { cancelTimerAlert, scheduleTimerAlert } from '@/lib/timerAlerts';
+
 /** `step` is the step it was started from, so the same "15 minutos" on two steps are two timers. */
 export type Timer = { id: number; step: number; label: string; seconds: number; endsAt: number };
 
@@ -41,11 +43,24 @@ export function useCookSession(id: string) {
         else next.add(index);
         return { checked: next };
       }),
-    startTimer: (seconds: number, label: string, step: number) =>
-      set(id, ({ timers }) => ({ timers: [...timers, { id: ++nextId, step, label, seconds, endsAt: Date.now() + seconds * 1000 }] })),
-    stopTimer: (timer: number) => set(id, ({ timers }) => ({ timers: timers.filter((t) => t.id !== timer) })),
+    /** `dish` names the recipe in the notification that rings when it ends, even with the phone locked. */
+    startTimer: (seconds: number, label: string, step: number, dish?: string) =>
+      set(id, ({ timers }) => {
+        const timer = { id: ++nextId, step, label, seconds, endsAt: Date.now() + seconds * 1000 };
+        scheduleTimerAlert(timer, dish);
+        return { timers: [...timers, timer] };
+      }),
+    stopTimer: (timer: number) => {
+      cancelTimerAlert(timer);
+      set(id, ({ timers }) => ({ timers: timers.filter((t) => t.id !== timer) }));
+    },
     /** Cooked: next time starts from the ingredients again. Timers still going keep going. */
-    reset: () => set(id, ({ timers }) => ({ page: 0, checked: new Set(), timers: timers.filter((t) => t.endsAt > Date.now()) })),
+    reset: () =>
+      set(id, ({ timers }) => {
+        const now = Date.now();
+        timers.filter((t) => t.endsAt <= now).forEach((t) => cancelTimerAlert(t.id));
+        return { page: 0, checked: new Set(), timers: timers.filter((t) => t.endsAt > now) };
+      }),
   };
 }
 
@@ -61,7 +76,10 @@ export function useNow(running: boolean): number {
   return now;
 }
 
-// The phone buzzes when a timer ends, whichever screen is open (as long as the app is).
+// The phone buzzes when a timer ends, whichever screen is open (as long as the app is). With the
+// app in the background its notification rings instead (timerAlerts), so coming back to one that
+// ended a while ago doesn't buzz again.
+const LATE = 3000;
 const rung = new Set<number>();
 let ticker: ReturnType<typeof setInterval> | null = null;
 
@@ -79,6 +97,6 @@ function ring() {
   const ended = [...sessions.values()].flatMap((s) => s.timers).filter((t) => t.endsAt <= now && !rung.has(t.id));
   if (!ended.length) return;
   ended.forEach((t) => rung.add(t.id));
-  Vibration.vibrate([0, 500, 250, 500, 250, 500, 250, 500]);
+  if (ended.some((t) => now - t.endsAt < LATE)) Vibration.vibrate([0, 500, 250, 500, 250, 500, 250, 500]);
   watch();
 }

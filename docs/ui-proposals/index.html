@@ -73,6 +73,36 @@
 
   <section class="history" aria-labelledby="done-title">
     <h2 id="done-title">Done</h2>
+    <details class="proposal" id="pb2">
+      <summary><span class="num">B2 · Cocinar</span><span class="status done">Built</span><h2>Timers ring with the screen locked</h2></summary>
+      <div class="flow after">
+        <h3>From the app (Android emulator, throwaway household, a step that says "1 minuto")</h3>
+        <div class="steps">
+          <figure><figcaption>1 · First timer: the phone asks once</figcaption><img src="b2-timer-alerts/1-permission.png" alt="Cook mode, step 1 of 3, with the 1:00 timer already counting down in the corner; over it, Android asks 'Allow Tabooki to send you notifications?' with Allow and Don't allow." width="500" height="1111" loading="lazy"></figure>
+          <figure><figcaption>2 · Screen off: it rings on time</figcaption><img src="b2-timer-alerts/2-notification.png" alt="Notification list: Tabooki, now, with the alarm bell: '¡Tiempo!' and 'Judiones cremosos · 1 min · paso 1'." width="500" height="1111" loading="lazy"></figure>
+          <figure><figcaption>3 · Back in the app: as before</figcaption><img src="b2-timer-alerts/3-back-in-app.png" alt="Cook mode on step 1 with the paprika '¡Tiempo!' pill, '1 min · paso 1', and its × in the corner." width="500" height="1111" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="notes">
+        <div>
+          <h3>What changed</h3>
+          <ul>
+            <li>When a timer starts, the phone schedules a notification for the moment it ends: "¡Tiempo!" and the recipe, time and step, like the pill. No server is involved.</li>
+            <li>Stopping the timer cancels it. Clearing "¡Tiempo!" in the app also removes the notification.</li>
+            <li>With the app open, nothing new pops up: the pill and the buzz as before, plus the notification sound.</li>
+            <li>Tested on Android: due at 11:35:00, rang by 11:35:02 with the screen off. iOS uses the same code, but it reaches your iPhone only in the next TestFlight build.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Not in your frames</h3>
+          <ul>
+            <li><b>The notification</b> (2) is the phone's own. The text copies the pill. The status-bar icon is now the olla in white, replacing Expo's placeholder chevron.</li>
+            <li><b>The big round icon</b> in (2) is the app icon. On Android and iOS it's still Expo's placeholder, not the olla. That needs fixing on its own.</li>
+            <li>If you say no to notifications, timers work as before, inside the app only. Nothing in the app asks again.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
     <details class="proposal" id="p3-0c">
       <summary><span class="num">3.0 C · Hoy, Menú</span><span class="status done">Built</span><h2>Calories per meal and per day, with the gaps named</h2></summary>
       <div class="flow after">

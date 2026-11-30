@@ -16,7 +16,8 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM", "android.permission.USE_EXACT_ALARM"]
     },
     "web": {
       "output": "single",
@@ -35,6 +36,14 @@
       "expo-localization",
       "expo-font",
       "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/android-icon-monochrome.png",
+          "color": "#C04A15",
+          "enableRemoteNotifications": false
+        }
+      ],
       ["expo-build-properties", { "ios": { "deploymentTarget": "17.0" } }]
     ],
     "experiments": {

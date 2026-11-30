@@ -847,6 +847,7 @@
     "stopTimer": "Stop the {{time}} timer",
     "dismissTimer": "Dismiss the {{time}} alert",
     "timeUp": "Time's up!",
+    "timersChannel": "Timers",
     "timers": "Timers",
     "closeIngredients": "Close ingredients",
     "done": "Enjoy!",

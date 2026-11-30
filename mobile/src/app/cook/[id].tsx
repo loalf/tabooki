@@ -198,7 +198,7 @@ function Cook({ recipe, pair }: { recipe: Recipe; pair?: Pair }) {
             {idle.length ? (
               <View style={styles.chips}>
                 {idle.map((timer) => (
-                  <TimerChip key={timer.seconds} timer={timer} onStart={() => session.startTimer(timer.seconds, timer.label, page)} />
+                  <TimerChip key={timer.seconds} timer={timer} onStart={() => session.startTimer(timer.seconds, timer.label, page, recipe.title)} />
                 ))}
               </View>
             ) : null}
