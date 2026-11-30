@@ -44,6 +44,16 @@ final class MealPlanEntryRestore
      */
     public array $reasons = [];
 
+    /** Its second dish, as it was. */
+    #[Assert\Uuid]
+    public ?string $side = null;
+
+    #[Assert\Range(min: 1, max: 5)]
+    public ?int $sideRating = null;
+
+    /** @var list<array<string, mixed>> */
+    public array $sideReasons = [];
+
     /** The meal it was the leftovers of. */
     #[Assert\Uuid]
     public ?string $leftoverOf = null;

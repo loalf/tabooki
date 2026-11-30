@@ -12,6 +12,7 @@ import { PlatformIcon } from '@/components/library/bits';
 import { Segmented } from '@/components/Segmented';
 import { Sheet } from '@/components/Sheet';
 import { scaleLine } from '@/lib/cook';
+import { mealTitle } from '@/lib/meal';
 import { addDays, mondayOf, parseIsoDate, today, weekDays } from '@/lib/week';
 import { colors, fonts, text } from '@/theme';
 
@@ -250,7 +251,9 @@ export function AddToMenuSheet({ recipe, open, onClose }: { recipe: Recipe; open
   const [done, setDone] = useState<{ date: string; slot: Slot } | null>(null);
   const busy = add.isPending || update.isPending;
   const entry = entryAt(slot);
-  const already = entry?.recipe?.id === recipe.id;
+  const already = entry?.recipe?.id === recipe.id || entry?.side?.id === recipe.id;
+  // A side or a starter added to a meal whose dish is a main goes with it, rather than replacing it.
+  const asSide = (recipe.course === 'side' || recipe.course === 'starter') && entry?.recipe?.course === 'main';
   const dayLabel = (date: string) =>
     new Intl.DateTimeFormat(i18n.language, { weekday: 'long', day: 'numeric' }).format(parseIsoDate(date)).replace(',', '');
   const where = { day: dayLabel(selectedDay), meal: t(`meal.${slot}`).toLowerCase() };
@@ -266,7 +269,7 @@ export function AddToMenuSheet({ recipe, open, onClose }: { recipe: Recipe; open
     if (!planId) return;
     const finish = () => setDone({ date: selectedDay, slot });
     if (entry) {
-      update.mutate({ planId, entry: entry.id!, recipe: recipe.id! }, { onSuccess: finish });
+      update.mutate({ planId, entry: entry.id!, ...(asSide ? { side: recipe.id! } : { recipe: recipe.id! }) }, { onSuccess: finish });
       return;
     }
     add.mutate(
@@ -373,8 +376,12 @@ export function AddToMenuSheet({ recipe, open, onClose }: { recipe: Recipe; open
               ? t('menu.noPlanYet', { week: week === thisWeek ? t('menu.thisWeek').toLowerCase() : t('menu.nextWeek').toLowerCase() })
               : already
                 ? t('menu.already')
-                : entry?.recipe
-                  ? t('menu.replacesOn', { title: entry.recipe.title, ...where })
+                : asSide && entry?.recipe
+                  ? entry.side
+                    ? t('menu.replacesSideOn', { title: entry.side.title, main: entry.recipe.title, ...where })
+                    : t('menu.goesWithOn', { title: entry.recipe.title, ...where })
+                  : entry?.recipe
+                  ? t('menu.replacesOn', { title: mealTitle(entry), ...where })
                   : t('menu.freeOn', where)}
           </Text>
         </View>

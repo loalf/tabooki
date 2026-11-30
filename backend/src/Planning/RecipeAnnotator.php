@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Planning;
 
 use App\Entity\Recipe;
+use App\Enum\Course;
 use App\Enum\FoodGroup;
 use App\Enum\Heaviness;
 use App\Extraction\ExtractionSchema;
@@ -54,7 +55,7 @@ final readonly class RecipeAnnotator
             system: self::INSTRUCTIONS.([] === $known ? '' : "\nKeys already in use, to reuse exactly when it is the same ingredient: ".implode(', ', $known).'.'),
             content: [Content::text(mb_substr($text, 0, 20000))],
             toolName: self::TOOL,
-            toolDescription: 'Save how filling and how spicy the recipe is, the food groups it contains, and what each ingredient line weighs.',
+            toolDescription: 'Save how filling and how spicy the recipe is, what it is in a meal, the food groups it contains, and what each ingredient line weighs.',
             toolSchema: self::schema(),
             maxTokens: 4000,
             thinking: false,
@@ -71,6 +72,7 @@ final readonly class RecipeAnnotator
     private const string INSTRUCTIONS = <<<'TXT'
         You help a household in Spain plan its weekly meals from its own recipes. Read the recipe (it may be in Spanish or English) and say:
         - heaviness, for one serving as a main course: "light" (salads, vegetable soups and creams, steamed or grilled fish or vegetables, poke, simple omelettes), "hearty" (stews and legumes with meat or sausage, cocido, baked pasta, lasagna, fried food, creamy or cheesy dishes, big rice dishes) or "medium" (everything in between).
+        - course, what the dish is in a meal: "complete" when it is a whole meal on its own (stews, legumes, paella and rice dishes, pasta, lasagna, pizza, a full salad with protein, a tortilla de patatas, a curry served with its rice), "main" when it is the centre of a plate that wants a side (roast or grilled fish, meat or chicken, burgers, meatballs, a plain omelette), "side" when it goes with a main (a side salad, purée, fries, roast vegetables, plain rice or couscous) or "starter" when it is eaten before a main (a cream or light soup, gazpacho, salmorejo, a small salad).
         - spice: 0 not spicy, 1 mild (a little chili, a pinch of cayenne, hot paprika), 2 clearly hot.
         - food_groups: the groups of the ingredients the dish needs. red_meat is beef, veal, lamb, goat and game; pork is only pork, never red_meat too. Look inside composite ingredients: pesto has cheese and tree nuts, bread, pasta, couscous and most flours have gluten, soy sauce has soy and gluten, mayonnaise has egg, chorizo, bacon, ham and sausages are processed_meat and pork. Meat or poultry stock, gelatin and lard are animal_stock; fish stock and fish sauce are fish. Butter, cream, milk and yogurt are dairy; cheese is cheese. Wine, beer or spirits used for cooking are alcohol. Leave out anything only listed as optional, and leave out groups you'd have to guess.
         - optional_food_groups: groups only the optional ingredients bring (a garnish of parmesan, "bacon, optional"); empty when there are none.
@@ -79,6 +81,12 @@ final readonly class RecipeAnnotator
           - For lines marked [typed by hand] also: canonical_key (lowercase English snake_case, singular, the plain shop name: "garlic", "cooking_cream"), name (in the line's language, singular, no amount or preparation), quantity and unit (as the line says, metric; unit null for counted items). For the other lines these four are null.
         Answer by calling the save_recipe_facts tool once.
         TXT;
+
+    /** The instructions, for app:courses to reuse the wording of "course". */
+    public static function instructions(): string
+    {
+        return self::INSTRUCTIONS;
+    }
 
     /** @return array<string, mixed> JSON Schema for strict tool use (every property required, no extra ones) */
     public static function schema(): array
@@ -89,9 +97,10 @@ final readonly class RecipeAnnotator
         return [
             'type' => 'object',
             'additionalProperties' => false,
-            'required' => ['heaviness', 'spice', 'food_groups', 'optional_food_groups', 'ingredients'],
+            'required' => ['heaviness', 'course', 'spice', 'food_groups', 'optional_food_groups', 'ingredients'],
             'properties' => [
                 'heaviness' => ['type' => 'string', 'enum' => array_map(static fn (Heaviness $h): string => $h->value, Heaviness::cases())],
+                'course' => ['type' => 'string', 'enum' => array_map(static fn (Course $c): string => $c->value, Course::cases())],
                 'spice' => ['type' => 'integer', 'enum' => [0, 1, 2]],
                 'food_groups' => $groups,
                 'optional_food_groups' => $groups,

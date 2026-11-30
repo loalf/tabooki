@@ -25,12 +25,15 @@ export function TimerChip({ timer, onStart }: { timer: StepTimer; onStart: () =>
   );
 }
 
+/** A timer in the dock; `dish` names the other dish of a two-dish meal when it's that one's. */
+export type DockTimer = Timer & { dish?: string };
+
 /**
  * The timers going, in the corner over the step buttons, the same on every step: the countdown
  * (■ stops it) or, once it's up, "¡Tiempo!" in paprika (× clears it). Each says which step it's from.
- * Bottom-up, so the first one stays in the corner.
+ * Bottom-up, so the first one stays in the corner. Cooking two dishes, both dishes' are here.
  */
-export function TimerDock({ timers, now, onStop, bottom }: { timers: Timer[]; now: number; onStop: (id: number) => void; bottom: number }) {
+export function TimerDock({ timers, now, onStop, bottom }: { timers: DockTimer[]; now: number; onStop: (id: number) => void; bottom: number }) {
   if (!timers.length) return null;
   return (
     <View style={[styles.dock, { bottom }]} pointerEvents="box-none">
@@ -41,11 +44,11 @@ export function TimerDock({ timers, now, onStop, bottom }: { timers: Timer[]; no
   );
 }
 
-function TimerPill({ timer, now, onStop }: { timer: Timer; now: number; onStop: () => void }) {
+function TimerPill({ timer, now, onStop }: { timer: DockTimer; now: number; onStop: () => void }) {
   const { t } = useTranslation();
   const up = timer.endsAt <= now;
   const time = formatDuration(timer.seconds);
-  const from = t('cook.timerFrom', { time, n: timer.step });
+  const from = [timer.dish, t('cook.timerFrom', { time, n: timer.step })].filter(Boolean).join(' · ');
   // Once it's up it pulses until cleared, so it's seen from across the kitchen.
   const pulse = useSharedValue(1);
   useEffect(() => {

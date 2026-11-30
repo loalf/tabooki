@@ -73,10 +73,12 @@ export function useOnMenu(): ReadonlyMap<string, string> {
   return useMemo(() => {
     const dates = new Map<string, string>();
     for (const entry of [...(current.data?.entries ?? []), ...(next.data?.entries ?? [])]) {
-      const id = entry.recipe?.id;
-      if (!id || !entry.date || entry.date < now || entry.leftoverOfId) continue;
-      const known = dates.get(id);
-      if (!known || entry.date < known) dates.set(id, entry.date);
+      if (!entry.date || entry.date < now || entry.leftoverOfId) continue;
+      for (const id of [entry.recipe?.id, entry.side?.id]) {
+        if (!id) continue;
+        const known = dates.get(id);
+        if (!known || entry.date < known) dates.set(id, entry.date);
+      }
     }
     return dates;
   }, [current.data, next.data, now]);
@@ -111,6 +113,13 @@ export function useRegenerateMealPlan() {
 export function useSwapMeal() {
   return useWeekMutation(({ planId, entry }: { planId: string; entry: string }) =>
     api.POST('/api/meal-plans/{id}/entries/swap', { params: { path: { id: planId } }, body: { entry } }),
+  );
+}
+
+/** Another second dish for a meal whose dish is a main (the shuffle on the side's row). */
+export function useSwapSide() {
+  return useWeekMutation(({ planId, entry }: { planId: string; entry: string }) =>
+    api.POST('/api/meal-plans/{id}/entries/swap-side', { params: { path: { id: planId } }, body: { entry } }),
   );
 }
 

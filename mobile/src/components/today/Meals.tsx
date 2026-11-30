@@ -7,17 +7,19 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { MealPlan, MealPlanEntry, Slot } from '@/api/plan';
 import { Button } from '@/components/Button';
+import { MealThumb } from '@/components/menu/Week';
 import { Thumbnail } from '@/components/Thumbnail';
 import { formatWeekday } from '@/lib/format';
+import { mealKcalText, mealMinutes, mealTitle } from '@/lib/meal';
 import { colors, fonts, tappable, text } from '@/theme';
 
 const SlotIcon = { lunch: Sun, dinner: Moon };
 
-/** Cook mode for a meal: its servings, and the meal to count as cooked and rate at the end. */
-function cookHref(plan: MealPlan, entry: MealPlanEntry) {
+/** Cook mode for a meal: its servings, its second dish, and the meal to count as cooked and rate at the end. */
+export function cookHref(plan: MealPlan, entry: MealPlanEntry, from = 'hoy') {
   return {
     pathname: '/cook/[id]',
-    params: { id: entry.recipe!.id!, servings: String(entry.servings ?? ''), plan: plan.id!, entry: entry.id!, from: 'hoy' },
+    params: { id: entry.recipe!.id!, servings: String(entry.servings ?? ''), plan: plan.id!, entry: entry.id!, from, ...(entry.side?.id ? { side: entry.side.id, date: entry.date!, slot: entry.slot! } : {}) },
   } as const;
 }
 
@@ -36,12 +38,14 @@ export function MealCard({ plan, slot, entry, onChange }: { plan: MealPlan; slot
   const recipe = entry.recipe;
   const leftoverOf = leftoverSource(plan, entry);
   const Icon = SlotIcon[slot];
-  const kcal = recipe?.nutrition?.kcal;
+  const kcal = mealKcalText(entry);
+  const minutes = mealMinutes(entry);
+  const title = mealTitle(entry) ?? t('today.noRecipe');
   const open = () => (recipe ? router.push(recipeHref(recipe.id!)) : router.navigate('/menu'));
 
   return (
     <View style={styles.card}>
-      <Pressable onPress={open} accessibilityRole="link" accessibilityLabel={recipe?.title ?? t('today.noRecipe')}>
+      <Pressable onPress={open} accessibilityRole="link" accessibilityLabel={title}>
         <Thumbnail src={recipe?.source?.thumbnail} style={styles.photo} />
         <View style={styles.tag}>
           <Icon size={14} color={colors.ink} strokeWidth={2.25} />
@@ -55,7 +59,7 @@ export function MealCard({ plan, slot, entry, onChange }: { plan: MealPlan; slot
       </Pressable>
       <View style={styles.body}>
         <View style={styles.text}>
-          <Text style={styles.title}>{recipe?.title ?? t('today.noRecipe')}</Text>
+          <Text style={styles.title}>{title}</Text>
           {leftoverOf ? (
             <View style={styles.leftovers}>
               <CornerDownRight size={14} color={colors.action} strokeWidth={2.25} />
@@ -67,8 +71,8 @@ export function MealCard({ plan, slot, entry, onChange }: { plan: MealPlan; slot
             <Text style={styles.meta}>
               {[
                 t('today.servings', { count: entry.servings }),
-                recipe?.totalMinutes != null ? t('today.minutes', { count: recipe.totalMinutes }) : null,
-                kcal != null ? `${kcal} kcal` : null,
+                minutes != null ? t('today.minutes', { count: minutes }) : null,
+                kcal,
               ]
                 .filter(Boolean)
                 .join(' · ')}
@@ -101,12 +105,11 @@ export function MealRow({ plan, slot, entry }: { plan: MealPlan; slot: Slot; ent
   const recipe = entry.recipe;
   const leftoverOf = leftoverSource(plan, entry);
   const Icon = SlotIcon[slot];
-  const kcal = recipe?.nutrition?.kcal;
+  const minutes = mealMinutes(entry);
+  const title = mealTitle(entry) ?? t('today.noRecipe');
   const meta = leftoverOf
     ? t('today.leftoversOf', { day: formatWeekday(leftoverOf.date!, i18n.language) })
-    : [recipe?.totalMinutes != null ? t('today.minutes', { count: recipe.totalMinutes }) : null, kcal != null ? `${kcal} kcal` : null]
-        .filter(Boolean)
-        .join(' · ');
+    : [minutes != null ? t('today.minutes', { count: minutes }) : null, mealKcalText(entry)].filter(Boolean).join(' · ');
 
   return (
     <View style={styles.row}>
@@ -114,16 +117,16 @@ export function MealRow({ plan, slot, entry }: { plan: MealPlan; slot: Slot; ent
         style={styles.rowMain}
         onPress={() => (recipe ? router.push(recipeHref(recipe.id!)) : router.navigate('/menu'))}
         accessibilityRole="link">
-        <Thumbnail src={recipe?.source?.thumbnail} style={styles.thumb} />
+        <MealThumb entry={entry} size={72} />
         <View style={styles.rowText}>
           <View style={styles.eyebrow}>
             <Icon size={13} color={colors.muted} strokeWidth={2.25} />
             <Text style={styles.eyebrowText}>
-              {t(`meal.${slot}`)} · {t('today.servings', { count: entry.servings })}
+              {t(`meal.${slot}`)} · {entry.side ? t('meal.twoDishes') : t('today.servings', { count: entry.servings })}
             </Text>
           </View>
           <Text style={styles.rowTitle} numberOfLines={2}>
-            {recipe?.title ?? t('today.noRecipe')}
+            {title}
           </Text>
           {meta ? <Text style={[styles.rowMeta, leftoverOf && { color: colors.action, fontFamily: fonts.uiBold }]}>{meta}</Text> : null}
         </View>
@@ -132,7 +135,7 @@ export function MealRow({ plan, slot, entry }: { plan: MealPlan; slot: Slot; ent
         <Pressable
           onPress={() => router.push(cookHref(plan, entry))}
           accessibilityRole="button"
-          accessibilityLabel={`${t('today.cook')}: ${recipe.title}`}
+          accessibilityLabel={`${t('today.cook')}: ${title}`}
           style={({ pressed }) => [styles.cookRound, pressed && styles.pressed]}>
           <ChefHat size={20} color={colors.ink} strokeWidth={2.25} />
         </Pressable>

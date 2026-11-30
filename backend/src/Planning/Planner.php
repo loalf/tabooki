@@ -34,7 +34,8 @@ use Random\Randomizer;
  *   fresh ingredients more (half a bunch of coriander gets used twice);
  * - with leftovers on, a lunch is the previous dinner, cooked once for both;
  * - recipes the cook asked for ("en el próximo menú") come first, wherever they fit, and stop
- *   being asked for once planned.
+ *   being asked for once planned;
+ * - a main gets a second dish, a side or a starter (SidePicker); those are never planned alone.
  *
  * A whole week is sampled several times and the one that gives up least wins; each meal keeps
  * why it was chosen (MealPlanEntry::$reasons).
@@ -89,14 +90,36 @@ final readonly class Planner
         $this->refill($plan, [$entry], avoid: $swap && null !== $previous ? [$previous->getId()->toRfc4122()] : [], leftovers: !$swap);
     }
 
-    /** A recipe chosen by hand; meals that were its leftovers follow it. It may go against the household's likings: the meal says so. */
+    /**
+     * A recipe chosen by hand; meals that were its leftovers follow it. It may go against the
+     * household's likings: the meal says so. A main gets its second dish picked now.
+     */
     public function choose(MealPlan $plan, MealPlanEntry $entry, ?Recipe $recipe): void
     {
+        $changed = $recipe !== $entry->getRecipe();
         $entry->setRecipe($recipe);
         $entry->setLeftoverOf(null);
         $conflicts = null === $recipe ? [] : $this->taste($plan)->conflicts(Candidate::fromRecipe($recipe));
         $entry->setReasons([] === $conflicts ? [] : [['code' => 'breaks', 'conflicts' => array_map(static fn (Conflict $c): array => $c->toArray(), $conflicts)]]);
         $recipe?->setPlanNext(false);
+        if ($changed) {
+            $this->pickSides($plan, [$entry]);
+        }
+        $this->syncLeftovers($plan);
+    }
+
+    /** Another second dish for a meal ("swap" on the side). */
+    public function swapSide(MealPlan $plan, MealPlanEntry $entry): void
+    {
+        $previous = $entry->getSide();
+        $this->pickSides($plan, [$entry], avoid: null === $previous ? [] : [$previous->getId()->toRfc4122()]);
+        $this->syncLeftovers($plan);
+    }
+
+    /** A second dish chosen by hand, or none ("Sin ensalada"). */
+    public function chooseSide(MealPlan $plan, MealPlanEntry $entry, ?Recipe $side): void
+    {
+        $entry->setSide($side);
         $this->syncLeftovers($plan);
     }
 
@@ -138,7 +161,43 @@ final readonly class Planner
             }
         }
 
+        $this->pickSides($plan, array_values(array_filter($entries, static fn (MealPlanEntry $e): bool => null === $e->getLeftoverOf())), $library);
         $this->syncLeftovers($plan);
+    }
+
+    /**
+     * A second dish for each meal whose dish is a main; none for the others.
+     *
+     * @param list<MealPlanEntry>      $entries
+     * @param array<string, Candidate> $library by id, when already loaded
+     * @param list<string>             $avoid   side ids not to pick
+     */
+    private function pickSides(MealPlan $plan, array $entries, ?array $library = null, array $avoid = []): void
+    {
+        if (null === $library) {
+            $library = [];
+            foreach ($this->recipes->libraryOf($plan->getHousehold()) as $recipe) {
+                $candidate = Candidate::fromRecipe($recipe);
+                $library[$candidate->id] = $candidate;
+            }
+        }
+        $picker = new SidePicker($library, $this->taste($plan), $this->random, $this->plans->pairings($plan->getHousehold()));
+        foreach ($entries as $entry) {
+            $recipe = $entry->getRecipe();
+            $main = null === $recipe ? null : ($library[$recipe->getId()->toRfc4122()] ?? Candidate::fromRecipe($recipe));
+            if (null === $main || !$main->isMain()) {
+                $entry->setSide(null);
+                continue;
+            }
+            $weekSides = [];
+            foreach ($plan->getEntries() as $other) {
+                if ($other !== $entry && null !== $other->getSide() && null === $other->getLeftoverOf()) {
+                    $weekSides[] = $other->getSide()->getId()->toRfc4122();
+                }
+            }
+            [$side, $reasons] = $picker->pick($main, $entry->getSlotType(), $entry->isWeekday(), $entry->isWeekday() ? $plan->getWeekdayMaxMinutes() : null, $weekSides, $avoid);
+            $entry->setSide($side?->recipe, $reasons);
+        }
     }
 
     /** The household's likings, with this week's wish on top. */
@@ -150,12 +209,12 @@ final readonly class Planner
         return new Taste($household->rules->with($plan->weekRules()), $household->notes);
     }
 
-    /** Leftovers are the same dish: they follow their meal, or stop being leftovers if locked. */
+    /** Leftovers are the same dishes: they follow their meal, or stop being leftovers if locked. */
     private function syncLeftovers(MealPlan $plan): void
     {
         foreach ($plan->getEntries() as $entry) {
             $source = $entry->getLeftoverOf();
-            if (null === $source || $source->getRecipe() === $entry->getRecipe()) {
+            if (null === $source || ($source->getRecipe() === $entry->getRecipe() && $source->getSide() === $entry->getSide())) {
                 continue;
             }
             if ($entry->isLocked() || null === $source->getRecipe()) {
@@ -163,6 +222,7 @@ final readonly class Planner
             } else {
                 $entry->setRecipe($source->getRecipe());
                 $entry->setReasons([]);
+                $entry->setSide($source->getSide());
             }
         }
     }

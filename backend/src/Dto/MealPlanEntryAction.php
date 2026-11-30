@@ -26,6 +26,17 @@ final class MealPlanEntryAction
     #[Assert\Uuid]
     public ?string $recipe = null;
 
+    /** How the second dish turned out (1-5): rates it and its recipe. */
+    #[Assert\Range(min: 1, max: 5)]
+    public ?int $sideRating = null;
+
+    /**
+     * Id of a library recipe as the second dish, or null to take it off ("Sin ensalada"). Left
+     * uninitialised when the request doesn't send it, as null is a value here.
+     */
+    #[Assert\Uuid]
+    public ?string $side;
+
     /** Make it the leftovers of another meal of the plan, with the same recipe (undoing "No lo hicimos"). */
     #[Assert\Uuid]
     public ?string $leftoverOf = null;
@@ -39,5 +50,10 @@ final class MealPlanEntryAction
     public function setsCooked(): bool
     {
         return (new \ReflectionProperty($this, 'cooked'))->isInitialized($this);
+    }
+
+    public function setsSide(): bool
+    {
+        return (new \ReflectionProperty($this, 'side'))->isInitialized($this);
     }
 }

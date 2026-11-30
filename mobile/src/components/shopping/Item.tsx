@@ -6,6 +6,7 @@ import type { MealPlan } from '@/api/plan';
 import { AISLES, type ListScope, type ShoppingItem, useAddItem, useCheckItem, useRemoveItem, useUpdateIngredient } from '@/api/shopping';
 import { Sheet } from '@/components/Sheet';
 import { Thumbnail } from '@/components/Thumbnail';
+import { dishesOf } from '@/lib/meal';
 import { AISLE_ICON, capitalize, formatAmounts, mealOrder } from '@/lib/shopping';
 import { toast } from '@/lib/toast';
 import { parseIsoDate } from '@/lib/week';
@@ -85,7 +86,12 @@ export function ItemSheet({ item, plan, onClose }: { item: ShoppingItem | null; 
   const update = useUpdateIngredient();
   const entries = new Map((plan?.entries ?? []).map((e) => [e.id!, e]));
   const uses = (item?.uses ?? [])
-    .map((use) => ({ use, entry: entries.get(use.entry) }))
+    .map((use) => {
+      const entry = entries.get(use.entry);
+      // Of a two-dish meal, the dish (or both) that needs it.
+      const dishes = dishesOf(entry).filter((dish) => use.dishes.includes(dish.id!));
+      return { use, entry, dishes: dishes.length ? dishes : dishesOf(entry) };
+    })
     .filter((u) => u.entry?.recipe)
     .sort((a, b) => mealOrder(a.entry!).localeCompare(mealOrder(b.entry!)));
   const day = (iso: string) => capitalize(new Intl.DateTimeFormat(i18n.language, { weekday: 'short' }).format(parseIsoDate(iso)).replace('.', ''), i18n.language);
@@ -105,12 +111,12 @@ export function ItemSheet({ item, plan, onClose }: { item: ShoppingItem | null; 
           {uses.length ? (
             <View style={{ gap: 8 }}>
               <Text style={styles.label}>{t('shopping.item.para')}</Text>
-              {uses.map(({ use, entry }) => (
+              {uses.map(({ use, entry, dishes }) => (
                 <View key={use.entry} style={styles.use}>
-                  <Thumbnail src={entry!.recipe!.source?.thumbnail} style={styles.thumb} />
+                  <Thumbnail src={dishes[0]?.source?.thumbnail} style={styles.thumb} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.useTitle} numberOfLines={1}>
-                      {entry!.recipe!.title}
+                      {dishes.map((dish) => dish.title).join(' + ')}
                     </Text>
                     <Text style={styles.useWhen}>{t('shopping.item.when', { day: day(entry!.date!), meal: t(`meal.${entry!.slot}`).toLocaleLowerCase(i18n.language) })}</Text>
                   </View>

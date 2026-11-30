@@ -6,6 +6,7 @@ namespace App\Planning;
 
 use App\Entity\Recipe;
 use App\Enum\Allergen;
+use App\Enum\Course;
 use App\Enum\FoodGroup;
 use App\Enum\Heaviness;
 use App\Enum\Language;
@@ -50,6 +51,7 @@ final readonly class Candidate
         public array $optionalAllergens = [],
         public bool $allergensComplete = false,
         public array $freshGrams = [],
+        public ?Course $course = null,
     ) {
     }
 
@@ -110,7 +112,20 @@ final readonly class Candidate
             optionalAllergens: $recipe->getOptionalAllergens(),
             allergensComplete: $recipe->isAllergensComplete(),
             freshGrams: $freshGrams,
+            course: $recipe->getCourse(),
         );
+    }
+
+    /** A whole meal or a main: what a meal is planned around. Sides and starters only go with a main. */
+    public function isMeal(): bool
+    {
+        return !($this->course?->isAccompaniment() ?? false);
+    }
+
+    /** Wants a second dish. */
+    public function isMain(): bool
+    {
+        return Course::Main === $this->course;
     }
 
     public function suits(MealType $slot): bool

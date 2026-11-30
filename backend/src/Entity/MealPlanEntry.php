@@ -31,6 +31,42 @@ class MealPlanEntry
     #[Groups(['meal_plan:read'])]
     private ?Recipe $recipe = null;
 
+    /**
+     * The second dish, when the first is a main that wants one: a side or a starter (by its
+     * course). Null for a whole meal, or when the household took it off ("Sin ensalada").
+     */
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
+    #[Groups(['meal_plan:read'])]
+    private ?Recipe $side = null;
+
+    /** How the second dish turned out (1-5); also becomes its recipe's rating. */
+    #[ORM\Column(type: Types::SMALLINT, nullable: true)]
+    #[Groups(['meal_plan:read'])]
+    private ?int $sideRating = null;
+
+    /**
+     * Why the planner chose the second dish (App\Planning\SidePicker). Codes: paired {value: the
+     * rating the pair got before}, light (a light side for a hearty main), overTime (the two take
+     * longer than the weekday limit).
+     *
+     * @var list<array<string, mixed>>
+     */
+    #[ORM\Column(type: Types::JSON, options: ['jsonb' => true, 'default' => '[]'])]
+    #[Groups(['meal_plan:read'])]
+    #[ApiProperty(schema: [
+        'type' => 'array',
+        'items' => [
+            'type' => 'object',
+            'required' => ['code'],
+            'properties' => [
+                'code' => ['type' => 'string', 'enum' => ['paired', 'light', 'overTime']],
+                'value' => ['type' => 'integer'],
+            ],
+        ],
+    ])]
+    private array $sideReasons = [];
+
     #[ORM\Column(type: Types::SMALLINT)]
     #[Groups(['meal_plan:read'])]
     private int $servings;
@@ -165,6 +201,47 @@ class MealPlanEntry
             $this->cooked = null;
         }
         $this->recipe = $recipe;
+    }
+
+    public function getSide(): ?Recipe
+    {
+        return $this->side;
+    }
+
+    /** @param list<array<string, mixed>> $reasons */
+    public function setSide(?Recipe $side, array $reasons = []): void
+    {
+        if ($side !== $this->side) {
+            $this->sideRating = null;
+        }
+        $this->side = $side;
+        $this->sideReasons = null === $side ? [] : $reasons;
+    }
+
+    public function getSideRating(): ?int
+    {
+        return $this->sideRating;
+    }
+
+    /** Like rate(), for the second dish: it rates its recipe, and the meal was eaten. */
+    public function rateSide(int $rating): void
+    {
+        $this->sideRating = $rating;
+        $this->cooked = true;
+        $this->locked = true;
+        $this->side?->setRating($rating);
+    }
+
+    /** Back as it was before being taken off the menu: the recipe already has this rating. */
+    public function restoreSideRating(?int $rating): void
+    {
+        $this->sideRating = $rating;
+    }
+
+    /** @return list<array<string, mixed>> */
+    public function getSideReasons(): array
+    {
+        return $this->sideReasons;
     }
 
     public function getServings(): int

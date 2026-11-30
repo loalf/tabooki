@@ -50,6 +50,7 @@ final readonly class MealPlanActionProcessor implements ProcessorInterface
             'meal_plan_tweak' => $data instanceof MealPlanTweakInput ? $this->tweak($plan, $data) : null,
             'meal_plan_add_entry' => $data instanceof MealPlanSlotInput ? $this->add($plan, $data) : null,
             'meal_plan_swap_entry' => $data instanceof MealPlanEntryAction ? $this->planner->fillOne($plan, $this->entry($plan, $data), swap: true) : null,
+            'meal_plan_swap_side' => $data instanceof MealPlanEntryAction ? $this->planner->swapSide($plan, $this->entry($plan, $data)) : null,
             'meal_plan_update_entry' => $data instanceof MealPlanEntryAction ? $this->update($plan, $data) : null,
             'meal_plan_remove_entry' => $data instanceof MealPlanEntryAction ? $plan->removeEntry($this->entry($plan, $data)) : null,
             'meal_plan_restore_entry' => $data instanceof MealPlanEntryRestore ? $this->restore($plan, $data) : null,
@@ -94,9 +95,18 @@ final readonly class MealPlanActionProcessor implements ProcessorInterface
         if (null !== $input->recipe) {
             $this->planner->choose($plan, $entry, $this->recipe($plan, $input->recipe));
         }
+        if ($input->setsSide()) {
+            $this->planner->chooseSide($plan, $entry, null === $input->side ? null : $this->recipe($plan, $input->side));
+        }
         // After choosing: the rating is about the recipe that was eaten.
         if (null !== $input->rating) {
             $entry->rate($input->rating);
+        }
+        if (null !== $input->sideRating) {
+            if (null === $entry->getSide()) {
+                throw new UnprocessableEntityHttpException('That meal has no second dish.');
+            }
+            $entry->rateSide($input->sideRating);
         }
         if ($input->setsCooked()) {
             $entry->setCooked($input->cooked);
@@ -134,6 +144,8 @@ final readonly class MealPlanActionProcessor implements ProcessorInterface
         $entry = MealPlanEntry::restored(Uuid::fromString($input->entry), $plan, $date, $slot, $input->servings);
         $entry->setRecipe(null === $input->recipe ? null : $this->recipe($plan, $input->recipe));
         $entry->setReasons(array_values(array_filter($input->reasons, static fn (array $reason): bool => \is_string($reason['code'] ?? null))));
+        $entry->setSide(null === $input->side ? null : $this->recipe($plan, $input->side), array_values(array_filter($input->sideReasons, static fn (array $reason): bool => \is_string($reason['code'] ?? null))));
+        $entry->restoreSideRating($input->sideRating);
         $entry->setLocked($input->locked);
         $entry->restoreRating($input->rating);
         $entry->setCooked($input->cooked);

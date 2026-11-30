@@ -9,6 +9,7 @@ use ApiPlatform\Test\Client;
 use App\Entity\ExtractionRun;
 use App\Entity\Recipe;
 use App\Entity\User;
+use App\Enum\Course;
 use App\Enum\Diet;
 use App\Enum\FoodGroup;
 use App\Message\AnnotateRecipe;
@@ -16,6 +17,8 @@ use App\MessageHandler\AnnotateRecipeHandler;
 use App\Planning\AnnotationException;
 use App\Planning\RecipeAnnotator;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Console\Application;
+use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\JsonMockResponse;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -62,6 +65,7 @@ final class RecipeFactsTest extends ApiTestCase
 
         $recipe = $this->client->request('GET', '/api/recipes/'.$id)->toArray();
         self::assertSame('hearty', $recipe['heaviness']);
+        self::assertSame('complete', $recipe['course'], 'what it is in a meal');
         self::assertSame(1, $recipe['spice']);
         self::assertSame(['dairy', 'cheese', 'gluten', 'tree_nuts'], $recipe['foodGroups'], 'unknown groups are dropped, the rest in a stable order');
         self::assertSame(['pork'], $recipe['optionalFoodGroups'], 'what the dish needs anyway isn\'t optional');
@@ -113,6 +117,9 @@ final class RecipeFactsTest extends ApiTestCase
 
         $recipe = $this->client->request('GET', '/api/recipes/'.$id)->toArray();
         self::assertSame(['light', 0], [$recipe['heaviness'], $recipe['spice']], 'the fixes stay');
+
+        $this->patch($id, ['course' => 'main']);
+        self::assertContains('course', $this->recipe($id)->getFactsEdited(), '"En una comida es" fixed by hand');
         self::assertSame(['cheese', 'gluten'], $recipe['foodGroups'], 'what wasn\'t fixed is read again');
 
         $this->patch($id, ['foodGroups' => [], 'optionalFoodGroups' => ['egg']]);
@@ -164,10 +171,39 @@ final class RecipeFactsTest extends ApiTestCase
         self::assertNull($diet('processed_meat'));
     }
 
-    private function createRecipe(): string
+    public function testRecipesSavedBeforeCoursesGetOneInABatch(): void
+    {
+        $pasta = $this->createRecipe();
+        $salmon = $this->createRecipe('Salmón al horno');
+        $fixed = $this->createRecipe('Ensalada griega');
+        $this->patch($fixed, ['course' => 'side']);
+
+        $this->mockBedrock([new JsonMockResponse([
+            'output' => ['message' => ['role' => 'assistant', 'content' => [['toolUse' => [
+                'toolUseId' => 't1',
+                'name' => 'save_courses',
+                'input' => ['recipes' => [['number' => 1, 'course' => 'complete'], ['number' => 2, 'course' => 'main']]],
+            ]]]]],
+            'stopReason' => 'tool_use',
+            'usage' => ['inputTokens' => 300, 'outputTokens' => 30],
+        ])]);
+        $application = new Application(self::$kernel ?? self::bootKernel());
+        $tester = new CommandTester($application->find('app:courses'));
+        $tester->execute([]);
+        $tester->assertCommandIsSuccessful();
+
+        self::assertCount(1, $this->bedrockRequests, 'one call for the household');
+        self::assertStringContainsString('2. Salmón al horno', self::at($this->bedrockRequests[0], 'messages', 0, 'content', 0, 'text'));
+        self::assertStringNotContainsString('Ensalada griega', self::at($this->bedrockRequests[0], 'messages', 0, 'content', 0, 'text'), 'a course fixed by hand is left alone');
+        self::assertSame(Course::Complete, $this->recipe($pasta)->getCourse());
+        self::assertSame(Course::Main, $this->recipe($salmon)->getCourse());
+        self::assertSame(Course::Side, $this->recipe($fixed)->getCourse());
+    }
+
+    private function createRecipe(string $title = 'Pasta al pesto'): string
     {
         $created = $this->client->request('POST', '/api/recipes', ['json' => [
-            'title' => 'Pasta al pesto',
+            'title' => $title,
             'language' => 'es',
             'servings' => 2,
             'ingredients' => [
@@ -215,7 +251,7 @@ final class RecipeFactsTest extends ApiTestCase
             'output' => ['message' => ['role' => 'assistant', 'content' => [['toolUse' => [
                 'toolUseId' => 't1',
                 'name' => RecipeAnnotator::TOOL,
-                'input' => ['heaviness' => $heaviness, 'spice' => 1, 'food_groups' => $groups, 'optional_food_groups' => $optional],
+                'input' => ['heaviness' => $heaviness, 'course' => 'complete', 'spice' => 1, 'food_groups' => $groups, 'optional_food_groups' => $optional],
             ]]]]],
             'stopReason' => 'tool_use',
             'usage' => ['inputTokens' => 400, 'outputTokens' => 40],

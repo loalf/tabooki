@@ -524,6 +524,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/meal-plans/{id}/entries/swap-side": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a MealPlan resource.
+         * @description Creates a MealPlan resource.
+         */
+        post: operations["meal_plan_swap_side"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/meal-plans/{id}/entries/update": {
         parameters: {
             query?: never;
@@ -2366,6 +2386,14 @@ export interface components {
              * @description Id of a library recipe to cook for this meal.
              */
             recipe?: string | null;
+            /** @description How the second dish turned out (1-5): rates it and its recipe. */
+            sideRating?: number | null;
+            /**
+             * Format: uuid
+             * @description Id of a library recipe as the second dish, or null to take it off ("Sin ensalada"). Left
+             *     uninitialised when the request doesn't send it, as null is a value here.
+             */
+            side?: string | null;
             /**
              * Format: uuid
              * @description Make it the leftovers of another meal of the plan, with the same recipe (undoing "No lo hicimos").
@@ -2402,6 +2430,15 @@ export interface components {
             cooked?: boolean | null;
             /** @description Why the planner chose it, as the plan gave it. */
             reasons?: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * Format: uuid
+             * @description Its second dish, as it was.
+             */
+            side?: string | null;
+            sideRating?: number | null;
+            sideReasons?: {
                 [key: string]: unknown;
             }[];
             /**
@@ -2530,6 +2567,18 @@ export interface components {
             readonly id?: string;
             /** @description null when the library has nothing that fits (or the recipe was deleted). */
             recipe?: components["schemas"]["Recipe-meal_plan.read_recipe.list"] | null;
+            /**
+             * @description The second dish, when the first is a main that wants one: a side or a starter (by its
+             *     course). Null for a whole meal, or when the household took it off ("Sin ensalada").
+             */
+            side?: components["schemas"]["Recipe-meal_plan.read_recipe.list"] | null;
+            /** @description How the second dish turned out (1-5); also becomes its recipe's rating. */
+            readonly sideRating?: number | null;
+            sideReasons?: {
+                /** @enum {string} */
+                code: "paired" | "light" | "overTime";
+                value?: number;
+            }[];
             servings?: number;
             /**
              * @description Kept as it is when the plan is regenerated.
@@ -2572,6 +2621,18 @@ export interface components {
             readonly id?: string;
             /** @description null when the library has nothing that fits (or the recipe was deleted). */
             recipe?: components["schemas"]["Recipe.jsonld-meal_plan.read_recipe.list"] | null;
+            /**
+             * @description The second dish, when the first is a main that wants one: a side or a starter (by its
+             *     course). Null for a whole meal, or when the household took it off ("Sin ensalada").
+             */
+            side?: components["schemas"]["Recipe.jsonld-meal_plan.read_recipe.list"] | null;
+            /** @description How the second dish turned out (1-5); also becomes its recipe's rating. */
+            readonly sideRating?: number | null;
+            sideReasons?: {
+                /** @enum {string} */
+                code: "paired" | "light" | "overTime";
+                value?: number;
+            }[];
             servings?: number;
             /**
              * @description Kept as it is when the plan is regenerated.
@@ -2698,6 +2759,11 @@ export interface components {
              * @enum {string|null}
              */
             heaviness?: "light" | "medium" | "hearty" | null;
+            /**
+             * @description What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).
+             * @enum {string|null}
+             */
+            course?: "complete" | "main" | "side" | "starter" | null;
             /** @description 0 not spicy, 1 mild, 2 hot. */
             spice?: number | null;
             nutrition?: {
@@ -2789,6 +2855,11 @@ export interface components {
              * @enum {string|null}
              */
             heaviness?: "light" | "medium" | "hearty" | null;
+            /**
+             * @description What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).
+             * @enum {string|null}
+             */
+            course?: "complete" | "main" | "side" | "starter" | null;
             /** @description 0 not spicy, 1 mild, 2 hot. */
             spice?: number | null;
             nutrition?: {
@@ -2910,6 +2981,11 @@ export interface components {
              * @enum {string|null}
              */
             heaviness?: "light" | "medium" | "hearty" | null;
+            /**
+             * @description What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).
+             * @enum {string|null}
+             */
+            course?: "complete" | "main" | "side" | "starter" | null;
             /** @description 0 not spicy, 1 mild, 2 hot. */
             spice?: number | null;
             nutrition?: {
@@ -2995,6 +3071,11 @@ export interface components {
              * @enum {string|null}
              */
             heaviness?: "light" | "medium" | "hearty" | null;
+            /**
+             * @description What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).
+             * @enum {string|null}
+             */
+            course?: "complete" | "main" | "side" | "starter" | null;
             /** @description 0 not spicy, 1 mild, 2 hot. */
             spice?: number | null;
             mealTypes?: ("lunch" | "dinner")[];
@@ -3044,6 +3125,11 @@ export interface components {
              * @enum {string|null}
              */
             heaviness?: "light" | "medium" | "hearty" | null;
+            /**
+             * @description What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).
+             * @enum {string|null}
+             */
+            course?: "complete" | "main" | "side" | "starter" | null;
             /** @description 0 not spicy, 1 mild, 2 hot. */
             spice?: number | null;
             mealTypes?: ("lunch" | "dinner")[];
@@ -3110,6 +3196,11 @@ export interface components {
              * @enum {string|null}
              */
             heaviness?: "light" | "medium" | "hearty" | null;
+            /**
+             * @description What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).
+             * @enum {string|null}
+             */
+            course?: "complete" | "main" | "side" | "starter" | null;
             /** @description 0 not spicy, 1 mild, 2 hot. */
             spice?: number | null;
             nutrition?: {
@@ -3201,6 +3292,11 @@ export interface components {
              * @enum {string|null}
              */
             heaviness?: "light" | "medium" | "hearty" | null;
+            /**
+             * @description What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).
+             * @enum {string|null}
+             */
+            course?: "complete" | "main" | "side" | "starter" | null;
             /** @description 0 not spicy, 1 mild, 2 hot. */
             spice?: number | null;
             nutrition?: {
@@ -3322,6 +3418,11 @@ export interface components {
              * @enum {string|null}
              */
             heaviness?: "light" | "medium" | "hearty" | null;
+            /**
+             * @description What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).
+             * @enum {string|null}
+             */
+            course?: "complete" | "main" | "side" | "starter" | null;
             /** @description 0 not spicy, 1 mild, 2 hot. */
             spice?: number | null;
             nutrition?: {
@@ -3543,6 +3644,8 @@ export interface components {
             uses?: {
                 /** Format: uuid */
                 entry: string;
+                /** @description Which of the meal's dishes (recipe ids) use it: one, or both of a two-dish meal. */
+                dishes: string[];
                 amounts: {
                     quantity: number;
                     /** @enum {string|null} */
@@ -3594,6 +3697,8 @@ export interface components {
             uses?: {
                 /** Format: uuid */
                 entry: string;
+                /** @description Which of the meal's dishes (recipe ids) use it: one, or both of a two-dish meal. */
+                dishes: string[];
                 amounts: {
                     quantity: number;
                     /** @enum {string|null} */
@@ -5967,6 +6072,69 @@ export interface operations {
         };
     };
     meal_plan_swap_entry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description MealPlan identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description The new MealPlan resource */
+        requestBody: {
+            content: {
+                "application/ld+json": components["schemas"]["MealPlan.MealPlanEntryAction"];
+                "application/json": components["schemas"]["MealPlan.MealPlanEntryAction"];
+            };
+        };
+        responses: {
+            /** @description MealPlan resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["MealPlan.jsonld-meal_plan.read_recipe.list"];
+                    "application/json": components["schemas"]["MealPlan-meal_plan.read_recipe.list"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    meal_plan_swap_side: {
         parameters: {
             query?: never;
             header?: never;

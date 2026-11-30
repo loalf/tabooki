@@ -9,6 +9,7 @@ import { Button } from '@/components/Button';
 import { Sheet } from '@/components/Sheet';
 import { formatNumber, formatWeek } from '@/lib/format';
 import { weekKcal } from '@/lib/kcal';
+import { dishesOf } from '@/lib/meal';
 import { groupsText } from '@/lib/taste';
 import { parseIsoDate, today, weekDays } from '@/lib/week';
 import { colors, fonts, text } from '@/theme';
@@ -160,7 +161,7 @@ export function WeekBalance({ plan, open, onClose }: { plan: MealPlan; open: boo
   const meals = (plan.entries ?? []).filter((e) => e.recipe && !e.leftoverOfId);
   const limits = (profile?.rules?.weekly ?? []).map((rule) => ({
     rule,
-    count: meals.filter((e) => e.recipe!.foodGroups?.some((g) => rule.groups.includes(g))).length,
+    count: meals.filter((e) => dishesOf(e).some((dish) => dish.foodGroups?.some((g) => rule.groups.includes(g)))).length,
   }));
 
   return (

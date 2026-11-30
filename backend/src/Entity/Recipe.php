@@ -14,6 +14,7 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Enum\Allergen;
+use App\Enum\Course;
 use App\Enum\Diet;
 use App\Enum\FoodGroup;
 use App\Enum\Heaviness;
@@ -110,7 +111,7 @@ class Recipe implements HouseholdOwned
     public const int MAX_TAGS = 20;
 
     /** The facts someone can fix by hand. */
-    public const array FACTS = ['heaviness', 'spice', 'foodGroups', 'optionalFoodGroups'];
+    public const array FACTS = ['heaviness', 'course', 'spice', 'foodGroups', 'optionalFoodGroups'];
 
     /** 2: the facts include each ingredient line's weight (docs/INGREDIENT-KNOWLEDGE.md). */
     private const int FACTS_VERSION = 2;
@@ -287,6 +288,11 @@ class Recipe implements HouseholdOwned
     #[ORM\Column(enumType: Heaviness::class, length: 10, nullable: true)]
     #[Groups(['recipe:read', 'recipe:list', 'recipe:write'])]
     private ?Heaviness $heaviness = null;
+
+    /** What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole). */
+    #[ORM\Column(enumType: Course::class, length: 10, nullable: true)]
+    #[Groups(['recipe:read', 'recipe:list', 'recipe:write'])]
+    private ?Course $course = null;
 
     /** 0 not spicy, 1 mild, 2 hot. */
     #[ORM\Column(type: Types::SMALLINT, nullable: true)]
@@ -830,6 +836,27 @@ class Recipe implements HouseholdOwned
         }
     }
 
+    public function getCourse(): ?Course
+    {
+        return $this->course;
+    }
+
+    public function setCourse(?Course $course): void
+    {
+        if ($course !== $this->course) {
+            $this->course = $course;
+            $this->markFactEdited('course');
+        }
+    }
+
+    /** The course read for a recipe saved before courses existed (app:courses); never over one fixed by hand. */
+    public function fillInCourse(Course $course): void
+    {
+        if (null === $this->course && !\in_array('course', $this->factsEdited, true)) {
+            $this->course = $course;
+        }
+    }
+
     public function getSpice(): ?int
     {
         return $this->spice;
@@ -972,6 +999,9 @@ class Recipe implements HouseholdOwned
         }
         if (!$edited('spice')) {
             $this->spice = $facts->spice;
+        }
+        if (!$edited('course') && null !== $facts->course) {
+            $this->course = $facts->course;
         }
         if (!$edited('foodGroups')) {
             $this->foodGroupValues = self::groupValues($facts->foodGroups);

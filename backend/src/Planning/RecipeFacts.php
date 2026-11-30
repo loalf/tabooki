@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Planning;
 
+use App\Enum\Course;
 use App\Enum\FoodGroup;
 use App\Enum\Heaviness;
 use App\Extraction\ExtractionSchema;
@@ -22,6 +23,8 @@ final readonly class RecipeFacts
         public array $foodGroups,
         public array $optionalFoodGroups,
         public array $lines = [],
+        /** Null when the answer left it out: the recipe keeps the one it has. */
+        public ?Course $course = null,
     ) {
     }
 
@@ -65,6 +68,8 @@ final readonly class RecipeFacts
             ];
         }
 
-        return new self($heaviness, $spice, $groups($input['food_groups'] ?? null), $groups($input['optional_food_groups'] ?? null), $lines);
+        $course = Course::tryFrom(\is_string($input['course'] ?? null) ? $input['course'] : '');
+
+        return new self($heaviness, $spice, $groups($input['food_groups'] ?? null), $groups($input['optional_food_groups'] ?? null), $lines, $course);
     }
 }

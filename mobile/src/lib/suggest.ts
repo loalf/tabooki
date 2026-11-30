@@ -56,7 +56,7 @@ export function suggestFor({
 }): Suggestion[] {
   const now = today()
   const slot = entry.slot ?? 'dinner'
-  const inWeek = new Set((plan.entries ?? []).flatMap((e) => (e.recipe?.id ? [e.recipe.id] : [])))
+  const inWeek = new Set((plan.entries ?? []).flatMap((e) => [e.recipe?.id, e.side?.id].filter((id): id is string => !!id)))
   const limit = entry.date && isWeekday(entry.date) ? plan.weekdayMaxMinutes : null
 
   // The household's likings: what it can't eat never comes up, what it doesn't like only when nothing else is left.
@@ -70,6 +70,9 @@ export function suggestFor({
       r.id &&
       !exclude.includes(r.id) &&
       !forbidden(r) &&
+      // A side or a starter is never a meal on its own.
+      r.course !== 'side' &&
+      r.course !== 'starter' &&
       // This week's wish (a guest who doesn't eat pork) counts too.
       !(plan.tweakAvoids ?? []).includes(r.id) &&
       (!r.mealTypes?.length || r.mealTypes.includes(slot)) &&

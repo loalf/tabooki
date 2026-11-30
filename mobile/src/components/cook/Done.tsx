@@ -1,4 +1,4 @@
-import { BookOpen, Check, Star, X } from 'lucide-react-native';
+import { ArrowRight, BookOpen, Check, Star, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -14,17 +14,23 @@ import { colors, fonts } from '@/theme';
 /**
  * "v3 · Cocinar · ¡a disfrutar!": how did it turn out? From the menu the rating goes to that meal
  * (and so to the recipe), else to the recipe. Saved on "Guardar y salir"; no stars, nothing saved.
+ * In a meal of two dishes each is rated on its own (`field`), and while the other isn't done yet
+ * the way on is "Seguir con …" (`next`), which saves this one's stars first.
  */
 export function Done({
   recipe,
   servings,
   meal,
+  field = 'rating',
+  next,
   onExit,
   onRecipe,
 }: {
   recipe: Recipe;
   servings: number;
   meal: { planId: string; entry: string } | null;
+  field?: 'rating' | 'sideRating';
+  next?: { title: string; go: () => void };
   onExit: () => void;
   onRecipe: () => void;
 }) {
@@ -35,10 +41,10 @@ export function Done({
   const updateMeal = useUpdateMeal();
   const saving = updateRecipe.isPending || updateMeal.isPending;
 
-  const save = () => {
-    if (!rating) return onExit();
-    const options = { onSuccess: onExit, onError: () => toast({ title: t('cook.rateError'), tone: 'error' }) } as const;
-    if (meal) updateMeal.mutate({ ...meal, rating }, options);
+  const save = (then: () => void) => () => {
+    if (!rating) return then();
+    const options = { onSuccess: then, onError: () => toast({ title: t('cook.rateError'), tone: 'error' }) } as const;
+    if (meal) updateMeal.mutate({ ...meal, [field]: rating }, options);
     else updateRecipe.mutate({ rating }, options);
   };
 
@@ -70,8 +76,17 @@ export function Done({
       </View>
 
       <View style={{ gap: 12 }}>
-        <Button label={t('cook.saveExit')} icon={Check} onPress={save} busy={saving} height={56} />
-        <Button label={t('cook.backToRecipe')} icon={BookOpen} tone="secondary" onPress={onRecipe} disabled={saving} height={56} />
+        {next ? (
+          <>
+            <Button label={t('cook.continueWith', { dish: next.title })} icon={ArrowRight} onPress={save(next.go)} busy={saving} height={56} />
+            <Button label={t('cook.saveExit')} icon={Check} tone="secondary" onPress={save(onExit)} disabled={saving} height={56} />
+          </>
+        ) : (
+          <>
+            <Button label={t('cook.saveExit')} icon={Check} onPress={save(onExit)} busy={saving} height={56} />
+            <Button label={t('cook.backToRecipe')} icon={BookOpen} tone="secondary" onPress={onRecipe} disabled={saving} height={56} />
+          </>
+        )}
       </View>
     </View>
   );

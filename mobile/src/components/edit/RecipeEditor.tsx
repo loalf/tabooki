@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { type IngredientInput, type Recipe, type RecipePatch, useUpdateRecipe } from '@/api/library';
 import { Chip } from '@/components/Chip';
+import { Segmented } from '@/components/Segmented';
 import { GroupSheet, IngredientSheet, PasteSheet, StepSheet } from '@/components/edit/Sheets';
 import { Grip, move, ReorderList, ReorderRow } from '@/components/edit/Reorder';
 import { findTimers, formatDuration } from '@/lib/cook';
@@ -72,6 +73,7 @@ export function RecipeEditor({ recipe }: { recipe: Recipe }) {
   const [prep, setPrep] = useState(recipe.prepMinutes?.toString() ?? '');
   const [cook, setCook] = useState(recipe.cookMinutes?.toString() ?? '');
   const [mealTypes, setMealTypes] = useState<MealType[]>((recipe.mealTypes as MealType[] | undefined) ?? MEAL_TYPES);
+  const [course, setCourse] = useState<Course | null>(recipe.course ?? null);
   const [groups, setGroups] = useState<Group[]>(() => toGroups(recipe.ingredients ?? []));
   const [steps, setSteps] = useState<Step[]>(() => (recipe.steps ?? []).map((text) => ({ key: newKey(), text })));
 
@@ -87,6 +89,7 @@ export function RecipeEditor({ recipe }: { recipe: Recipe }) {
     prepMinutes: recipe.prepMinutes ?? null,
     cookMinutes: recipe.cookMinutes ?? null,
     mealTypes: [...((recipe.mealTypes as MealType[] | undefined) ?? MEAL_TYPES)].sort().join(),
+    course: recipe.course ?? null,
     ingredients: JSON.stringify(toIngredients(toGroups(recipe.ingredients ?? []))),
     steps: JSON.stringify(recipe.steps ?? []),
   }).current;
@@ -98,12 +101,13 @@ export function RecipeEditor({ recipe }: { recipe: Recipe }) {
     if (minutes(prep) !== original.prepMinutes) patch.prepMinutes = minutes(prep);
     if (minutes(cook) !== original.cookMinutes) patch.cookMinutes = minutes(cook);
     if ([...mealTypes].sort().join() !== original.mealTypes) patch.mealTypes = mealTypes;
+    if (course !== original.course) patch.course = course;
     const ingredients = toIngredients(groups);
     if (JSON.stringify(ingredients) !== original.ingredients) patch.ingredients = ingredients;
     const stepTexts = steps.map((s) => s.text);
     if (JSON.stringify(stepTexts) !== original.steps) patch.steps = stepTexts;
     return patch;
-  }, [title, servings, prep, cook, mealTypes, groups, steps, original]);
+  }, [title, servings, prep, cook, mealTypes, course, groups, steps, original]);
   const dirty = Object.keys(changes).length > 0;
 
   const save = () => {
@@ -211,6 +215,23 @@ export function RecipeEditor({ recipe }: { recipe: Recipe }) {
             </View>
             <MinutesField label={t('editor.prep')} value={prep} onChange={setPrep} />
             <MinutesField label={t('editor.cook')} value={cook} onChange={setCook} />
+          </View>
+
+          {/* What the dish is in a meal: a main gets a side or a starter on the menu, and those are never a meal alone. */}
+          <View style={styles.field}>
+            <View style={[styles.row, { gap: 8, alignItems: 'center' }]}>
+              <Text style={styles.label}>{t('editor.course.label')}</Text>
+              <View style={styles.newBadge}>
+                <Text style={styles.newBadgeText}>{t('editor.course.new')}</Text>
+              </View>
+            </View>
+            <Segmented<Course>
+              label={t('editor.course.label')}
+              value={course}
+              onChange={(value) => value && setCourse(value)}
+              outline
+              options={COURSES.map((value) => ({ value, label: t(`editor.course.${value}`) }))}
+            />
           </View>
 
           <View style={styles.field}>
@@ -470,6 +491,9 @@ function AddRow({ label, onPress }: { label: string; onPress: () => void }) {
   );
 }
 
+type Course = NonNullable<Recipe['course']>;
+const COURSES: Course[] = ['complete', 'main', 'side', 'starter'];
+
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   bar: { height: 52, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, borderBottomWidth: 1.5, borderBottomColor: colors.line },
@@ -481,6 +505,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 12 },
   field: { gap: 6 },
   label: { fontFamily: fonts.uiBold, fontSize: 13, lineHeight: 19, color: colors.ink },
+  newBadge: { paddingHorizontal: 7, paddingVertical: 1, borderRadius: 6, backgroundColor: colors.yolk },
+  newBadgeText: { fontFamily: fonts.uiBold, fontSize: 10, lineHeight: 15, letterSpacing: 1, color: colors.ink, textTransform: 'uppercase' },
   input: {
     minHeight: 46,
     paddingVertical: 10,

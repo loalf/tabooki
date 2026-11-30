@@ -1,6 +1,6 @@
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { type Href, router, useLocalSearchParams } from 'expo-router';
-import { ArrowLeft, ArrowRight, Check, List, MoonStar, Play, Sun, Users, X } from 'lucide-react-native';
+import { ArrowLeft, ArrowRight, Check, List, MoonStar, Play, Sun, Timer as TimerIcon, Users, X } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, type ScrollViewInstance, StyleSheet, Text, View } from 'react-native';
@@ -12,31 +12,41 @@ import { useUpdateMeal } from '@/api/plan';
 import { Button } from '@/components/Button';
 import { Checklist } from '@/components/cook/Checklist';
 import { Done } from '@/components/cook/Done';
-import { TimerChip, TimerDock } from '@/components/cook/Timers';
+import { type DockTimer, TimerChip, TimerDock } from '@/components/cook/Timers';
 import { Sheet } from '@/components/Sheet';
-import { findTimers } from '@/lib/cook';
+import { Thumbnail } from '@/components/Thumbnail';
+import { findTimers, formatClock } from '@/lib/cook';
 import { useCookSession, useNow } from '@/lib/cookSession';
+import { formatWeekday } from '@/lib/format';
+import { firstWord } from '@/lib/meal';
+import { parseIsoDate } from '@/lib/week';
 import { toast } from '@/lib/toast';
 import { colors, fonts, tappable, text } from '@/theme';
 
 /** Where cook mode was opened from, so "Volver a la receta" opens it in that tab. */
 type From = 'recipe' | 'hoy' | 'menu';
 
-type Params = { id: string; servings?: string; plan?: string; entry?: string; from?: From };
+/** `side` is the second dish of a two-dish meal; `date` and `slot` name the meal in the header then. */
+type Params = { id: string; side?: string; date?: string; slot?: 'lunch' | 'dinner'; servings?: string; plan?: string; entry?: string; from?: From };
 
 /**
  * "v3 · Cocinar": full screen, the screen kept on, one step at a time in big type. First the
  * ingredients to get ready, scaled to the servings; then the steps, with the timers they mention;
  * then "¡A disfrutar!" to rate it. Opened from the menu it knows the servings and the meal
  * (?servings=6&plan=…&entry=…): reaching the end counts it as cooked, and the rating goes to it.
+ * A meal of two dishes (&side=…) cooks both at once: a switch under the header goes from one to
+ * the other, each keeps its own step, and both dishes' timers stay in the corner.
  */
 export default function Screen() {
   const { t } = useTranslation();
-  const { id } = useLocalSearchParams<Params>();
+  const { id, side: sideId } = useLocalSearchParams<Params>();
   const recipe = useRecipe(id);
+  const side = useRecipe(sideId ?? '');
+  const [onSide, setOnSide] = useState(false);
   const insets = useSafeAreaInsets();
 
-  if (!recipe.data) {
+  // A side that can't be loaded (deleted since) leaves the main alone.
+  if (!recipe.data || (sideId && !side.data && !side.isError)) {
     return (
       <View style={[styles.screen, { paddingTop: insets.top + 12, paddingHorizontal: 20, gap: 16 }]}>
         <RoundButton label={t('cook.close')} onPress={close}>
@@ -48,16 +58,20 @@ export default function Screen() {
       </View>
     );
   }
-  return <Cook recipe={recipe.data} />;
+  const pair = side.data ? { main: recipe.data, side: side.data, onSide, switchTo: setOnSide } : undefined;
+  const current = pair?.onSide ? pair.side : recipe.data;
+  return <Cook key={current.id} recipe={current} pair={pair} />;
 }
+
+type Pair = { main: Recipe; side: Recipe; onSide: boolean; switchTo: (onSide: boolean) => void };
 
 function close() {
   if (router.canGoBack()) router.back();
   else router.replace('/');
 }
 
-function Cook({ recipe }: { recipe: Recipe }) {
-  const { t } = useTranslation();
+function Cook({ recipe, pair }: { recipe: Recipe; pair?: Pair }) {
+  const { t, i18n } = useTranslation();
   const params = useLocalSearchParams<Params>();
   const insets = useSafeAreaInsets();
   const id = recipe.id!;
@@ -66,12 +80,17 @@ function Cook({ recipe }: { recipe: Recipe }) {
   const last = steps.length + 1;
   const session = useCookSession(id);
   const page = Math.min(session.page, last);
+  const other = pair ? (pair.onSide ? pair.main : pair.side) : null;
+  const otherSession = useCookSession(other?.id ?? '');
+  const otherDone = other ? otherSession.page >= (other.steps?.length ?? 0) + 1 : true;
+  const timers: DockTimer[] = [...session.timers, ...(other ? otherSession.timers.map((timer) => ({ ...timer, dish: firstWord(other.title) })) : [])];
+  const stopTimer = (timer: number) => (session.timers.some((x) => x.id === timer) ? session.stopTimer(timer) : otherSession.stopTimer(timer));
   const servings = clampServings(Number(params.servings) || recipe.servings || 1);
   const factor = servings / (recipe.servings || servings);
   const meal = params.plan && params.entry ? { planId: params.plan, entry: params.entry } : null;
   const [showIngredients, setShowIngredients] = useState(false);
   const awake = useKeepAwake();
-  const now = useNow(session.timers.some((timer) => timer.endsAt > Date.now()));
+  const now = useNow(timers.some((timer) => timer.endsAt > Date.now()));
   const scroll = useRef<ScrollViewInstance>(null);
 
   const go = (next: number) => {
@@ -79,7 +98,7 @@ function Cook({ recipe }: { recipe: Recipe }) {
     scroll.current?.scrollTo({ y: 0, animated: false });
   };
 
-  // The end of the recipe: from the menu, the meal now counts as cooked.
+  // The end of the recipe (of either dish): from the menu, the meal now counts as cooked.
   const { mutate: markCooked } = useUpdateMeal();
   const marked = useRef(false);
   useEffect(() => {
@@ -91,9 +110,22 @@ function Cook({ recipe }: { recipe: Recipe }) {
   if (page === last) {
     const leave = (then: () => void) => () => {
       session.reset();
+      if (other) otherSession.reset();
       then();
     };
-    return <Done recipe={recipe} servings={servings} meal={meal} onExit={leave(close)} onRecipe={leave(() => toRecipe(id, params.from))} />;
+    // While the other dish isn't done, the way on is to it; this one stays done until both are.
+    const next = pair && other && !otherDone ? { title: other.title ?? '', go: () => pair.switchTo(!pair.onSide) } : undefined;
+    return (
+      <Done
+        recipe={recipe}
+        servings={servings}
+        meal={meal}
+        field={pair?.onSide ? 'sideRating' : 'rating'}
+        next={next}
+        onExit={leave(close)}
+        onRecipe={leave(() => toRecipe(id, params.from))}
+      />
+    );
   }
 
   const step = page > 0 ? steps[page - 1] : null;
@@ -111,7 +143,7 @@ function Cook({ recipe }: { recipe: Recipe }) {
           <X size={20} color={colors.ink} strokeWidth={2.25} />
         </RoundButton>
         <Text style={styles.recipe} numberOfLines={1}>
-          {recipe.title}
+          {pair && params.date && params.slot ? mealName(params.date, t(`meal.${params.slot}`), i18n.language) : recipe.title}
         </Text>
         {page === 0 ? (
           <Pressable onPress={awake.toggle} style={styles.wake} hitSlop={6} accessibilityRole="switch" accessibilityState={{ checked: awake.on }} accessibilityLabel={t(`cook.wake.${awake.on ? 'on' : 'off'}`)}>
@@ -132,13 +164,15 @@ function Cook({ recipe }: { recipe: Recipe }) {
         )}
       </View>
 
+      {pair ? <DishSwitch pair={pair} now={now} /> : null}
+
       <View style={styles.progress} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {Array.from({ length: last }, (_, i) => (
           <View key={i} style={[styles.segment, { backgroundColor: i < page ? colors.ink : i === page ? colors.action : colors.line }]} />
         ))}
       </View>
 
-      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={[styles.content, { paddingBottom: 24 + session.timers.length * 62 }]}>
+      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={[styles.content, { paddingBottom: 24 + timers.length * 62 }]}>
         {page === 0 ? (
           <>
             <View style={styles.prepHead}>
@@ -159,7 +193,7 @@ function Cook({ recipe }: { recipe: Recipe }) {
           </>
         ) : (
           <View accessibilityLiveRegion="polite">
-            <Text style={styles.stepOf}>{t('cook.stepOf', { n: page, total: steps.length })}</Text>
+            <Text style={styles.stepOf}>{[pair ? firstWord(recipe.title) : null, t('cook.stepOf', { n: page, total: steps.length })].filter(Boolean).join(' · ')}</Text>
             <Text style={styles.step}>{step}</Text>
             {idle.length ? (
               <View style={styles.chips}>
@@ -192,7 +226,7 @@ function Cook({ recipe }: { recipe: Recipe }) {
         )}
       </View>
 
-      <TimerDock timers={session.timers} now={now} onStop={session.stopTimer} bottom={FOOTER_TOP + BUTTON + footerBottom + 12} />
+      <TimerDock timers={timers} now={now} onStop={stopTimer} bottom={FOOTER_TOP + BUTTON + footerBottom + 12} />
 
       <Sheet open={showIngredients} onClose={() => setShowIngredients(false)} label={t('cook.closeIngredients')}>
         <View style={styles.sheetHead}>
@@ -210,6 +244,61 @@ function Cook({ recipe }: { recipe: Recipe }) {
       </Sheet>
     </View>
   );
+}
+
+/**
+ * The two dishes of the meal, side by side: the one on screen raised, the other showing where it
+ * is, or its timer while one is going (so a side in the oven isn't forgotten).
+ */
+function DishSwitch({ pair, now }: { pair: Pair; now: number }) {
+  return (
+    <View style={styles.switch} accessibilityRole="tablist">
+      <DishTab recipe={pair.main} active={!pair.onSide} now={now} onPress={() => pair.switchTo(false)} />
+      <DishTab recipe={pair.side} active={pair.onSide} now={now} onPress={() => pair.switchTo(true)} />
+    </View>
+  );
+}
+
+function DishTab({ recipe, active, now, onPress }: { recipe: Recipe; active: boolean; now: number; onPress: () => void }) {
+  const { t } = useTranslation();
+  const session = useCookSession(recipe.id!);
+  const total = recipe.steps?.length ?? 0;
+  const timer = active ? undefined : [...session.timers].sort((a, b) => a.endsAt - b.endsAt)[0];
+  const status = session.page === 0 ? t('cook.ingredientsShort') : session.page > total ? t('cook.dishDone') : t('cook.stepOf', { n: session.page, total });
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={active}
+      style={[styles.tab, active && styles.tabActive]}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: active }}
+      accessibilityLabel={active ? recipe.title : t('cook.switchTo', { dish: recipe.title })}>
+      <Thumbnail src={recipe.source?.thumbnail} style={styles.tabThumb} />
+      <View style={{ flex: 1 }}>
+        <Text style={[styles.tabTitle, !active && { color: colors.muted }]} numberOfLines={1}>
+          {recipe.title}
+        </Text>
+        {timer ? (
+          <View style={styles.tabTimer}>
+            <TimerIcon size={13} color={colors.action} strokeWidth={2.5} />
+            <Text style={[styles.tabSub, { color: colors.action, fontFamily: fonts.uiBold }]} numberOfLines={1}>
+              {timer.endsAt <= now ? t('cook.timeUp') : t('cook.timerShort', { clock: formatClock((timer.endsAt - now) / 1000), n: timer.step })}
+            </Text>
+          </View>
+        ) : (
+          <Text style={styles.tabSub} numberOfLines={1}>
+            {status}
+          </Text>
+        )}
+      </View>
+    </Pressable>
+  );
+}
+
+/** "Domingo 29 · comida". */
+function mealName(date: string, slotName: string, language: string) {
+  const day = formatWeekday(date, language);
+  return `${day.charAt(0).toLocaleUpperCase(language)}${day.slice(1)} ${parseIsoDate(date).getDate()} · ${slotName.toLocaleLowerCase(language)}`;
 }
 
 /** Back to the recipe, in the tab cook mode was opened from. */
@@ -283,6 +372,13 @@ const styles = StyleSheet.create({
   wake: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 32, paddingHorizontal: 12, borderRadius: 16, backgroundColor: colors.sunk },
   wakeText: { fontFamily: fonts.uiBold, fontSize: 12, lineHeight: 17, color: colors.ink },
   progress: { flexDirection: 'row', gap: 5, paddingHorizontal: 16, paddingTop: 14 },
+  switch: { flexDirection: 'row', gap: 4, marginHorizontal: 16, marginTop: 12, padding: 3, borderRadius: 20, backgroundColor: colors.sunk },
+  tab: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 50, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 17, borderWidth: 2, borderColor: 'transparent' },
+  tabActive: { backgroundColor: colors.surface, borderColor: colors.ink },
+  tabThumb: { width: 30, height: 30, borderRadius: 15 },
+  tabTitle: { fontFamily: fonts.uiBold, fontSize: 13, lineHeight: 18, color: colors.ink },
+  tabSub: { fontFamily: fonts.uiMedium, fontSize: 12, lineHeight: 17, color: colors.muted },
+  tabTimer: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   segment: { flex: 1, height: 5, borderRadius: 3 },
   content: { paddingHorizontal: 20, paddingTop: 24 },
   prepHead: { flexDirection: 'row', alignItems: 'flex-end', gap: 12 },

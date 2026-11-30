@@ -45,7 +45,7 @@ final readonly class ShoppingListBuilder
         $view->planned = null !== $plan;
         $view->from = $from?->format('Y-m-d');
 
-        /** @var array<string, array{quantities: Quantities, name: string, language: string, recipes: array<string, string>, uses: array<string, Quantities>}> $lines */
+        /** @var array<string, array{quantities: Quantities, name: string, language: string, recipes: array<string, string>, uses: array<string, Quantities>, dishes: array<string, array<string, true>>}> $lines */
         $lines = [];
         foreach ($plan?->getEntries() ?? [] as $entry) {
             $recipe = $entry->getRecipe();
@@ -54,23 +54,28 @@ final readonly class ShoppingListBuilder
             }
             $meal = $entry->getId()->toRfc4122();
             ++$view->meals;
-            $factor = $entry->getServings() / max(1, $recipe->getServings());
-            foreach ($recipe->getIngredients() as $ingredient) {
-                if ($ingredient->isOptional()) {
-                    continue;
+            // Both dishes of a two-dish meal, each scaled to the meal's servings.
+            foreach (array_filter([$recipe, $entry->getSide()]) as $recipe) {
+                $factor = $entry->getServings() / max(1, $recipe->getServings());
+                foreach ($recipe->getIngredients() as $ingredient) {
+                    if ($ingredient->isOptional()) {
+                        continue;
+                    }
+                    $key = IngredientCatalog::keyFor($ingredient->getCanonicalKey(), $ingredient->getName(), $ingredient->getRawText());
+                    $lines[$key] ??= [
+                        'quantities' => new Quantities(),
+                        'name' => $ingredient->getName() ?? $ingredient->getRawText(),
+                        'language' => $recipe->getLanguage()->value,
+                        'recipes' => [],
+                        'uses' => [],
+                        'dishes' => [],
+                    ];
+                    $quantity = null === $ingredient->getQuantity() ? null : $ingredient->getQuantity() * $factor;
+                    $lines[$key]['quantities']->add($quantity, $ingredient->getUnit());
+                    ($lines[$key]['uses'][$meal] ??= new Quantities(toBuy: false))->add($quantity, $ingredient->getUnit());
+                    $lines[$key]['dishes'][$meal][$recipe->getId()->toRfc4122()] = true;
+                    $lines[$key]['recipes'][$recipe->getId()->toRfc4122()] = $recipe->titleIn(Language::ofLocale($locale));
                 }
-                $key = IngredientCatalog::keyFor($ingredient->getCanonicalKey(), $ingredient->getName(), $ingredient->getRawText());
-                $lines[$key] ??= [
-                    'quantities' => new Quantities(),
-                    'name' => $ingredient->getName() ?? $ingredient->getRawText(),
-                    'language' => $recipe->getLanguage()->value,
-                    'recipes' => [],
-                    'uses' => [],
-                ];
-                $quantity = null === $ingredient->getQuantity() ? null : $ingredient->getQuantity() * $factor;
-                $lines[$key]['quantities']->add($quantity, $ingredient->getUnit());
-                ($lines[$key]['uses'][$meal] ??= new Quantities(toBuy: false))->add($quantity, $ingredient->getUnit());
-                $lines[$key]['recipes'][$recipe->getId()->toRfc4122()] = $recipe->titleIn(Language::ofLocale($locale));
             }
         }
 
@@ -92,7 +97,7 @@ final readonly class ShoppingListBuilder
             $item->amounts = $line['quantities']->amounts();
             $item->recipes = array_values(array_unique($line['recipes']));
             foreach ($line['uses'] as $meal => $quantities) {
-                $item->uses[] = ['entry' => (string) $meal, 'amounts' => $quantities->amounts()];
+                $item->uses[] = ['entry' => (string) $meal, 'dishes' => array_map(strval(...), array_keys($line['dishes'][$meal] ?? [])), 'amounts' => $quantities->amounts()];
             }
             $item->sorting = null !== $ingredient && !$ingredient->isClassified();
             $item->checked = $list?->isChecked($key) ?? false;

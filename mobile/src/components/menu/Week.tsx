@@ -6,6 +6,7 @@ import { type MealPlan, type MealPlanEntry, type Slot, useAddMeal } from '@/api/
 import { Thumbnail } from '@/components/Thumbnail';
 import { formatNumber, formatWeekday } from '@/lib/format';
 import { dayKcal } from '@/lib/kcal';
+import { mealKcalText, mealMinutes, mealTitle } from '@/lib/meal';
 import { firstWarning } from '@/lib/reasons';
 import { parseIsoDate, today, weekDays } from '@/lib/week';
 import { colors, fonts, text } from '@/theme';
@@ -147,21 +148,23 @@ function MealRow({ plan, entry, onPress }: { plan: MealPlan; entry: MealPlanEntr
   // Said on Hoy ("No la hicimos"): it stays in the week, but reads as not made; so do its leftovers.
   const notCooked = entry.cooked === false || leftoverOf?.cooked === false;
   const warning = firstWarning(entry);
-  const kcal = recipe?.nutrition?.kcal;
-  const meta = [recipe?.totalMinutes != null ? t('today.minutes', { count: recipe.totalMinutes }) : null, kcal != null ? `${kcal} kcal` : null].filter(Boolean).join(' · ');
+  const kcal = mealKcalText(entry);
+  const minutes = mealMinutes(entry);
+  const meta = [minutes != null ? t('today.minutes', { count: minutes }) : null, kcal].filter(Boolean).join(' · ');
+  const title = mealTitle(entry) ?? t('plan.noRecipe');
 
   return (
-    <Pressable style={styles.row} onPress={onPress} accessibilityRole="button" accessibilityLabel={`${t(`meal.${slot}`)}: ${recipe?.title ?? t('plan.noRecipe')}`}>
-      <Thumbnail src={recipe?.source?.thumbnail} style={styles.thumb} />
+    <Pressable style={styles.row} onPress={onPress} accessibilityRole="button" accessibilityLabel={`${t(`meal.${slot}`)}: ${title}`}>
+      <MealThumb entry={entry} />
       <View style={{ flex: 1, gap: 2 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
           <Icon size={12} color={colors.muted} strokeWidth={2.25} />
           <Text style={styles.eyebrow}>
-            {t(`meal.${slot}`)} · {t('today.servings', { count: entry.servings })}
+            {t(`meal.${slot}`)} · {entry.side ? t('meal.twoDishes') : t('today.servings', { count: entry.servings })}
           </Text>
         </View>
         <Text style={[styles.title, (!recipe || notCooked) && { color: colors.muted }]} numberOfLines={2}>
-          {recipe?.title ?? t('plan.noRecipe')}
+          {title}
         </Text>
         {notCooked ? (
           <View style={styles.flag}>
@@ -177,7 +180,7 @@ function MealRow({ plan, entry, onPress }: { plan: MealPlan; entry: MealPlanEntr
           <View style={styles.flag}>
             <TriangleAlert size={12} color={colors.action} strokeWidth={2.25} />
             <Text style={[styles.meta, { color: colors.action, fontFamily: fonts.uiBold }]}>
-              {[t(`plan.why.short.${warning}`), kcal != null ? `${kcal} kcal` : null].filter(Boolean).join(' · ')}
+              {[t(`plan.why.short.${warning}`), kcal].filter(Boolean).join(' · ')}
             </Text>
           </View>
         ) : meta ? (
@@ -186,6 +189,18 @@ function MealRow({ plan, entry, onPress }: { plan: MealPlan; entry: MealPlanEntr
       </View>
       {entry.locked ? <Lock size={16} color={colors.muted} strokeWidth={2.25} accessibilityLabel={t('plan.sheet.locked')} /> : null}
     </Pressable>
+  );
+}
+
+/** A meal's photo; two, one over the other, for a meal of two dishes. */
+export function MealThumb({ entry, size = 60 }: { entry: MealPlanEntry; size?: number }) {
+  if (!entry.side) return <Thumbnail src={entry.recipe?.source?.thumbnail} style={[styles.thumb, { width: size, height: size }]} />;
+  const small = Math.round(size * 0.73);
+  return (
+    <View style={{ width: size, height: size }}>
+      <Thumbnail src={entry.recipe?.source?.thumbnail} style={[styles.thumb, { width: small, height: small, borderRadius: 12 }]} />
+      <Thumbnail src={entry.side.source?.thumbnail} style={[styles.thumb, { width: small, height: small, borderRadius: 12, position: 'absolute', right: 0, bottom: 0 }]} />
+    </View>
   );
 }
 

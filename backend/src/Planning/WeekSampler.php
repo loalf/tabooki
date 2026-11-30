@@ -153,7 +153,8 @@ final class WeekSampler
 
         $slot = $entry->getSlotType();
         $weekday = $entry->isWeekday();
-        $suits = array_filter($this->library, fn (Candidate $c): bool => $c->suits($slot) && !\in_array($c->id, $this->avoid, true));
+        // Sides and starters go with a main (SidePicker), never alone.
+        $suits = array_filter($this->library, fn (Candidate $c): bool => $c->isMeal() && $c->suits($slot) && !\in_array($c->id, $this->avoid, true));
         $allowed = array_filter($suits, fn (Candidate $c): bool => !$this->forbidden[$c->id]);
         if ([] === $allowed) {
             // Nothing in the library at all is just an empty meal; nothing the household can eat is worth saying.

@@ -336,10 +336,10 @@ final class MealPlanTest extends ApiTestCase
         $this->recipes(8, 'Plato', []);
         $now = new \DateTimeImmutable('today');
         $yesterday = $now->modify('-1 day');
-        $plan = $this->createPlan([['date' => $yesterday->format('Y-m-d'), 'slot' => 'dinner'], ['date' => $now->format('Y-m-d'), 'slot' => 'lunch']], leftovers: true, week: $yesterday->modify('monday this week')->format('Y-m-d'));
-        if (2 !== \count($plan['entries'])) {
+        if ('1' === $now->format('N')) {
             self::markTestSkipped('On Mondays yesterday is in another week.');
         }
+        $plan = $this->createPlan([['date' => $yesterday->format('Y-m-d'), 'slot' => 'dinner'], ['date' => $now->format('Y-m-d'), 'slot' => 'lunch']], leftovers: true, week: $yesterday->modify('monday this week')->format('Y-m-d'));
         $dinner = $this->bySlot($plan)[$yesterday->format('Y-m-d').' dinner'];
         $lunch = $this->bySlot($plan)[$now->format('Y-m-d').' lunch'];
         self::assertSame($dinner['id'], $lunch['leftoverOfId'] ?? null);

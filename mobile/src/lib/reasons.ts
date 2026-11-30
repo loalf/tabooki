@@ -41,6 +41,13 @@ export function mealReasons(entry: MealPlanEntry, t: TFunction, language: string
         warnings.push(t(`plan.why.${reason.code}`, { meal }))
     }
   }
+  // The second dish's (App\Planning\SidePicker).
+  const side = entry.side?.title ?? ''
+  for (const reason of entry.sideReasons ?? []) {
+    if (reason.code === 'paired') good.push(t('plan.why.paired', { side, main: entry.recipe?.title ?? '', rating: reason.value }))
+    else if (reason.code === 'light') good.push(t('plan.why.lightSide', { side }))
+    else if (reason.code === 'overTime') warnings.push(t('plan.why.sideOverTime'))
+  }
   return { good, warnings }
 }
 

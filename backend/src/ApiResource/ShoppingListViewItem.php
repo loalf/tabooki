@@ -52,15 +52,16 @@ final class ShoppingListViewItem
      * The planned meals that need it (MealPlanEntry ids), and how much each: one meal's share,
      * rounded to halves rather than to what you can buy.
      *
-     * @var list<array{entry: string, amounts: list<array{quantity: float, unit: string|null}>}>
+     * @var list<array{entry: string, dishes: list<string>, amounts: list<array{quantity: float, unit: string|null}>}>
      */
     #[ApiProperty(schema: [
         'type' => 'array',
         'items' => [
             'type' => 'object',
-            'required' => ['entry', 'amounts'],
+            'required' => ['entry', 'dishes', 'amounts'],
             'properties' => [
                 'entry' => ['type' => 'string', 'format' => 'uuid'],
+                'dishes' => ['type' => 'array', 'items' => ['type' => 'string', 'format' => 'uuid'], 'description' => 'Which of the meal\'s dishes (recipe ids) use it: one, or both of a two-dish meal.'],
                 'amounts' => ['type' => 'array', 'items' => self::AMOUNT],
             ],
         ],

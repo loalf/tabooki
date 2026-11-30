@@ -5,10 +5,11 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { type MealPlan, type MealPlanEntry, useUpdateMeal } from '@/api/plan';
 import { useShoppingList } from '@/api/shopping';
+import { MealThumb } from '@/components/menu/Week';
 import { StarRating } from '@/components/StarRating';
+import { mealTitle } from '@/lib/meal';
 import { toBuy, useShoppingWeek } from '@/lib/shopping';
 import { toast } from '@/lib/toast';
-import { Thumbnail } from '@/components/Thumbnail';
 import { formatWeek, formatWeekday } from '@/lib/format';
 import { addDays, parseIsoDate, today } from '@/lib/week';
 import { colors, fonts, text } from '@/theme';
@@ -83,6 +84,7 @@ function RateRow({ plan, entry }: ToRate) {
   const { t, i18n } = useTranslation();
   const update = useUpdateMeal();
   const yesterday = entry.date === addDays(today(), -1);
+  const title = mealTitle(entry) ?? '';
   const question = t(yesterday ? 'today.rate.yesterday' : 'today.rate.day', {
     meal: t(`meal.${entry.slot}`).toLowerCase(),
     day: formatWeekday(entry.date!, i18n.language),
@@ -90,15 +92,16 @@ function RateRow({ plan, entry }: ToRate) {
 
   return (
     <View style={[styles.rowInner, update.isPending && { opacity: 0.6 }]}>
-      <Thumbnail src={entry.recipe?.source?.thumbnail} style={styles.leadImage} />
+      <MealThumb entry={entry} size={44} />
       <View style={styles.rowText}>
-        <Text style={styles.rowTitle} numberOfLines={1} accessibilityLabel={`${question} ${entry.recipe?.title ?? ''}`}>
+        <Text style={styles.rowTitle} numberOfLines={1} accessibilityLabel={`${question} ${title}`}>
           {question}
         </Text>
         <StarRating
-          label={entry.recipe?.title ?? question}
+          label={title || question}
           disabled={update.isPending}
-          onRate={(rating) => update.mutate({ planId: plan.id!, entry: entry.id!, rating })}
+          // One rating for the whole meal here; cook mode rates each dish on its own.
+          onRate={(rating) => update.mutate({ planId: plan.id!, entry: entry.id!, rating, ...(entry.side ? { sideRating: rating } : {}) })}
         />
       </View>
       <Pressable
@@ -124,7 +127,7 @@ function RateRow({ plan, entry }: ToRate) {
           );
         }}
         accessibilityRole="button"
-        accessibilityLabel={`${t('today.notCooked')}: ${entry.recipe?.title ?? ''}`}>
+        accessibilityLabel={`${t('today.notCooked')}: ${title}`}>
         <UtensilsCrossed size={16} color={colors.muted} strokeWidth={2.25} />
         <Text style={styles.notMadeText}>{t('today.notCooked')}</Text>
       </Pressable>
@@ -185,7 +188,6 @@ const styles = StyleSheet.create({
   item: { padding: 14 },
   divider: { borderBottomWidth: 1.5, borderBottomColor: colors.line },
   rowInner: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  leadImage: { width: 44, height: 44, borderRadius: 14, borderWidth: 1.5, borderColor: colors.ink },
   leadIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: colors.sunk, alignItems: 'center', justifyContent: 'center' },
   rowText: { flex: 1, gap: 6 },
   rowTitle: { fontFamily: fonts.uiBold, fontSize: 14, lineHeight: 20, color: colors.ink },

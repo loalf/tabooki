@@ -80,7 +80,8 @@
   },
   "meal": {
     "lunch": "Comida",
-    "dinner": "Cena"
+    "dinner": "Cena",
+    "twoDishes": "2 platos"
   },
   "screens": {
     "recipe": "Receta",
@@ -768,7 +769,18 @@
     "sheet": {
       "keep": "Mantener",
       "recipe": "Receta",
-      "perPerson": "≈ {{kcal}} kcal por persona"
+      "perPerson": "≈ {{kcal}} kcal por persona",
+      "twoDishes": "Dos platos",
+      "main": "Principal",
+      "side": "Acompañamiento",
+      "starter": "Entrante",
+      "together": "Juntos: {{what}}",
+      "addSide": "Ponerle acompañamiento",
+      "without": {
+        "dish": "Sin {{dish}}",
+        "side": "Sin acompañamiento",
+        "starter": "Sin entrante"
+      }
     },
     "setup": {
       "title": "Planifica la semana",
@@ -798,7 +810,9 @@
       "min_other": "Al menos {{count}} por semana",
       "over": "se pasa",
       "under": "faltan"
-    }
+    },
+    "goesWithOn": "El {{day}}, en la {{meal}}, va con {{title}}.",
+    "replacesSideOn": "El {{day}}, en la {{meal}}, va con {{main}} en lugar de {{title}}."
   },
   "cook": {
     "open": "Cocinar",
@@ -839,7 +853,12 @@
     "adjust": "ajusta tú",
     "timerFrom": "{{time}} · paso {{n}}",
     "rateHint": "Lo tendremos en cuenta para el menú.",
-    "saveExit": "Guardar y salir"
+    "saveExit": "Guardar y salir",
+    "ingredientsShort": "Ingredientes",
+    "dishDone": "Hecha",
+    "switchTo": "Pasar a {{dish}}",
+    "continueWith": "Seguir con {{dish}}",
+    "timerShort": "{{clock}} · paso {{n}}"
   },
   "plan": {
     "removed": "{{meal}} quitada",
@@ -956,7 +975,10 @@
         "skip": "Saltar",
         "never": "No preguntar más",
         "done": "Hecho"
-      }
+      },
+      "paired": "{{side}} la hicisteis con {{main}}: ★ {{rating}}",
+      "lightSide": "{{side}}, ligera, para un plato contundente",
+      "sideOverTime": "Los dos platos juntos pasan del tiempo de diario"
     },
     "tweak": {
       "title": "¿Algo especial esta semana?",
@@ -1382,6 +1404,14 @@
       "placeholder": "Para la salsa",
       "remove": "Quitar",
       "removeHint": "Sus ingredientes pasan a la lista general."
+    },
+    "course": {
+      "label": "En una comida es",
+      "new": "Nuevo",
+      "complete": "Plato único",
+      "main": "Principal",
+      "side": "Acompañ.",
+      "starter": "Entrante"
     }
   },
   "invite": {

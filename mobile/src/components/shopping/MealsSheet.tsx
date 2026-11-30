@@ -6,9 +6,10 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { MealPlan, MealPlanEntry } from '@/api/plan';
 import type { ShoppingList } from '@/api/shopping';
 import { Button } from '@/components/Button';
+import { MealThumb } from '@/components/menu/Week';
 import { Sheet } from '@/components/Sheet';
-import { Thumbnail } from '@/components/Thumbnail';
 import { formatDayLong } from '@/lib/format';
+import { mealTitle } from '@/lib/meal';
 import { capitalize, plannedMeals, toBuy } from '@/lib/shopping';
 import { today } from '@/lib/week';
 import { colors, fonts } from '@/theme';
@@ -130,11 +131,11 @@ function Day({ date, meals, chosen, needs, onToggle }: { date: string; meals: Me
         return (
           <Pressable key={entry.id} onPress={() => onToggle(entry.id!)} style={[styles.meal, on && { backgroundColor: colors.tint }]} accessibilityRole="checkbox" accessibilityState={{ checked: on }}>
             <View style={[styles.box, on && styles.boxOn]}>{on ? <Check size={15} color={colors.onAction} strokeWidth={3} /> : null}</View>
-            <Thumbnail src={entry.recipe?.source?.thumbnail} style={styles.thumb} />
+            <MealThumb entry={entry} size={36} />
             <View style={{ flex: 1 }}>
               <Text style={styles.slot}>{t(`meal.${entry.slot}`).toLocaleUpperCase(i18n.language)}</Text>
               <Text style={styles.mealTitle} numberOfLines={2}>
-                {entry.recipe?.title}
+                {mealTitle(entry)}
               </Text>
             </View>
             <Text style={styles.needs}>{t('shopping.picker.things', { count: needs([entry.id!]) })}</Text>
@@ -157,7 +158,6 @@ const styles = StyleSheet.create({
   meal: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, paddingHorizontal: 14, borderTopWidth: 1, borderTopColor: colors.line },
   box: { width: 24, height: 24, borderRadius: 8, borderWidth: 1.5, borderColor: colors.ink, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
   boxOn: { backgroundColor: colors.ink },
-  thumb: { width: 36, height: 36, borderRadius: 10, borderWidth: 1.5, borderColor: colors.ink },
   slot: { fontFamily: fonts.uiBold, fontSize: 11, lineHeight: 16, letterSpacing: 1, color: colors.muted },
   mealTitle: { fontFamily: fonts.uiBold, fontSize: 14, lineHeight: 20, color: colors.ink },
   needs: { fontFamily: fonts.uiMedium, fontSize: 12, lineHeight: 17, color: colors.muted },

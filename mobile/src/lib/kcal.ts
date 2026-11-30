@@ -1,11 +1,13 @@
 import type { MealPlan } from '@/api/plan';
+import { dishesOf } from '@/lib/meal';
 
 /**
  * Calories per person on a day: the planned dishes' kcal per serving, added up. Null when a dish
  * has no figures, so the number is never a silent underestimate (FEATURES.md 3.0 C).
  */
 export function dayKcal(plan: MealPlan | null | undefined, day: string): number | null {
-  const recipes = (plan?.entries ?? []).filter((e) => e.date === day && e.recipe).map((e) => e.recipe!);
+  // Both dishes of a two-dish meal.
+  const recipes = (plan?.entries ?? []).filter((e) => e.date === day).flatMap(dishesOf);
   if (!recipes.length || recipes.some((r) => r.nutrition?.kcal == null)) return null;
   return recipes.reduce((sum, r) => sum + r.nutrition!.kcal, 0);
 }

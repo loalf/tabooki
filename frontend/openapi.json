@@ -2806,6 +2806,127 @@
                 }
             }
         },
+        "/api/meal-plans/{id}/entries/swap-side": {
+            "post": {
+                "operationId": "meal_plan_swap_side",
+                "tags": [
+                    "MealPlan"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "MealPlan resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MealPlan.jsonld-meal_plan.read_recipe.list"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MealPlan-meal_plan.read_recipe.list"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a MealPlan resource.",
+                "description": "Creates a MealPlan resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "MealPlan identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The new MealPlan resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MealPlan.MealPlanEntryAction"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MealPlan.MealPlanEntryAction"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
         "/api/meal-plans/{id}/entries/update": {
             "post": {
                 "operationId": "meal_plan_update_entry",
@@ -10338,6 +10459,26 @@
                             "null"
                         ]
                     },
+                    "sideRating": {
+                        "minimum": 1,
+                        "maximum": 5,
+                        "description": "How the second dish turned out (1-5): rates it and its recipe.",
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "side": {
+                        "format": "uuid",
+                        "description": "Id of a library recipe as the second dish, or null to take it off (\"Sin ensalada\"). Left\nuninitialised when the request doesn't send it, as null is a value here.",
+                        "externalDocs": {
+                            "url": "https://schema.org/identifier"
+                        },
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
                     "leftoverOf": {
                         "format": "uuid",
                         "description": "Make it the leftovers of another meal of the plan, with the same recipe (undoing \"No lo hicimos\").",
@@ -10426,6 +10567,32 @@
                     },
                     "reasons": {
                         "description": "Why the planner chose it, as the plan gave it.",
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "side": {
+                        "format": "uuid",
+                        "description": "Its second dish, as it was.",
+                        "externalDocs": {
+                            "url": "https://schema.org/identifier"
+                        },
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "sideRating": {
+                        "minimum": 1,
+                        "maximum": 5,
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "sideReasons": {
                         "type": "array",
                         "items": {
                             "type": "object",
@@ -10905,6 +11072,47 @@
                             }
                         ]
                     },
+                    "side": {
+                        "description": "The second dish, when the first is a main that wants one: a side or a starter (by its\ncourse). Null for a whole meal, or when the household took it off (\"Sin ensalada\").",
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Recipe-meal_plan.read_recipe.list"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "sideRating": {
+                        "readOnly": true,
+                        "description": "How the second dish turned out (1-5); also becomes its recipe's rating.",
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "sideReasons": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "code"
+                            ],
+                            "properties": {
+                                "code": {
+                                    "type": "string",
+                                    "enum": [
+                                        "paired",
+                                        "light",
+                                        "overTime"
+                                    ]
+                                },
+                                "value": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
                     "servings": {
                         "type": "integer"
                     },
@@ -11061,6 +11269,47 @@
                                 "type": "null"
                             }
                         ]
+                    },
+                    "side": {
+                        "description": "The second dish, when the first is a main that wants one: a side or a starter (by its\ncourse). Null for a whole meal, or when the household took it off (\"Sin ensalada\").",
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Recipe.jsonld-meal_plan.read_recipe.list"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "sideRating": {
+                        "readOnly": true,
+                        "description": "How the second dish turned out (1-5); also becomes its recipe's rating.",
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "sideReasons": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "code"
+                            ],
+                            "properties": {
+                                "code": {
+                                    "type": "string",
+                                    "enum": [
+                                        "paired",
+                                        "light",
+                                        "overTime"
+                                    ]
+                                },
+                                "value": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
                     },
                     "servings": {
                         "type": "integer"
@@ -11458,6 +11707,20 @@
                             null
                         ]
                     },
+                    "course": {
+                        "description": "What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "complete",
+                            "main",
+                            "side",
+                            "starter",
+                            null
+                        ]
+                    },
                     "spice": {
                         "minimum": 0,
                         "maximum": 2,
@@ -11791,6 +12054,20 @@
                             "light",
                             "medium",
                             "hearty",
+                            null
+                        ]
+                    },
+                    "course": {
+                        "description": "What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "complete",
+                            "main",
+                            "side",
+                            "starter",
                             null
                         ]
                     },
@@ -12257,6 +12534,20 @@
                             null
                         ]
                     },
+                    "course": {
+                        "description": "What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "complete",
+                            "main",
+                            "side",
+                            "starter",
+                            null
+                        ]
+                    },
                     "spice": {
                         "minimum": 0,
                         "maximum": 2,
@@ -12588,6 +12879,20 @@
                             null
                         ]
                     },
+                    "course": {
+                        "description": "What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "complete",
+                            "main",
+                            "side",
+                            "starter",
+                            null
+                        ]
+                    },
                     "spice": {
                         "minimum": 0,
                         "maximum": 2,
@@ -12768,6 +13073,20 @@
                             "light",
                             "medium",
                             "hearty",
+                            null
+                        ]
+                    },
+                    "course": {
+                        "description": "What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "complete",
+                            "main",
+                            "side",
+                            "starter",
                             null
                         ]
                     },
@@ -13028,6 +13347,20 @@
                                     "light",
                                     "medium",
                                     "hearty",
+                                    null
+                                ]
+                            },
+                            "course": {
+                                "description": "What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "enum": [
+                                    "complete",
+                                    "main",
+                                    "side",
+                                    "starter",
                                     null
                                 ]
                             },
@@ -13371,6 +13704,20 @@
                                     "light",
                                     "medium",
                                     "hearty",
+                                    null
+                                ]
+                            },
+                            "course": {
+                                "description": "What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "enum": [
+                                    "complete",
+                                    "main",
+                                    "side",
+                                    "starter",
                                     null
                                 ]
                             },
@@ -13841,6 +14188,20 @@
                                     "light",
                                     "medium",
                                     "hearty",
+                                    null
+                                ]
+                            },
+                            "course": {
+                                "description": "What it is in a meal: whole on its own, a main that wants a side, a side or a starter (null: not read yet, planned as whole).",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "enum": [
+                                    "complete",
+                                    "main",
+                                    "side",
+                                    "starter",
                                     null
                                 ]
                             },
@@ -14591,12 +14952,21 @@
                             "type": "object",
                             "required": [
                                 "entry",
+                                "dishes",
                                 "amounts"
                             ],
                             "properties": {
                                 "entry": {
                                     "type": "string",
                                     "format": "uuid"
+                                },
+                                "dishes": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                    },
+                                    "description": "Which of the meal's dishes (recipe ids) use it: one, or both of a two-dish meal."
                                 },
                                 "amounts": {
                                     "type": "array",
@@ -14752,12 +15122,21 @@
                             "type": "object",
                             "required": [
                                 "entry",
+                                "dishes",
                                 "amounts"
                             ],
                             "properties": {
                                 "entry": {
                                     "type": "string",
                                     "format": "uuid"
+                                },
+                                "dishes": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                    },
+                                    "description": "Which of the meal's dishes (recipe ids) use it: one, or both of a two-dish meal."
                                 },
                                 "amounts": {
                                     "type": "array",

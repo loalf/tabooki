@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
-import { BookOpen, Check, ChefHat, DoorOpen, Flame, Lock, LockOpen, Minus, Plus, RefreshCw, Search, ShieldAlert, Shuffle, Sparkles, Star, TriangleAlert, UtensilsCrossed, Wand2 } from 'lucide-react-native';
+import { BookOpen, Check, ChefHat, DoorOpen, Flame, Lock, LockOpen, Minus, Plus, RefreshCw, Search, ShieldAlert, Shuffle, Sparkles, Star, TriangleAlert, UtensilsCrossed, Wand2, X } from 'lucide-react-native';
+import type { TFunction } from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { type RecipeSummary, useRecipe, useRecipes } from '@/api/library';
-import { type MealPlan, type MealPlanEntry, useRemoveMeal, useRestoreMeal, useSwapMeal, useUpdateMeal } from '@/api/plan';
+import { type MealPlan, type MealPlanEntry, type PlannedRecipe, useRemoveMeal, useRestoreMeal, useSwapMeal, useSwapSide, useUpdateMeal } from '@/api/plan';
 import { type SwapReason, useSwapFeedback } from '@/api/taste';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
@@ -14,6 +15,7 @@ import { Sheet } from '@/components/Sheet';
 import { Thumbnail } from '@/components/Thumbnail';
 import { sortGroups } from '@/lib/facts';
 import { formatNumber, formatWeekday } from '@/lib/format';
+import { firstWord, mealKcal, mealMinutes, sideRole } from '@/lib/meal';
 import { mealReasons } from '@/lib/reasons';
 import { type Reason, suggestFor } from '@/lib/suggest';
 import { conflictText, misfit } from '@/lib/taste';
@@ -22,6 +24,8 @@ import { toast } from '@/lib/toast';
 import { useDebounced } from '@/lib/useDebounced';
 import { parseIsoDate } from '@/lib/week';
 import { colors, fonts, text } from '@/theme';
+
+import { cookHref } from '@/components/today/Meals';
 
 import { dayTitle } from './Week';
 
@@ -45,6 +49,9 @@ export function useTakeOffMenu() {
         slot: entry.slot ?? 'dinner',
         servings: entry.servings!,
         recipe: entry.recipe?.id ?? null,
+        side: entry.side?.id ?? null,
+        sideRating: entry.sideRating ?? null,
+        sideReasons: entry.sideReasons ?? [],
         locked: entry.locked ?? false,
         rating: entry.rating ?? null,
         cooked: entry.cooked ?? null,
@@ -75,7 +82,8 @@ type Step = 'meal' | 'pick' | { why: { id: string; title: string } };
  * "v3 · Comida (sheet)": everything about one planned meal. Cook it, open it, keep it when the
  * week is planned again, take it off (eaten out), servings; swap it for one of three suggestions
  * (each says why), one of your recipes, or let Tabooki pick. After a swap it asks why, now and
- * then: that teaches the household's likings. Two dishes per meal wait for the backend (FEATURES 3.0 A).
+ * then: that teaches the household's likings. A main comes with its second dish ("v3 · Comida ·
+ * dos platos"): each has its own shuffle, and the side can be taken off or put back.
  */
 export function MealSheet({ plan, entry, onClose }: { plan: MealPlan | null; entry: MealPlanEntry | null; onClose: () => void }) {
   const { t } = useTranslation();
@@ -110,13 +118,19 @@ function Meal({ plan, entry, onClose, onStep }: { plan: MealPlan; entry: MealPla
   const recipeHref = useRecipeHref();
   const update = useUpdateMeal();
   const swap = useSwapMeal();
+  const swapSide = useSwapSide();
   const { takeOff, isPending: removing, isError: removeFailed } = useTakeOffMenu();
   const recipe = entry.recipe;
+  const side = entry.side;
   const ids = { planId: plan.id!, entry: entry.id! };
-  const busy = update.isPending || removing || swap.isPending;
+  const busy = update.isPending || removing || swap.isPending || swapSide.isPending;
   const leftoverOf = entry.leftoverOfId ? plan.entries?.find((e) => e.id === entry.leftoverOfId) : undefined;
   const { good, warnings } = mealReasons(entry, t, i18n.language);
-  const kcal = recipe?.nutrition?.kcal;
+  const kcal = mealKcal(entry);
+  const minutes = mealMinutes(entry);
+  const role = sideRole(entry);
+  // A main whose side was taken off can get one back.
+  const wantsSide = !side && recipe?.course === 'main' && !leftoverOf;
   const was = recipe?.id && !leftoverOf ? { id: recipe.id, title: recipe.title } : null;
   const swapped = async () => (was && (await shouldAskWhy()) ? onStep({ why: was }) : onClose());
   const choose = (id: string) => update.mutate({ ...ids, recipe: id }, { onSuccess: () => (id === recipe?.id ? onClose() : void swapped()) });
@@ -125,41 +139,51 @@ function Meal({ plan, entry, onClose, onStep }: { plan: MealPlan; entry: MealPla
     <View style={[{ gap: 16 }, busy && { opacity: 0.7 }]}>
       <View style={{ gap: 2 }}>
         <Text style={styles.eyebrow}>
-          {dayTitle(entry.date!, i18n.language)} · {t('today.servings', { count: entry.servings })}
+          {side
+            ? `${dayTitle(entry.date!, i18n.language)} · ${t(`meal.${entry.slot}`)} · ${t('today.servings', { count: entry.servings })}`
+            : `${dayTitle(entry.date!, i18n.language)} · ${t('today.servings', { count: entry.servings })}`}
         </Text>
-        {/* The meal, as "Dos platos" is in the design: the dish itself is in the card below. */}
-        <Text style={styles.title}>{t(`meal.${entry.slot}`)}</Text>
+        {/* The meal, or "Dos platos": the dishes themselves are in the card below. */}
+        <Text style={styles.title}>{side ? t('menu.sheet.twoDishes') : t(`meal.${entry.slot}`)}</Text>
         {leftoverOf ? <Text style={[text.label, { color: colors.action }]}>{t('today.leftoversOf', { day: formatWeekday(leftoverOf.date!, i18n.language) })}</Text> : null}
       </View>
 
       {recipe ? (
-        <View style={styles.dish}>
-          <Thumbnail src={recipe.source?.thumbnail} style={styles.dishThumb} />
-          <View style={{ flex: 1, gap: 1 }}>
-            <Text style={[text.label, { fontSize: 16, lineHeight: 22 }]} numberOfLines={2}>
-              {recipe.title}
-            </Text>
-            <Text style={styles.meta}>
-              {[recipe.totalMinutes != null ? t('today.minutes', { count: recipe.totalMinutes }) : null, kcal != null ? `${kcal} kcal` : null].filter(Boolean).join(' · ')}
-            </Text>
-          </View>
-          {!leftoverOf ? (
-            <Pressable
-              onPress={() => swap.mutate(ids, { onSuccess: () => void swapped() })}
-              disabled={busy}
-              accessibilityRole="button"
-              accessibilityLabel={t('plan.sheet.surprise')}
-              style={styles.round}>
-              {swap.isPending ? <ActivityIndicator size="small" color={colors.ink} /> : <Shuffle size={18} color={colors.ink} strokeWidth={2.25} />}
-            </Pressable>
+        <View style={styles.dishes}>
+          <Dish
+            dish={recipe}
+            role={side ? t('menu.sheet.main') : null}
+            busy={swap.isPending}
+            onShuffle={leftoverOf ? undefined : () => swap.mutate(ids, { onSuccess: () => void swapped() })}
+            disabled={busy}
+          />
+          {side ? (
+            <>
+              <View style={styles.dishDivider} />
+              <Dish dish={side} role={t(`menu.sheet.${role}`)} busy={swapSide.isPending} onShuffle={leftoverOf ? undefined : () => swapSide.mutate(ids)} disabled={busy} />
+            </>
           ) : null}
         </View>
       ) : null}
+      {wantsSide ? (
+        <Pressable style={styles.addSide} onPress={() => swapSide.mutate(ids)} disabled={busy} accessibilityRole="button">
+          {swapSide.isPending ? <ActivityIndicator size="small" color={colors.action} /> : <Plus size={16} color={colors.action} strokeWidth={2.5} />}
+          <Text style={[text.label, { color: colors.action }]}>{t('menu.sheet.addSide')}</Text>
+        </Pressable>
+      ) : null}
 
-      {kcal != null ? (
+      {kcal != null || (side && minutes != null) ? (
         <View style={styles.line}>
           <Flame size={16} color={colors.paprika} strokeWidth={2.25} />
-          <Text style={text.label}>{t('menu.sheet.perPerson', { kcal: formatNumber(kcal, i18n.language) })}</Text>
+          <Text style={text.label}>
+            {side
+              ? t('menu.sheet.together', {
+                  what: [minutes != null ? t('today.minutes', { count: minutes }) : null, kcal != null ? t('menu.sheet.perPerson', { kcal: formatNumber(kcal, i18n.language) }) : null]
+                    .filter(Boolean)
+                    .join(' · '),
+                })
+              : t('menu.sheet.perPerson', { kcal: formatNumber(kcal!, i18n.language) })}
+          </Text>
         </View>
       ) : null}
       {good.length ? (
@@ -183,7 +207,7 @@ function Meal({ plan, entry, onClose, onStep }: { plan: MealPlan; entry: MealPla
           disabled={!recipe || Boolean(leftoverOf)}
           onPress={() => {
             onClose();
-            router.push({ pathname: '/cook/[id]', params: { id: recipe!.id!, servings: String(entry.servings ?? ''), plan: plan.id!, entry: entry.id!, from: 'menu' } });
+            router.push(cookHref(plan, entry, 'menu'));
           }}
         />
         <Button
@@ -205,6 +229,9 @@ function Meal({ plan, entry, onClose, onStep }: { plan: MealPlan; entry: MealPla
           disabled={busy}
           onPress={() => update.mutate({ ...ids, locked: !entry.locked })}
         />
+        {side && !leftoverOf ? (
+          <Tile icon={X} label={withoutSide(side, role, t, i18n.language)} disabled={busy} onPress={() => update.mutate({ ...ids, side: null })} />
+        ) : null}
         <Tile icon={DoorOpen} label={t('plan.sheet.out')} disabled={busy} onPress={() => takeOff(plan, entry, onClose)} />
       </View>
       {entry.locked ? <Text style={[text.small, { color: colors.muted, marginTop: -8 }]}>{t('plan.sheet.lockedHint')}</Text> : null}
@@ -246,6 +273,37 @@ function Meal({ plan, entry, onClose, onStep }: { plan: MealPlan; entry: MealPla
       {update.isError || removeFailed || swap.isError ? <Text style={[text.small, { color: colors.action }]}>{t('plan.error')}</Text> : null}
     </View>
   );
+}
+
+/** One dish of the meal: its photo, what it is in a two-dish meal ("PRINCIPAL"), title, time and kcal, and a shuffle. */
+function Dish({ dish, role, busy, disabled, onShuffle }: { dish: PlannedRecipe; role: string | null; busy: boolean; disabled: boolean; onShuffle?: () => void }) {
+  const { t } = useTranslation();
+  const kcal = dish.nutrition?.kcal;
+  return (
+    <View style={styles.dish}>
+      <Thumbnail src={dish.source?.thumbnail} style={styles.dishThumb} />
+      <View style={{ flex: 1, gap: 1 }}>
+        {role ? <Text style={styles.role}>{role}</Text> : null}
+        <Text style={[text.label, { fontSize: 16, lineHeight: 22 }]} numberOfLines={2}>
+          {dish.title}
+        </Text>
+        <Text style={styles.meta}>
+          {[dish.totalMinutes != null ? t('today.minutes', { count: dish.totalMinutes }) : null, kcal != null ? `${kcal} kcal` : null].filter(Boolean).join(' · ')}
+        </Text>
+      </View>
+      {onShuffle ? (
+        <Pressable onPress={onShuffle} disabled={disabled} accessibilityRole="button" accessibilityLabel={`${t('plan.sheet.surprise')}: ${dish.title}`} style={styles.round}>
+          {busy ? <ActivityIndicator size="small" color={colors.ink} /> : <Shuffle size={18} color={colors.ink} strokeWidth={2.25} />}
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+/** "Sin ensalada": the side's first word in Spanish, as the design has it; "No side" in English. */
+function withoutSide(side: PlannedRecipe, role: 'side' | 'starter', t: TFunction, language: string): string {
+  if (language.startsWith('en')) return t(`menu.sheet.without.${role}`);
+  return t('menu.sheet.without.dish', { dish: firstWord(side.title).toLocaleLowerCase('es') });
 }
 
 function Tile({ icon: Icon, label, on = false, disabled, onPress }: { icon: typeof Lock; label: string; on?: boolean; disabled?: boolean; onPress: () => void }) {
@@ -509,7 +567,11 @@ const styles = StyleSheet.create({
   eyebrow: { fontFamily: fonts.uiBold, fontSize: 11, lineHeight: 16, letterSpacing: 1.2, color: colors.muted, textTransform: 'uppercase' },
   title: { fontFamily: fonts.display, fontSize: 24, lineHeight: 32, color: colors.ink },
   section: { fontFamily: fonts.display, fontSize: 17, lineHeight: 25, color: colors.ink },
-  dish: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderWidth: 2, borderColor: colors.ink, borderRadius: 18, backgroundColor: colors.surface },
+  dishes: { borderWidth: 2, borderColor: colors.ink, borderRadius: 18, backgroundColor: colors.surface, overflow: 'hidden' },
+  dish: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 },
+  dishDivider: { height: 1.5, backgroundColor: colors.line },
+  role: { fontFamily: fonts.uiBold, fontSize: 11, lineHeight: 16, letterSpacing: 1.2, color: colors.action, textTransform: 'uppercase' },
+  addSide: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: -6, paddingVertical: 6, alignSelf: 'flex-start' },
   dishThumb: { width: 56, height: 56, borderRadius: 12, borderWidth: 1.5, borderColor: colors.ink },
   round: { width: 42, height: 42, borderRadius: 21, borderWidth: 1.5, borderColor: colors.line, alignItems: 'center', justifyContent: 'center' },
   meta: { fontFamily: fonts.uiMedium, fontSize: 13, lineHeight: 19, color: colors.muted },

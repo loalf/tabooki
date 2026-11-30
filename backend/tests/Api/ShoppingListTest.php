@@ -72,8 +72,8 @@ final class ShoppingListTest extends ApiTestCase
         self::assertSame(['Lentejas', 'Onion soup'], $items['onion']['recipes']);
         // And meal by meal, for "what is it for".
         self::assertEquals([
-            ['entry' => $plan['entries'][0]['id'], 'amounts' => [['quantity' => 2, 'unit' => null]]],
-            ['entry' => $plan['entries'][1]['id'], 'amounts' => [['quantity' => 2, 'unit' => null]]],
+            ['entry' => $plan['entries'][0]['id'], 'dishes' => [$lentils->getId()->toRfc4122()], 'amounts' => [['quantity' => 2, 'unit' => null]]],
+            ['entry' => $plan['entries'][1]['id'], 'dishes' => [$soup->getId()->toRfc4122()], 'amounts' => [['quantity' => 2, 'unit' => null]]],
         ], $items['onion']['uses']);
         self::assertTrue($items['onion']['sorting'], 'new to the catalog: not in an aisle yet');
         self::assertSame([], $items['salt']['amounts']);
@@ -212,7 +212,7 @@ final class ShoppingListTest extends ApiTestCase
         $items = $this->byKey($list);
         self::assertSame(['thing_a', 'thing_c', 'onion'], array_keys($items), 'by name (a, c, cebolla); B is not on it');
         // Half an onion for one of two servings: one meal's share is halves, the list buys a whole one.
-        self::assertEquals([['entry' => $first, 'amounts' => [['quantity' => 0.5, 'unit' => null]]]], $items['onion']['uses']);
+        self::assertEquals([['entry' => $first, 'dishes' => [$a->getId()->toRfc4122()], 'amounts' => [['quantity' => 0.5, 'unit' => null]]]], $items['onion']['uses']);
         self::assertEquals([['quantity' => 1, 'unit' => null]], $items['onion']['amounts']);
 
         // Ticking off answers with the same meals.

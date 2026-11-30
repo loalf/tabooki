@@ -80,7 +80,8 @@
   },
   "meal": {
     "lunch": "Lunch",
-    "dinner": "Dinner"
+    "dinner": "Dinner",
+    "twoDishes": "2 dishes"
   },
   "screens": {
     "recipe": "Recipe",
@@ -768,7 +769,18 @@
     "sheet": {
       "keep": "Keep",
       "recipe": "Recipe",
-      "perPerson": "≈ {{kcal}} kcal per person"
+      "perPerson": "≈ {{kcal}} kcal per person",
+      "twoDishes": "Two dishes",
+      "main": "Main",
+      "side": "Side",
+      "starter": "Starter",
+      "together": "Together: {{what}}",
+      "addSide": "Add a side",
+      "without": {
+        "dish": "No {{dish}}",
+        "side": "No side",
+        "starter": "No starter"
+      }
     },
     "setup": {
       "title": "Plan the week",
@@ -798,7 +810,9 @@
       "min_other": "At least {{count}} a week",
       "over": "over",
       "under": "short"
-    }
+    },
+    "goesWithOn": "On {{day}}, at {{meal}}, it goes with {{title}}.",
+    "replacesSideOn": "On {{day}}, at {{meal}}, it goes with {{main}} instead of {{title}}."
   },
   "cook": {
     "open": "Cook",
@@ -839,7 +853,12 @@
     "adjust": "adjust it",
     "timerFrom": "{{time}} · step {{n}}",
     "rateHint": "We'll keep it in mind for the menu.",
-    "saveExit": "Save and close"
+    "saveExit": "Save and close",
+    "ingredientsShort": "Ingredients",
+    "dishDone": "Done",
+    "switchTo": "Switch to {{dish}}",
+    "continueWith": "Go on with {{dish}}",
+    "timerShort": "{{clock}} · step {{n}}"
   },
   "plan": {
     "removed": "{{meal}} removed",
@@ -956,7 +975,10 @@
         "skip": "Skip",
         "never": "Don't ask again",
         "done": "Done"
-      }
+      },
+      "paired": "You had {{side}} with {{main}}: ★ {{rating}}",
+      "lightSide": "{{side}}: light, for a hearty main",
+      "sideOverTime": "Both dishes together take longer than your weekday limit"
     },
     "tweak": {
       "title": "Anything special this week?",
@@ -1382,6 +1404,14 @@
       "placeholder": "For the sauce",
       "remove": "Remove",
       "removeHint": "Its ingredients move to the main list."
+    },
+    "course": {
+      "label": "In a meal it's",
+      "new": "New",
+      "complete": "Whole meal",
+      "main": "Main",
+      "side": "Side",
+      "starter": "Starter"
     }
   },
   "invite": {
