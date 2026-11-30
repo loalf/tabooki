@@ -99,8 +99,10 @@
     "new": "Nuevo"
   },
   "today": {
-    "title": "Hoy comemos",
-    "titleNoPlan": "Hoy comemos…",
+    "title": {
+      "lunch": "Hoy comemos",
+      "dinner": "Hoy cenamos"
+    },
     "kcal": "≈ {{kcal}} kcal hoy por persona",
     "noRecipe": "Sin receta",
     "kept": "Se queda al replanificar",

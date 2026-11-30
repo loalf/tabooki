@@ -99,8 +99,10 @@
     "new": "New"
   },
   "today": {
-    "title": "Today we're having",
-    "titleNoPlan": "Today we're having…",
+    "title": {
+      "lunch": "For lunch today",
+      "dinner": "For dinner tonight"
+    },
     "kcal": "≈ {{kcal}} kcal today per person",
     "noRecipe": "No recipe",
     "kept": "Stays when replanning",

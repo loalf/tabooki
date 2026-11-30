@@ -24,7 +24,7 @@ const SLOTS: Slot[] = ['lunch', 'dinner'];
 
 /**
  * "v3 · Hoy": what we're eating today, ready to cook, and the few things that can't wait. In the
- * evening dinner comes first: it's what's next. Without a menu, the nudge to plan and a few dishes
+ * evening dinner comes first, and the title says so ("Hoy cenamos"): it's what's next. Without a menu, the nudge to plan and a few dishes
  * nobody has made for a while.
  */
 export default function Today() {
@@ -70,7 +70,8 @@ export default function Today() {
         <View style={styles.heading}>
           <Text style={styles.date}>{formatDayLong(now, i18n.language)}</Text>
           <Text style={styles.title} accessibilityRole="header">
-            {plan.data === null ? t('today.titleNoPlan') : t('today.title')}
+            {t(`today.title.${first.slot}`)}
+            {plan.data === null ? '…' : ''}
           </Text>
           {kcal != null ? (
             <View style={styles.kcal}>
