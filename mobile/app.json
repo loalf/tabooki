@@ -11,7 +11,7 @@
     "android": {
       "package": "app.tabooki",
       "adaptiveIcon": {
-        "backgroundColor": "#FFF6E6",
+        "backgroundColor": "#D2531A",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -52,7 +52,7 @@
     },
     "ios": {
       "bundleIdentifier": "app.tabooki",
-      "buildNumber": "4",
+      "buildNumber": "5",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
