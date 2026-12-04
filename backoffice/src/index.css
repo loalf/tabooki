@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+/*
+ * The app's v3 look, "la olla" (docs/design/kaku/tabooki.kaku, page Back office): warm neutrals,
+ * one accent (paprika), and the sello's brown outline with a hard shadow only on what you can
+ * press. Laid out as a desk tool: 1440-wide screens, a sidebar, 40px controls.
+ */
+@theme {
+  --font-sans: 'Zen Maru Gothic', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Mochiy Pop One', 'Zen Maru Gothic', ui-sans-serif, sans-serif;
+
+  --color-bg: #fff6e6; /* Fondo */
+  --color-surface: #fffdf8; /* Superficie */
+  --color-sunk: #f8ebd3; /* Hundido */
+  --color-line: #ead6b4; /* Línea */
+  --color-muted: #7a5e4a; /* Texto 2º */
+  --color-ink: #3a2213; /* Tinta */
+  --color-tint: #fbe3d2; /* Tinte */
+  --color-paprika: #d2531a; /* Marca */
+  --color-action: #c04a15; /* Acción */
+  --color-on-action: #fff9ec;
+  --color-yolk: #f3a81c; /* Yema */
+
+  --shadow-press: 0 2px 0 0 #3a2213;
+  --shadow-lift: 0 4px 0 0 #3a2213;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+button,
+[role='button'] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}

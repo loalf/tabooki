@@ -108,6 +108,23 @@ ssh demo.rootware.xyz 'cd /opt/tabooki && docker compose -f compose.yaml -f comp
 The database image is built here (`deploy/postgres/`: Postgres 17 alpine with pgvector), so the
 first deploy with it rebuilds and restarts the database container; its data volume stays.
 
+## Back office (admin.tabooki.xyz)
+
+The back office (docs/RECIPE-PACKS.md) is built into the same image and served by the same
+container on a host of its own: `/api` goes to Symfony as on tabooki.xyz, everything else to
+the back office's build. Admins sign in on their own firewall, with a cookie for that host
+only. To set it up (once):
+
+1. DNS: an A record for `admin.tabooki.xyz` → 13.140.143.9.
+2. In `/opt/tabooki/.env`: `ADMIN_SERVER_NAME=admin.tabooki.xyz`.
+3. Edge: `deploy/edge/haproxy.cfg` routes `admin.tabooki.xyz` to Tabooki. Copy it to
+   `/opt/edge`, check it (see First install, step 4) and `docker compose restart` there.
+4. Deploy (see Update). Caddy gets the new host's certificate by itself.
+5. An admin: `ssh demo.rootware.xyz 'cd /opt/tabooki && docker compose -f compose.yaml -f compose.prod.yaml exec php bin/console app:admin:create you@example.com --name="Tu nombre"'`
+   (it asks for the password; run it again to change it).
+
+Until the back office is up, `app:pack` writes packs from the console.
+
 ## Email (password resets)
 
 "Forgot your password?" emails a link, and everyone gets a note when their password changes.

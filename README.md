@@ -17,6 +17,11 @@ See [docs/PLAN.md](docs/PLAN.md) for the product and architecture plan, and
 - **frontend/**: the old React + Vite + TypeScript SPA (PWA), TanStack Query, React Router,
   Tailwind CSS, react-i18next (es/en). Still what https://localhost shows in development, and
   where the OpenAPI spec is written; no longer built for production
+- **backoffice/**: the back office where Tabooki's admins write recipe packs
+  (docs/RECIPE-PACKS.md): React + Vite + TypeScript, TanStack Query, Tailwind CSS, Spanish only.
+  `make backoffice-install`, then `make backoffice` (http://localhost:5176, or
+  https://admin.localhost through Caddy). Admins are made with `app:admin:create`. In
+  production it has a host of its own, admin.tabooki.xyz
 - One origin for everything: Caddy serves `/api/*` from Symfony, `/.well-known/mercure`
   from the Mercure hub, and every other path from the web app (the Vite dev server in
   development, the Expo web export in production)

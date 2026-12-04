@@ -39,7 +39,7 @@ final readonly class MeProcessor implements ProcessorInterface
 
         $user->setDisplayName($data->displayName);
         $user->setLocale($data->locale);
-        if (!$data->offerPacks) {
+        if (false === $data->offerPacks) {
             $user->getHousehold()->markOfferedPacks();
         }
         $this->entityManager->flush();

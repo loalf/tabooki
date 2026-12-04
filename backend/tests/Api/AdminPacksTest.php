@@ -171,6 +171,9 @@ final class AdminPacksTest extends ApiTestCase
         $detail = $response->toArray();
         self::assertStringStartsWith('/api/media/', $detail['cover']);
         self::assertSame(200, $this->household->request('GET', $detail['cover'])->getStatusCode(), 'a pack\'s cover is shown to every household');
+        $adminCover = str_replace('/api/media/', '/api/admin/media/', $detail['cover']);
+        self::assertSame(200, $this->admin->request('GET', $adminCover)->getStatusCode(), 'and to admins, on their own firewall');
+        self::assertSame(401, $this->household->request('GET', $adminCover)->getStatusCode());
 
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
         $packEntity = $entityManager->find(Pack::class, Uuid::fromString($pack));

@@ -32,14 +32,33 @@ final readonly class MediaController
     }
 
     #[Route('/api/media/{path}', name: 'api_media', requirements: ['path' => '[0-9a-f-]{36}/[A-Za-z0-9/_.-]+'], methods: ['GET'])]
-    public function __invoke(string $path): BinaryFileResponse
+    public function household(string $path): BinaryFileResponse
     {
         $householdId = explode('/', $path, 2)[0];
         $mine = $householdId === $this->current->household()->getId()->toRfc4122();
-        if ((!$mine && !$this->isPack($householdId)) || !$this->media->exists($path)) {
+        if (!$mine && !$this->isPack($householdId)) {
             throw new NotFoundHttpException();
         }
 
+        return $this->serve($path);
+    }
+
+    /** The back office (its own firewall): only recipe packs' media, which is what admins work on. */
+    #[Route('/api/admin/media/{path}', name: 'api_admin_media', requirements: ['path' => '[0-9a-f-]{36}/[A-Za-z0-9/_.-]+'], methods: ['GET'])]
+    public function admin(string $path): BinaryFileResponse
+    {
+        if (!$this->isPack(explode('/', $path, 2)[0])) {
+            throw new NotFoundHttpException();
+        }
+
+        return $this->serve($path);
+    }
+
+    private function serve(string $path): BinaryFileResponse
+    {
+        if (!$this->media->exists($path)) {
+            throw new NotFoundHttpException();
+        }
         $response = new BinaryFileResponse($this->media->absolutePath($path));
         $response->headers->set('Content-Type', self::CONTENT_TYPES[pathinfo($path, \PATHINFO_EXTENSION)] ?? 'application/octet-stream');
         $response->headers->set('X-Content-Type-Options', 'nosniff');

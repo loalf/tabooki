@@ -21,10 +21,13 @@ services:
       additional_contexts:
         # The Expo app (mobile/), built for the web and served as the site.
         mobile: ./mobile
+        # The back office (backoffice/), served on its own host (ADMIN_SERVER_NAME).
+        backoffice: ./backoffice
     restart: unless-stopped
     environment:
       <<: *app-env
       SERVER_NAME: ${SERVER_NAME:-localhost}, php:80
+      ADMIN_SERVER_NAME: ${ADMIN_SERVER_NAME:-admin.localhost}
       MERCURE_TRUSTED_ISSUERS: ${CADDY_MERCURE_JWT_ISSUER:-https://localhost}
       MERCURE_PUBLISHER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET:-!ChangeThisMercureHubJWTSecretKey!}
       MERCURE_SUBSCRIBER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET:-!ChangeThisMercureHubJWTSecretKey!}

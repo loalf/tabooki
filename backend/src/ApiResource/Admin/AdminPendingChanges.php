@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\ApiResource\Admin;
 
+use ApiPlatform\Metadata\ApiProperty;
+
 /** What the next publish of a pack sends to the households that have it. */
 final class AdminPendingChanges
 {
@@ -24,5 +26,9 @@ final class AdminPendingChanges
      *
      * @var list<array{recipe: string, title: string, households: int}>
      */
+    #[ApiProperty(schema: ['type' => 'array', 'items' => [
+        'type' => 'object', 'required' => ['recipe', 'title', 'households'],
+        'properties' => ['recipe' => ['type' => 'string'], 'title' => ['type' => 'string'], 'households' => ['type' => 'integer']],
+    ]])]
     public array $planned = [];
 }

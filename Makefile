@@ -1,6 +1,6 @@
 # Tabooki: developer commands. Run `make` to list them.
 .DEFAULT_GOAL := help
-.PHONY: help build up down restart logs ps sh console composer migrate migration user front front-install \
+.PHONY: help build up down restart logs ps sh console composer migrate migration user front front-install backoffice backoffice-install \
         api-types mobile mobile-install mobile-android mobile-ios test phpstan cs cs-fix check prod-up prod-logs
 
 DC      := docker compose
@@ -61,10 +61,19 @@ front-install: ## Install frontend dependencies
 front: ## Start the Vite dev server (open https://localhost, not :5174)
 	cd frontend && npm run dev
 
-api-types: ## Regenerate TypeScript API types (web and mobile) from the OpenAPI spec
+api-types: ## Regenerate TypeScript API types (web, mobile, back office) from the OpenAPI spec
 	$(CONSOLE) api:openapi:export --no-interaction > frontend/openapi.json
+	cp frontend/openapi.json backoffice/openapi.json
 	cd frontend && npm run api:types
 	cd mobile && npm run api:types
+	cd backoffice && npm run api:types
+
+## —— Back office (admin.tabooki.xyz) ——————————————————————————
+backoffice-install: ## Install the back office's dependencies
+	cd backoffice && npm install
+
+backoffice: ## Start the back office dev server (http://localhost:5176, API through https://localhost)
+	cd backoffice && npm run dev
 
 ## —— Mobile (Expo: iOS, Android, web) ——————————————————————————
 mobile-install: ## Install the Expo app's dependencies

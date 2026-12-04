@@ -12,6 +12,2101 @@
         }
     ],
     "paths": {
+        "/api/admin/costs": {
+            "get": {
+                "operationId": "api_admincosts_get",
+                "tags": [
+                    "AdminCosts"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminCosts resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminCosts.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminCosts"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves a AdminCosts resource.",
+                "description": "Retrieves a AdminCosts resource.",
+                "parameters": [
+                    {
+                        "name": "month",
+                        "in": "query",
+                        "description": "YYYY-MM; this month when left out",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^\\d{4}-\\d{2}$"
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            }
+        },
+        "/api/admin/pack-recipes/{id}": {
+            "delete": {
+                "operationId": "admin_pack_recipe_delete",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "AdminPack resource deleted"
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Removes the AdminPack resource.",
+                "description": "Removes the AdminPack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminPack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/admin/pack-recipes/{id}/extract": {
+            "post": {
+                "operationId": "admin_pack_recipe_extract",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminPack resource.",
+                "description": "Creates a AdminPack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminPack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/admin/pack-recipes/{id}/ready": {
+            "post": {
+                "operationId": "admin_pack_recipe_ready",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminPack resource.",
+                "description": "Creates a AdminPack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminPack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/admin/pack-recipes/{id}/retire": {
+            "post": {
+                "operationId": "admin_pack_recipe_retire",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminPack resource.",
+                "description": "Creates a AdminPack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminPack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The new AdminPack resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminPack.AdminRetireInput"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminPack.AdminRetireInput"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/admin/packs": {
+            "get": {
+                "operationId": "api_adminpacks_get_collection",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack collection",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "type": "object",
+                                    "description": "AdminPack.jsonld collection.",
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/HydraCollectionBaseSchemaNoPagination"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "member"
+                                            ],
+                                            "properties": {
+                                                "member": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/AdminPack.jsonld"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AdminPack"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves the collection of AdminPack resources.",
+                "description": "Retrieves the collection of AdminPack resources.",
+                "parameters": []
+            },
+            "post": {
+                "operationId": "admin_pack_create",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "AdminPack resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminPack resource.",
+                "description": "Creates a AdminPack resource.",
+                "parameters": [],
+                "requestBody": {
+                    "description": "The new AdminPack resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminPack.AdminPackInput"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminPack.AdminPackInput"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/admin/packs/order": {
+            "post": {
+                "operationId": "admin_pack_order",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "AdminPack resource created",
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminPack resource.",
+                "description": "Creates a AdminPack resource.",
+                "parameters": [],
+                "requestBody": {
+                    "description": "The new AdminPack resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminPack.AdminOrderInput"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminPack.AdminOrderInput"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/admin/packs/{id}": {
+            "get": {
+                "operationId": "api_adminpacks_id_get",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves a AdminPack resource.",
+                "description": "Retrieves a AdminPack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminPack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            },
+            "patch": {
+                "operationId": "admin_pack_update",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Updates the AdminPack resource.",
+                "description": "Updates the AdminPack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminPack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The updated AdminPack resource",
+                    "content": {
+                        "application/merge-patch+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminPack.AdminPackInput.jsonMergePatch"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/admin/packs/{id}/cover": {
+            "post": {
+                "operationId": "admin_pack_cover",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminPack resource.",
+                "description": "Creates a AdminPack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminPack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/admin/packs/{id}/discard": {
+            "post": {
+                "operationId": "admin_pack_discard",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminPack resource.",
+                "description": "Creates a AdminPack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminPack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/admin/packs/{id}/links": {
+            "post": {
+                "operationId": "admin_pack_links",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.AdminLinksResult.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.AdminLinksResult"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminPack resource.",
+                "description": "Creates a AdminPack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminPack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The new AdminPack resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminPack.AdminLinksInput"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminPack.AdminLinksInput"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/admin/packs/{id}/publish": {
+            "post": {
+                "operationId": "admin_pack_publish",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminPack resource.",
+                "description": "Creates a AdminPack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminPack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/admin/packs/{id}/recipes/order": {
+            "post": {
+                "operationId": "admin_pack_recipes_order",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminPack resource.",
+                "description": "Creates a AdminPack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminPack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The new AdminPack resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminPack.AdminOrderInput"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminPack.AdminOrderInput"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/admin/packs/{id}/retire": {
+            "post": {
+                "operationId": "admin_pack_retire",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminPack resource.",
+                "description": "Creates a AdminPack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminPack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/admin/recipes/{id}": {
+            "get": {
+                "operationId": "api_adminrecipes_id_get",
+                "tags": [
+                    "AdminRecipe"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminRecipe resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminRecipe.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminRecipe"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves a AdminRecipe resource.",
+                "description": "Retrieves a AdminRecipe resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminRecipe identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            },
+            "patch": {
+                "operationId": "admin_recipe_update",
+                "tags": [
+                    "AdminRecipe"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminRecipe resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminRecipe.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminRecipe"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Updates the AdminRecipe resource.",
+                "description": "Updates the AdminRecipe resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminRecipe identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/admin/recipes/{id}/corrections": {
+            "delete": {
+                "operationId": "admin_recipe_discard",
+                "tags": [
+                    "AdminRecipe"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "AdminRecipe resource deleted"
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Removes the AdminRecipe resource.",
+                "description": "Removes the AdminRecipe resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminRecipe identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/admin/reports": {
+            "get": {
+                "operationId": "api_adminreports_get_collection",
+                "tags": [
+                    "AdminReport"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminReport collection",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "type": "object",
+                                    "description": "AdminReport.jsonld collection.",
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/HydraCollectionBaseSchemaNoPagination"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "member"
+                                            ],
+                                            "properties": {
+                                                "member": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/AdminReport.jsonld"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AdminReport"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves the collection of AdminReport resources.",
+                "description": "Retrieves the collection of AdminReport resources.",
+                "parameters": []
+            }
+        },
+        "/api/admin/reports/{id}/resolve": {
+            "post": {
+                "operationId": "admin_report_resolve",
+                "tags": [
+                    "AdminReport"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminReport resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminReport.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminReport"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminReport resource.",
+                "description": "Creates a AdminReport resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminReport identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
         "/api/app-sessions": {
             "get": {
                 "operationId": "api_app-sessions_get_collection",
@@ -3382,6 +5477,323 @@
                 }
             }
         },
+        "/api/packs": {
+            "get": {
+                "operationId": "api_packs_get_collection",
+                "tags": [
+                    "Pack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Pack collection",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "type": "object",
+                                    "description": "Pack.jsonld collection.",
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/HydraCollectionBaseSchemaNoPagination"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "member"
+                                            ],
+                                            "properties": {
+                                                "member": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/Pack.jsonld"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Pack"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves the collection of Pack resources.",
+                "description": "Retrieves the collection of Pack resources.",
+                "parameters": []
+            }
+        },
+        "/api/packs/{id}": {
+            "get": {
+                "operationId": "api_packs_id_get",
+                "tags": [
+                    "Pack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Pack resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Pack.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Pack"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves a Pack resource.",
+                "description": "Retrieves a Pack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Pack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/packs/{id}/subscription": {
+            "post": {
+                "operationId": "pack_subscribe",
+                "tags": [
+                    "Pack"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Pack resource created",
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a Pack resource.",
+                "description": "Creates a Pack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Pack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            },
+            "delete": {
+                "operationId": "pack_leave",
+                "tags": [
+                    "Pack"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Pack resource deleted"
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Removes the Pack resource.",
+                "description": "Removes the Pack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Pack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
         "/api/password/forgot": {
             "post": {
                 "operationId": "password_forgot",
@@ -4152,6 +6564,224 @@
                         "explode": false
                     }
                 ]
+            }
+        },
+        "/api/recipes/{id}/library": {
+            "post": {
+                "operationId": "recipe_library",
+                "tags": [
+                    "Recipe"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Recipe resource created",
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a Recipe resource.",
+                "description": "Creates a Recipe resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Recipe identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The new Recipe resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Recipe.RecipeLibraryInput-recipe.pack"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Recipe.RecipeLibraryInput-recipe.pack"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/recipes/{id}/report": {
+            "post": {
+                "operationId": "recipe_report",
+                "tags": [
+                    "Recipe"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Recipe resource created",
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a Recipe resource.",
+                "description": "Creates a Recipe resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Recipe identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The new Recipe resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Recipe.PackReportInput-recipe.pack"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Recipe.PackReportInput-recipe.pack"
+                            }
+                        }
+                    },
+                    "required": true
+                }
             }
         },
         "/api/recipe-search": {
@@ -6478,6 +9108,1127 @@
     },
     "components": {
         "schemas": {
+            "AdminCosts": {
+                "type": "object",
+                "description": "What the packs' AI calls cost (extraction, translation, facts, embeddings), in US dollars.\nHouseholds' own costs are on their Costes de IA screen.",
+                "properties": {
+                    "month": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "total": {
+                        "default": 0,
+                        "type": "number"
+                    },
+                    "previousMonth": {
+                        "default": 0,
+                        "type": "number"
+                    },
+                    "allTime": {
+                        "default": 0,
+                        "type": "number"
+                    },
+                    "extractions": {
+                        "description": "Links extracted this month (each may take several calls).",
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "failed": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "perRecipe": {
+                        "description": "Of the extractions this month that gave a recipe.",
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "packs": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "id",
+                                "title",
+                                "extractions",
+                                "text",
+                                "video",
+                                "translation",
+                                "other",
+                                "total"
+                            ],
+                            "properties": {
+                                "id": {
+                                    "type": "string"
+                                },
+                                "title": {
+                                    "type": "string"
+                                },
+                                "extractions": {
+                                    "type": "integer"
+                                },
+                                "text": {
+                                    "type": "number"
+                                },
+                                "video": {
+                                    "type": "number"
+                                },
+                                "translation": {
+                                    "type": "number"
+                                },
+                                "other": {
+                                    "type": "number"
+                                },
+                                "total": {
+                                    "type": "number"
+                                }
+                            }
+                        }
+                    },
+                    "failures": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "url",
+                                "platform",
+                                "pack",
+                                "message",
+                                "cost"
+                            ],
+                            "properties": {
+                                "url": {
+                                    "type": "string"
+                                },
+                                "platform": {
+                                    "type": "string"
+                                },
+                                "pack": {
+                                    "type": "string"
+                                },
+                                "message": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "cost": {
+                                    "type": "number"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "AdminCosts.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "month": {
+                                "default": "",
+                                "type": "string"
+                            },
+                            "total": {
+                                "default": 0,
+                                "type": "number"
+                            },
+                            "previousMonth": {
+                                "default": 0,
+                                "type": "number"
+                            },
+                            "allTime": {
+                                "default": 0,
+                                "type": "number"
+                            },
+                            "extractions": {
+                                "description": "Links extracted this month (each may take several calls).",
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "failed": {
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "perRecipe": {
+                                "description": "Of the extractions this month that gave a recipe.",
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "packs": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "required": [
+                                        "id",
+                                        "title",
+                                        "extractions",
+                                        "text",
+                                        "video",
+                                        "translation",
+                                        "other",
+                                        "total"
+                                    ],
+                                    "properties": {
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "title": {
+                                            "type": "string"
+                                        },
+                                        "extractions": {
+                                            "type": "integer"
+                                        },
+                                        "text": {
+                                            "type": "number"
+                                        },
+                                        "video": {
+                                            "type": "number"
+                                        },
+                                        "translation": {
+                                            "type": "number"
+                                        },
+                                        "other": {
+                                            "type": "number"
+                                        },
+                                        "total": {
+                                            "type": "number"
+                                        }
+                                    }
+                                }
+                            },
+                            "failures": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "required": [
+                                        "url",
+                                        "platform",
+                                        "pack",
+                                        "message",
+                                        "cost"
+                                    ],
+                                    "properties": {
+                                        "url": {
+                                            "type": "string"
+                                        },
+                                        "platform": {
+                                            "type": "string"
+                                        },
+                                        "pack": {
+                                            "type": "string"
+                                        },
+                                        "message": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "cost": {
+                                            "type": "number"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ],
+                "description": "What the packs' AI calls cost (extraction, translation, facts, embeddings), in US dollars.\nHouseholds' own costs are on their Costes de IA screen."
+            },
+            "AdminPack": {
+                "type": "object",
+                "description": "Every pack, in the order the app lists them.",
+                "properties": {
+                    "id": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "title": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "description": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "language": {
+                        "default": "es",
+                        "type": "string"
+                    },
+                    "cover": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "position": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "status": {
+                        "description": "draft, published or retired.",
+                        "default": "draft",
+                        "type": "string"
+                    },
+                    "recipeCount": {
+                        "description": "Published recipes: what households have of it.",
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "households": {
+                        "description": "Households that have added it.",
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "changes": {
+                        "description": "Recipes waiting for the next publish (ready, corrected, retiring).",
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "publishedAt": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "recipes": {
+                        "description": "only when one pack is read",
+                        "type": [
+                            "array",
+                            "null"
+                        ],
+                        "items": {
+                            "$ref": "#/components/schemas/AdminPackRecipe"
+                        }
+                    },
+                    "pending": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/AdminPendingChanges"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                }
+            },
+            "AdminPack.AdminLinksInput": {
+                "type": "object",
+                "description": "Add links: each goes through extraction, then waits to be checked.",
+                "properties": {
+                    "urls": {
+                        "minItems": 1,
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "AdminPack.AdminLinksResult": {
+                "type": "object",
+                "description": "Add links: each goes through extraction, then waits to be checked.",
+                "properties": {
+                    "added": {
+                        "description": "being extracted",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AdminPackRecipe"
+                        }
+                    },
+                    "already": {
+                        "description": "the pack has them already",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "invalid": {
+                        "description": "not web links",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "AdminPack.AdminLinksResult.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "added": {
+                                "description": "being extracted",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/AdminPackRecipe.jsonld"
+                                }
+                            },
+                            "already": {
+                                "description": "the pack has them already",
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "invalid": {
+                                "description": "not web links",
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "description": "Add links: each goes through extraction, then waits to be checked."
+            },
+            "AdminPack.AdminOrderInput": {
+                "type": "object",
+                "description": "The order the app lists packs in.",
+                "properties": {
+                    "ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "AdminPack.AdminPackInput": {
+                "type": "object",
+                "description": "A new pack, as a draft.",
+                "properties": {
+                    "title": {
+                        "maxLength": 100,
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "description": {
+                        "maxLength": 300,
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "language": {
+                        "enum": [
+                            "es",
+                            "en"
+                        ],
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "AdminPack.AdminPackInput.jsonMergePatch": {
+                "type": "object",
+                "description": "A recipe pack in the back office (docs/RECIPE-PACKS.md): its details, its recipes with where\neach stands, and what the next publish sends. Actions on one of its recipes answer the pack\nagain, so the screen shows the result.",
+                "properties": {
+                    "title": {
+                        "maxLength": 100,
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "description": {
+                        "maxLength": 300,
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "language": {
+                        "enum": [
+                            "es",
+                            "en"
+                        ],
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "AdminPack.AdminRetireInput": {
+                "type": "object",
+                "description": "Retire a published recipe with the next publish, or keep it after all.",
+                "properties": {
+                    "retire": {
+                        "default": true,
+                        "type": "boolean"
+                    }
+                }
+            },
+            "AdminPack.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "default": "",
+                                "type": "string"
+                            },
+                            "title": {
+                                "default": "",
+                                "type": "string"
+                            },
+                            "description": {
+                                "default": "",
+                                "type": "string"
+                            },
+                            "language": {
+                                "default": "es",
+                                "type": "string"
+                            },
+                            "cover": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "position": {
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "status": {
+                                "description": "draft, published or retired.",
+                                "default": "draft",
+                                "type": "string"
+                            },
+                            "recipeCount": {
+                                "description": "Published recipes: what households have of it.",
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "households": {
+                                "description": "Households that have added it.",
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "changes": {
+                                "description": "Recipes waiting for the next publish (ready, corrected, retiring).",
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "publishedAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "recipes": {
+                                "description": "only when one pack is read",
+                                "type": [
+                                    "array",
+                                    "null"
+                                ],
+                                "items": {
+                                    "$ref": "#/components/schemas/AdminPackRecipe.jsonld"
+                                }
+                            },
+                            "pending": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/components/schemas/AdminPendingChanges.jsonld"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "description": "Every pack, in the order the app lists them."
+            },
+            "AdminPackRecipe": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "recipeId": {
+                        "description": "Null while it is being extracted, or when nothing came out of the link.",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "title": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "thumbnail": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "url": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "platform": {
+                        "default": "web",
+                        "type": "string"
+                    },
+                    "author": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "totalMinutes": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "kcal": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "state": {
+                        "description": "extracting, failed, review, ready, published, corrected, retiring or retired (PackRecipe::state()).",
+                        "default": "extracting",
+                        "type": "string"
+                    },
+                    "position": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "message": {
+                        "description": "Why extraction failed, or what it needs.",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "AdminPackRecipe.jsonld": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "recipeId": {
+                        "description": "Null while it is being extracted, or when nothing came out of the link.",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "title": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "thumbnail": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "url": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "platform": {
+                        "default": "web",
+                        "type": "string"
+                    },
+                    "author": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "totalMinutes": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "kcal": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "state": {
+                        "description": "extracting, failed, review, ready, published, corrected, retiring or retired (PackRecipe::state()).",
+                        "default": "extracting",
+                        "type": "string"
+                    },
+                    "position": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "message": {
+                        "description": "Why extraction failed, or what it needs.",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "AdminPendingChanges": {
+                "type": "object",
+                "properties": {
+                    "ready": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "corrected": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "retiring": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "inReview": {
+                        "description": "Still to check: not sent until marked ready.",
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "households": {
+                        "description": "Households that have the pack (that the changes reach).",
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "planned": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "recipe",
+                                "title",
+                                "households"
+                            ],
+                            "properties": {
+                                "recipe": {
+                                    "type": "string"
+                                },
+                                "title": {
+                                    "type": "string"
+                                },
+                                "households": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "AdminPendingChanges.jsonld": {
+                "type": "object",
+                "properties": {
+                    "ready": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "corrected": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "retiring": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "inReview": {
+                        "description": "Still to check: not sent until marked ready.",
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "households": {
+                        "description": "Households that have the pack (that the changes reach).",
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "planned": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "recipe",
+                                "title",
+                                "households"
+                            ],
+                            "properties": {
+                                "recipe": {
+                                    "type": "string"
+                                },
+                                "title": {
+                                    "type": "string"
+                                },
+                                "households": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "AdminRecipe": {
+                "type": "object",
+                "description": "A pack recipe in the back office, next to what it was extracted from. Before households have\nit, edits change it right away; once published, they wait in `corrections` for the next\npublish, and households see the recipe as it is.",
+                "properties": {
+                    "id": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "packRecipe": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/AdminPackRecipe"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "pack": {
+                        "type": "object",
+                        "required": [
+                            "id",
+                            "title"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "title": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "recipe": {
+                        "type": "object"
+                    },
+                    "corrections": {
+                        "type": [
+                            "object",
+                            "null"
+                        ]
+                    },
+                    "caption": {
+                        "description": "The caption or description of the post, as it was saved.",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "transcript": {
+                        "description": "What the video says (automatic captions or speech recognition).",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "extractedBy": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "confidence": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "extractedAt": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    }
+                }
+            },
+            "AdminRecipe.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "default": "",
+                                "type": "string"
+                            },
+                            "packRecipe": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/components/schemas/AdminPackRecipe.jsonld"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "pack": {
+                                "type": "object",
+                                "required": [
+                                    "id",
+                                    "title"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "string"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "recipe": {
+                                "type": "object"
+                            },
+                            "corrections": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ]
+                            },
+                            "caption": {
+                                "description": "The caption or description of the post, as it was saved.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "transcript": {
+                                "description": "What the video says (automatic captions or speech recognition).",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "extractedBy": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "confidence": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "extractedAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            }
+                        }
+                    }
+                ],
+                "description": "A pack recipe in the back office, next to what it was extracted from. Before households have\nit, edits change it right away; once published, they wait in `corrections` for the next\npublish, and households see the recipe as it is."
+            },
+            "AdminReport": {
+                "type": "object",
+                "description": "Open reports, newest first, then the last 50 resolved.",
+                "properties": {
+                    "id": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "kind": {
+                        "description": "amount, ingredient, step, photo or other.",
+                        "default": "other",
+                        "type": "string"
+                    },
+                    "text": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "recipe": {
+                        "type": "object",
+                        "required": [
+                            "id",
+                            "title",
+                            "thumbnail"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "title": {
+                                "type": "string"
+                            },
+                            "thumbnail": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        }
+                    },
+                    "pack": {
+                        "type": "object",
+                        "required": [
+                            "id",
+                            "title"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "title": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "household": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "reportedBy": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "createdAt": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "resolvedAt": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    }
+                }
+            },
+            "AdminReport.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "default": "",
+                                "type": "string"
+                            },
+                            "kind": {
+                                "description": "amount, ingredient, step, photo or other.",
+                                "default": "other",
+                                "type": "string"
+                            },
+                            "text": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "recipe": {
+                                "type": "object",
+                                "required": [
+                                    "id",
+                                    "title",
+                                    "thumbnail"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "string"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "thumbnail": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    }
+                                }
+                            },
+                            "pack": {
+                                "type": "object",
+                                "required": [
+                                    "id",
+                                    "title"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "string"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "household": {
+                                "default": "",
+                                "type": "string"
+                            },
+                            "reportedBy": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "createdAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "resolvedAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            }
+                        }
+                    }
+                ],
+                "description": "Open reports, newest first, then the last 50 resolved."
+            },
             "AppSession-app_session.read": {
                 "type": "object",
                 "description": "A phone signed in to the Tabooki app (iOS/Android). The app isn't on the API's origin, so it\ncan't use the session cookie: it signs in at POST /api/app/login or /api/app/google and then\nsends \"Authorization: Bearer tba_\u2026\" (the app firewall in security.yaml). Only the token's\nSHA-256 hash is stored. Like the web's remember-me cookie, it lasts while it's used: a year\nwithout use and it stops working.",
@@ -10053,6 +13804,13 @@
                         "default": "",
                         "type": "string"
                     },
+                    "offerPacks": {
+                        "description": "Show the recipe packs to start with (once, right after the first sign-in, while the library\nis empty). Send false to skip them. No default, so the generated clients don't have to send\nit with every change to the rest (openapi-typescript makes fields with a default required).",
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
                     "defaultServings": {
                         "default": 4,
                         "type": "integer"
@@ -10092,6 +13850,13 @@
                         ],
                         "default": "es",
                         "type": "string"
+                    },
+                    "offerPacks": {
+                        "description": "Show the recipe packs to start with (once, right after the first sign-in, while the library\nis empty). Send false to skip them. No default, so the generated clients don't have to send\nit with every change to the rest (openapi-typescript makes fields with a default required).",
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
                     }
                 }
             },
@@ -10157,6 +13922,13 @@
                             "householdName": {
                                 "default": "",
                                 "type": "string"
+                            },
+                            "offerPacks": {
+                                "description": "Show the recipe packs to start with (once, right after the first sign-in, while the library\nis empty). Send false to skip them. No default, so the generated clients don't have to send\nit with every change to the rest (openapi-typescript makes fields with a default required).",
+                                "type": [
+                                    "boolean",
+                                    "null"
+                                ]
                             },
                             "defaultServings": {
                                 "default": 4,
@@ -11641,6 +15413,201 @@
                     }
                 }
             },
+            "Pack": {
+                "type": "object",
+                "description": "Every pack a household can add, those in the reader's language first.",
+                "properties": {
+                    "id": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "title": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "description": {
+                        "default": "",
+                        "type": "string"
+                    },
+                    "language": {
+                        "description": "es or en: what its recipes were written in (each is also kept in the other).",
+                        "default": "es",
+                        "type": "string"
+                    },
+                    "cover": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "recipeCount": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "added": {
+                        "description": "The household has added it.",
+                        "default": false,
+                        "type": "boolean"
+                    },
+                    "hiddenCount": {
+                        "description": "How many of its recipes the household hid.",
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "updatedAt": {
+                        "description": "Last published (its recipes were added or fixed).",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "recipes": {
+                        "description": "Only when one pack is read.",
+                        "type": [
+                            "array",
+                            "null"
+                        ],
+                        "items": {
+                            "$ref": "#/components/schemas/PackRecipeView"
+                        }
+                    }
+                }
+            },
+            "Pack.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "default": "",
+                                "type": "string"
+                            },
+                            "title": {
+                                "default": "",
+                                "type": "string"
+                            },
+                            "description": {
+                                "default": "",
+                                "type": "string"
+                            },
+                            "language": {
+                                "description": "es or en: what its recipes were written in (each is also kept in the other).",
+                                "default": "es",
+                                "type": "string"
+                            },
+                            "cover": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "recipeCount": {
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "added": {
+                                "description": "The household has added it.",
+                                "default": false,
+                                "type": "boolean"
+                            },
+                            "hiddenCount": {
+                                "description": "How many of its recipes the household hid.",
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "updatedAt": {
+                                "description": "Last published (its recipes were added or fixed).",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "recipes": {
+                                "description": "Only when one pack is read.",
+                                "type": [
+                                    "array",
+                                    "null"
+                                ],
+                                "items": {
+                                    "$ref": "#/components/schemas/PackRecipeView.jsonld"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "description": "Every pack a household can add, those in the reader's language first."
+            },
+            "PackRecipeView": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "thumbnail": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "totalMinutes": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "kcal": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "hidden": {
+                        "description": "The household hid it: it isn't in its library, and later syncs leave it out.",
+                        "type": "boolean"
+                    }
+                }
+            },
+            "PackRecipeView.jsonld": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "thumbnail": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "totalMinutes": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "kcal": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "hidden": {
+                        "description": "The household hid it: it isn't in its library, and later syncs leave it out.",
+                        "type": "boolean"
+                    }
+                }
+            },
             "Password.ForgotPasswordInput": {
                 "type": "object",
                 "description": "Email a link to choose a new password. Answers the same whether or not the address has an account.",
@@ -11728,6 +15695,7 @@
                         }
                     },
                     "favorite": {
+                        "description": "Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry\n(see viewAs()): these mirror them for the API, and hold what was set before the recipe had\nan entry (a new recipe, until assignHousehold()).",
                         "default": false,
                         "type": "boolean"
                     },
@@ -11947,6 +15915,25 @@
                         "description": "Every line the dish needs has a described food: what isn't in `allergens` isn't in the dish.",
                         "default": false,
                         "type": "boolean"
+                    },
+                    "fromPack": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "required": [
+                            "id",
+                            "title"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            "title": {
+                                "type": "string"
+                            }
+                        }
                     },
                     "totalMinutes": {
                         "readOnly": true,
@@ -12078,6 +16065,7 @@
                         }
                     },
                     "favorite": {
+                        "description": "Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry\n(see viewAs()): these mirror them for the API, and hold what was set before the recipe had\nan entry (a new recipe, until assignHousehold()).",
                         "default": false,
                         "type": "boolean"
                     },
@@ -12297,6 +16285,25 @@
                         "description": "Every line the dish needs has a described food: what isn't in `allergens` isn't in the dish.",
                         "default": false,
                         "type": "boolean"
+                    },
+                    "fromPack": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "required": [
+                            "id",
+                            "title"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            "title": {
+                                "type": "string"
+                            }
+                        }
                     },
                     "totalMinutes": {
                         "readOnly": true,
@@ -12465,6 +16472,7 @@
                         ]
                     },
                     "favorite": {
+                        "description": "Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry\n(see viewAs()): these mirror them for the API, and hold what was set before the recipe had\nan entry (a new recipe, until assignHousehold()).",
                         "default": false,
                         "type": "boolean"
                     },
@@ -12785,6 +16793,33 @@
                         "type": "string",
                         "format": "date-time"
                     },
+                    "fromPack": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "required": [
+                            "id",
+                            "title"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            "title": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "householdNote": {
+                        "maxLength": 10000,
+                        "description": "The household's own note on a recipe that came with a pack (whose notes are Tabooki's).",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
                     "totalMinutes": {
                         "readOnly": true,
                         "type": [
@@ -13005,6 +17040,7 @@
                         ]
                     },
                     "favorite": {
+                        "description": "Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry\n(see viewAs()): these mirror them for the API, and hold what was set before the recipe had\nan entry (a new recipe, until assignHousehold()).",
                         "default": false,
                         "type": "boolean"
                     },
@@ -13059,6 +17095,14 @@
                         "description": "0 not spicy, 1 mild, 2 hot.",
                         "type": [
                             "integer",
+                            "null"
+                        ]
+                    },
+                    "householdNote": {
+                        "maxLength": 10000,
+                        "description": "The household's own note on a recipe that came with a pack (whose notes are Tabooki's).",
+                        "type": [
+                            "string",
                             "null"
                         ]
                     },
@@ -13202,6 +17246,7 @@
                         ]
                     },
                     "favorite": {
+                        "description": "Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry\n(see viewAs()): these mirror them for the API, and hold what was set before the recipe had\nan entry (a new recipe, until assignHousehold()).",
                         "default": false,
                         "type": "boolean"
                     },
@@ -13256,6 +17301,14 @@
                         "description": "0 not spicy, 1 mild, 2 hot.",
                         "type": [
                             "integer",
+                            "null"
+                        ]
+                    },
+                    "householdNote": {
+                        "maxLength": 10000,
+                        "description": "The household's own note on a recipe that came with a pack (whose notes are Tabooki's).",
+                        "type": [
+                            "string",
                             "null"
                         ]
                     },
@@ -13319,6 +17372,40 @@
                     }
                 }
             },
+            "Recipe.PackReportInput-recipe.pack": {
+                "type": "object",
+                "description": "Say what is wrong with a recipe that came with a pack: Tabooki fixes it for everyone who has it.",
+                "properties": {
+                    "kind": {
+                        "enum": [
+                            "amount",
+                            "ingredient",
+                            "step",
+                            "photo",
+                            "other"
+                        ],
+                        "default": "other",
+                        "type": "string"
+                    },
+                    "text": {
+                        "maxLength": 2000,
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Recipe.RecipeLibraryInput-recipe.pack": {
+                "type": "object",
+                "description": "Hide a recipe that came with a pack (it leaves the library and the menus from today on, and stays out when the pack is updated), or bring it back.",
+                "properties": {
+                    "hidden": {
+                        "default": true,
+                        "type": "boolean"
+                    }
+                }
+            },
             "Recipe.jsonld-meal_plan.read_recipe.list": {
                 "allOf": [
                     {
@@ -13371,6 +17458,7 @@
                                 }
                             },
                             "favorite": {
+                                "description": "Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry\n(see viewAs()): these mirror them for the API, and hold what was set before the recipe had\nan entry (a new recipe, until assignHousehold()).",
                                 "default": false,
                                 "type": "boolean"
                             },
@@ -13590,6 +17678,25 @@
                                 "description": "Every line the dish needs has a described food: what isn't in `allergens` isn't in the dish.",
                                 "default": false,
                                 "type": "boolean"
+                            },
+                            "fromPack": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "required": [
+                                    "id",
+                                    "title"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    }
+                                }
                             },
                             "totalMinutes": {
                                 "readOnly": true,
@@ -13728,6 +17835,7 @@
                                 }
                             },
                             "favorite": {
+                                "description": "Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry\n(see viewAs()): these mirror them for the API, and hold what was set before the recipe had\nan entry (a new recipe, until assignHousehold()).",
                                 "default": false,
                                 "type": "boolean"
                             },
@@ -13947,6 +18055,25 @@
                                 "description": "Every line the dish needs has a described food: what isn't in `allergens` isn't in the dish.",
                                 "default": false,
                                 "type": "boolean"
+                            },
+                            "fromPack": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "required": [
+                                    "id",
+                                    "title"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    }
+                                }
                             },
                             "totalMinutes": {
                                 "readOnly": true,
@@ -14122,6 +18249,7 @@
                                 ]
                             },
                             "favorite": {
+                                "description": "Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry\n(see viewAs()): these mirror them for the API, and hold what was set before the recipe had\nan entry (a new recipe, until assignHousehold()).",
                                 "default": false,
                                 "type": "boolean"
                             },
@@ -14441,6 +18569,33 @@
                                 "readOnly": true,
                                 "type": "string",
                                 "format": "date-time"
+                            },
+                            "fromPack": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "required": [
+                                    "id",
+                                    "title"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "householdNote": {
+                                "maxLength": 10000,
+                                "description": "The household's own note on a recipe that came with a pack (whose notes are Tabooki's).",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
                             },
                             "totalMinutes": {
                                 "readOnly": true,
@@ -18569,6 +22724,22 @@
     "security": [],
     "tags": [
         {
+            "name": "AdminCosts",
+            "description": "What the packs' AI calls cost (extraction, translation, facts, embeddings), in US dollars.\nHouseholds' own costs are on their Costes de IA screen."
+        },
+        {
+            "name": "AdminPack",
+            "description": "A recipe pack in the back office (docs/RECIPE-PACKS.md): its details, its recipes with where\neach stands, and what the next publish sends. Actions on one of its recipes answer the pack\nagain, so the screen shows the result."
+        },
+        {
+            "name": "AdminRecipe",
+            "description": "A pack recipe in the back office, next to what it was extracted from. Before households have\nit, edits change it right away; once published, they wait in `corrections` for the next\npublish, and households see the recipe as it is."
+        },
+        {
+            "name": "AdminReport",
+            "description": "What a household said is wrong with a pack recipe (\"Avisar de un error\")."
+        },
+        {
             "name": "Costs",
             "description": "What the household's AI calls have cost (extracting links, sorting ingredients), in USD at\nlist price (config/services.yaml app.llm_prices). Months are calendar months in UTC."
         },
@@ -18583,6 +22754,10 @@
         {
             "name": "Me",
             "description": "The signed-in user and their household: what the SPA needs to boot."
+        },
+        {
+            "name": "Pack",
+            "description": "A recipe pack, as households see it (docs/RECIPE-PACKS.md): recipes Tabooki chooses and keeps up\nto date. Adding it puts its recipes in the library; they stay the pack's, so fixes and new ones\narrive by themselves."
         },
         {
             "name": "Password",

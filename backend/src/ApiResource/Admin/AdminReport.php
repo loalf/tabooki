@@ -32,9 +32,11 @@ final class AdminReport
     public ?string $text = null;
 
     /** @var array{id: string, title: string, thumbnail: string|null} */
+    #[ApiProperty(schema: ['type' => 'object', 'required' => ['id', 'title', 'thumbnail'], 'properties' => ['id' => ['type' => 'string'], 'title' => ['type' => 'string'], 'thumbnail' => ['type' => ['string', 'null']]]])]
     public array $recipe = ['id' => '', 'title' => '', 'thumbnail' => null];
 
     /** @var array{id: string, title: string} */
+    #[ApiProperty(schema: ['type' => 'object', 'required' => ['id', 'title'], 'properties' => ['id' => ['type' => 'string'], 'title' => ['type' => 'string']]])]
     public array $pack = ['id' => '', 'title' => ''];
 
     public string $household = '';

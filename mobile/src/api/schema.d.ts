@@ -4,6 +4,378 @@
  */
 
 export interface paths {
+    "/api/admin/costs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retrieves a AdminCosts resource.
+         * @description Retrieves a AdminCosts resource.
+         */
+        get: operations["api_admincosts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/pack-recipes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Removes the AdminPack resource.
+         * @description Removes the AdminPack resource.
+         */
+        delete: operations["admin_pack_recipe_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/pack-recipes/{id}/extract": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_recipe_extract"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/pack-recipes/{id}/ready": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_recipe_ready"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/pack-recipes/{id}/retire": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_recipe_retire"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retrieves the collection of AdminPack resources.
+         * @description Retrieves the collection of AdminPack resources.
+         */
+        get: operations["api_adminpacks_get_collection"];
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/packs/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_order"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/packs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retrieves a AdminPack resource.
+         * @description Retrieves a AdminPack resource.
+         */
+        get: operations["api_adminpacks_id_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Updates the AdminPack resource.
+         * @description Updates the AdminPack resource.
+         */
+        patch: operations["admin_pack_update"];
+        trace?: never;
+    };
+    "/api/admin/packs/{id}/cover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_cover"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/packs/{id}/discard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_discard"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/packs/{id}/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_links"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/packs/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/packs/{id}/recipes/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_recipes_order"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/packs/{id}/retire": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_retire"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/recipes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retrieves a AdminRecipe resource.
+         * @description Retrieves a AdminRecipe resource.
+         */
+        get: operations["api_adminrecipes_id_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Updates the AdminRecipe resource.
+         * @description Updates the AdminRecipe resource.
+         */
+        patch: operations["admin_recipe_update"];
+        trace?: never;
+    };
+    "/api/admin/recipes/{id}/corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Removes the AdminRecipe resource.
+         * @description Removes the AdminRecipe resource.
+         */
+        delete: operations["admin_recipe_discard"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retrieves the collection of AdminReport resources.
+         * @description Retrieves the collection of AdminReport resources.
+         */
+        get: operations["api_adminreports_get_collection"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminReport resource.
+         * @description Creates a AdminReport resource.
+         */
+        post: operations["admin_report_resolve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/app-sessions": {
         parameters: {
             query?: never;
@@ -624,6 +996,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retrieves the collection of Pack resources.
+         * @description Retrieves the collection of Pack resources.
+         */
+        get: operations["api_packs_get_collection"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/packs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retrieves a Pack resource.
+         * @description Retrieves a Pack resource.
+         */
+        get: operations["api_packs_id_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/packs/{id}/subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a Pack resource.
+         * @description Creates a Pack resource.
+         */
+        post: operations["pack_subscribe"];
+        /**
+         * Removes the Pack resource.
+         * @description Removes the Pack resource.
+         */
+        delete: operations["pack_leave"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/password/forgot": {
         parameters: {
             query?: never;
@@ -730,6 +1166,46 @@ export interface paths {
          * @description Creates a Recipe resource.
          */
         post: operations["recipe_reextract"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recipes/{id}/library": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a Recipe resource.
+         * @description Creates a Recipe resource.
+         */
+        post: operations["recipe_library"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recipes/{id}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a Recipe resource.
+         * @description Creates a Recipe resource.
+         */
+        post: operations["recipe_report"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1120,6 +1596,411 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * @description What the packs' AI calls cost (extraction, translation, facts, embeddings), in US dollars.
+         *     Households' own costs are on their Costes de IA screen.
+         */
+        AdminCosts: {
+            /** @default  */
+            month: string;
+            /** @default 0 */
+            total: number;
+            /** @default 0 */
+            previousMonth: number;
+            /** @default 0 */
+            allTime: number;
+            /**
+             * @description Links extracted this month (each may take several calls).
+             * @default 0
+             */
+            extractions: number;
+            /** @default 0 */
+            failed: number;
+            /** @description Of the extractions this month that gave a recipe. */
+            perRecipe?: number | null;
+            packs?: {
+                id: string;
+                title: string;
+                extractions: number;
+                text: number;
+                video: number;
+                translation: number;
+                other: number;
+                total: number;
+            }[];
+            failures?: {
+                url: string;
+                platform: string;
+                pack: string;
+                message: string | null;
+                cost: number;
+            }[];
+        };
+        /**
+         * @description What the packs' AI calls cost (extraction, translation, facts, embeddings), in US dollars.
+         *     Households' own costs are on their Costes de IA screen.
+         */
+        "AdminCosts.jsonld": components["schemas"]["HydraItemBaseSchema"] & {
+            /** @default  */
+            month: string;
+            /** @default 0 */
+            total: number;
+            /** @default 0 */
+            previousMonth: number;
+            /** @default 0 */
+            allTime: number;
+            /**
+             * @description Links extracted this month (each may take several calls).
+             * @default 0
+             */
+            extractions: number;
+            /** @default 0 */
+            failed: number;
+            /** @description Of the extractions this month that gave a recipe. */
+            perRecipe?: number | null;
+            packs?: {
+                id: string;
+                title: string;
+                extractions: number;
+                text: number;
+                video: number;
+                translation: number;
+                other: number;
+                total: number;
+            }[];
+            failures?: {
+                url: string;
+                platform: string;
+                pack: string;
+                message: string | null;
+                cost: number;
+            }[];
+        };
+        /** @description Every pack, in the order the app lists them. */
+        AdminPack: {
+            /** @default  */
+            id: string;
+            /** @default  */
+            title: string;
+            /** @default  */
+            description: string;
+            /** @default es */
+            language: string;
+            cover?: string | null;
+            /** @default 0 */
+            position: number;
+            /**
+             * @description draft, published or retired.
+             * @default draft
+             */
+            status: string;
+            /**
+             * @description Published recipes: what households have of it.
+             * @default 0
+             */
+            recipeCount: number;
+            /**
+             * @description Households that have added it.
+             * @default 0
+             */
+            households: number;
+            /**
+             * @description Recipes waiting for the next publish (ready, corrected, retiring).
+             * @default 0
+             */
+            changes: number;
+            /** Format: date-time */
+            publishedAt?: string | null;
+            /** @description only when one pack is read */
+            recipes?: components["schemas"]["AdminPackRecipe"][] | null;
+            pending?: components["schemas"]["AdminPendingChanges"] | null;
+        };
+        /** @description Add links: each goes through extraction, then waits to be checked. */
+        "AdminPack.AdminLinksInput": {
+            urls?: string[];
+        };
+        /** @description Add links: each goes through extraction, then waits to be checked. */
+        "AdminPack.AdminLinksResult": {
+            /** @description being extracted */
+            added?: components["schemas"]["AdminPackRecipe"][];
+            /** @description the pack has them already */
+            already?: string[];
+            /** @description not web links */
+            invalid?: string[];
+        };
+        /** @description Add links: each goes through extraction, then waits to be checked. */
+        "AdminPack.AdminLinksResult.jsonld": components["schemas"]["HydraItemBaseSchema"] & {
+            /** @description being extracted */
+            added?: components["schemas"]["AdminPackRecipe.jsonld"][];
+            /** @description the pack has them already */
+            already?: string[];
+            /** @description not web links */
+            invalid?: string[];
+        };
+        /** @description The order the app lists packs in. */
+        "AdminPack.AdminOrderInput": {
+            ids?: string[];
+        };
+        /** @description A new pack, as a draft. */
+        "AdminPack.AdminPackInput": {
+            title?: string | null;
+            description?: string | null;
+            /** @enum {string|null} */
+            language?: "es" | "en" | null;
+        };
+        /**
+         * @description A recipe pack in the back office (docs/RECIPE-PACKS.md): its details, its recipes with where
+         *     each stands, and what the next publish sends. Actions on one of its recipes answer the pack
+         *     again, so the screen shows the result.
+         */
+        "AdminPack.AdminPackInput.jsonMergePatch": {
+            title?: string | null;
+            description?: string | null;
+            /** @enum {string|null} */
+            language?: "es" | "en" | null;
+        };
+        /** @description Retire a published recipe with the next publish, or keep it after all. */
+        "AdminPack.AdminRetireInput": {
+            /** @default true */
+            retire: boolean;
+        };
+        /** @description Every pack, in the order the app lists them. */
+        "AdminPack.jsonld": components["schemas"]["HydraItemBaseSchema"] & {
+            /** @default  */
+            id: string;
+            /** @default  */
+            title: string;
+            /** @default  */
+            description: string;
+            /** @default es */
+            language: string;
+            cover?: string | null;
+            /** @default 0 */
+            position: number;
+            /**
+             * @description draft, published or retired.
+             * @default draft
+             */
+            status: string;
+            /**
+             * @description Published recipes: what households have of it.
+             * @default 0
+             */
+            recipeCount: number;
+            /**
+             * @description Households that have added it.
+             * @default 0
+             */
+            households: number;
+            /**
+             * @description Recipes waiting for the next publish (ready, corrected, retiring).
+             * @default 0
+             */
+            changes: number;
+            /** Format: date-time */
+            publishedAt?: string | null;
+            /** @description only when one pack is read */
+            recipes?: components["schemas"]["AdminPackRecipe.jsonld"][] | null;
+            pending?: components["schemas"]["AdminPendingChanges.jsonld"] | null;
+        };
+        AdminPackRecipe: {
+            /** @default  */
+            id: string;
+            /** @description Null while it is being extracted, or when nothing came out of the link. */
+            recipeId?: string | null;
+            /** @default  */
+            title: string;
+            thumbnail?: string | null;
+            /** @default  */
+            url: string;
+            /** @default web */
+            platform: string;
+            author?: string | null;
+            totalMinutes?: number | null;
+            kcal?: number | null;
+            /**
+             * @description extracting, failed, review, ready, published, corrected, retiring or retired (PackRecipe::state()).
+             * @default extracting
+             */
+            state: string;
+            /** @default 0 */
+            position: number;
+            /** @description Why extraction failed, or what it needs. */
+            message?: string | null;
+        };
+        "AdminPackRecipe.jsonld": {
+            /** @default  */
+            id: string;
+            /** @description Null while it is being extracted, or when nothing came out of the link. */
+            recipeId?: string | null;
+            /** @default  */
+            title: string;
+            thumbnail?: string | null;
+            /** @default  */
+            url: string;
+            /** @default web */
+            platform: string;
+            author?: string | null;
+            totalMinutes?: number | null;
+            kcal?: number | null;
+            /**
+             * @description extracting, failed, review, ready, published, corrected, retiring or retired (PackRecipe::state()).
+             * @default extracting
+             */
+            state: string;
+            /** @default 0 */
+            position: number;
+            /** @description Why extraction failed, or what it needs. */
+            message?: string | null;
+        };
+        AdminPendingChanges: {
+            /** @default 0 */
+            ready: number;
+            /** @default 0 */
+            corrected: number;
+            /** @default 0 */
+            retiring: number;
+            /**
+             * @description Still to check: not sent until marked ready.
+             * @default 0
+             */
+            inReview: number;
+            /**
+             * @description Households that have the pack (that the changes reach).
+             * @default 0
+             */
+            households: number;
+            planned?: {
+                recipe: string;
+                title: string;
+                households: number;
+            }[];
+        };
+        "AdminPendingChanges.jsonld": {
+            /** @default 0 */
+            ready: number;
+            /** @default 0 */
+            corrected: number;
+            /** @default 0 */
+            retiring: number;
+            /**
+             * @description Still to check: not sent until marked ready.
+             * @default 0
+             */
+            inReview: number;
+            /**
+             * @description Households that have the pack (that the changes reach).
+             * @default 0
+             */
+            households: number;
+            planned?: {
+                recipe: string;
+                title: string;
+                households: number;
+            }[];
+        };
+        /**
+         * @description A pack recipe in the back office, next to what it was extracted from. Before households have
+         *     it, edits change it right away; once published, they wait in `corrections` for the next
+         *     publish, and households see the recipe as it is.
+         */
+        AdminRecipe: {
+            /** @default  */
+            id: string;
+            packRecipe?: components["schemas"]["AdminPackRecipe"] | null;
+            pack?: {
+                id: string;
+                title: string;
+            };
+            recipe?: Record<string, never>;
+            corrections?: Record<string, never> | null;
+            /** @description The caption or description of the post, as it was saved. */
+            caption?: string | null;
+            /** @description What the video says (automatic captions or speech recognition). */
+            transcript?: string | null;
+            extractedBy?: string | null;
+            confidence?: number | null;
+            /** Format: date-time */
+            extractedAt?: string | null;
+        };
+        /**
+         * @description A pack recipe in the back office, next to what it was extracted from. Before households have
+         *     it, edits change it right away; once published, they wait in `corrections` for the next
+         *     publish, and households see the recipe as it is.
+         */
+        "AdminRecipe.jsonld": components["schemas"]["HydraItemBaseSchema"] & {
+            /** @default  */
+            id: string;
+            packRecipe?: components["schemas"]["AdminPackRecipe.jsonld"] | null;
+            pack?: {
+                id: string;
+                title: string;
+            };
+            recipe?: Record<string, never>;
+            corrections?: Record<string, never> | null;
+            /** @description The caption or description of the post, as it was saved. */
+            caption?: string | null;
+            /** @description What the video says (automatic captions or speech recognition). */
+            transcript?: string | null;
+            extractedBy?: string | null;
+            confidence?: number | null;
+            /** Format: date-time */
+            extractedAt?: string | null;
+        };
+        /** @description Open reports, newest first, then the last 50 resolved. */
+        AdminReport: {
+            /** @default  */
+            id: string;
+            /**
+             * @description amount, ingredient, step, photo or other.
+             * @default other
+             */
+            kind: string;
+            text?: string | null;
+            recipe?: {
+                id: string;
+                title: string;
+                thumbnail: string | null;
+            };
+            pack?: {
+                id: string;
+                title: string;
+            };
+            /** @default  */
+            household: string;
+            reportedBy?: string | null;
+            /** Format: date-time */
+            createdAt?: string | null;
+            /** Format: date-time */
+            resolvedAt?: string | null;
+        };
+        /** @description Open reports, newest first, then the last 50 resolved. */
+        "AdminReport.jsonld": components["schemas"]["HydraItemBaseSchema"] & {
+            /** @default  */
+            id: string;
+            /**
+             * @description amount, ingredient, step, photo or other.
+             * @default other
+             */
+            kind: string;
+            text?: string | null;
+            recipe?: {
+                id: string;
+                title: string;
+                thumbnail: string | null;
+            };
+            pack?: {
+                id: string;
+                title: string;
+            };
+            /** @default  */
+            household: string;
+            reportedBy?: string | null;
+            /** Format: date-time */
+            createdAt?: string | null;
+            /** Format: date-time */
+            resolvedAt?: string | null;
+        };
         /**
          * @description A phone signed in to the Tabooki app (iOS/Android). The app isn't on the API's origin, so it
          *     can't use the session cookie: it signs in at POST /api/app/login or /api/app/google and then
@@ -2246,6 +3127,12 @@ export interface components {
             google: boolean;
             /** @default  */
             householdName: string;
+            /**
+             * @description Show the recipe packs to start with (once, right after the first sign-in, while the library
+             *     is empty). Send false to skip them. No default, so the generated clients don't have to send
+             *     it with every change to the rest (openapi-typescript makes fields with a default required).
+             */
+            offerPacks?: boolean | null;
             /** @default 4 */
             defaultServings: number;
             /** @description Everyone in the household, oldest first (this user among them). */
@@ -2265,6 +3152,12 @@ export interface components {
              * @enum {string}
              */
             locale: "es" | "en";
+            /**
+             * @description Show the recipe packs to start with (once, right after the first sign-in, while the library
+             *     is empty). Send false to skip them. No default, so the generated clients don't have to send
+             *     it with every change to the rest (openapi-typescript makes fields with a default required).
+             */
+            offerPacks?: boolean | null;
         };
         /** @description Change the password, or add one (no current password then) for someone who only signed in with Google. Other devices are signed out; this one stays signed in. */
         "Me.ChangePasswordInput-me.password": {
@@ -2301,6 +3194,12 @@ export interface components {
             google: boolean;
             /** @default  */
             householdName: string;
+            /**
+             * @description Show the recipe packs to start with (once, right after the first sign-in, while the library
+             *     is empty). Send false to skip them. No default, so the generated clients don't have to send
+             *     it with every change to the rest (openapi-typescript makes fields with a default required).
+             */
+            offerPacks?: boolean | null;
             /** @default 4 */
             defaultServings: number;
             /** @description Everyone in the household, oldest first (this user among them). */
@@ -2735,6 +3634,92 @@ export interface components {
             /** @description null: the household's default. */
             servings?: number | null;
         };
+        /** @description Every pack a household can add, those in the reader's language first. */
+        Pack: {
+            /** @default  */
+            id: string;
+            /** @default  */
+            title: string;
+            /** @default  */
+            description: string;
+            /**
+             * @description es or en: what its recipes were written in (each is also kept in the other).
+             * @default es
+             */
+            language: string;
+            cover?: string | null;
+            /** @default 0 */
+            recipeCount: number;
+            /**
+             * @description The household has added it.
+             * @default false
+             */
+            added: boolean;
+            /**
+             * @description How many of its recipes the household hid.
+             * @default 0
+             */
+            hiddenCount: number;
+            /**
+             * Format: date-time
+             * @description Last published (its recipes were added or fixed).
+             */
+            updatedAt?: string | null;
+            /** @description Only when one pack is read. */
+            recipes?: components["schemas"]["PackRecipeView"][] | null;
+        };
+        /** @description Every pack a household can add, those in the reader's language first. */
+        "Pack.jsonld": components["schemas"]["HydraItemBaseSchema"] & {
+            /** @default  */
+            id: string;
+            /** @default  */
+            title: string;
+            /** @default  */
+            description: string;
+            /**
+             * @description es or en: what its recipes were written in (each is also kept in the other).
+             * @default es
+             */
+            language: string;
+            cover?: string | null;
+            /** @default 0 */
+            recipeCount: number;
+            /**
+             * @description The household has added it.
+             * @default false
+             */
+            added: boolean;
+            /**
+             * @description How many of its recipes the household hid.
+             * @default 0
+             */
+            hiddenCount: number;
+            /**
+             * Format: date-time
+             * @description Last published (its recipes were added or fixed).
+             */
+            updatedAt?: string | null;
+            /** @description Only when one pack is read. */
+            recipes?: components["schemas"]["PackRecipeView.jsonld"][] | null;
+        };
+        PackRecipeView: {
+            id?: string;
+            title?: string;
+            thumbnail?: string | null;
+            totalMinutes?: number | null;
+            kcal?: number | null;
+            /** @description The household hid it: it isn't in its library, and later syncs leave it out. */
+            hidden?: boolean;
+        };
+        "PackRecipeView.jsonld": {
+            id?: string;
+            title?: string;
+            thumbnail?: string | null;
+            totalMinutes?: number | null;
+            kcal?: number | null;
+            /** @description The household hid it: it isn't in its library, and later syncs leave it out. */
+            hidden?: boolean;
+        };
         /** @description Email a link to choose a new password. Answers the same whether or not the address has an account. */
         "Password.ForgotPasswordInput": {
             /**
@@ -2769,7 +3754,12 @@ export interface components {
             servings: number;
             /** @description lowercase, unique */
             tags?: string[];
-            /** @default false */
+            /**
+             * @description Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry
+             *     (see viewAs()): these mirror them for the API, and hold what was set before the recipe had
+             *     an entry (a new recipe, until assignHousehold()).
+             * @default false
+             */
             favorite: boolean;
             rating?: number | null;
             /**
@@ -2839,6 +3829,11 @@ export interface components {
              * @default false
              */
             readonly allergensComplete: boolean;
+            fromPack?: {
+                /** Format: uuid */
+                id: string;
+                title: string;
+            } | null;
             readonly totalMinutes?: number | null;
             mealTypes?: ("lunch" | "dinner")[];
             foodGroups?: ("red_meat" | "pork" | "poultry" | "processed_meat" | "fish" | "shellfish" | "animal_stock" | "egg" | "dairy" | "cheese" | "gluten" | "tree_nuts" | "peanuts" | "soy" | "sesame" | "alcohol")[];
@@ -2865,7 +3860,12 @@ export interface components {
             servings: number;
             /** @description lowercase, unique */
             tags?: string[];
-            /** @default false */
+            /**
+             * @description Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry
+             *     (see viewAs()): these mirror them for the API, and hold what was set before the recipe had
+             *     an entry (a new recipe, until assignHousehold()).
+             * @default false
+             */
             favorite: boolean;
             rating?: number | null;
             /**
@@ -2935,6 +3935,11 @@ export interface components {
              * @default false
              */
             readonly allergensComplete: boolean;
+            fromPack?: {
+                /** Format: uuid */
+                id: string;
+                title: string;
+            } | null;
             readonly totalMinutes?: number | null;
             mealTypes?: ("lunch" | "dinner")[];
             foodGroups?: ("red_meat" | "pork" | "poultry" | "processed_meat" | "fish" | "shellfish" | "animal_stock" | "egg" | "dairy" | "cheese" | "gluten" | "tree_nuts" | "peanuts" | "soy" | "sesame" | "alcohol")[];
@@ -2966,7 +3971,12 @@ export interface components {
             ingredients?: components["schemas"]["RecipeIngredient-recipe.read"][];
             steps?: string[];
             notes?: string | null;
-            /** @default false */
+            /**
+             * @description Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry
+             *     (see viewAs()): these mirror them for the API, and hold what was set before the recipe had
+             *     an entry (a new recipe, until assignHousehold()).
+             * @default false
+             */
             favorite: boolean;
             rating?: number | null;
             /**
@@ -3065,6 +4075,13 @@ export interface components {
             readonly createdAt?: string;
             /** Format: date-time */
             readonly updatedAt?: string;
+            fromPack?: {
+                /** Format: uuid */
+                id: string;
+                title: string;
+            } | null;
+            /** @description The household's own note on a recipe that came with a pack (whose notes are Tabooki's). */
+            householdNote?: string | null;
             readonly totalMinutes?: number | null;
             mealTypes?: ("lunch" | "dinner")[];
             /**
@@ -3105,7 +4122,12 @@ export interface components {
             ingredients?: components["schemas"]["RecipeIngredient-recipe.write"][];
             steps?: string[];
             notes?: string | null;
-            /** @default false */
+            /**
+             * @description Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry
+             *     (see viewAs()): these mirror them for the API, and hold what was set before the recipe had
+             *     an entry (a new recipe, until assignHousehold()).
+             * @default false
+             */
             favorite: boolean;
             rating?: number | null;
             /**
@@ -3132,6 +4154,8 @@ export interface components {
             course?: "complete" | "main" | "side" | "starter" | null;
             /** @description 0 not spicy, 1 mild, 2 hot. */
             spice?: number | null;
+            /** @description The household's own note on a recipe that came with a pack (whose notes are Tabooki's). */
+            householdNote?: string | null;
             mealTypes?: ("lunch" | "dinner")[];
             foodGroups?: ("red_meat" | "pork" | "poultry" | "processed_meat" | "fish" | "shellfish" | "animal_stock" | "egg" | "dairy" | "cheese" | "gluten" | "tree_nuts" | "peanuts" | "soy" | "sesame" | "alcohol")[];
             optionalFoodGroups?: ("red_meat" | "pork" | "poultry" | "processed_meat" | "fish" | "shellfish" | "animal_stock" | "egg" | "dairy" | "cheese" | "gluten" | "tree_nuts" | "peanuts" | "soy" | "sesame" | "alcohol")[];
@@ -3159,7 +4183,12 @@ export interface components {
             ingredients?: components["schemas"]["RecipeIngredient-recipe.write"][];
             steps?: string[];
             notes?: string | null;
-            /** @default false */
+            /**
+             * @description Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry
+             *     (see viewAs()): these mirror them for the API, and hold what was set before the recipe had
+             *     an entry (a new recipe, until assignHousehold()).
+             * @default false
+             */
             favorite: boolean;
             rating?: number | null;
             /**
@@ -3186,9 +4215,25 @@ export interface components {
             course?: "complete" | "main" | "side" | "starter" | null;
             /** @description 0 not spicy, 1 mild, 2 hot. */
             spice?: number | null;
+            /** @description The household's own note on a recipe that came with a pack (whose notes are Tabooki's). */
+            householdNote?: string | null;
             mealTypes?: ("lunch" | "dinner")[];
             foodGroups?: ("red_meat" | "pork" | "poultry" | "processed_meat" | "fish" | "shellfish" | "animal_stock" | "egg" | "dairy" | "cheese" | "gluten" | "tree_nuts" | "peanuts" | "soy" | "sesame" | "alcohol")[];
             optionalFoodGroups?: ("red_meat" | "pork" | "poultry" | "processed_meat" | "fish" | "shellfish" | "animal_stock" | "egg" | "dairy" | "cheese" | "gluten" | "tree_nuts" | "peanuts" | "soy" | "sesame" | "alcohol")[];
+        };
+        /** @description Say what is wrong with a recipe that came with a pack: Tabooki fixes it for everyone who has it. */
+        "Recipe.PackReportInput-recipe.pack": {
+            /**
+             * @default other
+             * @enum {string}
+             */
+            kind: "amount" | "ingredient" | "step" | "photo" | "other";
+            text?: string | null;
+        };
+        /** @description Hide a recipe that came with a pack (it leaves the library and the menus from today on, and stays out when the pack is updated), or bring it back. */
+        "Recipe.RecipeLibraryInput-recipe.pack": {
+            /** @default true */
+            hidden: boolean;
         };
         "Recipe.jsonld-meal_plan.read_recipe.list": components["schemas"]["HydraItemBaseSchema"] & {
             /** Format: uuid */
@@ -3206,7 +4251,12 @@ export interface components {
             servings: number;
             /** @description lowercase, unique */
             tags?: string[];
-            /** @default false */
+            /**
+             * @description Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry
+             *     (see viewAs()): these mirror them for the API, and hold what was set before the recipe had
+             *     an entry (a new recipe, until assignHousehold()).
+             * @default false
+             */
             favorite: boolean;
             rating?: number | null;
             /**
@@ -3276,6 +4326,11 @@ export interface components {
              * @default false
              */
             readonly allergensComplete: boolean;
+            fromPack?: {
+                /** Format: uuid */
+                id: string;
+                title: string;
+            } | null;
             readonly totalMinutes?: number | null;
             mealTypes?: ("lunch" | "dinner")[];
             foodGroups?: ("red_meat" | "pork" | "poultry" | "processed_meat" | "fish" | "shellfish" | "animal_stock" | "egg" | "dairy" | "cheese" | "gluten" | "tree_nuts" | "peanuts" | "soy" | "sesame" | "alcohol")[];
@@ -3302,7 +4357,12 @@ export interface components {
             servings: number;
             /** @description lowercase, unique */
             tags?: string[];
-            /** @default false */
+            /**
+             * @description Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry
+             *     (see viewAs()): these mirror them for the API, and hold what was set before the recipe had
+             *     an entry (a new recipe, until assignHousehold()).
+             * @default false
+             */
             favorite: boolean;
             rating?: number | null;
             /**
@@ -3372,6 +4432,11 @@ export interface components {
              * @default false
              */
             readonly allergensComplete: boolean;
+            fromPack?: {
+                /** Format: uuid */
+                id: string;
+                title: string;
+            } | null;
             readonly totalMinutes?: number | null;
             mealTypes?: ("lunch" | "dinner")[];
             foodGroups?: ("red_meat" | "pork" | "poultry" | "processed_meat" | "fish" | "shellfish" | "animal_stock" | "egg" | "dairy" | "cheese" | "gluten" | "tree_nuts" | "peanuts" | "soy" | "sesame" | "alcohol")[];
@@ -3403,7 +4468,12 @@ export interface components {
             ingredients?: components["schemas"]["RecipeIngredient.jsonld-recipe.read"][];
             steps?: string[];
             notes?: string | null;
-            /** @default false */
+            /**
+             * @description Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry
+             *     (see viewAs()): these mirror them for the API, and hold what was set before the recipe had
+             *     an entry (a new recipe, until assignHousehold()).
+             * @default false
+             */
             favorite: boolean;
             rating?: number | null;
             /**
@@ -3502,6 +4572,13 @@ export interface components {
             readonly createdAt?: string;
             /** Format: date-time */
             readonly updatedAt?: string;
+            fromPack?: {
+                /** Format: uuid */
+                id: string;
+                title: string;
+            } | null;
+            /** @description The household's own note on a recipe that came with a pack (whose notes are Tabooki's). */
+            householdNote?: string | null;
             readonly totalMinutes?: number | null;
             mealTypes?: ("lunch" | "dinner")[];
             /**
@@ -4674,6 +5751,1144 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    api_admincosts_get: {
+        parameters: {
+            query?: {
+                /** @description YYYY-MM; this month when left out */
+                month?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminCosts resource */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminCosts.jsonld"];
+                    "application/json": components["schemas"]["AdminCosts"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    admin_pack_recipe_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminPack resource deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    admin_pack_recipe_extract: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminPack resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.jsonld"];
+                    "application/json": components["schemas"]["AdminPack"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    admin_pack_recipe_ready: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminPack resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.jsonld"];
+                    "application/json": components["schemas"]["AdminPack"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    admin_pack_recipe_retire: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description The new AdminPack resource */
+        requestBody: {
+            content: {
+                "application/ld+json": components["schemas"]["AdminPack.AdminRetireInput"];
+                "application/json": components["schemas"]["AdminPack.AdminRetireInput"];
+            };
+        };
+        responses: {
+            /** @description AdminPack resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.jsonld"];
+                    "application/json": components["schemas"]["AdminPack"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    api_adminpacks_get_collection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminPack collection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["HydraCollectionBaseSchemaNoPagination"] & {
+                        member: components["schemas"]["AdminPack.jsonld"][];
+                    };
+                    "application/json": components["schemas"]["AdminPack"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    admin_pack_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The new AdminPack resource */
+        requestBody: {
+            content: {
+                "application/ld+json": components["schemas"]["AdminPack.AdminPackInput"];
+                "application/json": components["schemas"]["AdminPack.AdminPackInput"];
+            };
+        };
+        responses: {
+            /** @description AdminPack resource created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.jsonld"];
+                    "application/json": components["schemas"]["AdminPack"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    admin_pack_order: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The new AdminPack resource */
+        requestBody: {
+            content: {
+                "application/ld+json": components["schemas"]["AdminPack.AdminOrderInput"];
+                "application/json": components["schemas"]["AdminPack.AdminOrderInput"];
+            };
+        };
+        responses: {
+            /** @description AdminPack resource created */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    api_adminpacks_id_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminPack resource */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.jsonld"];
+                    "application/json": components["schemas"]["AdminPack"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    admin_pack_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description The updated AdminPack resource */
+        requestBody: {
+            content: {
+                "application/merge-patch+json": components["schemas"]["AdminPack.AdminPackInput.jsonMergePatch"];
+            };
+        };
+        responses: {
+            /** @description AdminPack resource updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.jsonld"];
+                    "application/json": components["schemas"]["AdminPack"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    admin_pack_cover: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminPack resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.jsonld"];
+                    "application/json": components["schemas"]["AdminPack"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    admin_pack_discard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminPack resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.jsonld"];
+                    "application/json": components["schemas"]["AdminPack"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    admin_pack_links: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description The new AdminPack resource */
+        requestBody: {
+            content: {
+                "application/ld+json": components["schemas"]["AdminPack.AdminLinksInput"];
+                "application/json": components["schemas"]["AdminPack.AdminLinksInput"];
+            };
+        };
+        responses: {
+            /** @description AdminPack resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.AdminLinksResult.jsonld"];
+                    "application/json": components["schemas"]["AdminPack.AdminLinksResult"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    admin_pack_publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminPack resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.jsonld"];
+                    "application/json": components["schemas"]["AdminPack"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    admin_pack_recipes_order: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description The new AdminPack resource */
+        requestBody: {
+            content: {
+                "application/ld+json": components["schemas"]["AdminPack.AdminOrderInput"];
+                "application/json": components["schemas"]["AdminPack.AdminOrderInput"];
+            };
+        };
+        responses: {
+            /** @description AdminPack resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.jsonld"];
+                    "application/json": components["schemas"]["AdminPack"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    admin_pack_retire: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminPack resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.jsonld"];
+                    "application/json": components["schemas"]["AdminPack"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    api_adminrecipes_id_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminRecipe identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminRecipe resource */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminRecipe.jsonld"];
+                    "application/json": components["schemas"]["AdminRecipe"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    admin_recipe_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminRecipe identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminRecipe resource updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminRecipe.jsonld"];
+                    "application/json": components["schemas"]["AdminRecipe"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    admin_recipe_discard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminRecipe identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminRecipe resource deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    api_adminreports_get_collection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminReport collection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["HydraCollectionBaseSchemaNoPagination"] & {
+                        member: components["schemas"]["AdminReport.jsonld"][];
+                    };
+                    "application/json": components["schemas"]["AdminReport"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    admin_report_resolve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminReport identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminReport resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminReport.jsonld"];
+                    "application/json": components["schemas"]["AdminReport"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
     "api_app-sessions_get_collection": {
         parameters: {
             query?: never;
@@ -6494,6 +8709,183 @@ export interface operations {
             };
         };
     };
+    api_packs_get_collection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Pack collection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["HydraCollectionBaseSchemaNoPagination"] & {
+                        member: components["schemas"]["Pack.jsonld"][];
+                    };
+                    "application/json": components["schemas"]["Pack"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    api_packs_id_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Pack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Pack resource */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Pack.jsonld"];
+                    "application/json": components["schemas"]["Pack"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    pack_subscribe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Pack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Pack resource created */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    pack_leave: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Pack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Pack resource deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     password_forgot: {
         parameters: {
             query?: never;
@@ -6872,6 +9264,126 @@ export interface operations {
                     "application/ld+json": components["schemas"]["Recipe.jsonld-recipe.read"];
                     "application/json": components["schemas"]["Recipe-recipe.read"];
                 };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    recipe_library: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Recipe identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description The new Recipe resource */
+        requestBody: {
+            content: {
+                "application/ld+json": components["schemas"]["Recipe.RecipeLibraryInput-recipe.pack"];
+                "application/json": components["schemas"]["Recipe.RecipeLibraryInput-recipe.pack"];
+            };
+        };
+        responses: {
+            /** @description Recipe resource created */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    recipe_report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Recipe identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description The new Recipe resource */
+        requestBody: {
+            content: {
+                "application/ld+json": components["schemas"]["Recipe.PackReportInput-recipe.pack"];
+                "application/json": components["schemas"]["Recipe.PackReportInput-recipe.pack"];
+            };
+        };
+        responses: {
+            /** @description Recipe resource created */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Invalid input */
             400: {

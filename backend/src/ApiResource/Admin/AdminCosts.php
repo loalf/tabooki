@@ -48,6 +48,10 @@ final class AdminCosts
      *
      * @var list<array{id: string, title: string, extractions: int, text: float, video: float, translation: float, other: float, total: float}>
      */
+    #[ApiProperty(schema: ['type' => 'array', 'items' => [
+        'type' => 'object', 'required' => ['id', 'title', 'extractions', 'text', 'video', 'translation', 'other', 'total'],
+        'properties' => ['id' => ['type' => 'string'], 'title' => ['type' => 'string'], 'extractions' => ['type' => 'integer'], 'text' => ['type' => 'number'], 'video' => ['type' => 'number'], 'translation' => ['type' => 'number'], 'other' => ['type' => 'number'], 'total' => ['type' => 'number']],
+    ]])]
     public array $packs = [];
 
     /**
@@ -55,5 +59,9 @@ final class AdminCosts
      *
      * @var list<array{url: string, platform: string, pack: string, message: string|null, cost: float}>
      */
+    #[ApiProperty(schema: ['type' => 'array', 'items' => [
+        'type' => 'object', 'required' => ['url', 'platform', 'pack', 'message', 'cost'],
+        'properties' => ['url' => ['type' => 'string'], 'platform' => ['type' => 'string'], 'pack' => ['type' => 'string'], 'message' => ['type' => ['string', 'null']], 'cost' => ['type' => 'number']],
+    ]])]
     public array $failures = [];
 }

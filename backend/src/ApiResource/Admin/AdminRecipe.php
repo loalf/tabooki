@@ -42,6 +42,7 @@ final class AdminRecipe
     public ?AdminPackRecipe $packRecipe = null;
 
     /** @var array{id: string, title: string} */
+    #[ApiProperty(schema: ['type' => 'object', 'required' => ['id', 'title'], 'properties' => ['id' => ['type' => 'string'], 'title' => ['type' => 'string']]])]
     public array $pack = ['id' => '', 'title' => ''];
 
     /**

@@ -1,8 +1,9 @@
 #syntax=docker/dockerfile:1
 
 # Based on dunglas/symfony-docker, adapted for the tabooki monorepo:
-# - build context is ./backend, with ./mobile passed as the "mobile" additional context
+# - build context is ./backend, with ./mobile and ./backoffice passed as additional contexts
 # - the Expo app is exported for the web in a Node stage and served by Caddy from /app/spa in prod
+# - the back office is built in another and served from /app/backoffice (on its own host)
 
 # Versions
 FROM dunglas/frankenphp:1-php8.5 AS frankenphp_upstream
@@ -17,6 +18,14 @@ COPY --from=mobile package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY --from=mobile . ./
 RUN EXPO_PUBLIC_API_URL= npx expo export --platform web --output-dir dist
+
+# The back office (production only, docs/RECIPE-PACKS.md): a Vite build that calls /api on its host.
+FROM node_upstream AS backoffice_build
+WORKDIR /backoffice
+COPY --from=backoffice package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY --from=backoffice . ./
+RUN npm run build
 
 # The different stages of this Dockerfile are meant to be built into separate images
 # https://docs.docker.com/build/building/multi-stage/#stop-at-a-specific-build-stage
@@ -208,6 +217,7 @@ EOF
 
 COPY --link --exclude=var --from=frankenphp_prod_builder /app /app
 COPY --link --from=spa_build /spa/dist /app/spa
+COPY --link --from=backoffice_build /backoffice/dist /app/backoffice
 # Group 0 + g=u for arbitrary-UID runtimes (e.g. OpenShift).
 COPY --chown=www-data:0 --from=frankenphp_prod_builder /app/var /app/var
 RUN chmod g=u /app/var

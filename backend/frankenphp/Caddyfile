@@ -24,6 +24,40 @@
 	reverse_proxy {$VITE_UPSTREAM:host.docker.internal:5174}
 }
 
+# The Symfony app (FrankenPHP worker), for the paths each site hands it.
+(symfony) {
+	root /app/public
+
+	@phpRoute not file {path}
+	rewrite @phpRoute index.php
+
+	@frontController path index.php
+	php @frontController {
+		{$FRANKENPHP_SITE_CONFIG}
+
+		worker {
+			file ./public/index.php
+			{$FRANKENPHP_WORKER_CONFIG}
+		}
+	}
+
+	file_server {
+		hide *.php
+	}
+}
+
+# The back office (docs/RECIPE-PACKS.md) in production: static files built into /app/backoffice.
+(backoffice_static) {
+	root * /app/backoffice
+	try_files {path} /index.html
+	file_server
+}
+
+# The back office in development: the Vite dev server on the host (`make backoffice`).
+(backoffice_dev) {
+	reverse_proxy {$BACKOFFICE_UPSTREAM:host.docker.internal:5176}
+}
+
 {$SERVER_NAME:localhost} {
 	log {
 		{$CADDY_SERVER_LOG_OPTIONS}
@@ -42,24 +76,7 @@
 	# Everything Symfony handles: the API, the profiler/toolbar, and bundle assets (API docs UI).
 	@symfony path /api /api/* /_profiler* /_wdt* /bundles/*
 	handle @symfony {
-		root /app/public
-
-		@phpRoute not file {path}
-		rewrite @phpRoute index.php
-
-		@frontController path index.php
-		php @frontController {
-			{$FRANKENPHP_SITE_CONFIG}
-
-			worker {
-				file ./public/index.php
-				{$FRANKENPHP_WORKER_CONFIG}
-			}
-		}
-
-		file_server {
-			hide *.php
-		}
+		import symfony
 	}
 
 	handle /.well-known/mercure* {
@@ -82,5 +99,26 @@
 
 	handle {
 		import spa_{$SPA_MODE:static}
+	}
+}
+
+# The back office's own host (admin.tabooki.xyz): the same API, and the back office instead of
+# the app. Admins sign in on their own firewall (/api/admin), with a cookie for this host only.
+{$ADMIN_SERVER_NAME:admin.localhost} {
+	log {
+		{$CADDY_SERVER_LOG_OPTIONS}
+	}
+
+	encode zstd br gzip
+
+	header X-Robots-Tag "noindex, nofollow"
+
+	@api path /api /api/*
+	handle @api {
+		import symfony
+	}
+
+	handle {
+		import backoffice_{$SPA_MODE:static}
 	}
 }

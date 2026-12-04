@@ -11,3 +11,7 @@
 /frontend/node_modules/
 /frontend/dist/
 /frontend/dev-dist/
+
+# Back office
+/backoffice/node_modules/
+/backoffice/dist/

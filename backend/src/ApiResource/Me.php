@@ -75,10 +75,11 @@ final class Me
 
     /**
      * Show the recipe packs to start with (once, right after the first sign-in, while the library
-     * is empty). Send false to skip them.
+     * is empty). Send false to skip them. No default, so the generated clients don't have to send
+     * it with every change to the rest (openapi-typescript makes fields with a default required).
      */
     #[Groups(['me:read', 'me:write'])]
-    public bool $offerPacks = false;
+    public ?bool $offerPacks = null;
 
     #[Groups(['me:read'])]
     public int $defaultServings = 4;
