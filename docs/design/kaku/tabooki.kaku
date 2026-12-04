@@ -32,12 +32,18 @@
 #
 # Images are the Unsplash photos in images/.
 #
+# Fonts: always render with --fonts-dir fonts. kaku downloads only the Latin
+# part of Zen Maru Gothic, and draws a whole line in another font when one
+# character is missing (★, ≈, タブーキ…). fonts/ has the fonts with every
+# character this file uses; ≈ ≤ ≥ come from Inter, as they come from the
+# system font on the phone. After adding text with new characters, run
+# fonts/build_fonts.py (see its header).
+#
 # Lint: content under the fixed bars and sheets is reported as "hidden
 # behind" or "drawn across" them; that is the design. The paprika wordmark
-# on Fondo is 3.9:1 in the original too. Lines with ≈, ⏱ or → render in a
-# fallback font in kaku (wider than in Penpot).
+# on Fondo is 3.9:1 in the original too.
 #
-#   kaku check tabooki.kaku -n Hoy -e hoy.png --full-size -s 2
+#   kaku check tabooki.kaku --fonts-dir fonts -n Hoy -e hoy.png --full-size -s 2
 file "tabooki"
 
 tokens Olla
@@ -357,7 +363,9 @@ board "Menú" 390x844 0,56 {olla.bg} layout=column
               use "Icon/moon-12" name="Slot icon" Glyph={olla.muted}
               text Eyebrow "CENA · 4 RACIONES" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1
             text Title "Tortilla de patatas" {olla.ink} w=fill font={font.olla-ui} size=15 weight=700 lh=1.3
-            text Meta "⚠ Se repite · 610 kcal" {olla.action} w=fill font={font.olla-ui} size=13 weight=700 lh=1.448
+            board Meta none w=fill h=hug layout=row gap=4 align-items=center
+              use "Icon/triangle-alert-12" name=Icon Glyph={olla.action}
+              text Text "Se repite · 610 kcal" {olla.action} font={font.olla-ui} size=13 weight=700 lh=1.448
       board "Next week" none w=fill h=hug r=14 stroke={olla.line}/1.5 layout=row gap=10 padding=12,14 align-items=center
         use "Icon/calendar-plus-18" name=Icon
         text Text "Semana que viene · 1 comida ya elegida" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
@@ -460,7 +468,9 @@ board "Comida · dos platos (sheet)" 390x844 470,56 {olla.bg}
                 use "Icon/moon-12" name="Slot icon" Glyph={olla.muted}
                 text Eyebrow "CENA · 4 RACIONES" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1
               text Title "Tortilla de patatas" {olla.ink} w=fill font={font.olla-ui} size=15 weight=700 lh=1.3
-              text Meta "⚠ Se repite · 610 kcal" {olla.action} w=fill font={font.olla-ui} size=13 weight=700 lh=1.448
+              board Meta none w=fill h=hug layout=row gap=4 align-items=center
+                use "Icon/triangle-alert-12" name=Icon Glyph={olla.action}
+                text Text "Se repite · 610 kcal" {olla.action} font={font.olla-ui} size=13 weight=700 lh=1.448
         board "Next week" none w=fill h=hug r=14 stroke={olla.line}/1.5 layout=row gap=10 padding=12,14 align-items=center
           use "Icon/calendar-plus-18" name=Icon
           text Text "Semana que viene · 1 comida ya elegida" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
@@ -616,7 +626,9 @@ board "La semana (sheet)" 390x844 940,56 {olla.bg}
                 use "Icon/moon-12" name="Slot icon" Glyph={olla.muted}
                 text Eyebrow "CENA · 4 RACIONES" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1
               text Title "Tortilla de patatas" {olla.ink} w=fill font={font.olla-ui} size=15 weight=700 lh=1.3
-              text Meta "⚠ Se repite · 610 kcal" {olla.action} w=fill font={font.olla-ui} size=13 weight=700 lh=1.448
+              board Meta none w=fill h=hug layout=row gap=4 align-items=center
+                use "Icon/triangle-alert-12" name=Icon Glyph={olla.action}
+                text Text "Se repite · 610 kcal" {olla.action} font={font.olla-ui} size=13 weight=700 lh=1.448
         board "Next week" none w=fill h=hug r=14 stroke={olla.line}/1.5 layout=row gap=10 padding=12,14 align-items=center
           use "Icon/calendar-plus-18" name=Icon
           text Text "Semana que viene · 1 comida ya elegida" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
@@ -5450,7 +5462,9 @@ board "Cocinar · dos platos" 390x844 1880,0 {olla.bg} layout=column
         image Photo "images/photo-1600084804976-835d8f5df19f.jpg" w=28 h=28 r=14 stroke={olla.ink}/1.5
         board Text none w=fill h=hug layout=column
           text T "Ensalada griega" {olla.muted} font={font.olla-ui} size=13 weight=700 lh=1.448
-          text S "⏱ 4:30 · paso 2" {olla.action} font={font.olla-ui} size=11 weight=700 lh=1.448
+          board S none w=hug h=hug layout=row gap=3 align-items=center
+            use "Icon/timer-12" name=Icon Glyph={olla.action}
+            text Text "4:30 · paso 2" {olla.action} font={font.olla-ui} size=11 weight=700 lh=1.448
     board Progress none w=fill h=hug layout=row gap=4
       rect Seg {olla.ink} w=fill h=5 r=3
       rect "Seg 2" {olla.action} w=fill h=5 r=3
@@ -8318,6 +8332,8 @@ component "Icon/sun-12" 12x12 240,40 none
   path Glyph "M5.92,0.52 Q5.76,0.54 5.64,0.66 Q5.57,0.73 5.54,0.79 Q5.52,0.85 5.51,1.01 Q5.51,1.12 5.51,1.5 Q5.51,1.88 5.51,1.99 Q5.52,2.15 5.54,2.21 Q5.57,2.27 5.64,2.34 Q5.79,2.5 6,2.5 Q6.21,2.5 6.36,2.34 Q6.43,2.27 6.45,2.21 Q6.48,2.15 6.49,1.99 Q6.49,1.88 6.49,1.5 L6.49,0.98 Q6.49,0.88 6.47,0.83 Q6.41,0.66 6.25,0.57 Q6.1,0.48 5.92,0.52 Z M2.35,1.98 Q2.17,2.02 2.06,2.17 Q1.96,2.32 1.97,2.5 Q1.98,2.63 2.05,2.73 Q2.12,2.83 2.46,3.18 Q2.87,3.59 2.93,3.61 Q3.16,3.73 3.38,3.62 Q3.61,3.5 3.66,3.25 Q3.7,3.08 3.61,2.93 Q3.59,2.87 3.18,2.46 Q2.92,2.21 2.82,2.12 Q2.74,2.04 2.68,2.01 Q2.62,1.98 2.51,1.97 Q2.41,1.97 2.35,1.98 Z M9.42,1.98 Q9.36,1.99 9.29,2.03 Q9.23,2.06 8.82,2.47 Q8.42,2.87 8.39,2.93 Q8.27,3.17 8.38,3.39 Q8.5,3.61 8.75,3.66 Q8.9,3.7 9.07,3.61 Q9.13,3.59 9.54,3.18 Q9.79,2.92 9.88,2.83 Q9.96,2.74 9.98,2.67 Q10.08,2.48 10,2.29 Q9.92,2.1 9.73,2 Q9.67,1.98 9.57,1.97 Q9.48,1.97 9.42,1.98 Z M5.83,3.52 Q5.34,3.54 4.91,3.76 Q4.34,4.03 3.99,4.51 Q3.64,4.99 3.53,5.62 Q3.5,5.75 3.5,6 Q3.5,6.25 3.53,6.38 Q3.65,7.08 4.08,7.6 Q4.52,8.12 5.17,8.35 Q5.39,8.44 5.57,8.47 Q5.75,8.5 6,8.5 Q6.25,8.5 6.43,8.47 Q6.61,8.44 6.83,8.35 Q7.49,8.12 7.93,7.58 Q8.38,7.03 8.47,6.34 Q8.5,6.21 8.5,5.98 Q8.5,5.75 8.47,5.62 Q8.36,5 8.01,4.52 Q7.66,4.03 7.09,3.75 Q6.53,3.47 5.83,3.52 Z M6.23,4.52 Q6.58,4.57 6.87,4.78 Q7.16,4.99 7.32,5.3 Q7.44,5.54 7.48,5.77 Q7.51,6 7.48,6.23 Q7.4,6.7 7.08,7.03 Q6.76,7.37 6.29,7.46 Q5.88,7.55 5.5,7.41 Q5.11,7.27 4.85,6.96 Q4.58,6.64 4.52,6.23 Q4.49,6 4.52,5.77 Q4.6,5.29 4.94,4.95 Q5.28,4.6 5.76,4.52 Q5.99,4.49 6.23,4.52 Z M0.84,5.53 Q0.68,5.58 0.59,5.71 Q0.5,5.84 0.5,6 Q0.5,6.21 0.66,6.36 Q0.73,6.43 0.79,6.46 Q0.85,6.48 1.01,6.49 Q1.12,6.49 1.5,6.49 Q1.88,6.49 1.99,6.49 Q2.15,6.48 2.21,6.46 Q2.27,6.43 2.34,6.36 Q2.5,6.21 2.5,6 Q2.5,5.79 2.35,5.65 Q2.29,5.59 2.21,5.54 L2.14,5.51 L1.51,5.51 Q0.89,5.51 0.84,5.53 Z M9.84,5.53 Q9.68,5.58 9.59,5.71 Q9.5,5.84 9.5,6 Q9.5,6.21 9.66,6.36 Q9.73,6.43 9.79,6.46 Q9.85,6.48 10.01,6.49 Q10.12,6.49 10.5,6.49 Q10.88,6.49 10.99,6.49 Q11.15,6.48 11.21,6.46 Q11.27,6.43 11.34,6.36 Q11.5,6.21 11.5,6 Q11.5,5.79 11.35,5.65 Q11.29,5.59 11.21,5.54 L11.14,5.51 L10.51,5.51 Q9.89,5.51 9.84,5.53 Z M3.07,8.34 Q2.99,8.35 2.92,8.39 Q2.86,8.44 2.46,8.83 Q2.2,9.09 2.12,9.18 Q2.04,9.26 2.02,9.32 Q1.92,9.53 2,9.72 Q2.09,9.91 2.28,10 Q2.47,10.08 2.67,9.98 Q2.74,9.96 2.82,9.88 Q2.92,9.79 3.18,9.54 Q3.59,9.13 3.61,9.07 Q3.7,8.92 3.66,8.75 Q3.62,8.53 3.45,8.43 Q3.29,8.32 3.07,8.34 Z M8.75,8.34 Q8.51,8.38 8.39,8.6 Q8.27,8.83 8.39,9.07 Q8.41,9.13 8.82,9.54 Q9.08,9.79 9.17,9.88 Q9.26,9.96 9.32,9.98 Q9.53,10.08 9.72,10 Q9.91,9.91 10,9.72 Q10.08,9.53 9.98,9.32 Q9.96,9.26 9.88,9.18 Q9.8,9.1 9.58,8.87 Q9.22,8.51 9.13,8.43 Q8.96,8.32 8.75,8.34 Z M5.92,9.52 Q5.76,9.54 5.64,9.66 Q5.57,9.73 5.54,9.79 Q5.52,9.85 5.51,10.01 Q5.51,10.12 5.51,10.5 Q5.51,10.88 5.51,10.99 Q5.52,11.15 5.54,11.21 Q5.57,11.27 5.64,11.34 Q5.79,11.5 6,11.5 Q6.21,11.5 6.36,11.34 Q6.43,11.27 6.45,11.21 Q6.48,11.15 6.49,10.99 Q6.49,10.88 6.49,10.5 L6.49,9.98 Q6.49,9.88 6.47,9.83 Q6.41,9.66 6.25,9.57 Q6.1,9.48 5.92,9.52 Z" {olla.ink}
 component "Icon/timer-12" 12x12 280,40 none
   path Glyph "M4.91,0.52 Q4.75,0.54 4.63,0.67 Q4.51,0.8 4.5,0.97 Q4.5,1.09 4.55,1.21 Q4.61,1.33 4.72,1.4 L4.73,1.42 Q4.79,1.47 4.86,1.48 Q4.93,1.49 5.16,1.5 L6.84,1.5 Q7.07,1.49 7.14,1.48 Q7.21,1.47 7.27,1.42 L7.28,1.4 Q7.46,1.28 7.49,1.09 Q7.52,0.89 7.41,0.71 Q7.29,0.54 7.08,0.52 Q6.98,0.49 5.99,0.49 Q4.99,0.49 4.91,0.52 Z M5.57,2.52 Q4.73,2.6 3.97,2.99 Q3.2,3.37 2.64,4.01 Q1.72,5.05 1.52,6.48 Q1.5,6.66 1.51,7.04 Q1.51,7.42 1.53,7.59 Q1.62,8.2 1.83,8.72 Q2.05,9.24 2.41,9.72 Q2.54,9.89 2.79,10.14 Q3.03,10.39 3.19,10.52 Q3.56,10.81 4,11.03 Q4.5,11.27 4.97,11.38 Q5.45,11.5 6,11.5 Q6.55,11.5 7.03,11.38 Q7.5,11.27 8,11.03 Q8.35,10.85 8.62,10.65 Q8.89,10.45 9.19,10.15 Q9.92,9.43 10.26,8.47 Q10.48,7.85 10.49,7.15 Q10.51,6.45 10.35,5.81 Q10.12,5 9.64,4.35 Q9.16,3.7 8.46,3.23 Q8.32,3.13 8.03,2.99 Q7.74,2.85 7.57,2.78 Q7.11,2.62 6.6,2.54 Q6.46,2.52 6.09,2.51 Q5.71,2.51 5.57,2.52 Z M6.4,3.53 Q7.24,3.61 7.96,4.11 Q8.69,4.61 9.1,5.36 Q9.47,6.07 9.49,6.89 Q9.52,7.75 9.15,8.5 Q9.02,8.79 8.87,9.01 Q8.71,9.23 8.48,9.46 Q8.26,9.68 8.05,9.84 Q7.85,9.98 7.57,10.13 Q6.66,10.59 5.65,10.48 Q4.63,10.38 3.82,9.73 Q3.62,9.58 3.4,9.33 Q3.17,9.08 3.02,8.84 Q2.48,7.99 2.5,6.95 Q2.52,5.91 3.08,5.06 Q3.6,4.28 4.45,3.86 Q5.34,3.42 6.4,3.53 Z M7.42,5.02 Q7.33,5.03 7.27,5.06 Q7.21,5.09 6.38,5.9 Q5.81,6.49 5.68,6.62 Q5.55,6.76 5.53,6.82 Q5.47,7 5.54,7.18 Q5.62,7.37 5.78,7.45 Q5.87,7.49 6,7.49 L6.02,7.49 Q6.12,7.49 6.19,7.45 Q6.26,7.41 6.44,7.25 Q6.58,7.13 7.02,6.68 L7.12,6.59 Q7.69,6.01 7.82,5.87 Q7.94,5.74 7.97,5.67 Q8.03,5.5 7.97,5.33 Q7.91,5.17 7.76,5.08 Q7.61,4.98 7.41,5.02 Z" {olla.ink}
+component "Icon/triangle-alert-12" 12x12 320,40 none
+  path Glyph "M5.89,1 Q5.5,1.02 5.14,1.26 Q5.04,1.33 4.93,1.45 Q4.81,1.57 4.75,1.66 Q4.65,1.8 2.65,5.32 Q0.65,8.82 0.61,8.9 Q0.5,9.16 0.5,9.46 Q0.49,9.62 0.51,9.74 Q0.53,9.85 0.58,10 Q0.71,10.37 1.01,10.62 Q1.31,10.88 1.71,10.97 Q1.77,10.99 2.47,10.99 L6,10.99 L9.62,10.99 Q10.21,10.99 10.31,10.97 Q10.74,10.87 11.05,10.56 Q11.5,10.12 11.5,9.5 Q11.5,9.14 11.34,8.83 Q11.29,8.75 9.31,5.28 Q7.33,1.81 7.26,1.69 Q7.11,1.44 6.83,1.26 Q6.56,1.08 6.28,1.02 Q6.07,0.99 5.89,1 Z M6.22,2.04 Q6.3,2.09 6.35,2.15 Q6.41,2.22 8.43,5.76 Q10.45,9.3 10.48,9.37 Q10.54,9.56 10.43,9.74 Q10.33,9.92 10.13,9.98 Q10.07,10 9.4,10 L1.88,10 L1.79,9.95 Q1.62,9.88 1.54,9.7 Q1.5,9.61 1.5,9.5 Q1.5,9.38 1.54,9.3 Q1.59,9.22 3.56,5.74 Q5.54,2.27 5.59,2.2 Q5.69,2.07 5.87,2.02 Q6.06,1.97 6.22,2.05 Z M5.87,4.02 Q5.65,4.09 5.54,4.28 L5.51,4.36 L5.51,6.47 Q5.51,6.62 5.53,6.7 Q5.57,6.77 5.64,6.84 Q5.71,6.91 5.8,6.95 Q5.89,7 6,7 Q6.11,7 6.2,6.95 Q6.29,6.91 6.36,6.84 Q6.43,6.77 6.46,6.7 Q6.49,6.62 6.49,6.47 L6.49,4.36 L6.46,4.28 Q6.37,4.13 6.22,4.05 Q6.14,4.02 6.02,4.02 Q5.9,4.01 5.87,4.02 Z M5.92,8.02 Q5.76,8.04 5.64,8.16 Q5.46,8.34 5.51,8.59 Q5.56,8.84 5.78,8.95 Q5.87,8.99 6,8.99 Q6.22,8.99 6.36,8.84 Q6.47,8.74 6.49,8.58 Q6.54,8.33 6.36,8.15 Q6.18,7.97 5.92,8.02 Z" {olla.ink}
 component "Icon/arrow-left-right-13" 13x13 0,80 none
   path Glyph "M4.16,1.12 Q4.09,1.13 4.02,1.18 Q3.95,1.23 2.82,2.36 Q2.02,3.19 1.85,3.35 Q1.69,3.52 1.66,3.61 Q1.62,3.69 1.62,3.81 Q1.62,3.94 1.67,4.02 Q1.72,4.11 2.86,5.25 Q3.63,6.03 3.83,6.23 Q4.04,6.42 4.11,6.45 Q4.33,6.55 4.54,6.46 Q4.75,6.37 4.83,6.16 Q4.93,5.95 4.82,5.73 Q4.8,5.67 4.67,5.54 Q4.55,5.41 4.14,4.98 L3.49,4.34 L7.16,4.34 Q10.83,4.34 10.93,4.32 Q11.09,4.29 11.21,4.17 Q11.41,3.96 11.36,3.69 Q11.31,3.42 11.04,3.29 L10.96,3.26 L3.47,3.25 L4.2,2.51 Q4.58,2.15 4.67,2.04 Q4.81,1.89 4.84,1.82 Q4.86,1.76 4.86,1.64 L4.86,1.61 Q4.86,1.48 4.82,1.4 Q4.78,1.31 4.7,1.24 Q4.62,1.16 4.53,1.13 Q4.45,1.09 4.33,1.09 Q4.22,1.09 4.16,1.12 Z M8.54,6.51 Q8.36,6.56 8.24,6.73 Q8.11,6.89 8.12,7.07 Q8.14,7.19 8.18,7.26 Q8.22,7.33 8.36,7.5 Q8.48,7.62 8.87,8.02 L9.52,8.66 L5.85,8.66 Q2.18,8.66 2.08,8.68 Q1.85,8.71 1.72,8.9 Q1.6,9.09 1.63,9.3 Q1.66,9.51 1.86,9.64 L1.89,9.67 Q1.94,9.71 2.07,9.72 Q2.25,9.74 2.9,9.75 L9.53,9.75 L8.8,10.49 Q8.42,10.86 8.34,10.96 Q8.19,11.12 8.16,11.18 Q8.14,11.24 8.14,11.36 L8.14,11.39 Q8.14,11.52 8.18,11.61 Q8.27,11.79 8.47,11.87 Q8.67,11.95 8.87,11.88 Q8.93,11.86 9.11,11.68 Q9.3,11.5 10.13,10.69 L10.3,10.5 Q10.89,9.92 11.05,9.75 Q11.27,9.51 11.34,9.43 Q11.38,9.35 11.36,9.24 L11.36,9.2 Q11.36,9.06 11.32,8.98 Q11.28,8.89 10.14,7.75 Q9.38,6.99 9.17,6.79 Q8.96,6.59 8.89,6.56 Q8.83,6.52 8.72,6.51 Q8.62,6.5 8.54,6.51 Z" {olla.ink}
 component "Icon/book-marked-13" 13x13 40,80 none
