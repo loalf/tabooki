@@ -486,7 +486,9 @@
       "spiceAny": "Don't mind",
       "more": "{{count}} more",
       "allergensNote": "Only the ones we know are free of it.",
-      "show": "See {{shown}} of {{total}} recipes"
+      "show": "See {{shown}} of {{total}} recipes",
+      "origin": "Where they came from",
+      "own": "Mine"
     },
     "fitsShort": "Fit you",
     "quick": "Quick",
@@ -1565,6 +1567,38 @@
       "planned_one": "1 is on your menu and will be taken off",
       "planned_other": "{{count}} are on your menu and will be taken off",
       "confirm": "Remove the pack"
+    },
+    "recipe": {
+      "fromPack": "From the {{pack}} pack",
+      "viewPack": "See the pack",
+      "report": "Report a mistake",
+      "reportHint": "An amount, a step… We'll look into it",
+      "hide": "Hide from my recipes",
+      "hideHint": "It leaves your recipes and the suggestions",
+      "noEdit": "Recipes from a pack can't be edited. If something is wrong, tell us and we'll fix it for everyone."
+    },
+    "hide": {
+      "title": "Hide this recipe?",
+      "lead": "It leaves your recipes and Tabooki won't suggest it again. Bring it back from the pack whenever you like.",
+      "planned": "It's on your menu for {{day}}",
+      "plannedHint": "We'll take that meal off and you can choose another.",
+      "confirm": "Hide recipe",
+      "done": "Recipe hidden"
+    },
+    "report": {
+      "title": "What's wrong?",
+      "in": "In {{recipe}}",
+      "placeholder": "Tell us what you saw (optional)",
+      "note": "We'll look into it, and if it needs fixing, it's fixed for every household that has it.",
+      "send": "Send",
+      "sent": "Thanks: we'll look into it",
+      "kind": {
+        "amount": "An amount",
+        "ingredient": "An ingredient",
+        "step": "A step",
+        "photo": "The photo",
+        "other": "Something else"
+      }
     }
   }
 }

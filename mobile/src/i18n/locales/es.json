@@ -486,7 +486,9 @@
       "spiceAny": "Da igual",
       "more": "{{count}} más",
       "allergensNote": "Solo salen las que sabemos que cumplen.",
-      "show": "Ver {{shown}} de {{total}} recetas"
+      "show": "Ver {{shown}} de {{total}} recetas",
+      "origin": "De dónde vienen",
+      "own": "Mías"
     },
     "fitsShort": "Encajan",
     "quick": "Rápidas",
@@ -1565,6 +1567,38 @@
       "planned_one": "1 está en tu menú y se quita",
       "planned_other": "{{count}} están en tu menú y se quitan",
       "confirm": "Quitar el pack"
+    },
+    "recipe": {
+      "fromPack": "Del pack {{pack}}",
+      "viewPack": "Ver el pack",
+      "report": "Avisar de un error",
+      "reportHint": "Una cantidad, un paso… Lo revisamos",
+      "hide": "Ocultar de mis recetas",
+      "hideHint": "Sale del recetario y de las sugerencias",
+      "noEdit": "Las recetas de un pack no se editan. Si algo está mal, avísanos y lo corregimos para todos."
+    },
+    "hide": {
+      "title": "¿Ocultar esta receta?",
+      "lead": "Sale de tu recetario y Tabooki no te la volverá a sugerir. La recuperas desde el pack cuando quieras.",
+      "planned": "Está en tu menú del {{day}}",
+      "plannedHint": "Quitamos esa comida y puedes elegir otra.",
+      "confirm": "Ocultar receta",
+      "done": "Receta oculta"
+    },
+    "report": {
+      "title": "¿Qué está mal?",
+      "in": "En {{recipe}}",
+      "placeholder": "Cuéntanos qué has visto (opcional)",
+      "note": "Lo revisamos y, si hay que corregirla, se arregla en todas las casas que la tienen.",
+      "send": "Enviar el aviso",
+      "sent": "Gracias: lo revisamos",
+      "kind": {
+        "amount": "Una cantidad",
+        "ingredient": "Un ingrediente",
+        "step": "Un paso",
+        "photo": "La foto",
+        "other": "Otra cosa"
+      }
     }
   }
 }

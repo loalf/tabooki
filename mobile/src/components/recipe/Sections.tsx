@@ -388,7 +388,7 @@ export function Similar({ id }: { id: string }) {
 }
 
 /** Where the recipe came from: its original text, the model that read it, the language it was in. */
-export function Origin({ recipe, onOriginal, onReextract }: { recipe: Recipe; onOriginal: () => void; onReextract: () => void }) {
+export function Origin({ recipe, onOriginal, onReextract, onReport }: { recipe: Recipe; onOriginal: () => void; onReextract: () => void; onReport: () => void }) {
   const { t } = useTranslation();
   const { data: me } = useMe();
   const models = me?.extractionModels ?? [];
@@ -406,7 +406,12 @@ export function Origin({ recipe, onOriginal, onReextract }: { recipe: Recipe; on
           <Text style={[styles.label, { flex: 1 }, line.onPress && { textDecorationLine: 'underline' }]}>{line.text}</Text>
         </Pressable>
       ))}
-      {recipe.source ? (
+      {/* A pack's recipe is fixed by Tabooki: the household reports what is wrong instead. */}
+      {recipe.fromPack ? (
+        <Pressable onPress={onReport} accessibilityRole="button" hitSlop={6}>
+          <Text style={text.label}>{t('packs.recipe.report')}</Text>
+        </Pressable>
+      ) : recipe.source ? (
         <Pressable onPress={onReextract} accessibilityRole="button" hitSlop={6}>
           <Text style={text.label}>{t('recipe.reextract.action')}</Text>
         </Pressable>

@@ -27,6 +27,7 @@ export function FiltersSheet({
   onChange,
   counts,
   allTags,
+  packs,
   shown,
   total,
 }: {
@@ -36,6 +37,8 @@ export function FiltersSheet({
   onChange: (next: Filters) => void;
   counts: ShortcutCounts;
   allTags: string[];
+  /** The packs the library's recipes came from: "De dónde vienen" shows when there is one. */
+  packs: { id: string; title: string }[];
   shown: number;
   total: number;
 }) {
@@ -76,6 +79,16 @@ export function FiltersSheet({
           </Pressable>
         ) : null}
       </View>
+
+      {packs.length ? (
+        <Group label={t('library.filtersSheet.origin')}>
+          <View style={styles.wrap}>
+            {[{ id: 'own', title: t('library.filtersSheet.own') }, ...packs].map((o) => (
+              <Chip key={o.id} label={o.title} on={filters.origin === o.id} onPress={() => set('origin', filters.origin === o.id ? null : o.id)} />
+            ))}
+          </View>
+        </Group>
+      ) : null}
 
       <Group label={t('library.filtersSheet.shortcuts')}>
         <View style={styles.tiles}>

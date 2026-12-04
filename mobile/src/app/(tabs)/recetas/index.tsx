@@ -61,6 +61,9 @@ export default function Library() {
       .filter((r): r is RecipeSummary => r !== undefined && !shownIds.has(r.id) && passes(r, filters));
   }, [meaning.data, unworded.data, shown, filters]);
 
+  // The packs its recipes came from, for "De dónde vienen".
+  const originPacks = [...new Map(all.filter((r) => r.fromPack).map((r) => [r.fromPack!.id, r.fromPack!])).values()];
+
   // Only once the household has said what it likes (recipes then say what they have against it).
   const hasTaste = all.some((r) => r.tasteConflicts != null);
   const counts = {
@@ -94,6 +97,9 @@ export default function Library() {
       label: t('library.more.withoutOne', { allergen: t(`recipe.allergen.${a}`) }),
       remove: () => setFilters({ ...filters, without: filters.without.filter((x) => x !== a) }),
     })),
+    ...(filters.origin !== null
+      ? [{ key: 'origin', label: filters.origin === 'own' ? t('library.filtersSheet.own') : (originPacks.find((p) => p.id === filters.origin)?.title ?? ''), remove: () => setFilters({ ...filters, origin: null }) }]
+      : []),
     ...filters.tags.map((tag) => ({ key: `tag:${tag}`, label: tag, remove: () => setFilters({ ...filters, tags: filters.tags.filter((x) => x !== tag) }) })),
   ];
 
@@ -254,6 +260,7 @@ export default function Library() {
         onChange={setFilters}
         counts={counts}
         allTags={allTags}
+        packs={originPacks}
         shown={shown.length}
         total={all.length}
       />

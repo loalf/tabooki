@@ -44,10 +44,11 @@ export function usePack(id: string) {
  * Adding or leaving a pack, hiding one of its recipes: the library, the menus (a recipe that
  * leaves the library leaves them from today on), the shopping lists and the packs all change.
  */
-async function refreshAfterPacks(queryClient: ReturnType<typeof useQueryClient>) {
+async function refreshAfterPacks(queryClient: ReturnType<typeof useQueryClient>, hidden?: string) {
   await Promise.all([
     queryClient.invalidateQueries({ queryKey: keys.packs }),
-    queryClient.invalidateQueries({ queryKey: ['recipes'] }),
+    // A recipe just hidden has no "more like this" (it isn't in the library): its screen is closing.
+    queryClient.invalidateQueries({ queryKey: ['recipes'], predicate: (q) => !(hidden && q.queryKey[1] === 'similar' && q.queryKey[2] === hidden) }),
     queryClient.invalidateQueries({ queryKey: ['recipe-tags'] }),
     queryClient.invalidateQueries({ queryKey: ['me'] }),
     queryClient.invalidateQueries({ queryKey: ['meal-plans'] }),
@@ -90,7 +91,7 @@ export function useHidePackRecipe() {
       const { response } = await api.POST('/api/recipes/{id}/library', { params: { path: { id: recipe } }, body: { hidden } });
       if (!response.ok) throw new ApiError(response.status);
     },
-    onSettled: () => refreshAfterPacks(queryClient),
+    onSettled: (_data, _error, { recipe, hidden }) => refreshAfterPacks(queryClient, hidden ? recipe : undefined),
   });
 }
 

@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ArrowLeftRight, CalendarCheck, CalendarPlus, Check, ExternalLink, FileText, type LucideIcon, Pencil, RefreshCw, Sparkles, Trash2 } from 'lucide-react-native';
+import { ArrowLeftRight, CalendarCheck, CalendarPlus, Check, ExternalLink, EyeOff, FileText, Info, type LucideIcon, Package, Pencil, RefreshCw, Sparkles, Trash2, TriangleAlert } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -31,9 +31,24 @@ function useConfirm(ms = 4000): [boolean, () => void, () => void] {
 
 /**
  * "v3 · Receta · más opciones (sheet)": edit it, extract it again (it replaces the contents, so it
- * asks twice), see the original text, open it where it came from, delete it (twice too).
+ * asks twice), see the original text, open it where it came from, delete it (twice too). A pack's
+ * recipe is Tabooki's: instead, open its pack, report a mistake, or hide it from the library.
  */
-export function MoreSheet({ recipe, open, onClose, onOriginal }: { recipe: Recipe; open: boolean; onClose: () => void; onOriginal: () => void }) {
+export function MoreSheet({
+  recipe,
+  open,
+  onClose,
+  onOriginal,
+  onHide,
+  onReport,
+}: {
+  recipe: Recipe;
+  open: boolean;
+  onClose: () => void;
+  onOriginal: () => void;
+  onHide: () => void;
+  onReport: () => void;
+}) {
   const { t } = useTranslation();
   const { data: me } = useMe();
   const remove = useDeleteRecipe();
@@ -44,6 +59,46 @@ export function MoreSheet({ recipe, open, onClose, onOriginal }: { recipe: Recip
   const working = isReextracting(recipe) || reextract.isPending;
   const models = me?.extractionModels ?? [];
   const outdated = Boolean(recipe.extractedBy && models.length && !models.includes(recipe.extractedBy));
+
+  const pack = recipe.fromPack;
+  const then = (next: () => void) => () => {
+    onClose();
+    next();
+  };
+
+  if (pack) {
+    return (
+      <Sheet open={open} onClose={onClose} label={t('common.close')}>
+        <Text style={styles.sheetLabel} numberOfLines={1}>
+          {recipe.title}
+        </Text>
+        <View style={styles.rows}>
+          <Row
+            icon={Package}
+            title={t('packs.recipe.viewPack')}
+            hint={pack.title}
+            onPress={then(() => router.push({ pathname: '/recetas/packs/[id]', params: { id: pack.id } }))}
+          />
+          {source?.originalText ? <Row icon={FileText} title={t('recipe.moreSheet.original')} hint={t('recipe.moreSheet.originalHint')} onPress={then(onOriginal)} /> : null}
+          {source?.url ? (
+            <Row
+              iconNode={<PlatformIcon platform={source.platform} size={17} color={colors.ink} />}
+              title={t('recipe.openOn', { site: platformLabel(source.platform, source.url) })}
+              hint={source.author ?? undefined}
+              trailing={<ExternalLink size={15} color={colors.muted} strokeWidth={2.25} />}
+              onPress={() => Linking.openURL(source.url!)}
+            />
+          ) : null}
+          <Row icon={TriangleAlert} title={t('packs.recipe.report')} hint={t('packs.recipe.reportHint')} onPress={then(onReport)} />
+          <Row icon={EyeOff} danger title={t('packs.recipe.hide')} hint={t('packs.recipe.hideHint')} last onPress={then(onHide)} />
+        </View>
+        <View style={{ flexDirection: 'row', gap: 6, paddingHorizontal: 4 }}>
+          <Info size={13} color={colors.muted} strokeWidth={2.25} style={{ marginTop: 2 }} />
+          <Text style={[text.small, { flex: 1, fontSize: 12, lineHeight: 17, color: colors.muted }]}>{t('packs.recipe.noEdit')}</Text>
+        </View>
+      </Sheet>
+    );
+  }
 
   return (
     <Sheet open={open} onClose={onClose} label={t('common.close')}>

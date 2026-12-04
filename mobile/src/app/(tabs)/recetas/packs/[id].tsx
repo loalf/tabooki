@@ -145,28 +145,30 @@ function RecipeRow({ recipe }: { recipe: PackRecipe }) {
   const { t } = useTranslation();
   const show = useHidePackRecipe();
   const meta = [recipe.totalMinutes ? `${recipe.totalMinutes} min` : null, recipe.kcal ? `${recipe.kcal} kcal` : null].filter(Boolean).join(' · ');
+  // "Mostrar" sits beside the row, not in it: a button can't hold another (on the web it's HTML).
   return (
-    <Pressable
-      onPress={() => router.push({ pathname: '/recetas/[id]', params: { id: recipe.id } })}
-      accessibilityRole="button"
-      style={({ pressed }) => [styles.row, pressed && { opacity: 0.8 }]}>
-      <View style={{ opacity: recipe.hidden ? 0.45 : 1 }}>
-        <Thumbnail src={recipe.thumbnail} style={styles.rowPhoto} />
-      </View>
-      <View style={{ flex: 1, gap: 1 }}>
-        <Text style={[styles.rowTitle, recipe.hidden && { color: colors.muted }]} numberOfLines={2}>
-          {recipe.title}
-        </Text>
-        {meta ? <Text style={[text.small, { fontSize: 12, color: colors.muted }]}>{meta}</Text> : null}
-      </View>
+    <View style={styles.row}>
+      <Pressable
+        onPress={() => router.push({ pathname: '/recetas/[id]', params: { id: recipe.id } })}
+        accessibilityRole="button"
+        style={({ pressed }) => [styles.rowMain, pressed && { opacity: 0.8 }]}>
+        <View style={{ opacity: recipe.hidden ? 0.45 : 1 }}>
+          <Thumbnail src={recipe.thumbnail} style={styles.rowPhoto} />
+        </View>
+        <View style={{ flex: 1, gap: 1 }}>
+          <Text style={[styles.rowTitle, recipe.hidden && { color: colors.muted }]} numberOfLines={2}>
+            {recipe.title}
+          </Text>
+          {meta ? <Text style={[text.small, { fontSize: 12, color: colors.muted }]}>{meta}</Text> : null}
+        </View>
+        {recipe.hidden ? null : <ChevronRight size={16} color={colors.muted} strokeWidth={2.25} />}
+      </Pressable>
       {recipe.hidden ? (
         <Pressable onPress={() => show.mutate({ recipe: recipe.id, hidden: false })} disabled={show.isPending} accessibilityRole="button" style={styles.show}>
           <Text style={text.label}>{t('packs.pack.show')}</Text>
         </Pressable>
-      ) : (
-        <ChevronRight size={16} color={colors.muted} strokeWidth={2.25} />
-      )}
-    </Pressable>
+      ) : null}
+    </View>
   );
 }
 
@@ -236,6 +238,7 @@ const styles = StyleSheet.create({
   recipesHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 6 },
   section: { fontFamily: fonts.display, fontSize: 20, lineHeight: 29, color: colors.ink },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
+  rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
   rowPhoto: { width: 56, height: 56, borderRadius: 12, borderWidth: 1.5, borderColor: colors.ink },
   rowTitle: { fontFamily: fonts.uiBold, fontSize: 15, lineHeight: 20, color: colors.ink },
   show: { height: 34, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1.5, borderColor: colors.ink, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },

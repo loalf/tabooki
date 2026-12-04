@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 
 import { useRecipeHref } from '@/components/recipe/open';
-import { Heart, ListChecks, ShieldAlert } from 'lucide-react-native';
+import { Heart, ListChecks, ShieldAlert, Package } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -67,7 +67,8 @@ export function RecipeCard({ recipe, onMenu }: { recipe: RecipeSummary; onMenu?:
           </Text>
         ) : null}
         <View style={styles.metaRow}>
-          {recipe.source ? <PlatformIcon platform={recipe.source.platform} /> : null}
+          {/* A pack's recipe shows the package where its own show where they came from. */}
+          {recipe.fromPack ? <Package size={13} color={colors.muted} strokeWidth={2.25} /> : recipe.source ? <PlatformIcon platform={recipe.source.platform} /> : null}
           {meta ? <Text style={styles.meta}>{meta}</Text> : null}
         </View>
       </View>

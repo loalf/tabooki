@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ArrowLeft, ArrowUpRight, CalendarCheck, CalendarPlus, Check, ChefHat, Ellipsis, Heart, ListChecks, Pencil, Star } from 'lucide-react-native';
+import { ArrowLeft, ArrowUpRight, CalendarCheck, CalendarPlus, Check, ChefHat, ChevronRight, Ellipsis, Heart, ListChecks, Package, Pencil, Star } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -10,6 +10,7 @@ import { type Ingredient, platformLabel, type Recipe as RecipeData, useRecipe, u
 import { useOnMenu } from '@/api/plan';
 import { Button } from '@/components/Button';
 import { OnMenuBadge, PlatformIcon } from '@/components/library/bits';
+import { HideSheet, ReportSheet } from '@/components/packs/PackRecipeSheets';
 import { Contains, Facts, Ingredients, NutritionCard, Origin, Similar, Steps } from '@/components/recipe/Sections';
 import { AddToMenuSheet, MoreSheet, OriginalTextSheet, SubstitutesSheet } from '@/components/recipe/Sheets';
 import { Thumbnail } from '@/components/Thumbnail';
@@ -55,7 +56,7 @@ function RecipeView({ recipe }: { recipe: RecipeData }) {
   const update = useUpdateRecipe(id);
   const onMenu = useOnMenu().get(id);
   const [servings, setServings] = useState(() => Math.min(50, Math.max(1, recipe.servings || 1)));
-  const [sheet, setSheet] = useState<'more' | 'menu' | 'original' | null>(null);
+  const [sheet, setSheet] = useState<'more' | 'menu' | 'original' | 'hide' | 'report' | null>(null);
   const [substitutes, setSubstitutes] = useState<Ingredient | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const factor = servings / (recipe.servings || servings);
@@ -77,6 +78,17 @@ function RecipeView({ recipe }: { recipe: RecipeData }) {
         {hasPhoto ? <Thumbnail src={source!.thumbnail} style={{ height: HERO + insets.top * 0.4, width: '100%' }} /> : <View style={{ height: insets.top + 64 }} />}
         <View style={[styles.body, hasPhoto ? { marginTop: -26 } : { borderTopWidth: 0, borderRadius: 0 }]}>
           {recipe.needsReview ? <Review recipe={recipe} /> : null}
+          {recipe.fromPack ? (
+            // A pack's recipe: the pack above the source, so the creator still gets the credit.
+            <Pressable
+              onPress={() => router.push({ pathname: '/recetas/packs/[id]', params: { id: recipe.fromPack!.id } })}
+              accessibilityRole="button"
+              style={[styles.chip, styles.fromPack]}>
+              <Package size={15} color={colors.ink} strokeWidth={2.25} />
+              <Text style={[styles.chipText, { fontSize: 13 }]}>{t('packs.recipe.fromPack', { pack: recipe.fromPack.title })}</Text>
+              <ChevronRight size={14} color={colors.ink} strokeWidth={2.25} />
+            </Pressable>
+          ) : null}
           {source?.url ? (
             <Pressable onPress={() => Linking.openURL(source.url!)} style={[styles.row, { gap: 6, alignSelf: 'flex-start' }]} accessibilityRole="link">
               <PlatformIcon platform={source.platform} size={15} />
@@ -114,7 +126,7 @@ function RecipeView({ recipe }: { recipe: RecipeData }) {
           <Steps recipe={recipe} />
           {recipe.nutrition ? <NutritionCard nutrition={recipe.nutrition} /> : null}
           <Similar id={id} />
-          <Origin recipe={recipe} onOriginal={() => setSheet('original')} onReextract={() => setSheet('more')} />
+          <Origin recipe={recipe} onOriginal={() => setSheet('original')} onReextract={() => setSheet('more')} onReport={() => setSheet('report')} />
         </View>
       </ScrollView>
 
@@ -161,7 +173,20 @@ function RecipeView({ recipe }: { recipe: RecipeData }) {
         ) : null}
       </View>
 
-      <MoreSheet recipe={recipe} open={sheet === 'more'} onClose={() => setSheet(null)} onOriginal={() => setSheet('original')} />
+      <MoreSheet
+        recipe={recipe}
+        open={sheet === 'more'}
+        onClose={() => setSheet(null)}
+        onOriginal={() => setSheet('original')}
+        onHide={() => setSheet('hide')}
+        onReport={() => setSheet('report')}
+      />
+      {recipe.fromPack ? (
+        <>
+          <HideSheet recipe={recipe} open={sheet === 'hide'} onClose={() => setSheet(null)} />
+          <ReportSheet recipe={recipe} open={sheet === 'report'} onClose={() => setSheet(null)} />
+        </>
+      ) : null}
       <OriginalTextSheet recipe={recipe} open={sheet === 'original'} onClose={() => setSheet(null)} />
       <AddToMenuSheet recipe={recipe} open={sheet === 'menu'} onClose={() => setSheet(null)} />
       <SubstitutesSheet recipe={recipe} ingredient={substitutes} factor={factor} onClose={() => setSubstitutes(null)} />
@@ -227,6 +252,7 @@ const styles = StyleSheet.create({
   title: { fontFamily: fonts.display, fontSize: 26, lineHeight: 30, color: colors.ink },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 5, paddingHorizontal: 10, borderRadius: 12, backgroundColor: colors.sunk },
   chipText: { fontFamily: fonts.uiBold, fontSize: 12, lineHeight: 17, color: colors.ink },
+  fromPack: { alignSelf: 'flex-start', gap: 6, paddingLeft: 8, marginBottom: -6 },
   floating: { position: 'absolute', left: 16, right: 16, flexDirection: 'row', gap: 10 },
   round: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.ink, alignItems: 'center', justifyContent: 'center' },
   bar: {

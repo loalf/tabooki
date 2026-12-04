@@ -40,6 +40,8 @@ export type Filters = {
   spice: 'none' | 'hot' | null;
   without: Allergen[];
   tags: string[];
+  /** Where the recipes came from: the household's own ('own') or one of its packs (its id). */
+  origin: string | null;
 };
 
 export const NO_CHOICE: Filters = {
@@ -54,12 +56,13 @@ export const NO_CHOICE: Filters = {
   spice: null,
   without: [],
   tags: [],
+  origin: null,
 };
 
 /** How many filters are on (the badge on the filter button, the sheet's title). */
 export function chosenCount(f: Filters): number {
   return (
-    [f.favorite, f.review, f.fits, f.quick, f.vegetarian, f.heavy, f.kcal, f.protein, f.spice].filter((v) => v !== false && v !== null).length +
+    [f.favorite, f.review, f.fits, f.quick, f.vegetarian, f.heavy, f.kcal, f.protein, f.spice, f.origin].filter((v) => v !== false && v !== null).length +
     f.without.length +
     f.tags.length
   );
@@ -71,6 +74,8 @@ export const vegetarian = (r: RecipeSummary) => r.diet === 'vegetarian' || r.die
 
 /** The filters the API doesn't apply (it does the words, tags, favourites and "to review"). */
 export function passes(r: RecipeSummary, f: Filters): boolean {
+  if (f.origin === 'own' && r.fromPack) return false;
+  if (f.origin !== null && f.origin !== 'own' && r.fromPack?.id !== f.origin) return false;
   if (f.fits && !fits(r)) return false;
   if (f.quick && !quick(r)) return false;
   if (f.vegetarian && !vegetarian(r)) return false;
