@@ -109,6 +109,8 @@ const styles = StyleSheet.create({
     borderRightWidth: 2,
     borderColor: colors.ink,
     marginBottom: -OVERLAP,
+    // Views don't shrink by default: without this a tall sheet runs up past the strip and the top of the screen.
+    flexShrink: 1,
   },
   // Tall enough to catch a thumb: the sheet's whole top edge drags it.
   grabberRow: { alignItems: 'center', paddingTop: 10, paddingBottom: 16 },
