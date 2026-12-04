@@ -128,9 +128,13 @@ export function Dialog({ title, onClose, children, footer, width = 560 }: { titl
   )
 }
 
-/** The sello: the logo's tile, small. */
+/**
+ * The olla sello, Tabooki's logo: docs/design/brand/sello.svg as it is (copied to public/logo.svg).
+ * `size` is the square without the hard shadow drawn into the file, as in the app's Sello.
+ */
 export function Sello({ size = 30 }: { size?: number }) {
-  return <img src="/favicon.svg" alt="" width={size} height={size} />
+  const box = (size * 262.4) / 256
+  return <img src="/logo.svg" alt="Tabooki" width={box} height={box} className="shrink-0" />
 }
 
 export function ErrorNote({ error }: { error: unknown }) {
