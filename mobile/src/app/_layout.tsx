@@ -75,6 +75,7 @@ function Routes({ fontsReady }: { fontsReady: boolean }) {
         <Stack.Screen name="cook/[id]" />
         <Stack.Screen name="edit/[id]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
         <Stack.Screen name="gustos-preguntas" />
+        <Stack.Screen name="empezar" />
       </Stack.Protected>
       <Stack.Protected guard={status === 'signed-out'}>
         <Stack.Screen name="sign-in" />

@@ -27,8 +27,8 @@ const keys = {
   tags: ['recipe-tags'] as const,
 };
 
-/** A constraint violation from a 422 response. */
-export type Violation = { propertyPath: string; message: string; code?: string };
+/** A constraint violation from a 422 response (IN_PACK_LINK's names the recipe and its pack). */
+export type Violation = { propertyPath: string; message: string; code?: string; payload?: { recipe?: string; pack?: { id: string; title: string } } };
 
 export class ValidationError extends ApiError {
   readonly violations: Violation[];
@@ -42,6 +42,8 @@ export class ValidationError extends ApiError {
 /** Codes from App\State\CreateSourceProcessor. */
 export const DUPLICATE_LINK = 'b9a3c7e2-5d1f-4c8a-9e6b-2f7d0a4c1e55';
 export const INVALID_LINK = 'e4f1a2b3-6c7d-4e8f-9a0b-1c2d3e4f5a6b';
+/** The link is a recipe one of the household's packs already gave it: nothing to save. */
+export const IN_PACK_LINK = '7c1d9e40-2b6a-4f3e-8d15-a9c4e2f0b7d3';
 
 function failure(response: Response, error: unknown): ApiError {
   if (response.status === 422 && error && typeof error === 'object' && 'violations' in error) {

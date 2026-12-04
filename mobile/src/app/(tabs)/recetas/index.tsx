@@ -1,10 +1,12 @@
-import { ArrowDownUp, Camera, Globe, Heart, Leaf, Lightbulb, ListChecks, Music2, Play, Plus, Search, SlidersHorizontal, Sparkles, ThumbsUp, Timer, X } from 'lucide-react-native';
+import { router, useLocalSearchParams } from 'expo-router';
+import { ArrowDownUp, Camera, Check, ChevronRight, Globe, Heart, Leaf, Lightbulb, ListChecks, Music2, Play, Plus, Search, SlidersHorizontal, Sparkles, ThumbsUp, Timer, X } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { NO_FILTERS, type RecipeFilters, type RecipeSummary, useMeaningSearch, useRecipes, useTagNames } from '@/api/library';
+import { type Pack, usePacks } from '@/api/packs';
 import { useOnMenu } from '@/api/plan';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
@@ -12,9 +14,10 @@ import { AddRecipeSheet, InboxBanner } from '@/components/library/AddRecipe';
 import { FiltersSheet, SortSheet } from '@/components/library/FiltersSheet';
 import { RecipeCard } from '@/components/library/RecipeCard';
 import { Rediscover } from '@/components/library/Rediscover';
+import { PackCard } from '@/components/packs/PackCard';
 import { Sello } from '@/components/Sello';
 import { chosenCount, type Filters, fits, NO_CHOICE, passes, quick, type Sort, sortRecipes, vegetarian } from '@/lib/filters';
-import { formatNumber } from '@/lib/format';
+import { formatNames, formatNumber } from '@/lib/format';
 import { useDebounced } from '@/lib/useDebounced';
 import { colors, fonts, tappable, text } from '@/theme';
 
@@ -35,6 +38,8 @@ export default function Library() {
   const [refreshing, setRefreshing] = useState(false);
   const onMenu = useOnMenu();
   const allTags = useTagNames();
+  // Right after the picker (empezar.tsx): which packs the recipes came from, said once.
+  const { fromPacks } = useLocalSearchParams<{ fromPacks?: string }>();
 
   const apiFilters: RecipeFilters = { q, tags: filters.tags, favorite: filters.favorite, needsReview: filters.review };
   const recipes = useRecipes(apiFilters);
@@ -103,6 +108,7 @@ export default function Library() {
   };
 
   const emptyLibrary = library.isSuccess && all.length === 0;
+  const packs = usePacks(emptyLibrary || fromPacks === '1');
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
@@ -129,9 +135,10 @@ export default function Library() {
         </View>
 
         <InboxBanner onOpen={() => openAdd()} />
+        {fromPacks === '1' && !emptyLibrary ? <FromPacksBanner packs={(packs.data ?? []).filter((p) => p.added)} /> : null}
 
         {emptyLibrary ? (
-          <EmptyLibrary onAdd={() => openAdd()} />
+          <EmptyLibrary onAdd={() => openAdd()} packs={packs.data ?? []} />
         ) : (
           <>
             <View style={styles.searchRow}>
@@ -301,9 +308,60 @@ function CloseBy({ recipes, onMenu, hint }: { recipes: RecipeSummary[]; onMenu: 
   );
 }
 
-/** "v3 · Recetas · vacía": nothing saved yet, and how it works. */
-function EmptyLibrary({ onAdd }: { onAdd: () => void }) {
+/** "Recetas · recién llenas": right after adding packs, where the new recipes came from. */
+function FromPacksBanner({ packs }: { packs: Pack[] }) {
+  const { t, i18n } = useTranslation();
+  if (!packs.length) return null;
+  const recipes = packs.reduce((n, p) => n + p.recipeCount, 0);
+  return (
+    <Pressable onPress={() => router.push('/recetas/packs')} accessibilityRole="button" style={styles.fromPacks}>
+      <View style={styles.fromPacksTick}>
+        <Check size={15} color={colors.onAction} strokeWidth={3} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={[text.label, { fontSize: 13 }]}>{t('library.fromPacks.title', { recipes: t('packs.recipeCount', { count: recipes }), count: packs.length })}</Text>
+        <Text style={[text.small, { fontSize: 12, color: colors.muted }]} numberOfLines={1}>
+          {formatNames(packs.map((p) => p.title), i18n.language)}
+        </Text>
+      </View>
+      <ChevronRight size={16} color={colors.ink} strokeWidth={2.25} />
+    </Pressable>
+  );
+}
+
+/**
+ * "v3 · Recetas · vacía": nothing saved yet. With packs to start with, two of them next to saving
+ * a link ("Recetas · vacía · con packs"); without, how saving a link works.
+ */
+function EmptyLibrary({ onAdd, packs }: { onAdd: () => void; packs: Pack[] }) {
   const { t } = useTranslation();
+  if (packs.length) {
+    return (
+      <View style={{ gap: 16 }}>
+        <View style={{ gap: 12, alignItems: 'center', paddingTop: 4 }}>
+          <Sello size={64} />
+          <Text style={[styles.title, { fontSize: 22, lineHeight: 32, textAlign: 'center' }]}>{t('library.empty.title')}</Text>
+          <Text style={[text.lead, { textAlign: 'center', paddingHorizontal: 12 }]}>{t('library.empty.leadPacks')}</Text>
+        </View>
+        <View style={{ gap: 10 }}>
+          <View style={styles.gridHead}>
+            <Text style={styles.section} accessibilityRole="header">
+              {t('library.empty.packs')}
+            </Text>
+            {packs.length > 2 ? (
+              <Pressable onPress={() => router.push('/recetas/packs')} accessibilityRole="button" hitSlop={8}>
+                <Text style={text.label}>{t('library.empty.allPacks', { count: packs.length })}</Text>
+              </Pressable>
+            ) : null}
+          </View>
+          {packs.slice(0, 2).map((pack) => (
+            <PackCard key={pack.id} pack={pack} onPress={() => router.push({ pathname: '/recetas/packs/[id]', params: { id: pack.id } })} />
+          ))}
+        </View>
+        <Button label={t('library.empty.cta')} icon={Plus} onPress={onAdd} style={{ marginTop: 4 }} />
+      </View>
+    );
+  }
   const steps = [
     { title: t('library.empty.step1'), icons: true },
     { title: t('library.empty.step2'), sub: t('library.empty.step2Sub') },
@@ -416,4 +474,6 @@ const styles = StyleSheet.create({
   stepDivider: { borderBottomWidth: 1.5, borderBottomColor: colors.line },
   stepNum: { width: 26, height: 26, borderRadius: 13, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center' },
   stepNumText: { fontFamily: fonts.uiBold, fontSize: 12, lineHeight: 17, color: colors.onAction },
+  fromPacks: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, paddingLeft: 8, paddingRight: 10, borderRadius: 14, backgroundColor: colors.tint },
+  fromPacksTick: { width: 30, height: 30, borderRadius: 15, borderWidth: 1.5, borderColor: colors.ink, backgroundColor: colors.action, alignItems: 'center', justifyContent: 'center' },
 });

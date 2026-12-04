@@ -352,7 +352,10 @@
       "step2Sub": "In a minute, in your language.",
       "step3": "It joins the week's menu",
       "step3Sub": "And the shopping list, by itself.",
-      "cta": "Save the first recipe"
+      "cta": "Save the first recipe",
+      "leadPacks": "Save recipes from wherever you see them, or start with a pack we put together.",
+      "packs": "To start right away",
+      "allPacks": "See all {{count}}"
     },
     "emptyTitle": "Your recipe book is empty",
     "noMatches": "No recipes match",
@@ -375,7 +378,9 @@
       "invalid": "That doesn't look like a web link.",
       "error": "Couldn't save the link. Please try again.",
       "pasteAndSave": "Paste the link and save",
-      "orPlaceholder": "Or type or paste a link"
+      "orPlaceholder": "Or type or paste a link",
+      "inPack": "You have it already: it came with the {{pack}} pack.",
+      "openIt": "Open"
     },
     "inbox": {
       "title": "Recently saved",
@@ -436,7 +441,9 @@
       "orType": "Or type another link",
       "paste": "Paste",
       "saveCopied": "Save this link",
-      "type": "Paste or type a link"
+      "type": "Paste or type a link",
+      "pack": "Add a pack",
+      "packHint": "Recipes we put together at Tabooki"
     },
     "light": "Light",
     "hearty": "Hearty",
@@ -493,7 +500,11 @@
     "noneFor": "No recipe has “{{q}}”",
     "searchHint": "To leave an ingredient out: -chorizo",
     "toReviewCount": "To review · {{count}}",
-    "toReviewShort": "To review"
+    "toReviewShort": "To review",
+    "fromPacks": {
+      "title_one": "{{recipes}} from 1 pack",
+      "title_other": "{{recipes}} from {{count}} packs"
+    }
   },
   "taste": {
     "title": "Household tastes",
@@ -1499,5 +1510,61 @@
   "kcal": {
     "out": "{{meal}} out",
     "unknown": "{{meal}} unknown"
+  },
+  "packs": {
+    "languageCode": "en",
+    "recipeCount_one": "{{count}} recipe",
+    "recipeCount_other": "{{count}} recipes",
+    "added": "Added",
+    "inLanguage": {
+      "es": "in Spanish",
+      "en": "in English"
+    },
+    "error": "That didn't work. Try again.",
+    "picker": {
+      "eyebrow": "TO START WITH",
+      "title": "Shall we start with some recipes?",
+      "lead": "Recipe packs we put together at Tabooki. They go into your recipes and you can plan the week straight away. Remove them whenever you like.",
+      "add_one": "Add 1 pack · {{recipes}}",
+      "add_other": "Add {{count}} packs · {{recipes}}",
+      "choose": "Choose one or more packs",
+      "skip": "I'd rather start from scratch"
+    },
+    "list": {
+      "title": "Packs",
+      "lead": "Recipes we put together at Tabooki. When we fix them or add more, they reach you by themselves.",
+      "added": "IN YOUR RECIPES",
+      "toAdd": "TO ADD",
+      "inLanguage": {
+        "es": "IN SPANISH",
+        "en": "IN ENGLISH"
+      },
+      "none": "No packs yet."
+    },
+    "pack": {
+      "eyebrow": "A TABOOKI PACK",
+      "upTo": "≤ {{minutes}} min",
+      "updated": "updated {{when}}",
+      "inLibrary": "In your recipes",
+      "allShown_one": "Its recipe",
+      "allShown_other": "All {{count}} recipes",
+      "someHidden_one": "{{shown}} of {{total}} · {{count}} hidden",
+      "someHidden_other": "{{shown}} of {{total}} · {{count}} hidden",
+      "leave": "Remove pack",
+      "show": "Show",
+      "recipes": "Recipes",
+      "sync": "Its recipes join your recipes and the menu ideas. They stay up to date: when we fix or add one, you get it.",
+      "syncAdded": "They stay up to date: when we fix or add recipes, you get them without doing anything.",
+      "add": "Add its {{recipes}}",
+      "gone": "This pack is gone."
+    },
+    "leave": {
+      "title": "Remove {{pack}}?",
+      "lead_one": "Its recipe leaves your recipes. What you already cooked stays in the history, with your notes.",
+      "lead_other": "Its {{count}} recipes leave your recipes. What you already cooked stays in the history, with your notes.",
+      "planned_one": "1 is on your menu and will be taken off",
+      "planned_other": "{{count}} are on your menu and will be taken off",
+      "confirm": "Remove the pack"
+    }
   }
 }

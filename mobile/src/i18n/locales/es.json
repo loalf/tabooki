@@ -352,7 +352,10 @@
       "step2Sub": "En un minuto, en tu idioma.",
       "step3": "Entra en el menú de la semana",
       "step3Sub": "Y en la lista de la compra, sola.",
-      "cta": "Guardar la primera receta"
+      "cta": "Guardar la primera receta",
+      "leadPacks": "Guarda recetas de donde las veas, o empieza con un pack que hemos preparado.",
+      "packs": "Para empezar ya",
+      "allPacks": "Ver los {{count}}"
     },
     "emptyTitle": "Tu recetario está vacío",
     "noMatches": "Ninguna receta coincide",
@@ -375,7 +378,9 @@
       "invalid": "Eso no parece un enlace web.",
       "error": "No se ha podido guardar el enlace. Inténtalo de nuevo.",
       "pasteAndSave": "Pegar el enlace y guardar",
-      "orPlaceholder": "O escribe o pega un enlace"
+      "orPlaceholder": "O escribe o pega un enlace",
+      "inPack": "Ya la tienes: te llegó con el pack {{pack}}.",
+      "openIt": "Abrir"
     },
     "inbox": {
       "title": "Guardadas hace poco",
@@ -436,7 +441,9 @@
       "orType": "O escribe otro enlace",
       "paste": "Pegar",
       "saveCopied": "Guardar este enlace",
-      "type": "Pega o escribe un enlace"
+      "type": "Pega o escribe un enlace",
+      "pack": "Añadir un pack",
+      "packHint": "Recetas que preparamos en Tabooki"
     },
     "light": "Ligeras",
     "hearty": "Contundentes",
@@ -493,7 +500,11 @@
     "noneFor": "Ninguna receta lleva «{{q}}»",
     "searchHint": "Para quitar un ingrediente: -chorizo",
     "toReviewCount": "Por revisar · {{count}}",
-    "toReviewShort": "Por revisar"
+    "toReviewShort": "Por revisar",
+    "fromPacks": {
+      "title_one": "{{recipes}} de 1 pack",
+      "title_other": "{{recipes}} de {{count}} packs"
+    }
   },
   "taste": {
     "title": "Gustos de la casa",
@@ -1499,5 +1510,61 @@
   "kcal": {
     "out": "{{meal}} fuera",
     "unknown": "{{meal}} sin datos"
+  },
+  "packs": {
+    "languageCode": "es",
+    "recipeCount_one": "{{count}} receta",
+    "recipeCount_other": "{{count}} recetas",
+    "added": "Añadido",
+    "inLanguage": {
+      "es": "en español",
+      "en": "en inglés"
+    },
+    "error": "No se ha podido. Prueba otra vez.",
+    "picker": {
+      "eyebrow": "PARA EMPEZAR",
+      "title": "¿Empezamos con algunas recetas?",
+      "lead": "Packs de recetas que preparamos en Tabooki. Entran en tu recetario y ya puedes planear la semana. Los quitas cuando quieras.",
+      "add_one": "Añadir 1 pack · {{recipes}}",
+      "add_other": "Añadir {{count}} packs · {{recipes}}",
+      "choose": "Elige uno o más packs",
+      "skip": "Prefiero empezar de cero"
+    },
+    "list": {
+      "title": "Packs",
+      "lead": "Recetas que preparamos en Tabooki. Si las corregimos o añadimos otras, te llegan solas.",
+      "added": "EN TUS RECETAS",
+      "toAdd": "PARA AÑADIR",
+      "inLanguage": {
+        "es": "EN ESPAÑOL",
+        "en": "EN INGLÉS"
+      },
+      "none": "Aún no hay packs."
+    },
+    "pack": {
+      "eyebrow": "PACK DE TABOOKI",
+      "upTo": "≤ {{minutes}} min",
+      "updated": "actualizado {{when}}",
+      "inLibrary": "En tus recetas",
+      "allShown_one": "Su receta",
+      "allShown_other": "Sus {{count}} recetas",
+      "someHidden_one": "{{shown}} de {{total}} · {{count}} oculta",
+      "someHidden_other": "{{shown}} de {{total}} · {{count}} ocultas",
+      "leave": "Quitar pack",
+      "show": "Mostrar",
+      "recipes": "Recetas",
+      "sync": "Sus recetas entran en tu recetario y en las ideas para el menú. Se actualizan solas: si corregimos o añadimos alguna, te llega.",
+      "syncAdded": "Se actualizan solas: si corregimos o añadimos recetas, te llegan sin hacer nada.",
+      "add": "Añadir sus {{recipes}}",
+      "gone": "Este pack ya no está."
+    },
+    "leave": {
+      "title": "¿Quitar {{pack}}?",
+      "lead_one": "Su receta sale de tu recetario. Lo que ya cocinasteis se queda en el historial, con tus notas.",
+      "lead_other": "Sus {{count}} recetas salen de tu recetario. Lo que ya cocinasteis se queda en el historial, con tus notas.",
+      "planned_one": "1 está en tu menú y se quita",
+      "planned_other": "{{count}} están en tu menú y se quitan",
+      "confirm": "Quitar el pack"
+    }
   }
 }

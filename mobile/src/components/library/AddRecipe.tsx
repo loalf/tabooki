@@ -1,5 +1,6 @@
 import * as Clipboard from 'expo-clipboard';
-import { AlertCircle, ChevronRight, ClipboardCheck, ClipboardPaste, Link2, RotateCw, Trash2 } from 'lucide-react-native';
+import { router } from 'expo-router';
+import { AlertCircle, ChevronRight, ClipboardCheck, ClipboardPaste, Link2, Package, RotateCw, Trash2 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Platform as OS, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -7,6 +8,7 @@ import { ActivityIndicator, Linking, Platform as OS, Pressable, StyleSheet, Text
 import {
   DUPLICATE_LINK,
   hostOf,
+  IN_PACK_LINK,
   INVALID_LINK,
   isWorking,
   platformLabel,
@@ -68,7 +70,23 @@ export function AddRecipeSheet({ open, onClose, initialText }: { open: boolean; 
       <Text style={styles.sheetTitle} accessibilityRole="header">
         {t('library.add.title')}
       </Text>
-      {open ? <SaveLink initialText={initialText} /> : null}
+      {open ? <SaveLink initialText={initialText} onClose={onClose} /> : null}
+      <Pressable
+        onPress={() => {
+          onClose();
+          router.push('/recetas/packs');
+        }}
+        accessibilityRole="button"
+        style={({ pressed }) => [styles.list, styles.packRow, pressed && { opacity: 0.8 }]}>
+        <View style={styles.packLead}>
+          <Package size={18} color={colors.ink} strokeWidth={2.25} />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={[text.label, { fontSize: 14 }]}>{t('library.add.pack')}</Text>
+          <Text style={[text.small, { fontSize: 12, color: colors.muted }]}>{t('library.add.packHint')}</Text>
+        </View>
+        <ChevronRight size={16} color={colors.ink} strokeWidth={2.25} />
+      </Pressable>
       {sources.length ? (
         <View style={{ gap: 8 }}>
           <Text style={styles.eyebrow}>{t('library.inbox.title')}</Text>
@@ -104,7 +122,7 @@ function useClipboardLink(): { url: string | null; known: boolean } | null {
   return found;
 }
 
-function SaveLink({ initialText }: { initialText?: string }) {
+function SaveLink({ initialText, onClose }: { initialText?: string; onClose: () => void }) {
   const { t } = useTranslation();
   const save = useSaveLink();
   const copied = useClipboardLink();
@@ -127,8 +145,11 @@ function SaveLink({ initialText }: { initialText?: string }) {
   };
   const paste = async () => setUrl((await Clipboard.getStringAsync()).trim());
 
-  const code = save.error instanceof ValidationError ? save.error.violations[0]?.code : undefined;
-  const error = save.error
+  const violation = save.error instanceof ValidationError ? save.error.violations[0] : undefined;
+  const code = violation?.code;
+  // "Ya la tienes": one of the household's packs has this recipe already; open it instead.
+  const inPack = code === IN_PACK_LINK && violation?.payload?.recipe ? violation.payload : null;
+  const error = save.error && !inPack
     ? code === DUPLICATE_LINK
       ? t('library.save.duplicate')
       : code === INVALID_LINK || save.error instanceof ValidationError
@@ -182,6 +203,20 @@ function SaveLink({ initialText }: { initialText?: string }) {
           </Pressable>
         )}
       </View>
+      {inPack ? (
+        <View style={styles.inPack} accessibilityLiveRegion="polite">
+          <Text style={[text.label, { flex: 1, fontSize: 14 }]}>{t('library.save.inPack', { pack: inPack.pack?.title ?? '' })}</Text>
+          <Pressable
+            onPress={() => {
+              onClose();
+              router.push({ pathname: '/recetas/[id]', params: { id: inPack.recipe! } });
+            }}
+            accessibilityRole="button"
+            style={styles.inlineButton}>
+            <Text style={text.label}>{t('library.save.openIt')}</Text>
+          </Pressable>
+        </View>
+      ) : null}
       {error || save.isSuccess ? (
         <Text style={[text.small, { color: error ? colors.action : colors.muted }]} accessibilityLiveRegion="polite">
           {error ?? t('library.save.saved')}
@@ -349,6 +384,9 @@ const styles = StyleSheet.create({
   input: { flex: 1, height: '100%', fontFamily: fonts.uiMedium, fontSize: 15, color: colors.ink, padding: 0 },
   inlineButton: { height: 38, paddingHorizontal: 14, borderRadius: 11, backgroundColor: colors.sunk, alignItems: 'center', justifyContent: 'center' },
   list: { backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.line, borderRadius: 18, overflow: 'hidden' },
+  packRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14 },
+  packLead: { width: 40, height: 40, borderRadius: 12, backgroundColor: colors.sunk, alignItems: 'center', justifyContent: 'center' },
+  inPack: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 14, backgroundColor: colors.tint },
   row: { gap: 10, padding: 12 },
   rowDivider: { borderBottomWidth: 1.5, borderBottomColor: colors.line },
   rowThumb: { width: 56, height: 56, borderRadius: 12, borderWidth: 1.5, borderColor: colors.ink },
