@@ -921,7 +921,9 @@
       "search": "Buscar en tu biblioteca",
       "empty": "No hay recetas que coincidan.",
       "otherMeal": "Pensada para la {{meal}}",
-      "confirmFirm": "Toca otra vez para elegirla igualmente."
+      "confirmFirm": "Toca otra vez para elegirla igualmente.",
+      "dish": "Plato",
+      "now": "Ahora"
     },
     "howWasIt": "¿Qué tal estuvo?",
     "rated_one": "Valorada con {{count}} estrella",

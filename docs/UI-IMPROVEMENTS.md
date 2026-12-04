@@ -18,6 +18,7 @@ Every item below works with what the API already returns, so it only needs front
 | 8 | Recetas | [Show "on the menu" and rating on cards](#8-library-show-on-the-menu-and-rating-on-cards) | ☑ |
 | 9 | Receta | [Tidy the facts above the ingredients](#9-recipe-tidy-the-facts-above-the-ingredients) | ☑ |
 | 10 | Recetas | [Rethink filtering](#10-library-rethink-filtering) | ☑ |
+| 11 | Menú, Hoy | [Pick the side yourself](#11-meal-sheet-pick-the-side-yourself) | ☑ |
 
 ---
 
@@ -199,6 +200,12 @@ Every item below works with what the API already returns, so it only needs front
 **Done 2026-11-24.** Taps in the sheet replace the history entry, so back doesn't step through them. "Borrar" keeps the search words, and the empty state's "Quitar filtros" still clears those too. A protein pill reads "30 g de proteína o más", since "30 g o más" alone says nothing outside the sheet. "Todas" and "Más filtros" are gone from the strings.
 
 ---
+
+## 11. Meal sheet: pick the side yourself
+
+_Added 2026-12-04, after the two-dish meals._ A side can only be shuffled or taken off, and "+ Ponerle acompañamiento" lets the planner choose. "Elegir de mis recetas" only replaces the main, and lists sides first, so tapping one swaps out the main by mistake. Proposal: a Principal / Acompañamiento switch in the picker for mains; the side list shows sides and starters first and sets `side` on the meal (`meal_plan_update_entry`, already in the API).
+
+**Mockup:** [before 1](ui-proposals/11-pick-side/before-1.png) · [before 2](ui-proposals/11-pick-side/before-2.png) · [after 1](ui-proposals/11-pick-side/after-1.png) · [after 2](ui-proposals/11-pick-side/after-2.png) · [after 3](ui-proposals/11-pick-side/after-3.png)
 
 ## Needs backend (nice to have)
 

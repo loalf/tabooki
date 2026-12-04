@@ -10,6 +10,7 @@ import { type MealPlan, type MealPlanEntry, type PlannedRecipe, useRemoveMeal, u
 import { type SwapReason, useSwapFeedback } from '@/api/taste';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
+import { Segmented } from '@/components/Segmented';
 import { useRecipeHref } from '@/components/recipe/open';
 import { Sheet } from '@/components/Sheet';
 import { Thumbnail } from '@/components/Thumbnail';
@@ -76,14 +77,17 @@ export function useTakeOffMenu() {
   return { takeOff, isPending: remove.isPending, isError: remove.isError };
 }
 
-type Step = 'meal' | 'pick' | { why: { id: string; title: string } };
+type Step = 'meal' | { pick: PickFor } | { why: { id: string; title: string } };
+/** Which dish of the meal "Elegir de mis recetas" chooses. */
+type PickFor = 'main' | 'side';
 
 /**
  * "v3 · Comida (sheet)": everything about one planned meal. Cook it, open it, keep it when the
  * week is planned again, take it off (eaten out), servings; swap it for one of three suggestions
  * (each says why), one of your recipes, or let Tabooki pick. After a swap it asks why, now and
  * then: that teaches the household's likings. A main comes with its second dish ("v3 · Comida ·
- * dos platos"): each has its own shuffle, and the side can be taken off or put back.
+ * dos platos"): each has its own shuffle, the side can be taken off or put back, and "Elegir de mis
+ * recetas" chooses either dish.
  */
 export function MealSheet({ plan, entry, onClose }: { plan: MealPlan | null; entry: MealPlanEntry | null; onClose: () => void }) {
   const { t } = useTranslation();
@@ -98,8 +102,8 @@ export function MealSheet({ plan, entry, onClose }: { plan: MealPlan | null; ent
       {open ? (
         step === 'meal' ? (
           <Meal plan={plan} entry={entry} onClose={close} onStep={setStep} />
-        ) : step === 'pick' ? (
-          <Picker plan={plan} entry={entry} onBack={() => setStep('meal')} onDone={close} onSwapped={(was) => (was ? setStep({ why: was }) : close())} />
+        ) : 'pick' in step ? (
+          <Picker plan={plan} entry={entry} dish={step.pick} onBack={() => setStep('meal')} onSwapped={(was) => (was ? setStep({ why: was }) : close())} />
         ) : (
           <SwapWhy recipe={step.why} entry={entry} onDone={close} />
         )
@@ -166,8 +170,8 @@ function Meal({ plan, entry, onClose, onStep }: { plan: MealPlan; entry: MealPla
         </View>
       ) : null}
       {wantsSide ? (
-        <Pressable style={styles.addSide} onPress={() => swapSide.mutate(ids)} disabled={busy} accessibilityRole="button">
-          {swapSide.isPending ? <ActivityIndicator size="small" color={colors.action} /> : <Plus size={16} color={colors.action} strokeWidth={2.5} />}
+        <Pressable style={styles.addSide} onPress={() => onStep({ pick: 'side' })} disabled={busy} accessibilityRole="button">
+          <Plus size={16} color={colors.action} strokeWidth={2.5} />
           <Text style={[text.label, { color: colors.action }]}>{t('menu.sheet.addSide')}</Text>
         </Pressable>
       ) : null}
@@ -261,7 +265,7 @@ function Meal({ plan, entry, onClose, onStep }: { plan: MealPlan; entry: MealPla
 
       {!leftoverOf ? <Suggestions plan={plan} entry={entry} disabled={busy} onChoose={choose} /> : null}
       <View style={{ gap: 4 }}>
-        <Pressable style={styles.pick} onPress={() => onStep('pick')} disabled={busy} accessibilityRole="button">
+        <Pressable style={styles.pick} onPress={() => onStep({ pick: 'main' })} disabled={busy} accessibilityRole="button">
           <Search size={18} color={colors.muted} strokeWidth={2.25} />
           <Text style={[text.body, { color: colors.muted, flex: 1 }]}>{t('plan.sheet.pick')}</Text>
         </Pressable>
@@ -393,34 +397,74 @@ function ReasonPill({ reason }: { reason: Reason }) {
   );
 }
 
-/** "Elegir de mis recetas": the library, the ones for this meal and that fit first. */
-function Picker({ plan, entry, onBack, onSwapped }: { plan: MealPlan; entry: MealPlanEntry; onBack: () => void; onDone: () => void; onSwapped: (was: { id: string; title: string } | null) => void }) {
+/**
+ * "Elegir de mis recetas": the library, the ones for this meal and that fit first. For a main it
+ * chooses either dish ("Principal · Acompañamiento"): sides and starters go to the end of the
+ * mains and to the top of the sides, so a side isn't put in place of the main by mistake.
+ */
+function Picker({
+  plan,
+  entry,
+  dish: initial,
+  onBack,
+  onSwapped,
+}: {
+  plan: MealPlan;
+  entry: MealPlanEntry;
+  dish: PickFor;
+  onBack: () => void;
+  onSwapped: (was: { id: string; title: string } | null) => void;
+}) {
   const { t, i18n } = useTranslation();
   const [q, setQ] = useState('');
   const query = useDebounced(q, 250);
   const { data: recipes = [], isPending } = useRecipes({ q: query, tags: [], favorite: false, needsReview: false });
   const update = useUpdateMeal();
+  const swapSide = useSwapSide();
   // Something the household can't eat needs a second tap.
   const [confirming, setConfirming] = useState<string | null>(null);
+  const twoDishes = entry.recipe?.course === 'main' && !entry.leftoverOfId;
+  const [dish, setDish] = useState<PickFor>(twoDishes ? initial : 'main');
+  const forSide = dish === 'side';
+  const now = forSide ? entry.side?.id : entry.recipe?.id;
   const slot = entry.slot ?? 'dinner';
   const suits = (types?: string[]) => !types?.length || types.includes(slot);
-  const rank = (r: RecipeSummary) => Number(suits(r.mealTypes)) * 2 + Number(!r.tasteConflicts?.length);
+  const isSide = (r: RecipeSummary) => r.course === 'side' || r.course === 'starter';
+  const rank = (r: RecipeSummary) =>
+    Number(r.id === now) * 16 + (twoDishes ? Number(isSide(r) === forSide) * 8 : 0) + Number(suits(r.mealTypes)) * 2 + Number(!r.tasteConflicts?.length);
   const sorted = [...recipes].sort((a, b) => rank(b) - rank(a));
   const was = entry.recipe?.id && !entry.leftoverOfId ? { id: entry.recipe.id, title: entry.recipe.title } : null;
+  const ids = { planId: plan.id!, entry: entry.id! };
   const pick = (id: string) =>
-    update.mutate(
-      { planId: plan.id!, entry: entry.id!, recipe: id },
-      {
-        onSuccess: async () => onSwapped(id !== was?.id && was && (await shouldAskWhy()) ? was : null),
-      },
-    );
+    forSide
+      ? update.mutate({ ...ids, side: id }, { onSuccess: onBack })
+      : update.mutate(
+          { ...ids, recipe: id },
+          {
+            onSuccess: async () => onSwapped(id !== was?.id && was && (await shouldAskWhy()) ? was : null),
+          },
+        );
 
   return (
     <View style={{ gap: 12 }}>
       <Pressable onPress={onBack} hitSlop={8} accessibilityRole="button">
         <Text style={[text.label, { color: colors.muted }]}>← {t('common.back')}</Text>
       </Pressable>
-      <Text style={styles.title}>{t('plan.picker.title', { meal: t(`meal.${slot}`).toLowerCase() })}</Text>
+      <Text style={styles.title}>{twoDishes ? t('plan.sheet.pick') : t('plan.picker.title', { meal: t(`meal.${slot}`).toLowerCase() })}</Text>
+      {twoDishes ? (
+        <Segmented<PickFor>
+          label={t('plan.picker.dish')}
+          value={dish}
+          onChange={(d) => {
+            if (d) setDish(d);
+            setConfirming(null);
+          }}
+          options={[
+            { value: 'main', label: t('menu.sheet.main') },
+            { value: 'side', label: t('menu.sheet.side') },
+          ]}
+        />
+      ) : null}
       <View style={styles.search}>
         <Search size={17} color={colors.muted} strokeWidth={2.25} />
         <TextInput
@@ -443,13 +487,15 @@ function Picker({ plan, entry, onBack, onSwapped }: { plan: MealPlan; entry: Mea
               key={recipe.id}
               disabled={update.isPending}
               onPress={() => (bad?.firm && !asking ? setConfirming(recipe.id!) : pick(recipe.id!))}
-              style={[styles.pickRow, i < sorted.length - 1 && styles.divider, asking && { backgroundColor: colors.tint }]}
+              style={[styles.pickRow, i < sorted.length - 1 && styles.divider, (asking || recipe.id === now) && { backgroundColor: colors.tint }]}
               accessibilityRole="button">
               <Thumbnail src={recipe.source?.thumbnail} style={[styles.pickThumb, bad && { opacity: 0.6 }]} />
               <View style={{ flex: 1, gap: 2 }}>
                 <Text style={[text.label, { fontSize: 14 }]} numberOfLines={2}>
                   {recipe.title}
                 </Text>
+                {recipe.id === now ? <Text style={[styles.meta, { color: colors.action, fontFamily: fonts.uiBold }]}>{t('plan.picker.now')}</Text> : null}
+                {forSide && recipe.course === 'starter' && recipe.id !== now ? <Text style={styles.meta}>{t('menu.sheet.starter')}</Text> : null}
                 {!suits(recipe.mealTypes) ? <Text style={styles.meta}>{t('plan.picker.otherMeal', { meal: t(`meal.${recipe.mealTypes?.[0] ?? 'lunch'}`).toLowerCase() })}</Text> : null}
                 {bad ? (
                   <View style={styles.line}>
@@ -463,6 +509,13 @@ function Picker({ plan, entry, onBack, onSwapped }: { plan: MealPlan; entry: Mea
           );
         })}
       </View>
+      {forSide ? (
+        <Pressable style={styles.surprise} onPress={() => swapSide.mutate(ids, { onSuccess: onBack })} disabled={swapSide.isPending || update.isPending} accessibilityRole="button">
+          {swapSide.isPending ? <ActivityIndicator size="small" color={colors.action} /> : <Wand2 size={16} color={colors.action} strokeWidth={2.25} />}
+          <Text style={[text.label, { color: colors.action }]}>{t('plan.sheet.surprise')}</Text>
+        </Pressable>
+      ) : null}
+      {update.isError || swapSide.isError ? <Text style={[text.small, { color: colors.action }]}>{t('plan.error')}</Text> : null}
     </View>
   );
 }

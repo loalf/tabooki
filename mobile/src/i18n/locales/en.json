@@ -921,7 +921,9 @@
       "search": "Search your library",
       "empty": "No matching recipes.",
       "otherMeal": "Meant for {{meal}}",
-      "confirmFirm": "Tap again to choose it anyway."
+      "confirmFirm": "Tap again to choose it anyway.",
+      "dish": "Dish",
+      "now": "Now"
     },
     "howWasIt": "How was it?",
     "rated_one": "Rated {{count}} star",

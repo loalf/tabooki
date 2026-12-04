@@ -73,6 +73,40 @@
 
   <section class="history" aria-labelledby="done-title">
     <h2 id="done-title">Done</h2>
+    <details class="proposal" id="p11">
+      <summary><span class="num">#11 · Menú, Hoy</span><span class="status done">Built</span><h2>Pick the side yourself</h2></summary>
+      <div class="flow">
+        <h3>Antes</h3>
+        <div class="steps">
+          <figure><figcaption>1 · El acompañamiento solo se baraja o se quita</figcaption><img src="11-pick-side/before-1.png" alt="Meal sheet 'Dos platos', Friday dinner: Principal Salmón al horno con patatas y eneldo and Acompañamiento Arroz blanco con ajo, each with only a shuffle button; below, the tiles Mantener, Sin arroz and Fuera." width="500" height="1033" loading="lazy"></figure>
+          <figure><figcaption>2 · Elegir de mis recetas cambia el principal</figcaption><img src="11-pick-side/before-2.png" alt="'Receta para la cena' picker listing every recipe, with the sides Ensalada verde, Arroz blanco and Pimientos de Padrón at the top; tapping any of them replaces the salmon." width="500" height="1033" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="flow after">
+        <h3>Después</h3>
+        <div class="steps">
+          <figure><figcaption>1 · Elegir de mis recetas: Principal</figcaption><img src="11-pick-side/after-1.png" alt="Picker titled 'Elegir de mis recetas' with a Principal / Acompañamiento switch, Principal selected. The list has only mains and whole meals: the salmon marked 'Ahora', then curry, tortilla and lentejas ('Pensada para la comida')." width="500" height="1033" loading="lazy"></figure>
+          <figure><figcaption>2 · Acompañamiento: tus guarniciones</figcaption><img src="11-pick-side/after-2.png" alt="Same picker with Acompañamiento selected: Arroz blanco con ajo marked 'Ahora', then Ensalada verde, Pimientos de Padrón, Ensalada de garbanzos and Crema de calabaza (Entrante)." width="500" height="1033" loading="lazy"></figure>
+          <figure><figcaption>3 · Tocas Pimientos: el salmón se queda</figcaption><img src="11-pick-side/after-3.png" alt="Back on the meal sheet: Principal Salmón al horno, Acompañamiento Pimientos de Padrón, 'Juntos: 60 min · ≈ 449 kcal por persona', and the tile now says 'Sin pimientos'." width="500" height="1033" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="notes">
+        <div>
+          <h3>Why it's better</h3>
+          <p>You can choose the side you want instead of shuffling until it turns up. The main list stops offering sides, so picking one by mistake can't replace the salmon.</p>
+        </div>
+        <div>
+          <h3>As built</h3>
+          <p>The switch is the app's own segmented control (a cream track, like Menú's other switches). On Principal, sides and starters come after the mains instead of being left out.</p>
+          <h3>What it costs or leaves out</h3>
+          <ul>
+            <li>The switch only shows for mains. "+ Ponerle acompañamiento" opens the picker on Acompañamiento instead of picking one itself; a "Que elija Tabooki" link under the list still lets the app choose.</li>
+            <li>Any recipe can still be searched as a side: sides and starters come first, then the rest.</li>
+            <li>No server change: it already takes a side chosen by hand (3 is the real result). A side for a Plato único is left out.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
     <details class="proposal" id="pb2">
       <summary><span class="num">B2 · Cocinar</span><span class="status done">Built</span><h2>Timers ring with the screen locked</h2></summary>
       <div class="flow after">
