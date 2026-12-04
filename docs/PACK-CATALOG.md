@@ -14,7 +14,7 @@ titles fit 100 characters and descriptions 300.
 |---|------|--------|
 | 1 | La semana resuelta | Built in dev, published there (2026-12-04). Still to do: cover, export, import into prod, publish, move to position 1. |
 | 2 | Cuchara de toda la vida | To build |
-| 3 | Cenas en 20 minutos | Built in dev as a draft, 22 recipes reviewed and fixed (2026-12-04). Still to do: remove 2 recipes (see its section), mark ready, cover, publish, export, import into prod, move to position 2. |
+| 3 | Cenas en 20 minutos | Built in dev, 21 recipes reviewed twice and marked ready (2026-12-04). Still to do: delete the rape in the back office, cover, publish, export, import into prod, move to position 2. |
 | 4 | Batch cooking del domingo | To build |
 | 5 | Que los peques coman de todo | To build |
 | 6 | Pescado dos veces por semana | To build |
@@ -138,12 +138,18 @@ What needed a look in pack 3, on top of those:
   309 kcal/100 g, so a salad came out at 824 kcal a serving. Moving it to `lentils_cooked` brought it
   to 535. Check the canonical key of any cooked or canned legume (`chickpeas_cooked`,
   `pinto_beans_canned` and `lentils_cooked` exist).
+- **Quantities per serving.** The extraction is faithful, so a page's odd portion comes through
+  as it is. Read each recipe as a cook: is it enough, or far too much, for the servings it says?
+- **A new canonical key's food.** The model describes a new food on its own, but may describe it
+  cooked when the recipe weighs it raw (or the other way round). Check its kcal in `food`.
 
 **Fixing without the back office.** Without the admin password you can do the same fixes with
 bundles: `app:pack export "<pack>" /tmp/x.zip`, edit `recipes/*.json` (and `ingredients.json` for a
 new canonical key), zip it again and `app:pack import /tmp/x.zip --into="<pack>"`. Unpublished
 recipes are replaced and go through the same validation. Only the changed text is translated and
-annotated again. A recipe left out of the file **stays in the pack**; remove it in the back office.
+annotated again. Set `"state": "ready"` in a recipe's file to mark it ready on import. A recipe
+left out of the file (drop it from `pack.json` too) **stays in the pack**; delete it in the back
+office.
 
 Then add a **cover** ("Poner portada": JPEG, PNG or WebP up to 5 MB) and publish.
 
@@ -220,15 +226,13 @@ and 14 dinner-type recipes, alternating in the list. Sources: 13 Rechupete, 10 C
 
 > Cenas ligeras para entre semana, listas en lo que se pone la mesa. Pocos ingredientes y casi nada que fregar.
 
-Built in dev on 2026-12-04 from 24 links: 23 extracted, at about $0.11 in AI. Sources of the 22
-kept: 9 Rechupete, 9 Cocina Casera, 4 Directo al Paladar. Every recipe takes 20 minutes or less,
-going by the page's own times; the arroz frito needs rice cooked ahead, and says so. The
-recipes are still "Por revisar": the review pass is done and the fixes are in, so they can be marked
-ready together after a look. **Remove these two in the back office** before publishing: a recipe
-left out of a bundle stays in the pack.
-- #8 Quesadillas de mango (Directo al Paladar): extraction failed.
-- #19 Rape a la plancha con tomillo y romero (Rechupete): the potatoes take 15–20 minutes in the
-  microwave and then rest 5, so it doesn't fit 20 minutes.
+Built in dev on 2026-12-04 from 24 links: 23 extracted, at about $0.11 in AI. Sources of the 21
+kept: 8 Rechupete, 9 Cocina Casera, 4 Directo al Paladar. Every recipe takes 20 minutes or less,
+going by the page's own times; the arroz frito needs rice cooked ahead, and says so. All 21 are
+reviewed, fixed and marked ready. Quesadillas de mango (extraction failed) and gambas al ajillo
+(920 kcal a serving from 20 tablespoons of oil) were deleted. **Still to delete in the back
+office** before publishing: Rape a la plancha con tomillo y romero (Rechupete), whose potatoes
+take 15–20 minutes in the microwave and then rest 5.
 
 **Don't reuse these links:**
 
@@ -241,7 +245,6 @@ left out of a bundle stays in the pack.
 | 5 | Wraps de pollo con salsa de yogur al curry | https://cocina-casera.com/wraps-pollo-la-plancha/ |
 | 6 | Ensalada de lentejas | https://cocina-casera.com/ensalada-de-lentejas/ |
 | 7 | Tortilla de champiñones al ajillo | https://www.abc.es/recetasderechupete/tortilla-de-champinones/82248/ |
-| 9 | Gambas al ajillo | https://www.abc.es/recetasderechupete/gambas-al-ajillo/19825/ |
 | 10 | Pechugas de pollo en salsa de limón | https://cocina-casera.com/pechugas-de-pollo-en-salsa-de-limon/ |
 | 11 | Espaguetis de calabacín con pesto genovés | https://www.abc.es/recetasderechupete/calabacines-con-pesto/24458/ |
 | 12 | Ensalada griega | https://cocina-casera.com/ensalada-griega/ |
@@ -259,8 +262,25 @@ left out of a bundle stays in the pack.
 
 Left out on purpose: crema de verduras (no cream checked came in under 20 minutes), huevos a la
 flamenca (45), tortilla francesa rellena (38), quesadillas de pollo (45), and merluza en papillote
-(none found). Gambas al ajillo comes out at 920 kcal a serving, because the page uses 20
-tablespoons of oil. That's true to the recipe, but it doesn't fit "ligeras".
+(none found).
+
+The second review pass, done reading each recipe as a cook, changed:
+- **Portions the page gets wrong:** César with 100 g of chicken for two (now 250 g, and half the
+  sauce, which made far more than two salads need: 798 → 639 kcal); one courgette for four plates
+  of courgette spaghetti (now four, with half the pesto: 580 → 358 kcal); 300 g of raw rice for two
+  (arroz frito now serves 3); 4 wraps with 500 g of chicken for two (now serves 4, one wrap each).
+- **Steps that still broke 20 minutes:** dry lentils cooked 40 minutes inside a step, cuscús left
+  to cool fully, picatostes in the oven, sepia cleaned from whole. Now canned lentils, served
+  warm, a pan, and "if it isn't cleaned".
+- **Text the steps and list disagree on:** the sándwich club's "ajonesa de ajo negro", oil and
+  "three slices" for four sandwiches; the cilantro the aguacate sandwich never used; the César's
+  two garlic cloves and two yolks.
+- **Wrong labels:** "pescado" on the lemon chicken, "pavo" on the sándwich club, and "baja en
+  calorías" on a 617 kcal burger (now "Hamburguesa de pollo").
+- **Grams:** 2 tbsp of chives weighed 30 g and 6 tbsp of basil 90 g.
+- **Foods:** "fideos noodles" got `ramen_noodles`, instant fried ramen with 4.3 g of salt per
+  100 g. Moved to a new `wheat_noodles`, which the model described as cooked (138 kcal) while the
+  recipe weighs it dry; it was corrected to dry pasta's figures and re-weighed with `app:foods`.
 
 The original plan for this pack:
 
@@ -314,7 +334,7 @@ The original plan for this pack:
   bacalao al pil pil, caballa al horno.
 - **Avoid:** pack 1 already has merluza en salsa verde, merluza a la plancha, lubina al horno,
   bonito encebollado and salmón al horno. Leave those dishes out. Pack 3 has salmón a la plancha,
-  sepia a la plancha, gambas al ajillo and a revuelto de setas y gambas: pick other dishes, or
+  sepia a la plancha and a revuelto de setas y gambas: pick other dishes, or
   clearly different versions.
 - **Slots:** mix lunch and dinner. Favour boneless fish and frozen-friendly recipes, as the
   description promises.
