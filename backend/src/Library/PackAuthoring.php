@@ -7,7 +7,6 @@ namespace App\Library;
 use App\Entity\Pack;
 use App\Entity\PackRecipe;
 use App\Enum\Language;
-use App\Enum\PackRecipeStatus;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
@@ -85,7 +84,7 @@ final readonly class PackAuthoring
     {
         $ready = 0;
         foreach ($pack->getRecipes() as $packRecipe) {
-            if (PackRecipeStatus::Draft === $packRecipe->getStatus() && null !== $packRecipe->recipe()) {
+            if ('review' === $packRecipe->state()) {
                 $this->markReady($packRecipe);
                 ++$ready;
             }
@@ -101,7 +100,13 @@ final readonly class PackAuthoring
         $this->entityManager->flush();
     }
 
-    /** @return array{added: int, retired: int} */
+    /** The whole pack leaves every library, and menus from today on. */
+    public function retire(Pack $pack): void
+    {
+        $this->packs->retire($pack);
+    }
+
+    /** @return array{added: int, corrected: int, retired: int} */
     public function publish(Pack $pack): array
     {
         return $this->packs->publish($pack);

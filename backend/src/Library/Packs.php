@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Library;
 
+use ApiPlatform\Validator\Exception\ValidationException;
 use App\Entity\Household;
 use App\Entity\LibraryEntry;
 use App\Entity\Pack;
@@ -40,6 +41,8 @@ final readonly class Packs
         private IngredientCatalog $catalog,
         private TasteProfileRepository $profiles,
         private NotesQueue $notes,
+        private RecipeFields $fields,
+        private RecipeChanges $changes,
     ) {
     }
 
@@ -130,14 +133,27 @@ final readonly class Packs
 
     /**
      * Publishes the pack, with what is waiting: recipes ready go to every household that has it,
-     * those marked to retire leave them (and their menus, from today on).
+     * fixes to published ones reach them, those marked to retire leave them (and their menus,
+     * from today on).
      *
-     * @return array{added: int, retired: int}
+     * @return array{added: int, corrected: int, retired: int}
+     *
+     * @throws ValidationException when a recipe's fixes no longer make a valid recipe (nothing is published)
      */
     public function publish(Pack $pack): array
     {
         $added = [];
         $retired = [];
+        $corrected = [];
+        // Fixes first: if one doesn't make a valid recipe, nothing has changed yet.
+        foreach ($pack->getRecipes() as $packRecipe) {
+            $recipe = $packRecipe->recipe();
+            if ('corrected' === $packRecipe->state() && null !== $recipe) {
+                $this->fields->apply($recipe, $packRecipe->getCorrections() ?? []);
+                $packRecipe->discardCorrections();
+                $corrected[] = $recipe;
+            }
+        }
         foreach ($pack->getRecipes() as $packRecipe) {
             if (PackRecipeStatus::Ready === $packRecipe->getStatus() && null !== $packRecipe->recipe()) {
                 $packRecipe->markPublished();
@@ -149,6 +165,9 @@ final readonly class Packs
         }
         $pack->markPublished();
         $this->entityManager->flush();
+        foreach ($corrected as $recipe) {
+            $this->changes->saved($recipe);
+        }
 
         $subscribers = $this->subscriberIds($pack);
         if ([] !== $retired) {
@@ -160,14 +179,15 @@ final readonly class Packs
                 ['recipes' => ArrayParameterType::STRING],
             );
         }
-        if ([] !== $added && [] !== $subscribers) {
+        if ([] !== $subscribers && ([] !== $added || [] !== $corrected)) {
             $recipes = $this->recipesOf($added);
             $this->addEntries($pack, $recipes);
-            $this->arrived(array_values(array_filter(array_map(fn (string $id): ?Household => $this->entityManager->find(Household::class, Uuid::fromString($id)), $subscribers))), $recipes);
+            // A fix can bring new ingredients, and changes what households' notes make of it.
+            $this->arrived(array_values(array_filter(array_map(fn (string $id): ?Household => $this->entityManager->find(Household::class, Uuid::fromString($id)), $subscribers))), [...$recipes, ...$corrected]);
         }
         $this->forgetEntries();
 
-        return ['added' => \count($added), 'retired' => \count($retired)];
+        return ['added' => \count($added), 'corrected' => \count($corrected), 'retired' => \count($retired)];
     }
 
     /** The whole pack goes: from every library, and from menus from today on. Past menus keep its recipes. */

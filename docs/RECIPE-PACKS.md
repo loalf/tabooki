@@ -4,7 +4,7 @@ A recipe pack is a list of recipes chosen by hand and maintained by tabooki's ad
 
 Packs matter most for **onboarding**: since open Google sign-up, every new account starts in an empty household, and an empty library gives the planner nothing to work with. With a pack, a new household can plan its first week within a minute of signing in.
 
-Agreed 2026-12-04. Status: the household side of the backend is built (library entries, packs, sync, the endpoints below, `app:pack` to write packs from the console). Not built yet: the back office and its admin API, working copies of published recipes, cover upload, the origin filter, and the app screens.
+Agreed 2026-12-04. Status: the backend is built, both the household side and the admin API (admin accounts with `app:admin:create`, `app:pack` for the console). Not built yet: the back office app (`backoffice/`) and its hosting on admin.tabooki.xyz, the origin filter, and the mobile screens.
 
 ## Decisions
 
@@ -105,7 +105,7 @@ Publishing a pack, or re-publishing its pending changes, applies them in one tra
 
 ### Draft and live versions of a published recipe
 
-Households read the live row, so fixes to a recipe that's already published are made on a **working copy**. That's a second `Recipe` in the pack household with `draftOf → live recipe`. Publishing copies the working copy's fields onto the live row and keeps the live row's id, so library entries, plans and ratings keep pointing at the same recipe. The working copy is then deleted. The back office shows what's pending before publishing ("3 nuevas · 2 corregidas · 1 retirada").
+Households read the live row, so fixes to a recipe that's already published wait as **corrections** on its `PackRecipe`: the fields exactly as a household's `PATCH /recipes/{id}` would send them. (Built this way instead of a second `Recipe` as a working copy: there is nothing to copy, and the fixes go through the same serializer and validation as any edit.) Each fix is checked against what the recipe would become when it is made. Publishing applies the corrections to the live row, keeping its id, so library entries, plans and ratings keep pointing at the same recipe. It then runs the usual side effects: translation, facts, weights, the catalog, and judging against each household's notes. The back office shows what's pending before publishing ("3 nuevas · 2 corregidas · 1 retirada"). Recipes nobody has yet (in review or ready) are edited directly.
 
 ## Household side (mobile/, which also serves the web)
 
@@ -161,15 +161,20 @@ POST   /api/recipes/{id}/report         { kind: amount|ingredient|step|photo|oth
 
 ```
 POST   /api/admin/login · /logout · GET /me
-CRUD   /api/admin/packs                 (+ cover upload, position)
+GET    /api/admin/packs · POST /api/admin/packs · GET/PATCH /api/admin/packs/{id}
+POST   /api/admin/packs/order           { ids[] }  the app's order
+POST   /api/admin/packs/{id}/cover      multipart "file": JPEG, PNG or WebP up to 5 MB
 POST   /api/admin/packs/{id}/links      { urls[] } → sources in the pack household, extraction queued
-GET    /api/admin/packs/{id}/pending
-POST   /api/admin/packs/{id}/publish
-POST   /api/admin/packs/{id}/retire
-GET/PATCH /api/admin/recipes/{id}       (edits the working copy when published)
-POST   /api/admin/recipes/{id}/retire · /extract
-GET    /api/admin/reports · PATCH /api/admin/reports/{id}
+POST   /api/admin/packs/{id}/recipes/order · /publish · /discard · /retire
+POST   /api/admin/pack-recipes/{id}/ready · /retire { retire } · /extract   DELETE (never published only)
+GET    /api/admin/recipes/{id}          the recipe, its source text, its pending corrections
+PATCH  /api/admin/recipes/{id}          direct for drafts, corrections once published
+DELETE /api/admin/recipes/{id}/corrections
+GET    /api/admin/reports · POST /api/admin/reports/{id}/resolve
+GET    /api/admin/costs?month=YYYY-MM
 ```
+
+The pack detail carries each recipe's state (extracting, failed, review, ready, published, corrected, retiring) and `pending`: counts by kind and how many households the publish reaches. It also lists the recipes being retired that are on households' menus from today on, with how many households for each.
 
 ## Pieces that change
 

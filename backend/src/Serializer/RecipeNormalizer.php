@@ -36,7 +36,11 @@ final class RecipeNormalizer implements NormalizerInterface, NormalizerAwareInte
         $normalized = $this->normalizer->normalize($data, $format, [...$context, self::CALLED => true]);
 
         $user = $this->security->getUser();
-        $reader = Language::ofLocale($user instanceof User ? $user->getLocale() : null);
+        if (!$user instanceof User) {
+            // An admin in the back office reads (and edits) recipes as they were written.
+            return $normalized;
+        }
+        $reader = Language::ofLocale($user->getLocale());
         $translation = $reader === $data->getLanguage() ? null : $data->getTranslation();
         if (null === $translation || !\is_array($normalized)) {
             return $normalized;

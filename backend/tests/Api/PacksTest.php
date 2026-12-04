@@ -16,6 +16,7 @@ use App\Entity\Source;
 use App\Entity\User;
 use App\Enum\Language;
 use App\Enum\SourcePlatform;
+use App\Enum\SourceStatus;
 use App\Library\PackAuthoring;
 use App\Library\UrlNormalizer;
 use App\State\CreateSourceProcessor;
@@ -75,8 +76,9 @@ final class PacksTest extends ApiTestCase
     {
         $pack = $this->pack('Cenas rápidas', ['Salmón al horno', 'Pasta al limón']);
         $leo = $this->createUser('leo@example.com', 'Casa de Leo');
-        $this->subscribe($pack, $this->ana);
+        // Ana's client last: the response assertions read the last client made.
         $this->subscribe($pack, $leo);
+        $this->subscribe($pack, $this->ana);
         $salmon = $this->recipeId('Salmón al horno');
 
         $this->client->request('PATCH', '/api/recipes/'.$salmon, ['headers' => ['Content-Type' => 'application/merge-patch+json'], 'json' => [
@@ -306,6 +308,7 @@ final class PacksTest extends ApiTestCase
         }
         $url = 'https://recetas.example/'.$slug;
         $source = new Source($household, $url, self::getContainer()->get(UrlNormalizer::class)->normalize($url), SourcePlatform::Web, null);
+        $source->setStatus(SourceStatus::Ready);
         self::getContainer()->get(EntityManagerInterface::class)->persist($source);
 
         return $source;

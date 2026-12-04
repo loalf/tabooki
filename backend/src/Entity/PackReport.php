@@ -90,6 +90,11 @@ class PackReport
         return $this->createdAt;
     }
 
+    public function getResolvedAt(): ?\DateTimeImmutable
+    {
+        return $this->resolvedAt;
+    }
+
     public function isResolved(): bool
     {
         return null !== $this->resolvedAt;
