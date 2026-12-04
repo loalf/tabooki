@@ -8,6 +8,8 @@
 #   Menú         this week's menu and planning next week
 #   Recetas      the recipe list, search and filters, adding a recipe
 #   Receta       one recipe: viewing it, and editing it
+#   Packs        recipe packs: the picker after sign-up, finding and adding a
+#                pack, and what a pack recipe allows (docs/RECIPE-PACKS.md)
 #   Cocinar      cooking mode, step by step
 #   Compra       the shopping list and its states
 #   Casa         account, household tastes, ingredients, AI costs
@@ -5187,6 +5189,491 @@ board "Receta · añadir paso (sheet)" 390x844 1880,1076 {olla.bg}
         text T "Añadir y seguir" {olla.on-action} font={font.olla-ui} size=14 weight=700 lh=1.448
     rect "Border top" 0,0 390x2 {olla.ink} absolute
 
+page Packs
+
+# Recipe packs (docs/RECIPE-PACKS.md): lists of recipes Tabooki curates, that a
+# household adds to its library. Pack recipes stay linked to the pack: they
+# can be favourited, rated, planned and hidden, but not edited.
+#
+# Rows: how a new household meets packs; finding and adding a pack; one
+# pack recipe and what can be done with it.
+# Pack recipes show the package icon where own recipes show their platform.
+
+text "Fila Primeros pasos" 0,0 "Primeros pasos" {olla.muted} typo={type.section}
+
+# Right after the first sign-in, when the household has no recipes and no
+# packs. Members who join an existing household never see it.
+board "Empezar · elige packs" 390x844 0,56 {olla.bg} layout=column
+  use "Navegación/Status bar"
+  rect "Home indicator" 128,831 134x5 {olla.ink} r=3 absolute
+  board Viewport none w=fill h=fill
+    board Scroll 0,0 none w=390 h=hug layout=column gap=20 padding=8,20,32,20
+      board Intro none w=fill h=hug layout=column gap=8
+        text Eyebrow "PARA EMPEZAR" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        text Title "¿Empezamos con algunas recetas?" {olla.ink} w=fill font={font.olla-display} size=26 lh=1.15
+        text Sub "Packs de recetas que preparamos en Tabooki. Entran en tu recetario y ya puedes planear la semana. Los quitas cuando quieras." {olla.muted} w=fill font={font.olla-ui} size=15 weight=500 lh=1.45
+      board List none w=fill h=hug layout=column gap=12
+        use "Packs/Tarjeta" w=fill name="Cenas rápidas" Estado=Elegir Title="Cenas rápidas" Desc="Listas en 30 minutos o menos, para entre semana." Cover="images/photo-1603894483323-d85f930fa0a3.jpg" N="24 recetas"
+        use "Packs/Tarjeta" w=fill name="Cuchara de siempre" Estado=Elegir Title="Cuchara de siempre" Desc="Lentejas, garbanzos y guisos de los de toda la vida." Cover="images/photo-1601941187195-182cd1e7fc5c.jpg" N="18 recetas"
+        use "Packs/Tarjeta" w=fill name="Verde y ligero" Estado=Elegir Title="Verde y ligero" Desc="Vegetarianas, con mucha verdura y sin complicarse." Cover="images/photo-1600084804976-835d8f5df19f.jpg" N="22 recetas"
+        use "Packs/Tarjeta" w=fill name="Domingo de batch cooking" Estado=Elegir Title="Domingo de batch cooking" Desc="Dos horas de cocina el domingo, comida para toda la semana." Cover="images/photo-1639667870243-ec729a155145.jpg" N="16 recetas"
+        use "Packs/Tarjeta" w=fill name="Pasta night" Estado=Elegir Title="Pasta night" Desc="Weeknight pasta dinners, ready in 20 minutes." Cover="images/photo-1636926592349-776bde912256.jpg" N="15 recetas · en inglés"
+  board Footer {olla.bg} w=fill h=hug layout=column gap=4 padding=12,20,34,20
+    board Añadir {olla.sunk} w=fill h=52 r=16 layout=row padding=0,20 align-items=center justify-content=center
+      text Label "Elige uno o más packs" {olla.muted} font={font.olla-ui} size=17 weight=700 lh=1.448
+    board Saltar none w=fill h=44 layout=row align-items=center justify-content=center
+      text T "Prefiero empezar de cero" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+    rect "Border top" 0,0 390x1.5 {olla.line} absolute
+
+board "Empezar · 2 elegidos" 390x844 470,56 {olla.bg} layout=column
+  use "Navegación/Status bar"
+  rect "Home indicator" 128,831 134x5 {olla.ink} r=3 absolute
+  board Viewport none w=fill h=fill
+    board Scroll 0,0 none w=390 h=hug layout=column gap=20 padding=8,20,32,20
+      board Intro none w=fill h=hug layout=column gap=8
+        text Eyebrow "PARA EMPEZAR" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        text Title "¿Empezamos con algunas recetas?" {olla.ink} w=fill font={font.olla-display} size=26 lh=1.15
+        text Sub "Packs de recetas que preparamos en Tabooki. Entran en tu recetario y ya puedes planear la semana. Los quitas cuando quieras." {olla.muted} w=fill font={font.olla-ui} size=15 weight=500 lh=1.45
+      board List none w=fill h=hug layout=column gap=12
+        use "Packs/Tarjeta" w=fill name="Cenas rápidas" Estado=Elegido Title="Cenas rápidas" Desc="Listas en 30 minutos o menos, para entre semana." Cover="images/photo-1603894483323-d85f930fa0a3.jpg" N="24 recetas"
+        use "Packs/Tarjeta" w=fill name="Cuchara de siempre" Estado=Elegido Title="Cuchara de siempre" Desc="Lentejas, garbanzos y guisos de los de toda la vida." Cover="images/photo-1601941187195-182cd1e7fc5c.jpg" N="18 recetas"
+        use "Packs/Tarjeta" w=fill name="Verde y ligero" Estado=Elegir Title="Verde y ligero" Desc="Vegetarianas, con mucha verdura y sin complicarse." Cover="images/photo-1600084804976-835d8f5df19f.jpg" N="22 recetas"
+        use "Packs/Tarjeta" w=fill name="Domingo de batch cooking" Estado=Elegir Title="Domingo de batch cooking" Desc="Dos horas de cocina el domingo, comida para toda la semana." Cover="images/photo-1639667870243-ec729a155145.jpg" N="16 recetas"
+        use "Packs/Tarjeta" w=fill name="Pasta night" Estado=Elegir Title="Pasta night" Desc="Weeknight pasta dinners, ready in 20 minutes." Cover="images/photo-1636926592349-776bde912256.jpg" N="15 recetas · en inglés"
+  board Footer {olla.bg} w=fill h=hug layout=column gap=4 padding=12,20,34,20
+    board Añadir {olla.action} w=fill h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+      use "Icon/plus-20" name=Icon Glyph={olla.on-action}
+      text Label "Añadir 2 packs · 42 recetas" {olla.on-action} font={font.olla-ui} size=17 weight=700 lh=1.448
+    board Saltar none w=fill h=44 layout=row align-items=center justify-content=center
+      text T "Prefiero empezar de cero" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+    rect "Border top" 0,0 390x1.5 {olla.line} absolute
+
+# After adding packs: the library is full, and says where the recipes came from once.
+board "Recetas · recién llenas" 390x844 940,56 {olla.bg}
+  use "Packs/Pantalla · Recetas" 0,0
+
+# The empty library (if the picker was skipped) offers packs next to saving a link.
+# The three steps card is gone: the buttons and the packs say it.
+board "Recetas · vacía · con packs" 390x844 1410,56 {olla.bg} layout=column
+  use "Navegación/Status bar"
+  board Viewport none w=fill h=fill
+    board Scroll 0,0 none w=390 h=hug layout=column gap=16 padding=4,20,32,20
+      board Header none w=fill h=hug layout=row align-items=center justify-content=space-between
+        board "Title block" none w=hug h=hug layout=column
+          text Title "Recetas" {olla.ink} typo={type.display}
+          text Count "Aún ninguna" {olla.muted} font={font.olla-ui} size=13 weight=700 lh=1.448
+      board Empty none w=fill h=hug layout=column gap=12 padding=4,8,4,8 align-items=center
+        use "Marca/Sello M" name=Sello
+        text Title "Tu recetario está vacío" {olla.ink} font={font.olla-display} size=22 lh=1.448 align=center
+        text Text "Guarda recetas de donde las veas, o empieza con un pack que hemos preparado." {olla.muted} w=300 font={font.olla-ui} size=15 weight=500 lh=1.45 align=center
+      board Packs none w=fill h=hug layout=column gap=10
+        board Head none w=fill h=hug layout=row align-items=center justify-content=space-between
+          text T "Para empezar ya" {olla.ink} font={font.olla-display} size=17 lh=1.448
+          text All "Ver los 5" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+        use "Packs/Tarjeta" w=fill name="Cenas rápidas" Estado=Ver Title="Cenas rápidas" Desc="Listas en 30 minutos o menos, para entre semana." Cover="images/photo-1603894483323-d85f930fa0a3.jpg" N="24 recetas"
+        use "Packs/Tarjeta" w=fill name="Cuchara de siempre" Estado=Ver Title="Cuchara de siempre" Desc="Lentejas, garbanzos y guisos de los de toda la vida." Cover="images/photo-1601941187195-182cd1e7fc5c.jpg" N="18 recetas"
+      board Actions none w=fill h=hug layout=column gap=12 padding=4,0,0,0
+        board Primera {olla.action} w=fill h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+          use "Icon/plus-20" name=Icon Glyph={olla.on-action}
+          text Label "Guardar la primera receta" {olla.on-action} font={font.olla-ui} size=17 weight=700 lh=1.448
+        board Compartir {olla.surface} w=fill h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+          use "Icon/share-2-20" name=Icon
+          text Label "Guardar desde el móvil" {olla.ink} font={font.olla-ui} size=17 weight=700 lh=1.448
+  board "Tab bar" {olla.surface} w=390 h=84 layout=column align-items=center
+    board Items none w=fill h=hug layout=row padding=6,10,0,10 justify-content=space-around
+      board "Tab Hoy" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/cooking-pot-22" name=Icon Glyph={olla.muted}
+        text Label "Hoy" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Menú" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/calendar-days-22" name=Icon Glyph={olla.muted}
+        text Label "Menú" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Compra" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/shopping-basket-22" name=Icon Glyph={olla.muted}
+        text Label "Compra" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Recetas" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill {olla.tint} w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/book-open-22" name=Icon Glyph={olla.action}
+        text Label "Recetas" {olla.ink} font={font.olla-ui} size=11 weight=700 lh=1.448
+    rect "Home indicator" 128,71 134x5 {olla.ink} r=3 absolute
+    rect "Border top" 0,0 390x2 {olla.ink} absolute
+
+text "Fila Explorar packs" 0,1020 "Explorar packs" {olla.muted} typo={type.section}
+
+# The way in, once the library has recipes: the + button's sheet.
+board "Añadir receta (sheet) · con packs" 390x844 0,1076 {olla.bg}
+  use "Packs/Pantalla · Recetas" 0,0 hide=Banner
+  rect Scrim 0,0 390x844 #3A221399
+  board Sheet 0,391.1 {olla.bg} w=390 h=hug r=28,28,0,0 layout=column gap=16 padding=10,20,34,20
+    board "Grabber row" none w=fill h=hug layout=row justify-content=center
+      rect Grabber {olla.line} w=40 h=5 r=3
+    text Title "Añadir una receta" {olla.ink} font={font.olla-display} size=22 lh=1.448
+    board Portapapeles {olla.surface} w=fill h=hug r=18 stroke={olla.ink}/1.5 layout=column gap=12 padding=14
+      board Head none w=fill h=hug layout=row gap=10 align-items=center
+        board Platform {olla.tint} w=40 h=40 r=12 layout=row align-items=center justify-content=center
+          use "Icon/instagram-20" name=Icon Glyph={olla.action}
+        board Text none w=fill h=hug layout=column gap=1
+          text Eyebrow "EN EL PORTAPAPELES" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+          text Url "instagram.com/reel/C9x…" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+      board Guardar {olla.action} w=fill h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+        board Icon w=20 h=20 none
+          path "Icon clipboard-check" "M7.5,1.67 L12.5,1.67 A0.83 0.83 0 0 1 13.33 2.5 L13.33,4.17 A0.83 0.83 0 0 1 12.5 5 L7.5,5 A0.83 0.83 0 0 1 6.67 4.17 L6.67,2.5 A0.83 0.83 0 0 1 7.5 1.67 Z M13.33,3.33 L15,3.33 A1.67 1.67 0 0 1 16.67 5 L16.67,16.67 A1.67 1.67 0 0 1 15 18.33 L5,18.33 A1.67 1.67 0 0 1 3.33 16.67 L3.33,5 A1.67 1.67 0 0 1 5 3.33 L6.67,3.33 M7.5,11.67 L9.17,13.33 L12.5,10" stroke={olla.on-action}/1.67/center cap=round
+        text Label "Guardar este enlace" {olla.on-action} font={font.olla-ui} size=17 weight=700 lh=1.448
+    board "Link field" {olla.surface} w=fill h=48 r=16 stroke={olla.line}/1.5 layout=row gap=10 padding=0,6,0,14 align-items=center
+      use "Icon/link-16" name=Icon Glyph={olla.muted}
+      text Placeholder "O escribe otro enlace" {olla.muted} w=fill typo={type.meta}
+      board Pegar {olla.sunk} w=hug h=36 r=12 layout=row padding=0,12 align-items=center justify-content=center
+        text T "Pegar" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+    board Others none w=fill h=hug r=18 stroke={olla.line}/1.5 layout=column
+      board "Escribirla tú" none w=fill h=hug layout=row gap=12 padding=12,14 align-items=center
+        board Lead {olla.sunk} w=40 h=40 r=12 layout=row align-items=center justify-content=center
+          use "Icon/pencil-line-18" name=Icon
+        board Text none w=fill h=hug layout=column gap=1
+          text T "Escribirla tú" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text S "Título, ingredientes y pasos" {olla.muted} w=fill font={font.olla-ui} size=12 weight=500 lh=1.448
+        use "Icon/chevron-right-16" name=Chevron
+        rect "Border bottom" 0,63 350x1 {olla.line} absolute
+      board "Añadir un pack" none w=fill h=hug layout=row gap=12 padding=12,14 align-items=center
+        board Lead {olla.sunk} w=40 h=40 r=12 layout=row align-items=center justify-content=center
+          use "Icon/package-18" name=Icon
+        board Text none w=fill h=hug layout=column gap=1
+          text T "Añadir un pack" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text S "Recetas que preparamos en Tabooki" {olla.muted} w=fill font={font.olla-ui} size=12 weight=500 lh=1.448
+        use "Icon/chevron-right-16" name=Chevron
+    rect "Border top" 0,0 390x2 {olla.ink} absolute
+
+# Every published pack, those in the reader's language first.
+board Packs 390x844 470,1076 {olla.bg} layout=column
+  use "Navegación/Status bar"
+  board Viewport none w=fill h=fill
+    board Scroll 0,0 none w=390 h=hug layout=column gap=16 padding=4,20,32,20
+      board Back {olla.surface} w=42 h=42 r=21 stroke={olla.ink}/2 layout=row align-items=center justify-content=center
+        use "Icon/arrow-left-19" name=Icon
+      board "Title block" none w=fill h=hug layout=column gap=2
+        text Title "Packs" {olla.ink} typo={type.display}
+        text Sub "Recetas que preparamos en Tabooki. Si las corregimos o añadimos otras, te llegan solas." {olla.muted} w=fill font={font.olla-ui} size=14 weight=500 lh=1.45
+      board "En tus recetas" none w=fill h=hug layout=column gap=10 padding=4,0,0,0
+        text Label "EN TUS RECETAS" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        use "Packs/Tarjeta" w=fill name="Cenas rápidas" Estado=Añadido Title="Cenas rápidas" Desc="Listas en 30 minutos o menos, para entre semana." Cover="images/photo-1603894483323-d85f930fa0a3.jpg" N="24 recetas"
+        use "Packs/Tarjeta" w=fill name="Cuchara de siempre" Estado=Añadido Title="Cuchara de siempre" Desc="Lentejas, garbanzos y guisos de los de toda la vida." Cover="images/photo-1601941187195-182cd1e7fc5c.jpg" N="18 recetas"
+      board "Para añadir" none w=fill h=hug layout=column gap=10 padding=4,0,0,0
+        text Label "PARA AÑADIR" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        use "Packs/Tarjeta" w=fill name="Verde y ligero" Estado=Ver Title="Verde y ligero" Desc="Vegetarianas, con mucha verdura y sin complicarse." Cover="images/photo-1600084804976-835d8f5df19f.jpg" N="22 recetas"
+        use "Packs/Tarjeta" w=fill name="Domingo de batch cooking" Estado=Ver Title="Domingo de batch cooking" Desc="Dos horas de cocina el domingo, comida para toda la semana." Cover="images/photo-1639667870243-ec729a155145.jpg" N="16 recetas"
+      board "En inglés" none w=fill h=hug layout=column gap=10 padding=4,0,0,0
+        text Label "EN INGLÉS" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        use "Packs/Tarjeta" w=fill name="Pasta night" Estado=Ver Title="Pasta night" Desc="Weeknight pasta dinners, ready in 20 minutes." Cover="images/photo-1636926592349-776bde912256.jpg" N="15 recetas · en inglés"
+  board "Tab bar" {olla.surface} w=390 h=84 layout=column align-items=center
+    board Items none w=fill h=hug layout=row padding=6,10,0,10 justify-content=space-around
+      board "Tab Hoy" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/cooking-pot-22" name=Icon Glyph={olla.muted}
+        text Label "Hoy" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Menú" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/calendar-days-22" name=Icon Glyph={olla.muted}
+        text Label "Menú" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Compra" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/shopping-basket-22" name=Icon Glyph={olla.muted}
+        text Label "Compra" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Recetas" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill {olla.tint} w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/book-open-22" name=Icon Glyph={olla.action}
+        text Label "Recetas" {olla.ink} font={font.olla-ui} size=11 weight=700 lh=1.448
+    rect "Home indicator" 128,71 134x5 {olla.ink} r=3 absolute
+    rect "Border top" 0,0 390x2 {olla.ink} absolute
+
+# One pack, before adding it.
+board Pack 390x844 940,1076 {olla.bg}
+  board Viewport 390x684 0,0 none
+    board Scroll 390x1400 0,0 none
+      image Hero 0,0 390x240 "images/photo-1603894483323-d85f930fa0a3.jpg"
+      board Body 0,212 {olla.bg} w=390 h=hug r=28,28,0,0 layout=column gap=16 padding=22,20,40,20
+        board Eyebrow none w=hug h=hug layout=row gap=8 align-items=center
+          use "Marca/Sello S" name=Sello
+          text T "PACK DE TABOOKI" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        text Title "Cenas rápidas" {olla.ink} w=fill font={font.olla-display} size=26 lh=1.15
+        text Desc "Listas en 30 minutos o menos, para entre semana. Mucho horno y sartén, y poco esperar." {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.45
+        board Facts none w=fill h=hug layout=row gap=7 align-items=center
+          use "Icon/package-15" name="Count icon"
+          text Count "24 recetas" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text Dot "·" {olla.muted} typo={type.meta}
+          use "Icon/timer-15" name="Time icon"
+          text Time "≤ 30 min" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text "Dot 2" "·" {olla.muted} typo={type.meta}
+          text Updated "actualizado hace 3 días" {olla.muted} typo={type.meta}
+        board Note none w=fill h=hug layout=row gap=6
+          use "Icon/info-13" name=Icon Glyph={olla.muted}
+          text T "Sus recetas entran en tu recetario y en las ideas para el menú. Se actualizan solas: si corregimos o añadimos alguna, te llega." {olla.muted} w=fill font={font.olla-ui} size=12 weight=500 lh=1.4
+        board "Recetas head" none w=fill h=hug layout=row padding=6,0,0,0 align-items=center justify-content=space-between
+          text T "Recetas" {olla.ink} typo={type.section}
+          text N "24" {olla.muted} font={font.olla-ui} size=13 weight=500 lh=1.448
+        board Lista none w=fill h=hug layout=column gap=4
+          use "Packs/Fila receta" w=fill name="Salmón al horno" Estado=Normal Title="Salmón al horno" Photo="images/photo-1603894483323-d85f930fa0a3.jpg" Meta="25 min · 480 kcal"
+          use "Packs/Fila receta" w=fill name="Tortilla de patatas jugosa" Estado=Normal Title="Tortilla de patatas jugosa" Photo="images/photo-1696540008990-c79a946ac17d.jpg" Meta="30 min · 510 kcal"
+          use "Packs/Fila receta" w=fill name="Pasta al limón con alcaparras" Estado=Normal Title="Pasta al limón con alcaparras" Photo="images/photo-1636926592349-776bde912256.jpg" Meta="20 min · 540 kcal"
+          use "Packs/Fila receta" w=fill name="Ensalada griega" Estado=Normal Title="Ensalada griega" Photo="images/photo-1600084804976-835d8f5df19f.jpg" Meta="10 min · 210 kcal"
+          use "Packs/Fila receta" w=fill name="Pollo al curry de Sara" Estado=Normal Title="Pollo al curry de Sara" Photo="images/photo-1518710339019-eee82fe8d97f.jpg" Meta="25 min · 590 kcal"
+  use "Navegación/Status bar" 0,0 Time.color={olla.surface} Icon-signal/Glyph={olla.surface} Icon-wifi/Glyph={olla.surface} Icon-battery-full/Glyph={olla.surface}
+  board arrow-left 42x42 16,60 {olla.surface} r=21 stroke={olla.ink}/2 layout=row align-items=center justify-content=center
+    use "Icon/arrow-left-19" name=Icon
+  board "Action bar" 390x76 0,684 {olla.surface} layout=row gap=12 padding=0,20 align-items=center
+    board Añadir {olla.action} w=fill h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+      use "Icon/plus-20" name=Icon Glyph={olla.on-action}
+      text Label "Añadir sus 24 recetas" {olla.on-action} font={font.olla-ui} size=17 weight=700 lh=1.448
+    rect "Border top" 0,0 390x1.5 {olla.line} absolute
+  board "Tab bar" 390x84 0,760 {olla.surface} w=390 h=84 layout=column align-items=center
+    board Items none w=fill h=hug layout=row padding=6,10,0,10 justify-content=space-around
+      board "Tab Hoy" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/cooking-pot-22" name=Icon Glyph={olla.muted}
+        text Label "Hoy" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Menú" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/calendar-days-22" name=Icon Glyph={olla.muted}
+        text Label "Menú" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Compra" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/shopping-basket-22" name=Icon Glyph={olla.muted}
+        text Label "Compra" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Recetas" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill {olla.tint} w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/book-open-22" name=Icon Glyph={olla.action}
+        text Label "Recetas" {olla.ink} font={font.olla-ui} size=11 weight=700 lh=1.448
+    rect "Home indicator" 128,71 134x5 {olla.ink} r=3 absolute
+    rect "Border top" 0,0 390x2 {olla.ink} absolute
+
+# Added: the button becomes its state, and one recipe the household hid shows
+# where it was, ready to come back.
+board "Pack · añadido" 390x844 1410,1076 {olla.bg}
+  use "Packs/Pantalla · Pack añadido" 0,0
+
+board "Quitar pack (sheet)" 390x844 1880,1076 {olla.bg}
+  use "Packs/Pantalla · Pack añadido" 0,0
+  rect Scrim 0,0 390x844 #3A221399
+  board Sheet 0,422.9 {olla.bg} w=390 h=hug r=28,28,0,0 layout=column gap=16 padding=10,20,34,20
+    board "Grabber row" none w=fill h=hug layout=row justify-content=center
+      rect Grabber {olla.line} w=40 h=5 r=3
+    text Title "¿Quitar Cenas rápidas?" {olla.ink} font={font.olla-display} size=22 lh=1.448
+    text Text "Sus 23 recetas salen de tu recetario. Lo que ya cocinasteis se queda en el historial, con tus notas." {olla.muted} w=fill font={font.olla-ui} size=15 weight=500 lh=1.45
+    board Aviso {olla.tint} w=fill h=hug r=16 layout=row gap=10 padding=12,14 align-items=start
+      use "Icon/triangle-alert-17" name=Icon Glyph={olla.action}
+      board Text none w=fill h=hug layout=column gap=4
+        text T "3 están en tu menú y se quitan" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
+        board "Jue" none w=fill h=hug layout=row gap=8 align-items=center
+          text D "Jue" {olla.ink} w=34 font={font.olla-ui} size=13 weight=700 lh=1.448
+          text R "Salmón al horno" {olla.ink} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+        board "Vie" none w=fill h=hug layout=row gap=8 align-items=center
+          text D "Vie" {olla.ink} w=34 font={font.olla-ui} size=13 weight=700 lh=1.448
+          text R "Pasta al limón con alcaparras" {olla.ink} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+        board "Dom" none w=fill h=hug layout=row gap=8 align-items=center
+          text D "Dom" {olla.ink} w=34 font={font.olla-ui} size=13 weight=700 lh=1.448
+          text R "Ensalada griega" {olla.ink} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+    board Buttons none w=fill h=hug layout=column gap=12 padding=4,0,0,0
+      board Quitar {olla.action} w=fill h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+        text Label "Quitar el pack" {olla.on-action} font={font.olla-ui} size=17 weight=700 lh=1.448
+      board Cancelar {olla.surface} w=fill h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+        text Label "Cancelar" {olla.ink} font={font.olla-ui} size=17 weight=700 lh=1.448
+    rect "Border top" 0,0 390x2 {olla.ink} absolute
+
+text "Fila Una receta de un pack" 0,2040 "Una receta de un pack" {olla.muted} typo={type.section}
+
+# The pack shows above the source: the creator still gets the credit.
+# Rating, favourite and the menu are the household's own.
+board "Receta de un pack" 390x844 0,2096 {olla.bg}
+  use "Packs/Pantalla · Receta" 0,0
+
+# No Editar, Extraer de nuevo or Borrar: a pack recipe is fixed by Tabooki.
+board "Receta de un pack · más opciones (sheet)" 390x844 470,2096 {olla.bg}
+  use "Packs/Pantalla · Receta" 0,0
+  rect Scrim 0,0 390x844 #3A221399
+  board Sheet 0,389.4 {olla.bg} w=390 h=hug r=28,28,0,0 layout=column gap=14 padding=10,20,34,20
+    board "Grabber row" none w=fill h=hug layout=row justify-content=center
+      rect Grabber {olla.line} w=40 h=5 r=3
+    text T "Lentejas estofadas con chorizo" {olla.muted} font={font.olla-ui} size=15 weight=700 lh=1.448
+    board Acciones {olla.surface} w=fill h=hug r=18 stroke={olla.line}/1.5 layout=column
+      board "Ver el pack" none w=fill h=hug layout=row gap=12 padding=12,14 align-items=center
+        board Lead {olla.sunk} w=36 h=36 r=11 layout=row align-items=center justify-content=center
+          use "Icon/package-17" name=Icon
+        board Text none w=fill h=hug layout=column
+          text T "Ver el pack" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text S "Cuchara de siempre · 18 recetas" {olla.muted} w=fill font={font.olla-ui} size=12 weight=500 lh=1.448
+        rect "Border bottom" 0,60.7 350x1 {olla.line} absolute
+      board "Ver el texto original" none w=fill h=hug layout=row gap=12 padding=12,14 align-items=center
+        board Lead {olla.sunk} w=36 h=36 r=11 layout=row align-items=center justify-content=center
+          use "Icon/file-text-17" name=Icon
+        board Text none w=fill h=hug layout=column
+          text T "Ver el texto original" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text S "El caption tal cual" {olla.muted} w=fill font={font.olla-ui} size=12 weight=500 lh=1.448
+        rect "Border bottom" 0,60.7 350x1 {olla.line} absolute
+      board "Abrir en Instagram" none w=fill h=hug layout=row gap=12 padding=12,14 align-items=center
+        board Lead {olla.sunk} w=36 h=36 r=11 layout=row align-items=center justify-content=center
+          use "Icon/instagram-17" name=Icon
+        board Text none w=fill h=hug layout=column
+          text T "Abrir en Instagram" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text S "@cocinaconsara" {olla.muted} w=fill font={font.olla-ui} size=12 weight=500 lh=1.448
+        rect "Border bottom" 0,60.7 350x1 {olla.line} absolute
+      board "Avisar de un error" none w=fill h=hug layout=row gap=12 padding=12,14 align-items=center
+        board Lead {olla.sunk} w=36 h=36 r=11 layout=row align-items=center justify-content=center
+          use "Icon/triangle-alert-17" name=Icon
+        board Text none w=fill h=hug layout=column
+          text T "Avisar de un error" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text S "Una cantidad, un paso… Lo revisamos" {olla.muted} w=fill font={font.olla-ui} size=12 weight=500 lh=1.448
+        rect "Border bottom" 0,60.7 350x1 {olla.line} absolute
+      board "Ocultar" none w=fill h=hug layout=row gap=12 padding=12,14 align-items=center
+        board Lead {olla.tint} w=36 h=36 r=11 layout=row align-items=center justify-content=center
+          use "Icon/eye-off-17" name=Icon Glyph={olla.action}
+        board Text none w=fill h=hug layout=column
+          text T "Ocultar de mis recetas" {olla.action} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text S "Sale del recetario y de las sugerencias" {olla.muted} w=fill font={font.olla-ui} size=12 weight=500 lh=1.448
+    board Note none w=fill h=hug layout=row gap=6 padding=0,4
+      use "Icon/info-13" name=Icon Glyph={olla.muted}
+      text T "Las recetas de un pack no se editan. Si algo está mal, avísanos y lo corregimos para todos." {olla.muted} w=fill font={font.olla-ui} size=12 weight=500 lh=1.4
+    rect "Border top" 0,0 390x2 {olla.ink} absolute
+
+# Hiding a recipe that is planned says so before it goes.
+board "Ocultar receta (sheet)" 390x844 940,2096 {olla.bg}
+  use "Packs/Pantalla · Receta" 0,0
+  rect Scrim 0,0 390x844 #3A221399
+  board Sheet 0,469.2 {olla.bg} w=390 h=hug r=28,28,0,0 layout=column gap=16 padding=10,20,34,20
+    board "Grabber row" none w=fill h=hug layout=row justify-content=center
+      rect Grabber {olla.line} w=40 h=5 r=3
+    text Title "¿Ocultar esta receta?" {olla.ink} font={font.olla-display} size=22 lh=1.448
+    text Text "Sale de tu recetario y Tabooki no te la volverá a sugerir. La recuperas desde el pack cuando quieras." {olla.muted} w=fill font={font.olla-ui} size=15 weight=500 lh=1.45
+    board Aviso {olla.tint} w=fill h=hug r=16 layout=row gap=10 padding=12,14 align-items=start
+      use "Icon/triangle-alert-17" name=Icon Glyph={olla.action}
+      board Text none w=fill h=hug layout=column gap=4
+        text T "Está en tu menú del jueves" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
+        text S "Quitamos esa comida y puedes elegir otra." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.4
+    board Buttons none w=fill h=hug layout=column gap=12 padding=4,0,0,0
+      board Ocultar {olla.action} w=fill h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+        use "Icon/eye-off-17" name=Icon Glyph={olla.on-action}
+        text Label "Ocultar receta" {olla.on-action} font={font.olla-ui} size=17 weight=700 lh=1.448
+      board Cancelar {olla.surface} w=fill h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+        text Label "Cancelar" {olla.ink} font={font.olla-ui} size=17 weight=700 lh=1.448
+    rect "Border top" 0,0 390x2 {olla.ink} absolute
+
+# The report goes to the back office's inbox.
+board "Avisar de un error (sheet)" 390x844 1410,2096 {olla.bg}
+  use "Packs/Pantalla · Receta" 0,0
+  rect Scrim 0,0 390x844 #3A221399
+  board Sheet 0,392.7 {olla.bg} w=390 h=hug r=28,28,0,0 layout=column gap=16 padding=10,20,34,20
+    board "Grabber row" none w=fill h=hug layout=row justify-content=center
+      rect Grabber {olla.line} w=40 h=5 r=3
+    board Head none w=fill h=hug layout=column gap=2
+      text Title "¿Qué está mal?" {olla.ink} font={font.olla-display} size=22 lh=1.448
+      text Sub "En Lentejas estofadas con chorizo" {olla.muted} font={font.olla-ui} size=13 weight=700 lh=1.448
+    board Chips none w=fill h=hug layout=column gap=8
+      board Row none w=hug h=hug layout=row gap=8
+        board "Una cantidad" {olla.ink} w=hug h=36 r=18 stroke={olla.ink}/1.5 layout=row gap=6 padding=0,12 align-items=center
+          use "Icon/check-14" name=Icon Glyph={olla.on-action}
+          text T "Una cantidad" {olla.on-action} font={font.olla-ui} size=13 weight=700 lh=1.448
+        board "Un ingrediente" {olla.surface} w=hug h=36 r=18 stroke={olla.line}/1.5 layout=row gap=6 padding=0,12 align-items=center
+          text T "Un ingrediente" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+        board "Un paso" {olla.surface} w=hug h=36 r=18 stroke={olla.line}/1.5 layout=row gap=6 padding=0,12 align-items=center
+          text T "Un paso" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+      board "Row 2" none w=hug h=hug layout=row gap=8
+        board "La foto" {olla.surface} w=hug h=36 r=18 stroke={olla.line}/1.5 layout=row gap=6 padding=0,12 align-items=center
+          text T "La foto" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+        board "Otra cosa" {olla.surface} w=hug h=36 r=18 stroke={olla.line}/1.5 layout=row gap=6 padding=0,12 align-items=center
+          text T "Otra cosa" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+    board Field {olla.surface} w=fill h=104 r=16 stroke={olla.ink}/1.5 layout=column padding=12,14
+      text V "En el vídeo usa 400 g de lentejas, no 300 g." {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.45
+    board Note none w=fill h=hug layout=row gap=6 padding=0,4
+      use "Icon/info-13" name=Icon Glyph={olla.muted}
+      text T "Lo revisamos y, si hay que corregirla, se arregla en todas las casas que la tienen." {olla.muted} w=fill font={font.olla-ui} size=12 weight=500 lh=1.4
+    board Enviar {olla.action} w=fill h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+      text Label "Enviar el aviso" {olla.on-action} font={font.olla-ui} size=17 weight=700 lh=1.448
+    rect "Border top" 0,0 390x2 {olla.ink} absolute
+
+# Filters gain where the recipes come from: your own, or each pack you have.
+board "Filtros · de dónde vienen (sheet)" 390x844 1880,2096 {olla.bg}
+  use "Packs/Pantalla · Recetas" 0,0 hide=Banner
+  rect Scrim 0,0 390x844 #3A221399
+  board Sheet 390x752 0,92 {olla.bg} r=28,28,0,0 layout=column
+    board Top none w=fill h=hug layout=column gap=10 padding=10,20,6,20
+      board "Grabber row" none w=fill h=hug layout=row justify-content=center
+        rect Grabber {olla.line} w=40 h=5 r=3
+      board Head none w=fill h=hug layout=row align-items=center justify-content=space-between
+        board "Title group" none w=hug h=hug layout=row gap=8 align-items=center
+          text T "Filtros" {olla.ink} font={font.olla-display} size=22 lh=1.448
+          board Badge {olla.action} w=24 h=24 r=12 layout=row align-items=center justify-content=center
+            text N "1" {olla.on-action} font={font.olla-ui} size=12 weight=700 lh=1.448
+        text Clear "Borrar" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+    board Body none w=fill h=fill clip=no layout=column gap=22 padding=6,20,20,20
+      board "De dónde vienen" none w=fill h=hug layout=column gap=10
+        text Label "DE DÓNDE VIENEN" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        board Row none w=hug h=hug layout=row gap=8
+          board "Mías" {olla.surface} w=hug h=36 r=18 stroke={olla.line}/1.5 layout=row gap=6 padding=0,12 align-items=center
+            text T "Mías" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+          board "Cenas rápidas" {olla.ink} w=hug h=36 r=18 stroke={olla.ink}/1.5 layout=row gap=6 padding=0,12 align-items=center
+            use "Icon/check-14" name=Icon Glyph={olla.on-action}
+            text T "Cenas rápidas" {olla.on-action} font={font.olla-ui} size=13 weight=700 lh=1.448
+        board "Row 2" none w=hug h=hug layout=row gap=8
+          board "Cuchara de siempre" {olla.surface} w=hug h=36 r=18 stroke={olla.line}/1.5 layout=row gap=6 padding=0,12 align-items=center
+            text T "Cuchara de siempre" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+      board Atajos none w=fill h=hug layout=column gap=10
+        text Label "ATAJOS" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        board Row none w=fill h=hug layout=row gap=10
+          board Favoritas {olla.surface} w=fill h=52 r=16 stroke={olla.line}/1.5 layout=row gap=10 padding=0,12 align-items=center
+            board "Icon wrap" {olla.sunk} w=30 h=30 r=10 layout=row align-items=center justify-content=center
+              use "Icon/heart-15" name=Icon
+            text T "Favoritas" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
+            text N "4" {olla.muted} font={font.olla-ui} size=13 weight=500 lh=1.448
+          board "Os encajan" {olla.surface} w=fill h=52 r=16 stroke={olla.line}/1.5 layout=row gap=10 padding=0,12 align-items=center
+            board "Icon wrap" {olla.sunk} w=30 h=30 r=10 layout=row align-items=center justify-content=center
+              use "Icon/sparkles-15" name=Icon
+            text T "Encajan" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
+            text N "11" {olla.muted} font={font.olla-ui} size=13 weight=500 lh=1.448
+        board "Row 2" none w=fill h=hug layout=row gap=10
+          board "Rápidas" {olla.surface} w=fill h=52 r=16 stroke={olla.line}/1.5 layout=row gap=10 padding=0,12 align-items=center
+            board "Icon wrap" {olla.sunk} w=30 h=30 r=10 layout=row align-items=center justify-content=center
+              use "Icon/timer-15" name=Icon
+            text T "Rápidas" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
+            text N "24" {olla.muted} font={font.olla-ui} size=13 weight=500 lh=1.448
+          board Vegetarianas {olla.surface} w=fill h=52 r=16 stroke={olla.line}/1.5 layout=row gap=10 padding=0,12 align-items=center
+            board "Icon wrap" {olla.sunk} w=30 h=30 r=10 layout=row align-items=center justify-content=center
+              use "Icon/leaf-15" name=Icon
+            text T "Vegetarianas" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
+            text N "3" {olla.muted} font={font.olla-ui} size=13 weight=500 lh=1.448
+      board "Cómo de llena" none w=fill h=hug layout=column gap=8
+        text Label "CUÁNTO LLENA" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        board Segmented {olla.sunk} w=fill h=hug r=14 layout=row gap=4 padding=4
+          board Cualquiera #00000000 w=fill h=38 r=10 layout=row align-items=center justify-content=center
+            text T "Cualquiera" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+          board Ligeras {olla.ink} w=fill h=38 r=10 layout=row align-items=center justify-content=center
+            text T "Ligeras" {olla.on-action} font={font.olla-ui} size=13 weight=700 lh=1.448
+          board Contundentes #00000000 w=fill h=38 r=10 layout=row align-items=center justify-content=center
+            text T "Contundentes" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+    board Footer {olla.bg} w=fill h=hug layout=row padding=12,20,30,20
+      board Ver {olla.action} w=fill h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+        use "Icon/search-20" name=Icon Glyph={olla.on-action}
+        text Label "Ver 24 de 54 recetas" {olla.on-action} font={font.olla-ui} size=17 weight=700 lh=1.448
+      rect "Border top" 0,0 390x1.5 {olla.line} absolute
+    rect "Border top" 0,0 390x2 {olla.ink} absolute
+
+# Saving a link that one of the household's packs already has: no new extraction.
+board "Ya está en tus recetas (sheet)" 390x844 2350,2096 {olla.bg}
+  use "Packs/Pantalla · Recetas" 0,0 hide=Banner
+  rect Scrim 0,0 390x844 #3A221399
+  board Sheet 0,449.9 {olla.bg} w=390 h=hug r=28,28,0,0 layout=column gap=16 padding=10,20,34,20
+    board "Grabber row" none w=fill h=hug layout=row justify-content=center
+      rect Grabber {olla.line} w=40 h=5 r=3
+    text Title "Ya la tienes" {olla.ink} font={font.olla-display} size=22 lh=1.448
+    text Text "Este enlace es de una receta que te llegó con el pack Cenas rápidas. No hace falta guardarla otra vez." {olla.muted} w=fill font={font.olla-ui} size=15 weight=500 lh=1.45
+    board Receta {olla.surface} w=fill h=hug r=18 stroke={olla.line}/1.5 layout=column padding=6,12
+      use "Packs/Fila receta" w=fill name="Salmón al horno" Estado=Normal Title="Salmón al horno" Photo="images/photo-1603894483323-d85f930fa0a3.jpg" Meta="25 min · 480 kcal"
+    board Buttons none w=fill h=hug layout=column gap=4 padding=4,0,0,0
+      board Abrir {olla.action} w=fill h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+        text Label "Abrir la receta" {olla.on-action} font={font.olla-ui} size=17 weight=700 lh=1.448
+      board Vale none w=fill h=44 layout=row align-items=center justify-content=center
+        text T "Vale" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+    rect "Border top" 0,0 390x2 {olla.ink} absolute
+
+
 page Cocinar
 
 board "Cocinar · prepara" 390x844 0,0 {olla.bg} layout=column
@@ -8309,6 +8796,451 @@ component "Recetas/Tarjeta" 574,856.5 none w=167 h=hug layout=column gap=8
       use "Icon/instagram-13" name=Platform Glyph={olla.muted}
       text Meta-text "45 min · ★ 5 · 620 kcal" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
 
+# ---- Recipe packs (docs/RECIPE-PACKS.md) ----
+
+# A pack in a list. Elegir/Elegido: the picker after sign-up, a tap ticks it.
+# Ver/Añadido: the Packs screen and the empty library, a tap opens the pack.
+component "Packs/Tarjeta" 0,1300 {olla.surface} w=350 h=hug r=20 stroke={olla.line}/1.5 layout=row gap=14 padding=12 align-items=center
+  variant Estado=Elegir
+  variant Estado=Elegido {olla.tint} stroke={olla.action}/2 Tick={olla.action} show=Check
+  variant Estado=Ver hide=Tick show=Chevron
+  variant Estado=Añadido hide=Tick show=Chevron,Added
+  image Cover "images/photo-1603894483323-d85f930fa0a3.jpg" w=80 h=80 r=14 stroke={olla.ink}/1.5
+  board Text none w=fill h=hug layout=column gap=3
+    text Title "Cenas rápidas" {olla.ink} w=fill font={font.olla-ui} size=16 weight=700 lh=1.3
+    text Desc "Listas en 30 minutos o menos, para entre semana." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.35
+    board Meta none w=hug h=hug layout=row gap=5 padding=2,0,0,0 align-items=center
+      use "Icon/package-13" name=Icon Glyph={olla.muted}
+      text N "24 recetas" {olla.muted} font={font.olla-ui} size=12 weight=700 lh=1.448
+      board Added hidden none w=hug h=hug layout=row gap=4 align-items=center
+        text Dot "·" {olla.muted} font={font.olla-ui} size=12 weight=700 lh=1.448
+        use "Icon/check-12" name="Added icon" Glyph={olla.action}
+        text T "Añadido" {olla.action} font={font.olla-ui} size=12 weight=700 lh=1.448
+  board Tick {olla.surface} w=28 h=28 r=14 stroke={olla.ink}/1.5 layout=row align-items=center justify-content=center
+    use "Icon/check-15" name=Check hidden Glyph={olla.on-action}
+  use "Icon/chevron-right-16" name=Chevron hidden Glyph={olla.muted}
+
+# A recipe in a pack's list. Oculta: the household hid it; Mostrar brings it back.
+component "Packs/Fila receta" 0,1700 none w=350 h=hug layout=row gap=12 padding=6,0 align-items=center
+  variant Estado=Normal
+  variant Estado=Oculta Photo.opacity=0.45 Title.color={olla.muted} hide=Chevron show=Mostrar
+  image Photo "images/photo-1603894483323-d85f930fa0a3.jpg" w=56 h=56 r=12 stroke={olla.ink}/1.5
+  board Text none w=fill h=hug layout=column gap=1
+    text Title "Salmón al horno" {olla.ink} w=fill font={font.olla-ui} size=15 weight=700 lh=1.3
+    text Meta "25 min · 480 kcal" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+  use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
+  board Mostrar hidden {olla.surface} w=hug h=34 r=12 stroke={olla.ink}/1.5 layout=row gap=6 padding=0,12 align-items=center
+    text T "Mostrar" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+
+# The library of a household that started from two packs. Banner: right
+# after adding them (hide it when the screen is a background).
+component "Packs/Pantalla · Recetas" 390x844 0,1900 {olla.bg} layout=column
+  use "Navegación/Status bar"
+  board Viewport none w=fill h=fill
+    board Scroll 0,0 none w=390 h=hug layout=column gap=16 padding=4,20,32,20
+      board Header none w=fill h=hug layout=row align-items=center justify-content=space-between
+        board "Title block" none w=hug h=hug layout=column
+          text Title "Recetas" {olla.ink} typo={type.display}
+          text Count "42 recetas" {olla.muted} font={font.olla-ui} size=13 weight=700 lh=1.448
+        board "Añadir" {olla.action} w=48 h=48 r=24 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row align-items=center justify-content=center
+          use "Icon/plus-24" name=Icon Glyph={olla.on-action}
+      board Banner {olla.tint} w=fill h=hug r=14 layout=row gap=10 padding=8,10,8,8 align-items=center
+        board Tick {olla.action} w=30 h=30 r=15 stroke={olla.ink}/1.5 layout=row align-items=center justify-content=center
+          use "Icon/check-15" name=Icon Glyph={olla.on-action}
+        board Text none w=fill h=hug layout=column
+          text T "42 recetas de 2 packs" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+          text S "Cenas rápidas y Cuchara de siempre" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+        use "Icon/chevron-right-16" name=Chevron
+      board "Search row" none w=fill h=hug layout=row gap=10
+        board Search {olla.surface} w=fill h=48 r=16 stroke={olla.ink}/1.5 layout=row gap=10 padding=0,14 align-items=center
+          use "Icon/search-18" name=Icon Glyph={olla.muted}
+          text Placeholder "Busca recetas o ingredientes" {olla.muted} typo={type.meta}
+        board Filtros {olla.surface} w=48 h=48 r=16 stroke={olla.ink}/1.5
+          use "Icon/sliders-horizontal-18" 14,14 name=Icon
+      board "Chips viewport" none w=fill h=36
+        board Chips 0,0 none w=hug h=hug layout=row gap=8
+          board "Favoritas" {olla.surface} w=hug h=36 r=18 stroke={olla.line}/1.5 layout=row gap=6 padding=0,12 align-items=center
+            use "Icon/heart-14" name=Icon
+            text T "Favoritas" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+          board "Encajan" {olla.surface} w=hug h=36 r=18 stroke={olla.line}/1.5 layout=row gap=6 padding=0,12 align-items=center
+            use "Icon/sparkles-14" name=Icon
+            text T "Encajan" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+          board "Rápidas" {olla.surface} w=hug h=36 r=18 stroke={olla.line}/1.5 layout=row gap=6 padding=0,12 align-items=center
+            use "Icon/timer-14" name=Icon
+            text T "Rápidas" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+          board "Vegetarianas" {olla.surface} w=hug h=36 r=18 stroke={olla.line}/1.5 layout=row gap=6 padding=0,12 align-items=center
+            use "Icon/leaf-14" name=Icon
+            text T "Vegetarianas" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+          board "Ligeras" {olla.surface} w=hug h=36 r=18 stroke={olla.line}/1.5 layout=row gap=6 padding=0,12 align-items=center
+            use "Icon/feather-14" name=Icon
+            text T "Ligeras" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+      board "Grid head" none w=fill h=hug layout=row align-items=center justify-content=space-between
+        text T "Todas" {olla.ink} font={font.olla-display} size=17 lh=1.448
+        board Sort none w=hug h=hug layout=row gap=4 align-items=center
+          use "Icon/arrow-down-up-14" name=Icon
+          text T "Recientes" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+      board Grid none w=fill h=hug layout=column gap=18
+        board "Row 1" none w=fill h=hug layout=row gap=16
+          board "Salmón al horno" none w=fill h=hug layout=column gap=8
+            board Photo none w=fill h=128 r=18 stroke={olla.ink}/2
+              image Photo 0,0 167x128 "images/photo-1603894483323-d85f930fa0a3.jpg" r=18
+            board Text none w=fill h=hug layout=column gap=3 padding=0,2
+              text Title "Salmón al horno" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.25
+              board Meta none w=fill h=hug layout=row gap=5 align-items=center
+                use "Icon/package-13" name=Platform Glyph={olla.muted}
+                text "Meta text" "25 min · 480 kcal" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+          board "Lentejas estofadas con chorizo" none w=fill h=hug layout=column gap=8
+            board Photo none w=fill h=128 r=18 stroke={olla.ink}/2
+              image Photo 0,0 167x128 "images/photo-1601941187195-182cd1e7fc5c.jpg" r=18
+            board Text none w=fill h=hug layout=column gap=3 padding=0,2
+              text Title "Lentejas estofadas con chorizo" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.25
+              board Meta none w=fill h=hug layout=row gap=5 align-items=center
+                use "Icon/package-13" name=Platform Glyph={olla.muted}
+                text "Meta text" "45 min · 620 kcal" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+        board "Row 2" none w=fill h=hug layout=row gap=16
+          board "Pasta al limón con alcaparras" none w=fill h=hug layout=column gap=8
+            board Photo none w=fill h=128 r=18 stroke={olla.ink}/2
+              image Photo 0,0 167x128 "images/photo-1636926592349-776bde912256.jpg" r=18
+            board Text none w=fill h=hug layout=column gap=3 padding=0,2
+              text Title "Pasta al limón con alcaparras" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.25
+              board Meta none w=fill h=hug layout=row gap=5 align-items=center
+                use "Icon/package-13" name=Platform Glyph={olla.muted}
+                text "Meta text" "20 min · 540 kcal" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+          board "Garbanzos con espinacas" none w=fill h=hug layout=column gap=8
+            board Photo none w=fill h=128 r=18 stroke={olla.ink}/2
+              image Photo 0,0 167x128 "images/photo-1644946762933-8716dd20d0b1.jpg" r=18
+            board Text none w=fill h=hug layout=column gap=3 padding=0,2
+              text Title "Garbanzos con espinacas" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.25
+              board Meta none w=fill h=hug layout=row gap=5 align-items=center
+                use "Icon/package-13" name=Platform Glyph={olla.muted}
+                text "Meta text" "30 min · 430 kcal" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+        board "Row 3" none w=fill h=hug layout=row gap=16
+          board "Ensalada griega" none w=fill h=hug layout=column gap=8
+            board Photo none w=fill h=128 r=18 stroke={olla.ink}/2
+              image Photo 0,0 167x128 "images/photo-1600084804976-835d8f5df19f.jpg" r=18
+            board Text none w=fill h=hug layout=column gap=3 padding=0,2
+              text Title "Ensalada griega" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.25
+              board Meta none w=fill h=hug layout=row gap=5 align-items=center
+                use "Icon/package-13" name=Platform Glyph={olla.muted}
+                text "Meta text" "10 min · 210 kcal" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+          board "Pollo al curry de Sara" none w=fill h=hug layout=column gap=8
+            board Photo none w=fill h=128 r=18 stroke={olla.ink}/2
+              image Photo 0,0 167x128 "images/photo-1518710339019-eee82fe8d97f.jpg" r=18
+            board Text none w=fill h=hug layout=column gap=3 padding=0,2
+              text Title "Pollo al curry de Sara" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.25
+              board Meta none w=fill h=hug layout=row gap=5 align-items=center
+                use "Icon/package-13" name=Platform Glyph={olla.muted}
+                text "Meta text" "25 min · 590 kcal" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+  board "Tab bar" {olla.surface} w=390 h=84 layout=column align-items=center
+    board Items none w=fill h=hug layout=row padding=6,10,0,10 justify-content=space-around
+      board "Tab Hoy" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/cooking-pot-22" name=Icon Glyph={olla.muted}
+        text Label "Hoy" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Menú" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/calendar-days-22" name=Icon Glyph={olla.muted}
+        text Label "Menú" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Compra" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/shopping-basket-22" name=Icon Glyph={olla.muted}
+        text Label "Compra" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Recetas" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill {olla.tint} w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/book-open-22" name=Icon Glyph={olla.action}
+        text Label "Recetas" {olla.ink} font={font.olla-ui} size=11 weight=700 lh=1.448
+    rect "Home indicator" 128,71 134x5 {olla.ink} r=3 absolute
+    rect "Border top" 0,0 390x2 {olla.ink} absolute
+
+# One pack the household has added (also behind the Quitar pack sheet).
+component "Packs/Pantalla · Pack añadido" 390x844 470,1900 {olla.bg}
+  board Viewport 390x760 0,0 none
+    board Scroll 390x1400 0,0 none
+      image Hero 0,0 390x240 "images/photo-1603894483323-d85f930fa0a3.jpg"
+      board Body 0,212 {olla.bg} w=390 h=hug r=28,28,0,0 layout=column gap=16 padding=22,20,40,20
+        board Eyebrow none w=hug h=hug layout=row gap=8 align-items=center
+          use "Marca/Sello S" name=Sello
+          text T "PACK DE TABOOKI" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        text Title "Cenas rápidas" {olla.ink} w=fill font={font.olla-display} size=26 lh=1.15
+        text Desc "Listas en 30 minutos o menos, para entre semana. Mucho horno y sartén, y poco esperar." {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.45
+        board Facts none w=fill h=hug layout=row gap=7 align-items=center
+          use "Icon/package-15" name="Count icon"
+          text Count "24 recetas" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text Dot "·" {olla.muted} typo={type.meta}
+          use "Icon/timer-15" name="Time icon"
+          text Time "≤ 30 min" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text "Dot 2" "·" {olla.muted} typo={type.meta}
+          text Updated "actualizado hace 3 días" {olla.muted} typo={type.meta}
+        board Estado {olla.surface} w=fill h=hug r=18 stroke={olla.line}/1.5 layout=row gap=12 padding=12,12,12,14 align-items=center
+          board Tick {olla.action} w=30 h=30 r=15 stroke={olla.ink}/1.5 layout=row align-items=center justify-content=center
+            use "Icon/check-15" name=Icon Glyph={olla.on-action}
+          board Text none w=fill h=hug layout=column
+            text T "En tus recetas" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+            text S "23 de 24 · 1 oculta" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+          board Quitar {olla.surface} w=hug h=36 r=12 stroke={olla.ink}/1.5 layout=row padding=0,12 align-items=center justify-content=center
+            text T "Quitar pack" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+        board Note none w=fill h=hug layout=row gap=6
+          use "Icon/info-13" name=Icon Glyph={olla.muted}
+          text T "Se actualizan solas: si corregimos o añadimos recetas, te llegan sin hacer nada." {olla.muted} w=fill font={font.olla-ui} size=12 weight=500 lh=1.4
+        board "Recetas head" none w=fill h=hug layout=row padding=6,0,0,0 align-items=center justify-content=space-between
+          text T "Recetas" {olla.ink} typo={type.section}
+          text N "24" {olla.muted} font={font.olla-ui} size=13 weight=500 lh=1.448
+        board Lista none w=fill h=hug layout=column gap=4
+          use "Packs/Fila receta" w=fill name="Salmón al horno" Estado=Normal Title="Salmón al horno" Photo="images/photo-1603894483323-d85f930fa0a3.jpg" Meta="25 min · 480 kcal"
+          use "Packs/Fila receta" w=fill name="Tortilla de patatas jugosa" Estado=Oculta Title="Tortilla de patatas jugosa" Photo="images/photo-1696540008990-c79a946ac17d.jpg" Meta="30 min · 510 kcal"
+          use "Packs/Fila receta" w=fill name="Pasta al limón con alcaparras" Estado=Normal Title="Pasta al limón con alcaparras" Photo="images/photo-1636926592349-776bde912256.jpg" Meta="20 min · 540 kcal"
+          use "Packs/Fila receta" w=fill name="Ensalada griega" Estado=Normal Title="Ensalada griega" Photo="images/photo-1600084804976-835d8f5df19f.jpg" Meta="10 min · 210 kcal"
+          use "Packs/Fila receta" w=fill name="Pollo al curry de Sara" Estado=Normal Title="Pollo al curry de Sara" Photo="images/photo-1518710339019-eee82fe8d97f.jpg" Meta="25 min · 590 kcal"
+  use "Navegación/Status bar" 0,0 Time.color={olla.surface} Icon-signal/Glyph={olla.surface} Icon-wifi/Glyph={olla.surface} Icon-battery-full/Glyph={olla.surface}
+  board arrow-left 42x42 16,60 {olla.surface} r=21 stroke={olla.ink}/2 layout=row align-items=center justify-content=center
+    use "Icon/arrow-left-19" name=Icon
+  board "Tab bar" 390x84 0,760 {olla.surface} w=390 h=84 layout=column align-items=center
+    board Items none w=fill h=hug layout=row padding=6,10,0,10 justify-content=space-around
+      board "Tab Hoy" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/cooking-pot-22" name=Icon Glyph={olla.muted}
+        text Label "Hoy" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Menú" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/calendar-days-22" name=Icon Glyph={olla.muted}
+        text Label "Menú" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Compra" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/shopping-basket-22" name=Icon Glyph={olla.muted}
+        text Label "Compra" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Recetas" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill {olla.tint} w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/book-open-22" name=Icon Glyph={olla.action}
+        text Label "Recetas" {olla.ink} font={font.olla-ui} size=11 weight=700 lh=1.448
+    rect "Home indicator" 128,71 134x5 {olla.ink} r=3 absolute
+    rect "Border top" 0,0 390x2 {olla.ink} absolute
+
+# A recipe from a pack: the Receta screen with the pack above its source,
+# and no Extraer de nuevo at the end (also behind its sheets).
+component "Packs/Pantalla · Receta" 390x844 940,1900 {olla.bg}
+  board Viewport 390x684 0,0 none
+    board Scroll 390x2078 0,0 none
+      image Hero 0,0 390x300 "images/photo-1601941187195-182cd1e7fc5c.jpg"
+      board Body 0,272 {olla.bg} w=390 h=hug r=28,28,0,0 layout=column gap=18 padding=22,20,40,20
+        board Origen none w=fill h=hug layout=column gap=10
+          board Pack {olla.sunk} w=hug h=hug r=12 layout=row gap=6 padding=5,10,5,8 align-items=center
+            use "Icon/package-15" name=Icon
+            text T "Del pack Cuchara de siempre" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+            use "Icon/chevron-right-14" name=Chevron
+          board Source none w=hug h=hug layout=row gap=6 align-items=center
+            use "Icon/instagram-15" name=Icon Glyph={olla.muted}
+            text T "@cocinaconsara en Instagram" {olla.muted} font={font.olla-ui} size=13 weight=700 lh=1.448
+            use "Icon/arrow-up-right-14" name=Open Glyph={olla.muted}
+        text Title "Lentejas estofadas con chorizo" {olla.ink} w=fill font={font.olla-display} size=26 lh=1.15
+        board Status none w=hug h=hug layout=row gap=8 align-items=center
+          board "En el menú · hoy" {olla.action} w=hug h=hug r=12 layout=row gap=5 padding=5,10 align-items=center
+            use "Icon/calendar-check-13" name=Icon Glyph={olla.on-action}
+            text T "Menú · jue" {olla.on-action} font={font.olla-ui} size=12 weight=700 lh=1.448
+          board "5 · hecha 4 veces" {olla.sunk} w=hug h=hug r=12 layout=row gap=5 padding=5,10 align-items=center
+            use "Icon/star-13" name=Icon
+            text T "5 · 1 vez" {olla.ink} font={font.olla-ui} size=12 weight=700 lh=1.448
+          board "Plato único" #00000000 w=hug h=hug r=12 stroke={olla.line}/1.5 layout=row gap=5 padding=5,10 align-items=center
+            use "Icon/utensils-13" name=Icon
+            text T "Plato único" {olla.ink} font={font.olla-ui} size=12 weight=700 lh=1.448
+        board Facts none w=fill h=hug clip=no layout=row gap=7 align-items=center
+          use "Icon/timer-15" name="Time icon"
+          text Time "45 min" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text Dot "·" {olla.muted} typo={type.meta}
+          use "Icon/flame-15" name="Kcal icon" Glyph={olla.paprika}
+          text Kcal "620 kcal" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text "Dot 2" "·" {olla.muted} typo={type.meta}
+          use "Icon/weight-15" name="Heaviness icon"
+          text Heaviness "contundente" {olla.ink} typo={type.meta}
+          text "Dot 3" "·" {olla.muted} typo={type.meta}
+          board Spice none w=hug h=hug layout=row align-items=center
+            use "Recetas/Guindilla" name="Guindilla 1"
+            use "Recetas/Guindilla" name="Guindilla 2" Body={olla.line} Stem={olla.line}
+        board Contains none w=fill h=hug clip=no layout=column gap=8
+          board Row none w=hug h=hug layout=row gap=6 align-items=center
+            text L "Lleva" {olla.muted} font={font.olla-ui} size=13 weight=500 lh=1.448
+            board cerdo {olla.sunk} w=hug h=hug r=8 layout=row padding=3,8
+              text T "cerdo" {olla.ink} font={font.olla-ui} size=12 weight=700 lh=1.448
+            board embutido {olla.sunk} w=hug h=hug r=8 layout=row padding=3,8
+              text T "embutido" {olla.ink} font={font.olla-ui} size=12 weight=700 lh=1.448
+            text L2 "· Alérgenos" {olla.muted} font={font.olla-ui} size=13 weight=500 lh=1.448
+            board gluten none w=hug h=hug r=8 stroke={olla.action}/1.5 layout=row padding=2,8
+              text T "gluten" {olla.action} font={font.olla-ui} size=12 weight=700 lh=1.448
+            board sulfitos none w=hug h=hug r=8 stroke={olla.action}/1.5 layout=row padding=2,8
+              text T "sulfitos" {olla.action} font={font.olla-ui} size=12 weight=700 lh=1.448
+          board Fit none w=hug h=hug layout=row gap=6 align-items=center
+            use "Icon/sparkles-14" name=Icon
+            text T "Encaja con vuestros gustos: contundente para comer" {olla.ink} font={font.olla-ui} size=13 weight=500 lh=1.448
+        board "Ingredientes head" none w=fill h=hug layout=row padding=10,0,0,0 align-items=center justify-content=space-between
+          text T "Ingredientes" {olla.ink} typo={type.section}
+          board Stepper none w=hug h=hug r=18 stroke={olla.ink}/1.5 layout=row gap=12 padding=6,10 align-items=center
+            use "Icon/minus-15" name=Minus
+            text N "4 raciones" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+            use "Icon/plus-15" name=Plus
+        board Ingredients none w=fill h=hug layout=column
+          board "lentejas pardinas" none w=fill h=hug layout=row gap=12 padding=9,0 align-items=center
+            text Amount "300 g" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+            text Name "lentejas pardinas" {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.448
+            rect "Border bottom" 0,38.7 350x1 {olla.line} absolute
+          board "chorizo, en rodajas" none w=fill h=hug layout=row gap=12 padding=9,0 align-items=center
+            text Amount "1" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+            text Name "chorizo, en rodajas" {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.448
+            board Sub {olla.sunk} w=28 h=28 r=14 layout=row align-items=center justify-content=center
+              use "Icon/arrow-left-right-13" name=Icon
+            rect "Border bottom" 0,45 350x1 {olla.line} absolute
+          board cebolla none w=fill h=hug layout=row gap=12 padding=9,0 align-items=center
+            text Amount "1" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+            text Name "cebolla" {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.448
+            rect "Border bottom" 0,38.7 350x1 {olla.line} absolute
+          board ajo none w=fill h=hug layout=row gap=12 padding=9,0 align-items=center
+            text Amount "2 dientes" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+            text Name "ajo" {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.448
+            rect "Border bottom" 0,38.7 350x1 {olla.line} absolute
+          board "pimiento verde" none w=fill h=hug layout=row gap=12 padding=9,0 align-items=center
+            text Amount "1" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+            text Name "pimiento verde" {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.448
+            rect "Border bottom" 0,38.7 350x1 {olla.line} absolute
+          board "pimentón de la Vera" none w=fill h=hug layout=row gap=12 padding=9,0 align-items=center
+            text Amount "1 cdta" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+            text Name "pimentón de la Vera" {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.448
+            board Sub {olla.sunk} w=28 h=28 r=14 layout=row align-items=center justify-content=center
+              use "Icon/arrow-left-right-13" name=Icon
+            rect "Border bottom" 0,45 350x1 {olla.line} absolute
+          board "hoja de laurel" none w=fill h=hug layout=row gap=12 padding=9,0 align-items=center
+            text Amount "1" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+            text Name "hoja de laurel" {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.448
+            rect "Border bottom" 0,38.7 350x1 {olla.line} absolute
+          board "aceite de oliva" none w=fill h=hug layout=row gap=12 padding=9,0 align-items=center
+            text Amount "" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+            text Name "aceite de oliva" {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.448
+            rect "Border bottom" 0,38.7 350x1 {olla.line} absolute
+          board sal none w=fill h=hug layout=row gap=12 padding=9,0 align-items=center
+            text Amount "" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+            text Name "sal" {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.448
+        board "Pasos head" none w=fill h=hug layout=row padding=10,0,0,0 align-items=center justify-content=space-between
+          text T "Pasos" {olla.ink} typo={type.section}
+          text N "4 pasos" {olla.muted} font={font.olla-ui} size=13 weight=500 lh=1.448
+        board Steps none w=fill h=hug layout=column gap=16
+          board "Paso 1" none w=fill h=hug layout=row gap=12
+            board Num {olla.ink} w=26 h=26 r=13 layout=row align-items=center justify-content=center
+              text N "1" {olla.on-action} font={font.olla-ui} size=12 weight=700 lh=1.448
+            board Content none w=fill h=hug layout=column gap=6
+              text T "Pon las lentejas a remojo la noche antes y escúrrelas." {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.5
+          board "Paso 2" none w=fill h=hug layout=row gap=12
+            board Num {olla.ink} w=26 h=26 r=13 layout=row align-items=center justify-content=center
+              text N "2" {olla.on-action} font={font.olla-ui} size=12 weight=700 lh=1.448
+            board Content none w=fill h=hug layout=column gap=6
+              text T "Sofríe la cebolla, el ajo y el pimiento picados en aceite a fuego medio." {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.5
+              board Timer {olla.sunk} w=hug h=hug r=8 layout=row gap=5 padding=3,8 align-items=center
+                use "Icon/timer-12" name=Icon
+                text T "10 min" {olla.ink} font={font.olla-ui} size=12 weight=700 lh=1.448
+          board "Paso 3" none w=fill h=hug layout=row gap=12
+            board Num {olla.ink} w=26 h=26 r=13 layout=row align-items=center justify-content=center
+              text N "3" {olla.on-action} font={font.olla-ui} size=12 weight=700 lh=1.448
+            board Content none w=fill h=hug layout=column gap=6
+              text T "Añade el chorizo y, cuando suelte la grasa, el pimentón. Remueve sin que se queme." {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.5
+          board "Paso 4" none w=fill h=hug layout=row gap=12
+            board Num {olla.ink} w=26 h=26 r=13 layout=row align-items=center justify-content=center
+              text N "4" {olla.on-action} font={font.olla-ui} size=12 weight=700 lh=1.448
+            board Content none w=fill h=hug layout=column gap=6
+              text T "Incorpora las lentejas, el laurel y agua hasta cubrir. Cuece a fuego suave." {olla.ink} w=fill font={font.olla-ui} size=15 weight=500 lh=1.5
+              board Timer {olla.sunk} w=hug h=hug r=8 layout=row gap=5 padding=3,8 align-items=center
+                use "Icon/timer-12" name=Icon
+                text T "30 min" {olla.ink} font={font.olla-ui} size=12 weight=700 lh=1.448
+        board Nutrition {olla.surface} w=fill h=hug r=20 stroke={olla.line}/1.5 layout=column gap=14 padding=16,16,14,16
+          board Head none w=hug h=hug layout=column
+            text E "POR RACIÓN" {olla.muted} font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+            board Kcal none w=hug h=hug layout=row gap=6 align-items=end
+              text V "620" {olla.ink} font={font.olla-ui} size=28 weight=700 lh=1.1
+              text U "kcal" {olla.muted} font={font.olla-ui} size=15 weight=700 lh=1.9
+          board "Macro bar" none w=318 h=hug layout=row gap=3
+            rect "Proteína" {olla.ink} w=73 h=12 r=6
+            rect Hidratos {olla.action} w=124 h=12 r=6
+            rect Grasa {olla.yolk} w=115 h=12 r=6
+          board Macros none w=318 h=hug layout=row gap=3
+            board "Proteína" none w=73 h=hug layout=column gap=1
+              text Label "Proteína" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+              text V "34 g" {olla.ink} font={font.olla-ui} size=16 weight=700 lh=1.448
+              text Pct "23 %" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+            board Hidratos none w=124 h=hug layout=column gap=1
+              text Label "Hidratos" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+              text V "58 g" {olla.ink} font={font.olla-ui} size=16 weight=700 lh=1.448
+              text Pct "40 %" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+              text Sub "5 g azúcares" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+            board Grasa none w=115 h=hug layout=column gap=1
+              text Label "Grasa" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+              text V "24 g" {olla.ink} font={font.olla-ui} size=16 weight=700 lh=1.448
+              text Pct "37 %" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+              text Sub "9 g saturada" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+          board Footer none w=fill h=hug layout=column gap=10 padding=12,0,0,0
+            board Chips none w=hug h=hug layout=row gap=8
+              board "Fibra 14 g" {olla.sunk} w=hug h=hug r=10 layout=row padding=4,10
+                text T "Fibra 14 g" {olla.ink} font={font.olla-ui} size=12 weight=700 lh=1.448
+              board "Sal 2,1 g" {olla.sunk} w=hug h=hug r=10 layout=row padding=4,10
+                text T "Sal 2,1 g" {olla.ink} font={font.olla-ui} size=12 weight=700 lh=1.448
+            board Note none w=fill h=hug layout=row gap=6
+              use "Icon/info-13" name=Icon Glyph={olla.muted}
+              text T "Estimado a partir de los ingredientes (el 96 % de su peso). Orientativo, no es una etiqueta." {olla.muted} w=fill font={font.olla-ui} size=11 weight=500 lh=1.35
+            rect "Border top" 0,0 318x1.5 {olla.line} absolute
+        board "Más como esta head" none w=fill h=hug layout=row padding=10,0,0,0 align-items=center justify-content=space-between
+          text T "Más como esta" {olla.ink} typo={type.section}
+        board "Similar viewport" none w=370 h=170
+          board Similar 0,0 none w=hug h=hug layout=row gap=12
+            board "Garbanzos con espinacas" none w=140 h=hug layout=column gap=6
+              image Photo "images/photo-1644946762933-8716dd20d0b1.jpg" w=fill h=96 r=16 stroke={olla.ink}/2
+              text T "Garbanzos con espinacas" {olla.ink} w=fill font={font.olla-ui} size=13 weight=700 lh=1.2
+              text W "Con legumbre y pimentón" {olla.muted} w=fill font={font.olla-ui} size=11 weight=500 lh=1.448
+            board "Pollo al curry de Sara" none w=140 h=hug layout=column gap=6
+              image Photo "images/photo-1518710339019-eee82fe8d97f.jpg" w=fill h=96 r=16 stroke={olla.ink}/2
+              text T "Pollo al curry de Sara" {olla.ink} w=fill font={font.olla-ui} size=13 weight=700 lh=1.2
+              text W "Con cebolla y pimiento" {olla.muted} w=fill font={font.olla-ui} size=11 weight=500 lh=1.448
+            board "Potaje de vigilia" none w=140 h=hug layout=column gap=6
+              image Photo "images/photo-1601941187195-182cd1e7fc5c.jpg" w=fill h=96 r=16 stroke={olla.ink}/2
+              text T "Potaje de vigilia" {olla.ink} w=fill font={font.olla-ui} size=13 weight=700 lh=1.2
+              text W "Con legumbre" {olla.muted} w=fill font={font.olla-ui} size=11 weight=500 lh=1.448
+        board Origin none w=fill h=hug layout=column gap=8 padding=14,0,0,0
+          board "Texto original" none w=fill h=hug layout=row gap=8 align-items=center
+            use "Icon/file-text-14" name=Icon Glyph={olla.muted}
+            text T "Texto original" {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+          board "Traducida del inglés" none w=fill h=hug layout=row gap=8 align-items=center
+            use "Icon/languages-14" name=Icon Glyph={olla.muted}
+            text T "Traducida del inglés" {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+          text Report "Avisar de un error" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+          rect "Border top" 0,0 350x1.5 {olla.line} absolute
+        rect "Border top" 0,0 390x2 {olla.ink} absolute
+  use "Navegación/Status bar" 0,0 Time.color={olla.surface} Icon-signal/Glyph={olla.surface} Icon-wifi/Glyph={olla.surface} Icon-battery-full/Glyph={olla.surface}
+  board arrow-left 42x42 16,60 {olla.surface} r=21 stroke={olla.ink}/2 layout=row align-items=center justify-content=center
+    use "Icon/arrow-left-19" name=Icon
+  board heart 42x42 280,60 {olla.surface} r=21 stroke={olla.ink}/2 layout=row align-items=center justify-content=center
+    use "Icon/heart-19" name=Icon Glyph={olla.action}
+  board ellipsis 42x42 332,60 {olla.surface} r=21 stroke={olla.ink}/2 layout=row align-items=center justify-content=center
+    use "Icon/ellipsis-19" name=Icon
+  board "Action bar" 390x76 0,684 {olla.surface} layout=row gap=12 padding=0,20 align-items=center
+    board "Al menú" {olla.surface} w=hug h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+      use "Icon/calendar-plus-20" name=Icon
+      text Label "Al menú" {olla.ink} font={font.olla-ui} size=17 weight=700 lh=1.448
+    use "Botón/Primario" w=fill name=Cocinar Label="Cocinar · 4 raciones"
+    rect "Border top" 0,0 390x1.5 {olla.line} absolute
+  board "Tab bar" 390x84 0,760 {olla.surface} layout=column align-items=center
+    board Items none w=fill h=hug layout=row padding=6,10,0,10 justify-content=space-around
+      board "Tab Hoy" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/cooking-pot-22" name=Icon Glyph={olla.muted}
+        text Label "Hoy" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Menú" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/calendar-days-22" name=Icon Glyph={olla.muted}
+        text Label "Menú" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Compra" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill #00000000 w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/shopping-basket-22" name=Icon Glyph={olla.muted}
+        text Label "Compra" {olla.muted} font={font.olla-ui} size=11 weight=500 lh=1.448
+      board "Tab Recetas" none w=76 h=hug layout=column gap=3 align-items=center
+        board Pill {olla.tint} w=56 h=30 r=15 layout=row align-items=center justify-content=center
+          use "Icon/book-open-22" name=Icon Glyph={olla.action}
+        text Label "Recetas" {olla.ink} font={font.olla-ui} size=11 weight=700 lh=1.448
+    rect "Home indicator" 128,71 134x5 {olla.ink} r=3 absolute
+    rect "Border top" 0,0 390x2 {olla.ink} absolute
+
 page Iconos
 # One component per Lucide icon and size, from pen's own outlines of
 # the icon (filled paths). Recolour a copy with Glyph=colour.
@@ -8732,3 +9664,17 @@ component "Icon/shopping-basket-34" 34x34 0,480 none
   path Glyph "M12.41,4.28 Q12,4.38 11.73,4.72 Q11.53,4.93 8.91,9.52 L6.26,14.14 L2.52,14.18 L2.27,14.28 Q1.7,14.55 1.49,15.13 Q1.29,15.71 1.56,16.25 Q1.67,16.42 1.85,16.59 Q2.04,16.76 2.23,16.85 Q2.42,16.93 2.55,16.97 Q2.69,17 3.16,17 Q3.84,17 3.84,17.05 Q3.84,17.1 4.9,21.93 Q5.95,26.76 5.99,26.93 Q6.36,27.98 7.29,28.76 Q8.23,29.54 9.38,29.72 Q9.69,29.75 17.21,29.75 L24.72,29.72 L25.06,29.65 Q25.77,29.44 26.35,29.04 Q26.93,28.63 27.38,28.03 Q27.85,27.43 28.05,26.79 Q28.08,26.62 29.19,21.85 Q30.3,17.07 30.3,17.03 Q30.3,17 30.9,17 Q31.31,17 31.44,16.97 Q31.59,16.93 31.77,16.85 Q31.96,16.76 32.14,16.59 Q32.33,16.42 32.42,16.25 Q32.51,16.08 32.54,15.81 Q32.64,15.33 32.42,14.92 Q32.2,14.52 31.73,14.28 L31.49,14.18 L27.74,14.14 L25.09,9.52 Q22.47,4.93 22.27,4.72 Q21.9,4.28 21.25,4.28 Q21.01,4.28 20.91,4.3 Q20.81,4.32 20.64,4.38 Q20.13,4.66 19.92,5.17 Q19.86,5.37 19.86,5.64 Q19.86,5.92 19.91,6.11 Q19.96,6.29 22.17,10.17 L24.41,14.11 Q24.45,14.14 17,14.14 Q9.55,14.14 9.59,14.11 L11.83,10.17 Q14.05,6.29 14.1,6.11 Q14.15,5.92 14.15,5.64 Q14.15,5.37 14.05,5.15 Q13.97,4.93 13.75,4.7 Q13.53,4.46 13.34,4.37 Q13.16,4.28 12.87,4.27 Q12.58,4.25 12.41,4.28 Z M11.49,17.17 Q11.53,17.37 11.7,18.9 L11.87,20.47 Q11.87,20.54 9.65,20.54 L7.82,20.5 Q7.48,20.5 7.48,20.47 L6.73,17.07 Q6.73,17.03 7.07,17 L11.46,17 Z M19.65,17.07 Q19.65,17.13 19.45,18.83 L19.27,20.54 L14.73,20.54 L14.55,18.83 Q14.35,17.13 14.33,17.08 Q14.31,17.03 14.73,17 L17,17 L19.27,17 Q19.69,17.03 19.65,17.07 Z M27.23,17.68 Q27.2,17.85 27.1,18.33 L26.59,20.54 L24.38,20.54 Q22.13,20.54 22.13,20.47 L22.55,17 L27.4,17 Z M12.2,23.43 Q12.2,23.49 12.38,24.99 L12.58,26.89 L9.59,26.89 L9.35,26.76 Q9.15,26.62 8.96,26.42 Q8.77,26.21 8.7,26.05 Q8.63,25.87 8.38,24.69 Q8.13,23.49 8.13,23.42 Q8.13,23.36 10.16,23.37 Q12.2,23.39 12.2,23.42 Z M18.98,23.39 Q18.98,23.39 18.77,25.13 L18.56,26.86 Q18.56,26.89 17,26.89 Q15.44,26.89 15.44,26.86 L15.07,23.39 Q15.07,23.36 17.02,23.36 Q18.98,23.36 18.98,23.39 Z M25.94,23.39 Q25.94,23.43 25.63,24.65 L25.33,25.94 Q25.19,26.49 24.61,26.79 Q24.48,26.86 24.26,26.88 Q24.04,26.89 22.92,26.89 L21.42,26.89 L21.8,23.42 Q21.8,23.39 23.87,23.37 Q25.94,23.36 25.91,23.39 Z" {olla.ink}
 component "Icon/star-40" 40x40 0,520 none
   path Glyph "M19.64,1.72 Q18.84,1.8 18.2,2.44 Q17.96,2.68 17.81,2.92 Q17.68,3.16 17.2,4.16 Q14.72,9.16 14.18,10.21 Q13.64,11.24 13.4,11.46 Q13.16,11.68 12.9,11.79 Q12.64,11.88 8.27,12.53 Q3.92,13.16 3.6,13.24 Q2.96,13.4 2.44,13.92 Q2.12,14.24 1.95,14.52 Q1.8,14.8 1.7,15.24 Q1.6,15.68 1.72,16.18 Q1.84,16.68 2.12,17.12 Q2.24,17.36 5.56,20.56 L5.88,20.84 Q7.68,22.64 8.2,23.11 Q8.88,23.84 9.04,24.12 Q9.16,24.36 9.2,24.72 L9.2,24.76 Q9.2,25.04 9.08,25.88 Q8.96,26.72 8.44,29.56 Q7.72,34 7.72,34.24 Q7.72,35.24 8.48,36.03 Q9.04,36.56 9.76,36.72 Q10.28,36.84 10.8,36.72 Q11.08,36.64 11.6,36.4 L16.36,33.92 Q18.68,32.68 19.12,32.48 Q19.56,32.27 19.8,32.27 L19.92,32.24 Q20.32,32.24 20.64,32.36 Q20.96,32.48 24.56,34.4 L28.4,36.4 Q28.92,36.64 29.2,36.72 Q29.72,36.84 30.24,36.72 Q31,36.56 31.52,36.03 Q32.28,35.24 32.28,34.24 Q32.28,33.96 31.56,29.6 Q31.04,26.76 30.92,25.92 Q30.8,25.08 30.8,24.8 L30.8,24.72 Q30.84,24.35 30.96,24.16 Q31.12,23.84 31.8,23.16 Q32.28,22.68 34.08,20.92 L34.44,20.56 Q37.73,17.36 37.92,17.08 Q38.32,16.44 38.32,15.7 Q38.32,14.96 37.92,14.32 Q37.68,13.92 37.24,13.62 Q36.8,13.32 36.32,13.2 Q36.08,13.16 31.72,12.53 Q27.36,11.88 27.1,11.79 Q26.84,11.68 26.59,11.46 Q26.36,11.24 25.84,10.24 Q25.32,9.24 22.84,4.2 Q22.32,3.2 22.18,2.94 Q22.04,2.68 21.8,2.44 Q21.16,1.8 20.44,1.72 L20.08,1.68 Q19.96,1.68 19.64,1.72 Z M21.64,9.32 Q23.28,12.6 23.48,12.92 Q23.68,13.24 24.2,13.74 Q24.72,14.24 25.04,14.48 Q25.76,14.88 26.56,15.08 Q26.96,15.2 30.44,15.7 Q33.92,16.2 34,16.24 Q34.04,16.24 33.92,16.36 L33.08,17.24 L30.68,19.56 Q28.68,21.52 28.48,21.8 Q27.88,22.64 27.56,23.76 Q27.48,24.08 27.48,24.92 L27.48,25.72 L28.08,29.24 Q28.72,32.76 28.7,32.78 Q28.68,32.8 26.44,31.6 L26.28,31.52 Q23.52,30.08 22.76,29.68 Q21.68,29.16 21.16,29.04 Q20.76,28.92 20.04,28.92 L19.96,28.92 Q19.24,28.92 18.84,29.04 Q18.32,29.16 17.24,29.68 Q16.48,30.08 13.72,31.52 L13.56,31.6 Q11.32,32.8 11.3,32.78 Q11.28,32.76 11.92,29.24 L12.52,25.72 L12.52,24.88 Q12.52,24.08 12.44,23.76 Q12.12,22.64 11.52,21.8 Q11.32,21.52 9.36,19.6 L6.44,16.76 Q5.96,16.28 6,16.24 Q6.03,16.2 9.55,15.7 Q13.08,15.19 13.44,15.08 Q14.48,14.84 15.32,14.21 Q16.16,13.56 16.72,12.64 Q16.88,12.32 18.42,9.19 Q19.96,6.04 20,6.04 Q20.04,6.04 21.64,9.32 Z" {olla.ink}
+
+# Recipe packs (2026-12-04): scaled from the sizes above.
+component "Icon/package-13" 13x13 760,80 none
+  path Glyph "M6.18,0.57 Q5.97,0.62 5.78,0.72 Q5.65,0.78 3.76,1.86 Q1.88,2.94 1.81,2.99 Q1.26,3.35 1.11,3.99 Q1.1,4.1 1.1,4.45 L1.1,6.5 L1.1,8.49 Q1.1,8.9 1.11,8.98 Q1.19,9.31 1.36,9.57 Q1.55,9.84 1.82,10.02 Q1.99,10.13 3.86,11.2 Q5.73,12.28 5.84,12.31 Q6.02,12.39 6.16,12.42 Q6.31,12.45 6.51,12.45 Q6.71,12.45 6.87,12.41 Q7.03,12.38 7.22,12.28 Q7.37,12.21 9.2,11.16 Q11.03,10.11 11.16,10.02 Q11.46,9.84 11.63,9.57 Q11.82,9.3 11.89,8.98 Q11.9,8.9 11.9,8.49 L11.9,6.5 L11.9,4.51 Q11.9,4.1 11.89,4.02 Q11.82,3.71 11.64,3.45 Q11.47,3.18 11.22,3 Q11.11,2.92 9.22,1.85 Q7.34,0.77 7.19,0.71 Q7.02,0.62 6.89,0.59 Q6.76,0.56 6.54,0.56 Q6.28,0.56 6.18,0.58 Z M6.71,1.67 Q6.8,1.72 8.53,2.7 Q10.27,3.69 10.27,3.71 Q10.27,3.71 9.61,4.09 Q8.96,4.46 8.93,4.46 Q8.9,4.46 7.04,3.39 Q5.17,2.33 5.17,2.31 Q5.17,2.3 5.62,2.05 Q6.07,1.79 6.21,1.72 Q6.33,1.65 6.38,1.63 Q6.43,1.62 6.55,1.63 Q6.66,1.65 6.71,1.68 Z M5.95,4.02 Q7.84,5.1 7.84,5.11 Q7.83,5.11 7.18,5.49 Q6.76,5.73 6.63,5.8 Q6.5,5.86 6.47,5.85 Q6.43,5.84 4.59,4.77 Q2.73,3.71 2.73,3.71 Q2.73,3.71 3.39,3.32 Q4.06,2.94 4.06,2.94 Z M4.07,5.73 L5.97,6.81 L5.97,8.98 Q5.97,11.15 5.95,11.14 L4.18,10.13 Q2.4,9.11 2.33,9.05 Q2.28,9 2.22,8.9 L2.17,8.78 L2.17,6.72 Q2.15,4.64 2.17,4.64 Q2.18,4.64 4.07,5.73 Z M10.83,6.72 L10.83,8.78 L10.78,8.9 Q10.73,9 10.66,9.05 Q10.6,9.11 8.83,10.13 L7.05,11.14 Q7.03,11.15 7.03,8.98 L7.03,6.81 L9.96,5.14 Q10.82,4.65 10.83,4.64 Q10.85,4.64 10.83,6.72 Z" {olla.ink}
+component "Icon/package-15" 15x15 840,160 none
+  path Glyph "M7.12,0.65 Q6.89,0.72 6.66,0.82 Q6.51,0.9 4.34,2.14 Q2.17,3.4 2.09,3.45 Q1.46,3.87 1.29,4.61 Q1.26,4.72 1.26,5.13 L1.26,7.5 L1.26,9.79 Q1.26,10.26 1.29,10.36 Q1.37,10.75 1.57,11.05 Q1.79,11.36 2.1,11.56 Q2.29,11.69 4.46,12.92 Q6.61,14.16 6.74,14.21 Q6.94,14.29 7.1,14.34 Q7.27,14.37 7.51,14.37 Q7.75,14.37 7.93,14.32 Q8.11,14.28 8.34,14.16 Q8.51,14.09 10.62,12.88 Q12.73,11.67 12.88,11.56 Q13.22,11.36 13.42,11.05 Q13.64,10.74 13.71,10.36 Q13.74,10.26 13.74,9.79 L13.74,7.5 L13.74,5.21 Q13.74,4.74 13.71,4.64 Q13.64,4.29 13.44,3.97 Q13.23,3.66 12.94,3.46 Q12.81,3.38 10.64,2.13 Q8.46,0.89 8.29,0.81 Q8.1,0.72 7.95,0.69 Q7.8,0.64 7.54,0.64 Q7.24,0.64 7.12,0.66 Z M7.75,1.93 Q7.84,1.98 9.85,3.12 Q11.85,4.25 11.85,4.28 Q11.85,4.29 11.09,4.71 Q10.34,5.14 10.31,5.14 Q10.28,5.14 8.12,3.91 Q5.97,2.69 5.97,2.67 Q5.97,2.66 6.48,2.37 Q7.01,2.07 7.17,1.98 Q7.31,1.91 7.36,1.89 Q7.42,1.88 7.55,1.89 Q7.68,1.91 7.75,1.94 Z M6.87,4.64 Q9.04,5.88 9.04,5.89 Q9.03,5.89 8.28,6.33 Q7.8,6.61 7.65,6.7 Q7.5,6.76 7.47,6.75 Q7.42,6.74 5.29,5.51 Q3.15,4.29 3.15,4.29 Q3.15,4.28 3.91,3.84 Q4.68,3.4 4.68,3.4 Z M4.69,6.61 L6.89,7.85 L6.89,10.36 Q6.89,12.87 6.87,12.86 L4.82,11.69 Q2.76,10.51 2.69,10.45 Q2.62,10.38 2.56,10.26 L2.51,10.14 L2.51,7.76 Q2.49,5.36 2.51,5.36 Q2.52,5.36 4.69,6.61 Z M12.49,7.76 L12.49,10.14 L12.44,10.26 Q12.38,10.38 12.3,10.45 Q12.24,10.51 10.19,11.69 L8.13,12.86 Q8.11,12.87 8.11,10.36 L8.11,7.85 L11.5,5.92 Q12.48,5.37 12.49,5.36 Q12.51,5.36 12.49,7.76 Z" {olla.ink}
+component "Icon/package-17" 17x17 1080,240 none
+  path Glyph "M8.07,0.74 Q7.8,0.82 7.55,0.94 Q7.38,1.02 4.92,2.43 Q2.46,3.85 2.36,3.91 Q1.65,4.39 1.47,5.22 Q1.42,5.36 1.42,5.81 L1.42,8.5 L1.42,11.1 Q1.42,11.63 1.47,11.74 Q1.55,12.18 1.78,12.53 Q2.02,12.87 2.38,13.11 Q2.6,13.24 5.05,14.65 Q7.5,16.05 7.63,16.1 Q7.87,16.2 8.05,16.25 Q8.24,16.29 8.51,16.29 Q8.78,16.29 8.99,16.23 Q9.2,16.18 9.46,16.05 Q9.64,15.96 12.03,14.6 Q14.43,13.23 14.6,13.11 Q14.98,12.87 15.21,12.53 Q15.45,12.18 15.53,11.74 Q15.58,11.63 15.58,11.1 L15.58,8.5 L15.58,5.9 Q15.58,5.37 15.53,5.26 Q15.45,4.86 15.23,4.5 Q14.99,4.14 14.67,3.93 Q14.51,3.83 12.05,2.41 Q9.58,1.01 9.4,0.91 Q9.18,0.82 9.01,0.78 Q8.84,0.73 8.55,0.73 Q8.21,0.73 8.07,0.74 Z M8.78,2.19 Q8.89,2.24 11.16,3.54 Q13.43,4.82 13.43,4.84 Q13.43,4.86 12.57,5.34 Q11.71,5.83 11.68,5.83 Q11.65,5.83 9.2,4.44 Q6.77,3.04 6.77,3.03 Q6.77,3.01 7.35,2.68 Q7.94,2.35 8.13,2.24 Q8.28,2.16 8.35,2.15 Q8.41,2.12 8.56,2.15 Q8.7,2.16 8.78,2.19 Z M7.79,5.26 Q10.25,6.66 10.24,6.67 Q10.23,6.68 9.38,7.17 Q8.84,7.5 8.67,7.59 Q8.5,7.67 8.46,7.65 Q8.41,7.63 5.99,6.25 Q3.57,4.86 3.57,4.86 Q3.57,4.84 4.44,4.35 Q5.3,3.85 5.3,3.85 Z M5.32,7.49 L7.8,8.9 L7.8,11.74 Q7.8,14.59 7.79,14.57 L5.46,13.24 Q3.12,11.91 3.05,11.84 Q2.97,11.76 2.9,11.63 L2.84,11.5 L2.84,8.79 Q2.83,6.07 2.84,6.07 Q2.86,6.07 5.32,7.5 Z M14.16,8.79 L14.16,11.5 L14.1,11.62 Q14.02,11.76 13.94,11.84 Q13.87,11.91 11.54,13.24 L9.21,14.57 Q9.2,14.59 9.2,11.74 L9.2,8.9 L13.03,6.71 Q14.14,6.09 14.16,6.08 Q14.17,6.07 14.16,8.79 Z" {olla.ink}
+component "Icon/package-18" 18x18 920,280 none
+  path Glyph "M8.55,0.79 Q8.26,0.87 8,0.99 Q7.82,1.08 5.21,2.58 Q2.61,4.07 2.5,4.14 Q1.74,4.65 1.55,5.52 Q1.51,5.67 1.51,6.15 L1.51,9 L1.51,11.76 Q1.51,12.32 1.55,12.43 Q1.64,12.89 1.89,13.26 Q2.14,13.62 2.52,13.88 Q2.76,14.02 5.34,15.51 Q7.94,17 8.08,17.04 Q8.34,17.16 8.53,17.2 Q8.73,17.25 9.01,17.25 Q9.29,17.25 9.52,17.19 Q9.74,17.13 10.01,17 Q10.2,16.9 12.73,15.46 Q15.28,14.01 15.46,13.88 Q15.86,13.62 16.11,13.26 Q16.36,12.89 16.45,12.43 Q16.49,12.32 16.49,11.76 L16.49,9 L16.49,6.24 Q16.49,5.68 16.45,5.57 Q16.36,5.14 16.12,4.77 Q15.87,4.39 15.54,4.16 Q15.37,4.05 12.76,2.55 Q10.15,1.07 9.96,0.97 Q9.72,0.87 9.54,0.82 Q9.36,0.78 9.06,0.78 Q8.7,0.78 8.55,0.79 Z M9.29,2.32 Q9.42,2.37 11.81,3.75 Q14.22,5.11 14.22,5.13 Q14.22,5.14 13.31,5.66 Q12.4,6.18 12.36,6.18 Q12.33,6.18 9.74,4.7 Q7.17,3.22 7.17,3.21 Q7.17,3.18 7.79,2.83 Q8.4,2.49 8.61,2.37 Q8.76,2.28 8.84,2.27 Q8.91,2.25 9.07,2.27 Q9.21,2.28 9.29,2.32 Z M8.25,5.57 Q10.86,7.05 10.85,7.07 Q10.83,7.08 9.93,7.59 Q9.36,7.94 9.18,8.03 Q9,8.12 8.96,8.1 Q8.91,8.08 6.34,6.62 Q3.78,5.14 3.78,5.14 Q3.78,5.13 4.7,4.6 Q5.61,4.07 5.61,4.07 Z M5.64,7.93 L8.26,9.43 L8.26,12.43 Q8.26,15.45 8.25,15.42 L5.78,14.02 Q3.31,12.61 3.23,12.53 Q3.15,12.45 3.07,12.32 L3,12.17 L3,9.3 Q2.99,6.42 3,6.42 Q3.03,6.42 5.64,7.94 Z M15,9.3 L15,12.17 L14.93,12.31 Q14.85,12.45 14.76,12.53 Q14.68,12.61 12.22,14.02 L9.75,15.42 Q9.74,15.45 9.74,12.43 L9.74,9.43 L13.79,7.11 Q14.97,6.45 15,6.43 Q15.01,6.42 15,9.3 Z" {olla.ink}
+component "Icon/eye-off-14" 14x14 1120,120 none
+  path Glyph "M1.08,0.6 Q0.79,0.62 0.65,0.9 Q0.52,1.17 0.66,1.44 Q0.69,1.51 1.79,2.61 Q2.89,3.7 2.85,3.73 L2.66,3.89 Q2.41,4.09 2.07,4.44 Q1.73,4.79 1.51,5.09 Q1.27,5.41 1.03,5.82 Q0.8,6.21 0.67,6.55 Q0.52,6.95 0.61,7.29 Q0.71,7.6 0.97,8.08 Q1.23,8.54 1.51,8.92 Q1.73,9.21 2.08,9.57 Q2.42,9.93 2.71,10.16 Q3.82,11.05 5.18,11.43 Q6.54,11.8 7.93,11.61 Q8.91,11.47 9.8,11.06 L10.09,10.93 L11.3,12.13 Q12.49,13.31 12.56,13.35 Q12.74,13.44 12.93,13.41 Q13.24,13.35 13.35,13.1 Q13.48,12.83 13.35,12.56 Q13.31,12.5 7.47,6.66 Q1.64,0.8 1.51,0.71 Q1.34,0.56 1.08,0.6 Z M6.71,2.35 Q6.27,2.37 6.12,2.41 Q5.96,2.46 5.85,2.56 Q5.64,2.77 5.69,3.07 Q5.74,3.36 6.03,3.5 Q6.12,3.52 6.22,3.53 Q6.33,3.54 6.66,3.51 Q7.4,3.46 8.17,3.63 Q9.48,3.9 10.54,4.74 Q11.61,5.59 12.17,6.81 L12.26,7 L12.18,7.15 Q11.94,7.67 11.58,8.18 Q11.46,8.37 11.4,8.48 Q11.37,8.57 11.38,8.69 Q11.4,9.02 11.72,9.19 Q11.8,9.23 11.95,9.23 Q12.15,9.23 12.28,9.13 Q12.41,9.05 12.61,8.74 Q12.88,8.36 13.11,7.9 Q13.34,7.46 13.39,7.24 Q13.44,7 13.4,6.8 Q13.35,6.59 13.17,6.21 Q12.84,5.49 12.3,4.84 Q11.76,4.19 11.1,3.69 Q10.5,3.25 9.81,2.94 Q9.13,2.63 8.41,2.48 Q7.87,2.37 7.43,2.35 L7.09,2.34 Q6.97,2.34 6.71,2.35 Z M4.35,5.18 L4.99,5.83 L4.91,5.98 Q4.79,6.21 4.74,6.43 Q4.7,6.63 4.67,6.94 Q4.66,7.24 4.72,7.5 Q4.77,7.75 4.91,8.02 Q5.15,8.54 5.61,8.87 Q6.06,9.2 6.63,9.32 Q6.81,9.34 7.09,9.33 Q7.37,9.32 7.57,9.26 Q7.79,9.21 8.02,9.09 L8.17,9.01 L8.69,9.52 Q9.2,10.04 9.2,10.05 Q9.2,10.05 9.04,10.11 Q8.87,10.18 8.71,10.23 Q7.98,10.47 7.15,10.5 Q5.78,10.54 4.53,9.94 Q3.3,9.34 2.46,8.23 Q2.15,7.84 1.91,7.32 L1.74,7 L1.83,6.81 Q2.43,5.51 3.55,4.66 Q3.69,4.54 3.7,4.54 Q3.73,4.54 4.35,5.18 Z M7.26,8.15 Q7.18,8.16 6.99,8.16 Q6.8,8.16 6.71,8.13 Q6.4,8.04 6.17,7.81 Q5.93,7.57 5.87,7.28 Q5.85,7.19 5.85,7.02 Q5.84,6.86 5.85,6.77 L5.87,6.69 L7.06,7.9 Q7.23,8.07 7.25,8.1 Q7.28,8.13 7.25,8.15 Z" {olla.ink}
+component "Icon/eye-off-17" 17x17 1120,240 none
+  path Glyph "M1.31,0.73 Q0.95,0.76 0.78,1.1 Q0.63,1.43 0.8,1.75 Q0.84,1.83 2.17,3.16 Q3.5,4.5 3.47,4.52 L3.23,4.72 Q2.93,4.97 2.51,5.39 Q2.11,5.82 1.83,6.19 Q1.54,6.56 1.26,7.06 Q0.97,7.55 0.81,7.95 Q0.63,8.43 0.75,8.85 Q0.86,9.23 1.18,9.81 Q1.49,10.37 1.83,10.83 Q2.11,11.18 2.52,11.63 Q2.94,12.06 3.3,12.33 Q4.64,13.42 6.29,13.87 Q7.94,14.33 9.62,14.1 Q10.81,13.93 11.9,13.43 L12.25,13.27 L13.72,14.72 Q15.17,16.16 15.25,16.22 Q15.47,16.32 15.71,16.28 Q16.07,16.22 16.22,15.9 Q16.37,15.57 16.22,15.25 Q16.16,15.18 9.08,8.08 Q1.99,0.97 1.83,0.86 Q1.62,0.68 1.31,0.73 Z M8.15,2.85 Q7.61,2.88 7.43,2.93 Q7.23,2.98 7.1,3.11 Q6.85,3.36 6.9,3.73 Q6.97,4.08 7.32,4.25 Q7.43,4.28 7.56,4.29 Q7.69,4.3 8.08,4.26 Q8.98,4.2 9.93,4.41 Q11.51,4.73 12.8,5.75 Q14.1,6.79 14.78,8.26 L14.88,8.5 L14.79,8.68 Q14.5,9.31 14.06,9.94 Q13.91,10.16 13.85,10.29 Q13.81,10.41 13.82,10.55 Q13.85,10.96 14.23,11.15 Q14.33,11.21 14.52,11.21 Q14.75,11.21 14.91,11.09 Q15.06,10.98 15.31,10.62 Q15.64,10.15 15.91,9.6 Q16.2,9.06 16.25,8.79 Q16.32,8.5 16.27,8.25 Q16.22,8 15.99,7.55 Q15.59,6.67 14.93,5.87 Q14.28,5.09 13.48,4.49 Q12.75,3.95 11.91,3.57 Q11.09,3.19 10.21,3.01 Q9.56,2.88 9.02,2.85 L8.6,2.84 Q8.46,2.84 8.15,2.85 Z M5.28,6.29 L6.05,7.07 L5.96,7.26 Q5.82,7.55 5.75,7.81 Q5.7,8.06 5.68,8.42 Q5.66,8.79 5.73,9.1 Q5.79,9.42 5.96,9.74 Q6.25,10.37 6.81,10.78 Q7.36,11.17 8.06,11.31 Q8.26,11.34 8.6,11.32 Q8.94,11.31 9.19,11.25 Q9.45,11.18 9.74,11.04 L9.93,10.95 L10.55,11.56 Q11.17,12.19 11.17,12.2 Q11.17,12.2 10.97,12.28 Q10.78,12.36 10.58,12.42 Q9.69,12.71 8.68,12.75 Q7.02,12.8 5.51,12.07 Q4,11.34 2.98,9.99 Q2.62,9.52 2.31,8.89 L2.12,8.5 L2.22,8.26 Q2.96,6.7 4.32,5.66 Q4.49,5.52 4.5,5.52 Q4.52,5.52 5.28,6.29 Z M8.81,9.9 Q8.72,9.91 8.49,9.91 Q8.25,9.91 8.15,9.87 Q7.77,9.77 7.49,9.48 Q7.21,9.19 7.13,8.84 Q7.1,8.74 7.1,8.53 Q7.09,8.33 7.1,8.23 L7.13,8.12 L8.58,9.6 Q8.77,9.79 8.8,9.83 Q8.84,9.87 8.8,9.9 Z" {olla.ink}
