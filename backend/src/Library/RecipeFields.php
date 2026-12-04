@@ -70,9 +70,65 @@ final readonly class RecipeFields
      */
     public function check(Recipe $recipe, array $fields): void
     {
+        $this->preview($recipe, $fields);
+    }
+
+    /**
+     * The recipe as it would be with the fields, on a copy that isn't saved (the recipe is left as
+     * it is).
+     *
+     * @param array<string, mixed> $fields
+     *
+     * @throws ValidationException
+     */
+    public function preview(Recipe $recipe, array $fields): Recipe
+    {
+        return $this->build([...$this->read($recipe), ...$fields]);
+    }
+
+    /**
+     * The fields an admin edits, as the API writes them.
+     *
+     * @return array<string, mixed>
+     */
+    public function read(Recipe $recipe): array
+    {
         /** @var array<string, mixed> $current */
         $current = $this->normalizer->normalize($recipe, 'json', $this->context());
-        $this->validate($this->denormalizer->denormalize([...self::editable($current), ...$fields], Recipe::class, 'json', $this->context()));
+
+        return self::editable($current);
+    }
+
+    /**
+     * The fields as the recipe would store them (trimmed, in their order, with their defaults
+     * filled in), so two sets compare equal when they would make the same recipe. Only the given
+     * fields come back.
+     *
+     * @param array<string, mixed> $fields
+     *
+     * @return array<string, mixed>
+     *
+     * @throws ValidationException
+     */
+    public function canonical(array $fields): array
+    {
+        $fields = self::editable($fields);
+
+        return array_intersect_key($this->read($this->build($fields)), $fields);
+    }
+
+    /**
+     * @param array<string, mixed> $fields
+     *
+     * @throws ValidationException
+     */
+    private function build(array $fields): Recipe
+    {
+        /** @var Recipe $recipe */
+        $recipe = $this->denormalizer->denormalize($fields, Recipe::class, 'json', $this->context());
+        $this->validate($recipe);
+
+        return $recipe;
     }
 
     private function validate(Recipe $recipe): void

@@ -7,6 +7,7 @@ namespace App\Library;
 use App\Entity\Pack;
 use App\Entity\PackRecipe;
 use App\Enum\Language;
+use App\Media\MediaStorage;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
@@ -21,6 +22,7 @@ final readonly class PackAuthoring
         private EntityManagerInterface $entityManager,
         private LinkSaver $links,
         private Packs $packs,
+        private MediaStorage $media,
     ) {
     }
 
@@ -34,6 +36,19 @@ final readonly class PackAuthoring
         $this->entityManager->flush();
 
         return $pack;
+    }
+
+    /** A new cover (an image already checked to be JPEG, PNG or WebP); the old one's file goes. */
+    public function setCover(Pack $pack, string $contents, string $extension): void
+    {
+        $path = \sprintf('%s/cover-%s.%s', $pack->getHousehold()->getId()->toRfc4122(), substr(hash('sha256', $contents), 0, 16), $extension);
+        $this->media->write($path, $contents);
+        $previous = $pack->getCoverPath();
+        $pack->setCoverPath($path);
+        $this->entityManager->flush();
+        if (null !== $previous && $previous !== $path) {
+            $this->media->delete($previous);
+        }
     }
 
     /**

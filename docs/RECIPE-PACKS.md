@@ -172,9 +172,33 @@ PATCH  /api/admin/recipes/{id}          direct for drafts, corrections once publ
 DELETE /api/admin/recipes/{id}/corrections
 GET    /api/admin/reports · POST /api/admin/reports/{id}/resolve
 GET    /api/admin/costs?month=YYYY-MM
+GET    /api/admin/packs/{id}/export     the pack as a bundle (see Pack bundles)
+POST   /api/admin/packs/import          multipart "file": a bundle, as a new draft pack
+POST   /api/admin/packs/{id}/import     multipart "file": the pack updated from a bundle
 ```
 
 The pack detail carries each recipe's state (extracting, failed, review, ready, published, corrected, retiring) and `pending`: counts by kind and how many households the publish reaches. It also lists the recipes being retired that are on households' menus from today on, with how many households for each.
+
+## Pack bundles
+
+A pack fits in one zip file, `<slug>.tabooki-pack.zip`. It's used to write a pack locally and move it to prod without extracting or checking it again, and to keep copies of a pack. Back office: "Exportar" on a pack, "Importar pack" on the list, "Actualizar desde archivo" on a pack. Console: `app:pack export "<pack>" [file]` and `app:pack import <file> [--into="<pack>"]`. Code: `App\Library\Bundle`.
+
+```
+pack.json          {format: "tabooki-pack", version: 1, exportedAt, pack: {title, description, language, cover}, recipes: [files, in order]}
+cover.webp         or .jpg/.png
+recipes/01-….json  {state: ready|review|link, source: {url, title, author, thumbnailUrl, thumbnail},
+                    recipe: (recipe:write fields), translation, factsEdited, factsVersion, extractedBy, confidence}
+recipes/01-….jpg   the link's thumbnail
+ingredients.json   {canonicalKey: {nameEs, nameEn, aisle, staple}}
+```
+
+- **What's in it**: the pack as the back office sees it. Published recipes include the fixes waiting for the next publish. Retired and retiring recipes are left out. Published and ready recipes export as `ready`, extracted ones as `review`, and failed or still extracting ones as `link`.
+- **What's not**: ids, anything about households, costs, extraction runs, and the source's `evidence` (page text, transcripts). Extracting again fetches those anyway.
+- **No AI calls again.** The translation comes along while it still fits the text. The facts come along with `factsVersion` (`Recipe::FACTS_VERSION`) when they were read from this text; with a different version they're read again. `ingredients.json` classifies the pack household's new ingredients, so `ClassifyIngredients` finds nothing left. Only `link` entries are extracted. Embedding still runs (it's cheap).
+- **Import as a new pack**: a draft, at the end of the list, with the recipes `ready` or in review as the file says.
+- **Update a pack**: recipes are matched by link (the stored normalized link, or the link normalized again). The title, description, language and cover are applied right away, like an edit. A new link is added. An unpublished recipe is replaced. A published recipe that differs gets the difference as **corrections**. A published recipe the file doesn't have gets **retire on publish**. An unpublished recipe the file doesn't have stays. Nothing reaches households before **Publicar**, and **Descartar cambios** undoes everything except the replaced drafts. A link retired from the pack is skipped.
+- **Checks**: every recipe goes through `RecipeFields`, the PATCH validation, before anything is written. One invalid recipe rejects the file and names it. The zip is never unpacked to disk: only the files `pack.json` names are read, they must be `recipes/NAME.json` or images, and there are size and count limits. Images must be JPEG, PNG or WebP. They aren't re-encoded, because the image has no GD. Links that another pack also has are reported, because a household with both packs would see them twice.
+- **Uploads** go through PHP's `upload_max_filesize` and `post_max_size`. Raise them for big packs.
 
 ## Pieces that change
 

@@ -18,7 +18,6 @@ use App\Entity\PackRecipe;
 use App\Enum\Language;
 use App\Enum\SourceStatus;
 use App\Library\PackAuthoring;
-use App\Media\MediaStorage;
 use App\Message\ExtractSource;
 use App\Repository\PackRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -46,7 +45,6 @@ final readonly class AdminPackProcessor implements ProcessorInterface
         private PackAuthoring $authoring,
         private PackRepository $packs,
         private EntityManagerInterface $entityManager,
-        private MediaStorage $media,
         private MessageBusInterface $bus,
     ) {
     }
@@ -138,15 +136,7 @@ final readonly class AdminPackProcessor implements ProcessorInterface
         if (null === $extension) {
             throw new UnprocessableEntityHttpException('The cover must be a JPEG, PNG or WebP image of up to 5 MB.');
         }
-        $contents = (string) file_get_contents($file->getPathname());
-        $path = \sprintf('%s/cover-%s.%s', $pack->getHousehold()->getId()->toRfc4122(), substr(hash('sha256', $contents), 0, 16), $extension);
-        $this->media->write($path, $contents);
-        $previous = $pack->getCoverPath();
-        $pack->setCoverPath($path);
-        $this->entityManager->flush();
-        if (null !== $previous && $previous !== $path) {
-            $this->media->delete($previous);
-        }
+        $this->authoring->setCover($pack, (string) file_get_contents($file->getPathname()), $extension);
 
         return $this->provider->detail($pack);
     }

@@ -15,6 +15,7 @@ use App\Dto\Admin\AdminLinksInput;
 use App\Dto\Admin\AdminOrderInput;
 use App\Dto\Admin\AdminPackInput;
 use App\Dto\Admin\AdminRetireInput;
+use App\State\Admin\AdminPackImportProcessor;
 use App\State\Admin\AdminPackProcessor;
 use App\State\Admin\AdminPackProvider;
 
@@ -40,6 +41,28 @@ use App\State\Admin\AdminPackProvider;
             processor: AdminPackProcessor::class,
             name: 'admin_pack_cover',
             description: 'The cover, as a "file" field (JPEG, PNG or WebP, up to 5 MB).',
+        ),
+        new Post(status: 200,
+            uriTemplate: '/admin/packs/import',
+            inputFormats: ['multipart' => ['multipart/form-data']],
+            input: false,
+            output: AdminImportResult::class,
+            read: false,
+            deserialize: false,
+            processor: AdminPackImportProcessor::class,
+            name: 'admin_pack_import',
+            description: 'A pack bundle (a "file" field, made by /export) as a new draft pack: its recipes come checked or waiting for a look, as they were.',
+        ),
+        new Post(status: 200,
+            uriTemplate: '/admin/packs/{id}/import',
+            inputFormats: ['multipart' => ['multipart/form-data']],
+            input: false,
+            output: AdminImportResult::class,
+            read: false,
+            deserialize: false,
+            processor: AdminPackImportProcessor::class,
+            name: 'admin_pack_import_into',
+            description: 'Update the pack from a bundle (a "file" field): new and changed recipes, and those it no longer has, wait for the next publish.',
         ),
         new Post(status: 200, uriTemplate: '/admin/packs/{id}/links', input: AdminLinksInput::class, output: AdminLinksResult::class, read: false, processor: AdminPackProcessor::class, name: 'admin_pack_links', description: 'Add links: each goes through extraction, then waits to be checked.'),
         new Post(status: 200, uriTemplate: '/admin/packs/{id}/recipes/order', input: AdminOrderInput::class, read: false, processor: AdminPackProcessor::class, name: 'admin_pack_recipes_order'),

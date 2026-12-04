@@ -140,7 +140,7 @@ class Recipe implements HouseholdOwned
     public const array FACTS = ['heaviness', 'course', 'spice', 'foodGroups', 'optionalFoodGroups'];
 
     /** 2: the facts include each ingredient line's weight (docs/INGREDIENT-KNOWLEDGE.md). */
-    private const int FACTS_VERSION = 2;
+    public const int FACTS_VERSION = 2;
 
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME, unique: true)]
@@ -1108,6 +1108,30 @@ class Recipe implements HouseholdOwned
     public function needsFacts(): bool
     {
         return $this->factsFrom !== $this->factsFingerprint() && (\count(array_diff(self::FACTS, $this->factsEdited)) > 0 || !$this->ingredients->isEmpty());
+    }
+
+    /** Read by the model from the title and ingredients it has now. */
+    public function factsAreCurrent(): bool
+    {
+        return $this->factsFrom === $this->factsFingerprint();
+    }
+
+    /**
+     * The facts as a pack bundle had them (App\Library\Bundle): those fixed by hand, and whether
+     * the model had read them from this very text, so they aren't read again.
+     *
+     * @param list<string> $edited
+     */
+    public function restoreFacts(array $edited, bool $read): void
+    {
+        $this->factsEdited = array_values(array_intersect(self::FACTS, $edited));
+        $this->factsFrom = $read ? $this->factsFingerprint() : null;
+    }
+
+    /** A translation of the recipe as it is now, from a pack bundle; false when it doesn't line up. */
+    public function restoreTranslation(RecipeText $translation): bool
+    {
+        return $this->translate($translation, RecipeText::of($this)->hash());
     }
 
     /** What the model read from the recipe as it is now (one read from an older text is ignored), except the facts fixed by hand. */
