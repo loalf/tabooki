@@ -1,0 +1,187 @@
+# Recipe packs
+
+A recipe pack is a list of recipes chosen by hand and maintained by tabooki's admins, for example "Cenas rápidas" or "Batch cooking de domingo". Any household can add a pack to its library. The pack's recipes then show up in Recetas like the household's own, and the household can plan them, shop for them and rate them. When an admin adds, fixes or removes recipes in the pack, every household that added it sees the change.
+
+Packs matter most for **onboarding**: since open Google sign-up, every new account starts in an empty household, and an empty library gives the planner nothing to work with. With a pack, a new household can plan its first week within a minute of signing in.
+
+Agreed 2026-12-04. Status: spec only, nothing built yet.
+
+## Decisions
+
+| Topic | Decision |
+|---|---|
+| Who writes packs | Admins, in a separate **back-office** web app. Admins are **separate accounts**, not tabooki users with a role. |
+| How a recipe gets in | The admin pastes a URL, the normal extraction pipeline runs, and the admin checks and fixes the recipe. Then they **publish**. Nothing reaches households before that. |
+| What adding a pack does | Adds a **live link**. Pack recipes stay owned by the pack, and households read the same recipe rows. No copies are made. |
+| Updates | **Always in sync.** Published additions, fixes and removals reach every household that added the pack. |
+| What a household can change | Only its **personal layer**: favorite, rating, its own note, "plan next", and cooked (which already lives on the meal). Title, ingredients, steps and facts are read-only. |
+| Removing | A household can hide **one recipe**, which stays hidden through later syncs, or **leave the whole pack**. |
+| Admin deletes a recipe or retires a pack | It is **removed everywhere**: from libraries, suggestions, and today's and future plans (so from the lists built from them). **Past weeks are kept**, so the cooked history and ratings stay. |
+| Same URL in a pack and in the household's own library | **The household's own recipe wins** and the pack's copy is hidden for that household. Sharing a link that is already in one of its packs says "ya está en tus recetas" and runs no extraction. |
+| Which packs a household sees | Only **published** ones. Each pack has a **language** (es/en). A household sees every pack, those in the user's locale first. Recipes are already kept in both languages, so any pack reads fine either way. |
+| How packs are shown | Cover, title, short description and recipe count, in an order the admin chooses. |
+| AI features | Pack recipes are full members of the library: planner, search, similar recipes, swaps, taste conflicts, notes judgement and tag counts. |
+| Mistakes in a pack recipe | Households can't edit, so a pack recipe gets an **"Avisar de un error"** action. The report goes to an inbox in the back office. |
+| Where users meet packs | 1) A picker after the first sign-in. 2) The empty Recetas screen. 3) A "Packs" screen they can open at any time. |
+| Scope | The back office and the household side ship **together**. |
+
+## Words
+
+- **Pack**: a list of recipes chosen by hand, with a title, description, cover, language, position and status (draft, published or retired).
+- **Pack recipe**: a recipe owned by a pack.
+- **Subscription**: a household has added a pack.
+- **Library entry**: one recipe as one household sees it. It records where the recipe came from, whether it's hidden, and the household's personal layer.
+
+## Data model
+
+### Each pack is backed by its own household
+
+A pack owns an internal `Household` row, marked `kind = pack`, that no user belongs to. The pack's sources, recipes, extraction runs, translations, annotations, embeddings and media all hang off that household. That way **the whole extraction pipeline runs unchanged**: `Source`, `ExtractionRun`, `ExtractSourceHandler`, translation, annotation and embedding all keep a non-null household, and the extraction costs of a pack land on the pack, which the back office can show.
+
+Rules for the pack household:
+- No user, invite or sign-up can ever point at it.
+- The household-facing APIs never return it.
+- The costs page for normal households never includes it.
+
+```
+Pack
+  id, household (OneToOne, kind=pack), title, description, language (es|en),
+  coverPath, position, status (draft|published|retired), publishedAt, createdAt, updatedAt
+
+PackRecipe          — the pack's own record of each recipe, with its publishing state
+  pack, recipe (owned by pack.household), status (draft|published|retired),
+  position, publishedAt, retiredAt
+
+PackSubscription
+  household, pack, addedBy (User), createdAt      unique (household, pack)
+
+LibraryEntry        — one row per recipe a household sees in its library
+  household, recipe, origin (own|pack), subscription (nullable),
+  state (visible|hidden|shadowed),
+  favorite, rating, note, planNext, notesJudgement, createdAt
+  unique (household, recipe)
+
+PackReport
+  pack, recipe, household, user, text, createdAt, resolvedAt, resolvedBy (Admin)
+
+Admin
+  id, email, passwordHash, name, createdAt, lastLoginAt
+```
+
+### `LibraryEntry`: one way to answer "what's in my library"
+
+Today a household's library is `recipe.household = :household`, used in `HouseholdExtension`, `RecipeRepository::libraryOf()` and `tagCounts()`, the planner, search, similar recipes and swaps. That changes to **"recipes that have a `visible` library entry for this household"**.
+
+- **Own recipes get an entry too.** Creating a recipe creates its `own` entry. One migration creates entries for every existing recipe and moves `favorite`, `rating`, `planNext` and `notesJudgement` off `Recipe` and onto them. Every recipe then has the same personal layer, and nothing has to ask "is this a pack recipe?" just to read a rating.
+- `Recipe.notes` stays on the recipe. For own recipes it's the household's text, as today. For a pack recipe it's the curator's note (read-only), and the household's own note goes in `LibraryEntry.note`. The recipe page shows both.
+- **Entries are written ahead of time, not worked out on each read.** Subscribing creates entries. Publishing pack changes adds and removes them. That keeps every library query a simple join, and at household scale (a few packs of 20 to 100 recipes) the row count is trivial.
+- `hidden`: the household hid this pack recipe. Sync never shows it again. "Mostrar recetas ocultas" on the pack screen undoes it.
+- `shadowed`: the household has its own recipe whose source has the same `normalizedUrl`. If the household deletes its own recipe, the entry goes back to `visible`. If it saves that URL later, the entry becomes `shadowed`.
+
+### What households can read
+
+- **Listing and search:** visible library entries only.
+- **Reading one recipe** (`GET /recipes/{id}`): allowed when the household has an entry for it in any state, **or** one of its meal-plan entries points at it. Past weeks therefore still open a recipe from a pack the household has since left, or one that was retired.
+- **Media:** `MediaController` serves pack-household media (thumbnails, covers) to every signed-in user, because covers are shown before anyone subscribes. Own-household media keep today's rule.
+
+### What households can write
+
+- `PATCH /recipes/{id}` keeps its shape. `favorite`, `rating`, `planNext` and `note` write to the library entry, for own and pack recipes alike, so the apps barely change.
+- For a pack recipe, every other field, plus `DELETE` and `POST /recipes/{id}/extract`, answers **403**.
+- `needsReview` is always false for pack recipes, because the admin reviewed them.
+
+## Sync
+
+Publishing a pack, or re-publishing its pending changes, applies them in one transaction. A Messenger message then fans them out to every subscriber:
+
+| Pending change | What happens for each subscribed household |
+|---|---|
+| New recipe | Create a `visible` entry, or `shadowed` if the household owns the same URL. |
+| Edited recipe | Nothing to fan out: households read the same row. Notes judgements go stale through `factsFingerprint()` and get queued again, as they do today. |
+| Retired recipe | Delete the entry. Clear every meal-plan slot **from today on** that uses it, as the main dish or the side. Shopping lists are built from the plan, so they follow. Ticks already checked stay. Past weeks are untouched. |
+| Retired pack | Same as retiring every recipe in it, and the subscriptions are removed. |
+
+**Retired recipes are never deleted from the database.** Past meals and swap feedback keep pointing at them. `MealPlanEntry.recipe` is `ON DELETE SET NULL` today, and a hard delete would empty past weeks.
+
+### Draft and live versions of a published recipe
+
+Households read the live row, so fixes to a recipe that's already published are made on a **working copy**. That's a second `Recipe` in the pack household with `draftOf → live recipe`. Publishing copies the working copy's fields onto the live row and keeps the live row's id, so library entries, plans and ratings keep pointing at the same recipe. The working copy is then deleted. The back office shows what's pending before publishing ("3 nuevas · 2 corregidas · 1 retirada").
+
+## Household side (mobile/, which also serves the web)
+
+Every screen is designed in `docs/design/tabooki.pen` first (real 390×844 frames, Zen Maru), checked across all its states, and only then built.
+
+### Screens and states
+
+1. **Picker after sign-up.** It appears once, after the first sign-in, when the household has no recipes and no subscriptions. Headline: "¿Empezamos con algunas recetas?". It shows pack cards that can be ticked, packs in the user's locale first, and the main action "Añadir N packs". Skipping is always one tap ("Prefiero empezar de cero"). A member who joins an existing household never sees it.
+2. **Empty Recetas.** Today it only invites you to share a first link. It gains a short row of pack cards and "Ver todos los packs". Once the library has recipes, this block is gone.
+3. **Packs screen.** Opened from the Recetas header. It lists published packs as cards (cover, title, description, "24 recetas", and "Añadido" on packs the household has).
+4. **Pack screen.** The cover and description, then the recipes as the usual list, then "Añadir a mis recetas" or "Quitar pack", and "Mostrar recetas ocultas (2)" when some are hidden. Before leaving, it says how many recipes go and how many of them are planned from today on ("3 están en tu menú de esta semana y se quitarán").
+5. **Pack recipes inside Recetas.** A small "Cenas rápidas" label on the card and on the recipe page. On the recipe page, "Editar" is replaced by "Avisar de un error". The menu gains "Ocultar de mis recetas" (with the same "está en tu menú" warning when it applies). Favorite, rating and the household's own note work as on any recipe.
+6. **Filtering.** The library's filter sheet gets an "Origen" group with "Mis recetas" and each subscribed pack.
+7. **Sharing a link that's already in a pack.** The share flow says "Ya está en tus recetas (Cenas rápidas)" and opens that recipe.
+
+Rework the surrounding screens too, not just the new ones. For example, the onboarding checklist idea (FEATURES §3.1, #24, "save 3 recipes") has to count pack recipes, or offer adding a pack as one of its steps.
+
+### Endpoints
+
+```
+GET    /api/packs                       published packs (+ subscribed flag), locale first
+GET    /api/packs/{id}                  one pack with its published recipes (light shape)
+POST   /api/packs/{id}/subscription     add pack            → creates entries
+DELETE /api/packs/{id}/subscription     leave pack          → removes entries, clears future slots
+GET    /api/packs/{id}/hidden           this household's hidden recipes of the pack
+PATCH  /api/recipes/{id}/library        { hidden: true|false }
+POST   /api/recipes/{id}/report         { text }
+```
+
+`/api/recipes` gains `origin` (`own` or `{ pack: { id, title } }`) and an `origin` filter.
+
+## Back office
+
+### App and hosting
+
+- **New `backoffice/`** at the repo root: a React + Vite + TypeScript SPA, web only. It's a desk tool, so there's no Expo. Its API types are generated from OpenAPI, like `frontend/`.
+- Served on its own host, **admin.tabooki.xyz**, by the same FrankenPHP container. It calls **`/api/admin/*`** on the same Symfony app and database.
+- **Admin accounts** are a separate `Admin` entity with its own provider and its own `admin` firewall on `^/api/admin`. They sign in with email and password and a session cookie scoped to the admin host. There's no Google sign-in. `app:admin:create` makes accounts, because there's no sign-up. A tabooki user session never grants admin access, and an admin session never grants user access.
+- Admin actions run in the pack household's context, so the existing processors and the extraction pipeline need no admin special case beyond "which household am I acting as".
+
+### Screens
+
+1. **Sign in.**
+2. **Packs.** Every pack with its status, recipe count, subscriber count and pending changes. They can be dragged to set the order.
+3. **Pack editor.** Title, description, language and cover upload. Recipes are listed with their state (draft, published, has edits, retired) and can be reordered. "Añadir enlaces" pastes one or more URLs. The publish bar summarises pending changes, with **Publicar**.
+4. **Recipe review.** The extracted recipe next to its source (thumbnail, caption, evidence), with the same fields the app's edit screen has, the facts and both languages. There's a button to run extraction again. Editing a published recipe works on its working copy.
+5. **Reports inbox.** Open reports with links to the recipe, plus "Resuelto".
+6. **Costs.** Extraction runs per pack (from `ExtractionRun` of each pack household).
+
+### Endpoints (sketch)
+
+```
+POST   /api/admin/login · /logout · GET /me
+CRUD   /api/admin/packs                 (+ cover upload, position)
+POST   /api/admin/packs/{id}/links      { urls[] } → sources in the pack household, extraction queued
+GET    /api/admin/packs/{id}/pending
+POST   /api/admin/packs/{id}/publish
+POST   /api/admin/packs/{id}/retire
+GET/PATCH /api/admin/recipes/{id}       (edits the working copy when published)
+POST   /api/admin/recipes/{id}/retire · /extract
+GET    /api/admin/reports · PATCH /api/admin/reports/{id}
+```
+
+## Pieces that change
+
+- `Household` gets `kind` (`household` or `pack`). Sign-up, invites, costs and stats skip `pack`.
+- `HouseholdExtension` changes for `Recipe` from `r.household = :h` to the library-entry join, with the read rule above for single recipes.
+- `RecipeRepository::libraryOf()` and `tagCounts()`, `Planner`, `RecipeSearch`, `Library\Similarity`, `SimilarRecipeProvider`, `Taste\*` and `NotesQueue`/`JudgeNotesHandler` (which now stores its result per library entry) all move to the library entry.
+- `RecipeProcessor` and `RecipeNormalizer` read and write the personal layer on the entry and add `origin`. They return 403 for edits to pack recipes.
+- `LinkSaver` checks the household's pack recipes by `normalizedUrl` before saving a new source. Saving or deleting an own source flips matching pack entries between `shadowed` and `visible`.
+- `MediaController` serves pack-household media to any signed-in user.
+- Migration: create `own` entries for every recipe and move `favorite`, `rating`, `planNext` and `notesJudgement` onto them.
+
+## Open for later
+
+- How long a retired pack stays visible in the back office, and whether it can be brought back.
+- Unlisted packs shared by link (left out on purpose for now).
+- Two-factor sign-in for admins.
+- Notifying households of pack updates ("Cenas rápidas tiene 4 recetas nuevas").
