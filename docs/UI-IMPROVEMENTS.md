@@ -34,7 +34,7 @@ Every item below works with what the API already returns, so it only needs front
 
 **Done when.** A planned week's list shows one line per item, and "…" reveals the recipes, the substitutes, the aisle and the staple toggle.
 
-**Mockup:** [before](ui-proposals/01-shopping-one-line/before.png) · [after](ui-proposals/01-shopping-one-line/after.png). **Done 2026-11-24:** items without an ingredient but with recipes or substitutes also get "…" (panel without the aisle controls). The "…" label now reads "Más sobre {name}: recetas, sustitutos y sección".
+**Done 2026-11-24:** items without an ingredient but with recipes or substitutes also get "…" (panel without the aisle controls). The "…" label now reads "Más sobre {name}: recetas, sustitutos y sección".
 
 ---
 
@@ -50,7 +50,7 @@ Every item below works with what the API already returns, so it only needs front
 
 **Done when.** A meal with a warning shows its reason on the menu row without being opened.
 
-**Mockup:** [before](ui-proposals/02-menu-warning-text/before.png) · [after](ui-proposals/02-menu-warning-text/after.png). **Done 2026-11-24:** a first mockup with the full sentence on the row was rejected as too much text. Built instead: a short label per warning (`plan.why.short.*`, "⚠ Se repite") on the minutes line, replacing the triangle on the right; the full sentence stays in the meal sheet.
+**Done 2026-11-24:** a first mockup with the full sentence on the row was rejected as too much text. Built instead: a short label per warning (`plan.why.short.*`, "⚠ Se repite") on the minutes line, replacing the triangle on the right; the full sentence stays in the meal sheet.
 
 ---
 
@@ -69,7 +69,7 @@ Every item below works with what the API already returns, so it only needs front
 
 **Done when.** Removing a meal or a typed-in item shows "Deshacer" for a few seconds, and tapping it brings the meal or item back.
 
-**Mockup:** [before](ui-proposals/03-undo-fuera/before.png) · [after](ui-proposals/03-undo-fuera/after.png). **Done 2026-11-24:** toasts take an `undo` action and an icon of their own. A meal comes back with its day, meal, servings, recipe and lock. A meal that *was* leftovers comes back as a normal meal of the same recipe, and leftovers of a removed meal stay unlinked ([Backend 1](#b1-restore-leftover-links) covers both). Typed shopping items come back unticked.
+**Done 2026-11-24:** toasts take an `undo` action and an icon of their own. A meal comes back with its day, meal, servings, recipe and lock. A meal that *was* leftovers comes back as a normal meal of the same recipe, and leftovers of a removed meal stay unlinked ([Backend 1](#b1-restore-leftover-links) covers both). Typed shopping items come back unticked.
 
 ---
 
@@ -85,7 +85,7 @@ Every item below works with what the API already returns, so it only needs front
 
 **Done when.** On a slow connection (DevTools throttling), both pages show placeholders, and an existing menu appears without waiting for the previous week.
 
-**Mockup:** [before](ui-proposals/04-loading-placeholders/before.png) · [after](ui-proposals/04-loading-placeholders/after.png). **Done 2026-11-24:** `PlanSkeleton` and `ListSkeleton`. A week with no menu still waits for last week's (behind the same placeholder) before showing the planning form, which starts from it.
+**Done 2026-11-24:** `PlanSkeleton` and `ListSkeleton`. A week with no menu still waits for last week's (behind the same placeholder) before showing the planning form, which starts from it.
 
 ---
 
@@ -101,7 +101,7 @@ Every item below works with what the API already returns, so it only needs front
 
 **Done when.** "No lo hicimos" removes the meal and its card, and that recipe's "última vez" no longer counts that day.
 
-**Mockup:** [before](ui-proposals/05-not-cooked/before.png) · [after](ui-proposals/05-not-cooked/after.png). **Done 2026-11-24:** a first mockup with plain text beside the stars was turned down as not looking tappable. Built as an outlined tile at the card's right edge (crossed cutlery over "No lo hicimos"). Taking a meal off the menu with its undo is now one hook, `useTakeOffMenu`, shared with "Fuera" in the meal sheet. When a card goes, the next un-rated meal of the last two days can take its place.
+**Done 2026-11-24:** a first mockup with plain text beside the stars was turned down as not looking tappable. Built as an outlined tile at the card's right edge (crossed cutlery over "No lo hicimos"). Taking a meal off the menu with its undo is now one hook, `useTakeOffMenu`, shared with "Fuera" in the meal sheet. When a card goes, the next un-rated meal of the last two days can take its place.
 
 ---
 
@@ -116,8 +116,6 @@ Every item below works with what the API already returns, so it only needs front
 **Note.** The beep needs an `AudioContext` that was started by a tap. After a reload, a restored timer can only vibrate, or show the pulse, until the next tap. That's acceptable; say so in a comment.
 
 **Done when.** Start a timer, close cook mode, reopen it: the timer is still counting down.
-
-**Mockup:** before [1](ui-proposals/06-cook-timers-survive/before-1.png) · [2](ui-proposals/06-cook-timers-survive/before-2.png) — after [1](ui-proposals/06-cook-timers-survive/after-1.png) · [2](ui-proposals/06-cook-timers-survive/after-2.png) · [3](ui-proposals/06-cook-timers-survive/after-3.png) · [4](ui-proposals/06-cook-timers-survive/after-4.png)
 
 **Done 2026-11-24.** Timers are saved per recipe in `sessionStorage` and keep counting through closing cook mode and a reload. One that ended meanwhile shows "¡Tiempo!" without ringing late. A timer belongs to the step it was started from, so the same "15 minutos" on two steps are two timers. On a short phone a long step, or the end screen, can sit under the pills until you scroll (the space under the content grows with them).
 
@@ -134,8 +132,6 @@ Every item below works with what the API already returns, so it only needs front
 - In `SettingsContent` ([SettingsPage.tsx](../frontend/src/pages/SettingsPage.tsx)), order: account, language, Gustos, Ingredientes, Costes, then "Guardar desde el móvil" and Contraseña collapsed to one row each that expands, then Cerrar sesión.
 
 **Done when.** Hoy → avatar → Ingredientes → back returns to Hoy. The sheet fits the everyday rows in one screen.
-
-**Mockup:** before [1](ui-proposals/07-settings-back/before-1.png) · [2](ui-proposals/07-settings-back/before-2.png) · [3](ui-proposals/07-settings-back/before-3.png) — after [1](ui-proposals/07-settings-back/after-1.png) · [2](ui-proposals/07-settings-back/after-2.png) · [3](ui-proposals/07-settings-back/after-3.png) · [4](ui-proposals/07-settings-back/after-4.png)
 
 **Done 2026-11-24.** The account sheet is in Hoy's address (`/?account`), so going back from Gustos, Ingredientes or Costes reopens it, and the phone's back button closes it. Opened directly, those pages fall back to `/settings`. "Guardar desde el móvil" is a row with "Configurar", like Contraseña. The link in "Añadir receta" goes to `/settings#share`, which opens it and scrolls to it.
 
@@ -154,8 +150,6 @@ Every item below works with what the API already returns, so it only needs front
 **Data.** List items already carry `rating`. Menu entries carry `recipe.id` and `date`.
 
 **Done when.** A recipe planned for Thursday shows the badge, and rated recipes show their stars on the card.
-
-**Mockup:** before [1](ui-proposals/08-library-on-menu/before-1.png) · [2](ui-proposals/08-library-on-menu/before-2.png) — after [1](ui-proposals/08-library-on-menu/after-1.png) · [2](ui-proposals/08-library-on-menu/after-2.png) · [3](ui-proposals/08-library-on-menu/after-3.png)
 
 **Done 2026-11-24.** `useOnMenu` (this week and next, from today, leftovers days left out) feeds the cards, "Hace tiempo que no" (which now skips planned recipes) and the recipe page. There the badge sits first among the tags and opens `/plan?week=…#day-…`, and the menu scrolls to that day. Beyond the week ahead the badge adds the date ("jue 3").
 
@@ -179,8 +173,6 @@ Every item below works with what the API already returns, so it only needs front
 
 **Done when.** The tortilla's header has one facts row, one "contains / allergens" line and the tags, and every ingredient name lines up.
 
-**Mockup:** before [1](ui-proposals/09-recipe-facts/before-1.png) · [2](ui-proposals/09-recipe-facts/before-2.png) · [3](ui-proposals/09-recipe-facts/before-3.png) — after [1](ui-proposals/09-recipe-facts/after-1.png) · [2](ui-proposals/09-recipe-facts/after-2.png) · [3](ui-proposals/09-recipe-facts/after-3.png)
-
 **Done 2026-11-24.** Heaviness shows only when it's light or hearty: "Normal" is gone rather than reworded. "Lleva" leaves out the groups the allergens already name (`NAMED_BY_ALLERGENS` in RecipePage). "Queso" stays next to "leche", because it says more. Both go on one line, and an ingredient without an amount gets an empty amount column.
 
 ---
@@ -195,8 +187,6 @@ Every item below works with what the API already returns, so it only needs front
 
 **Done when.** With any filters on, all of them are visible on Recetas and each can be removed with one tap. Opening the sheet never moves the list.
 
-**Mockup:** before [1](ui-proposals/10-library-active-filters/before-1.png) · [2](ui-proposals/10-library-active-filters/before-2.png) · [3](ui-proposals/10-library-active-filters/before-3.png) — after [1](ui-proposals/10-library-active-filters/after-1.png) · [2](ui-proposals/10-library-active-filters/after-2.png) · [3](ui-proposals/10-library-active-filters/after-3.png)
-
 **Done 2026-11-24.** Taps in the sheet replace the history entry, so back doesn't step through them. "Borrar" keeps the search words, and the empty state's "Quitar filtros" still clears those too. A protein pill reads "30 g de proteína o más", since "30 g o más" alone says nothing outside the sheet. "Todas" and "Más filtros" are gone from the strings.
 
 ---
@@ -204,8 +194,6 @@ Every item below works with what the API already returns, so it only needs front
 ## 11. Meal sheet: pick the side yourself
 
 _Added 2026-12-04, after the two-dish meals._ A side can only be shuffled or taken off, and "+ Ponerle acompañamiento" lets the planner choose. "Elegir de mis recetas" only replaces the main, and lists sides first, so tapping one swaps out the main by mistake. Proposal: a Principal / Acompañamiento switch in the picker for mains; the side list shows sides and starters first and sets `side` on the meal (`meal_plan_update_entry`, already in the API).
-
-**Mockup:** [before 1](ui-proposals/11-pick-side/before-1.png) · [before 2](ui-proposals/11-pick-side/before-2.png) · [after 1](ui-proposals/11-pick-side/after-1.png) · [after 2](ui-proposals/11-pick-side/after-2.png) · [after 3](ui-proposals/11-pick-side/after-3.png)
 
 ## Needs backend (nice to have)
 
@@ -219,8 +207,6 @@ Timers only beep and vibrate while the page is open. Alerts from a locked phone 
 
 **Done 2026-11-30, without a backend.** The native app schedules a local notification on the phone when a timer starts, for the moment it ends: "¡Tiempo!" / "Judiones cremosos · 1 min · paso 1" ([timerAlerts.ts](../mobile/src/lib/timerAlerts.ts), `expo-notifications` with remote notifications off). Stopping the timer cancels it, and clearing "¡Tiempo!" in the dock removes it from the notification list. The phone asks for permission the first time a timer starts. With the app open the dock shows "¡Tiempo!" as before, the notification adds only its sound, and coming back to a timer that ended in the background doesn't buzz a second time. Android uses an alarm-clock alarm (exact-alarm permission), so it isn't delayed to save battery. The web app keeps the old behaviour.
 
-**Screens:** [permission](ui-proposals/b2-timer-alerts/1-permission.png) · [the notification](ui-proposals/b2-timer-alerts/2-notification.png) · [back in the app](ui-proposals/b2-timer-alerts/3-back-in-app.png)
-
 ### B3. A "cooked" flag on meals ☑
 "Last cooked" was the latest menu day a recipe appeared on, whether or not it was cooked, and #5 worked around that by removing meals that weren't cooked.
 
@@ -229,8 +215,6 @@ Timers only beep and vibrate while the page is open. Alerts from a locked phone 
 - "Last cooked" counts meals said to be cooked, and past meals nobody said weren't. Today's meal counts once it's done, and leftovers don't count.
 - The planner's no-repeat window leaves out meals that weren't cooked.
 - `entries/update` takes `cooked` (null clears it) and `leftoverOf`, for the undo.
-
-**Screens:** [Hoy before](ui-proposals/b3-cooked/1-hoy-pending.png) · [Hoy after "No lo hicimos"](ui-proposals/b3-cooked/2-hoy-after.png) · [Menú](ui-proposals/b3-cooked/3-menu.png)
 
 ### Minor (not in the top 10)
 - Recipes without a photo show a large empty placeholder on Hoy, Recetas and the swap suggestions. Your library has a photo on every recipe today (0 of 15 missing), so this only matters for hand-written recipes.
