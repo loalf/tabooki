@@ -15,6 +15,7 @@ use App\Food\Substitutes;
 use App\Planning\Candidate;
 use App\Repository\LibraryEntryRepository;
 use App\Repository\MealPlanRepository;
+use App\Repository\PackRepository;
 use App\Repository\TasteProfileRepository;
 use App\Security\CurrentHousehold;
 use App\Taste\Conflict;
@@ -46,6 +47,7 @@ final readonly class RecipeProvider implements ProviderInterface
         private EntityManagerInterface $entityManager,
         private Substitutes $substitutes,
         private LibraryEntryRepository $library,
+        private PackRepository $packs,
     ) {
     }
 
@@ -84,6 +86,13 @@ final readonly class RecipeProvider implements ProviderInterface
             return $result;
         }
         $this->library->bind($household, $recipes);
+        if ($result instanceof Recipe && null === $result->entryFor($household) && !$result->isOwnedBy($household)) {
+            // Not the household's: a recipe of a pack it hasn't added (or left), read from the pack.
+            $pack = $this->packs->findOneBy(['household' => $result->getHousehold()]);
+            if (null !== $pack && $pack->isPublished()) {
+                $result->previewFrom($pack);
+            }
+        }
         if ($result instanceof Recipe) {
             $keys = array_values(array_filter(array_map(static fn ($i): ?string => $i->getCanonicalKey(), $result->getIngredients())));
             $result->setSubstitutes($this->substitutes->forKeys($household, $keys));

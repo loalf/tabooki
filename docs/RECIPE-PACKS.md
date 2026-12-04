@@ -83,7 +83,7 @@ Today a household's library is `recipe.household = :household`, used in `Househo
 ### What households can read
 
 - **Listing and search:** visible library entries only.
-- **Reading one recipe** (`GET /recipes/{id}`): allowed when the household has an entry for it in any state, **or** one of its meal-plan entries points at it. Past weeks therefore still open a recipe from a pack the household has since left, or one that was retired.
+- **Reading one recipe** (`GET /recipes/{id}`): allowed when the household has an entry for it in any state, **or** one of its meal-plan entries points at it. Past weeks therefore still open a recipe from a pack the household has since left, or one that was retired. Only reading it (not a PATCH or any action): any published recipe of a published pack, so a pack's recipes open before the household adds it. Then `fromPack.added` is false.
 - **Media:** `MediaController` serves pack-household media (thumbnails, covers) to every signed-in user, because covers are shown before anyone subscribes. Own-household media keep today's rule.
 
 ### What households can write
@@ -118,7 +118,7 @@ Every screen is designed in `docs/design/kaku/tabooki.kaku` first (real 390×844
 1. **Picker after sign-up.** It appears once, after the first sign-in, when the household has no recipes and no subscriptions. Headline: "¿Empezamos con algunas recetas?". It shows pack cards that can be ticked, packs in the user's locale first, and the main action "Añadir N packs". Skipping is always one tap ("Prefiero empezar de cero"). A member who joins an existing household never sees it.
 2. **Empty Recetas.** Today it only invites you to share a first link. It gains a short row of pack cards and "Ver todos los packs". Once the library has recipes, this block is gone.
 3. **Packs screen.** Opened from the Recetas header. It lists published packs as cards (cover, title, description, "24 recetas", and "Añadido" on packs the household has).
-4. **Pack screen.** The cover and description, then the recipes as the usual list, then "Añadir a mis recetas" or "Quitar pack", and "Mostrar recetas ocultas (2)" when some are hidden. Before leaving, it says how many recipes go and how many of them are planned from today on ("3 están en tu menú de esta semana y se quitarán").
+4. **Pack screen.** The cover and description, then the recipes as the usual list, then "Añadir a mis recetas" or "Quitar pack", and "Mostrar recetas ocultas (2)" when some are hidden. Before leaving, it says how many recipes go and how many of them are planned from today on ("3 están en tu menú de esta semana y se quitarán"). Before adding, a recipe opens to be read ("Receta de un pack · sin añadir"): no heart, "…", "Más como esta" or "Avisar de un error", and the bottom bar is "Añadir el pack · 28 recetas".
 5. **Pack recipes inside Recetas.** A small "Cenas rápidas" label on the card and on the recipe page. On the recipe page, "Editar" is replaced by "Avisar de un error". The menu gains "Ocultar de mis recetas" (with the same "está en tu menú" warning when it applies). Favorite, rating and the household's own note work as on any recipe.
 6. **Filtering.** The library's filter sheet gets an "Origen" group with "Mis recetas" and each subscribed pack.
 7. **Sharing a link that's already in a pack.** The share flow says "Ya está en tus recetas (Cenas rápidas)" and opens that recipe.

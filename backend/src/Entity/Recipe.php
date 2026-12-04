@@ -238,6 +238,9 @@ class Recipe implements HouseholdOwned
     /** @var array<string, LibraryEntry|null> entries already looked up, by household id (not stored) */
     private array $boundEntries = [];
 
+    /** The published pack it is read from, by a household that hasn't added it (not stored, see RecipeProvider). */
+    private ?Pack $previewPack = null;
+
     /**
      * What it has against the household's likings (App\Taste\Taste::conflicts()), firmest first.
      * Not stored: RecipeProvider fills it in when the household has said what it likes.
@@ -484,18 +487,26 @@ class Recipe implements HouseholdOwned
     /**
      * The pack it came with, for the household reading it; null for its own recipes.
      *
-     * @return array{id: string, title: string}|null
+     * @return array{id: string, title: string, added: bool}|null
      */
     #[Groups(['recipe:read', 'recipe:list'])]
-    #[ApiProperty(description: 'The pack it came with: it can be favourited, rated, planned and hidden, but not edited. Null for the household\'s own recipes.', schema: [
-        'type' => ['object', 'null'], 'required' => ['id', 'title'],
-        'properties' => ['id' => ['type' => 'string', 'format' => 'uuid'], 'title' => ['type' => 'string']],
+    #[ApiProperty(description: 'The pack it came with: it can be favourited, rated, planned and hidden, but not edited. Not added: a recipe of a pack the household hasn\'t added, only to read. Null for the household\'s own recipes.', schema: [
+        'type' => ['object', 'null'], 'required' => ['id', 'title', 'added'],
+        'properties' => ['id' => ['type' => 'string', 'format' => 'uuid'], 'title' => ['type' => 'string'], 'added' => ['type' => 'boolean']],
     ])]
     public function getFromPack(): ?array
     {
         $pack = $this->viewerEntry()?->getSubscription()?->getPack();
+        $added = null !== $pack;
+        $pack ??= $this->previewPack;
 
-        return null === $pack ? null : ['id' => $pack->getId()->toRfc4122(), 'title' => $pack->getTitle()];
+        return null === $pack ? null : ['id' => $pack->getId()->toRfc4122(), 'title' => $pack->getTitle(), 'added' => $added];
+    }
+
+    /** Read from a published pack the household hasn't added (see getFromPack()). */
+    public function previewFrom(Pack $pack): void
+    {
+        $this->previewPack = $pack;
     }
 
     /** The household's own note on a recipe that came with a pack (whose notes are Tabooki's). */

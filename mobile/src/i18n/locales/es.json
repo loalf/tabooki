@@ -1575,7 +1575,9 @@
       "reportHint": "Una cantidad, un paso… Lo revisamos",
       "hide": "Ocultar de mis recetas",
       "hideHint": "Sale del recetario y de las sugerencias",
-      "noEdit": "Las recetas de un pack no se editan. Si algo está mal, avísanos y lo corregimos para todos."
+      "noEdit": "Las recetas de un pack no se editan. Si algo está mal, avísanos y lo corregimos para todos.",
+      "addPack": "Añadir el pack",
+      "addPackCount": "Añadir el pack · {{recipes}}"
     },
     "hide": {
       "title": "¿Ocultar esta receta?",

@@ -5674,6 +5674,18 @@ board "Ya está en tus recetas (sheet)" 390x844 2350,2096 {olla.bg}
         text T "Vale" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
     rect "Border top" 0,0 390x2 {olla.ink} absolute
 
+# Opened from a pack the household hasn't added: the recipe to read, nothing to keep.
+# No heart, "…", status chips, "Más como esta" or "Avisar": those are for recipes it has.
+# The bar adds the whole pack (a pack comes whole). It is drawn over the copy's "Action bar"
+# (hide= takes no names with spaces), so lint says that bar is hidden: on purpose.
+board "Receta de un pack · sin añadir" 390x844 2820,2096 {olla.bg}
+  use "Packs/Pantalla · Receta" 0,0 hide=heart,ellipsis,Status,Report
+  board Barra 390x76 0,684 {olla.surface} layout=row gap=12 padding=0,20 align-items=center
+    board Añadir {olla.action} w=fill h=52 r=16 stroke={olla.ink}/2 shadow=0,3,0,0,{olla.ink} layout=row gap=8 padding=0,20 align-items=center justify-content=center
+      use "Icon/plus-20" name=Icon Glyph={olla.on-action}
+      text Label "Añadir el pack · 18 recetas" {olla.on-action} font={font.olla-ui} size=17 weight=700 lh=1.448
+    rect "Border top" 0,0 390x1.5 {olla.line} absolute
+
 
 page Cocinar
 

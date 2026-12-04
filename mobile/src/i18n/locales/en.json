@@ -1575,7 +1575,9 @@
       "reportHint": "An amount, a step… We'll look into it",
       "hide": "Hide from my recipes",
       "hideHint": "It leaves your recipes and the suggestions",
-      "noEdit": "Recipes from a pack can't be edited. If something is wrong, tell us and we'll fix it for everyone."
+      "noEdit": "Recipes from a pack can't be edited. If something is wrong, tell us and we'll fix it for everyone.",
+      "addPack": "Add the pack",
+      "addPackCount": "Add the pack · {{recipes}}"
     },
     "hide": {
       "title": "Hide this recipe?",

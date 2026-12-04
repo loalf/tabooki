@@ -3952,6 +3952,7 @@ export interface components {
                 /** Format: uuid */
                 id: string;
                 title: string;
+                added: boolean;
             } | null;
             readonly totalMinutes?: number | null;
             mealTypes?: ("lunch" | "dinner")[];
@@ -4058,6 +4059,7 @@ export interface components {
                 /** Format: uuid */
                 id: string;
                 title: string;
+                added: boolean;
             } | null;
             readonly totalMinutes?: number | null;
             mealTypes?: ("lunch" | "dinner")[];
@@ -4198,6 +4200,7 @@ export interface components {
                 /** Format: uuid */
                 id: string;
                 title: string;
+                added: boolean;
             } | null;
             /** @description The household's own note on a recipe that came with a pack (whose notes are Tabooki's). */
             householdNote?: string | null;
@@ -4449,6 +4452,7 @@ export interface components {
                 /** Format: uuid */
                 id: string;
                 title: string;
+                added: boolean;
             } | null;
             readonly totalMinutes?: number | null;
             mealTypes?: ("lunch" | "dinner")[];
@@ -4555,6 +4559,7 @@ export interface components {
                 /** Format: uuid */
                 id: string;
                 title: string;
+                added: boolean;
             } | null;
             readonly totalMinutes?: number | null;
             mealTypes?: ("lunch" | "dinner")[];
@@ -4695,6 +4700,7 @@ export interface components {
                 /** Format: uuid */
                 id: string;
                 title: string;
+                added: boolean;
             } | null;
             /** @description The household's own note on a recipe that came with a pack (whose notes are Tabooki's). */
             householdNote?: string | null;

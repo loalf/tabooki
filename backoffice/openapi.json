@@ -16410,7 +16410,8 @@
                         ],
                         "required": [
                             "id",
-                            "title"
+                            "title",
+                            "added"
                         ],
                         "properties": {
                             "id": {
@@ -16419,6 +16420,9 @@
                             },
                             "title": {
                                 "type": "string"
+                            },
+                            "added": {
+                                "type": "boolean"
                             }
                         }
                     },
@@ -16780,7 +16784,8 @@
                         ],
                         "required": [
                             "id",
-                            "title"
+                            "title",
+                            "added"
                         ],
                         "properties": {
                             "id": {
@@ -16789,6 +16794,9 @@
                             },
                             "title": {
                                 "type": "string"
+                            },
+                            "added": {
+                                "type": "boolean"
                             }
                         }
                     },
@@ -17287,7 +17295,8 @@
                         ],
                         "required": [
                             "id",
-                            "title"
+                            "title",
+                            "added"
                         ],
                         "properties": {
                             "id": {
@@ -17296,6 +17305,9 @@
                             },
                             "title": {
                                 "type": "string"
+                            },
+                            "added": {
+                                "type": "boolean"
                             }
                         }
                     },
@@ -18173,7 +18185,8 @@
                                 ],
                                 "required": [
                                     "id",
-                                    "title"
+                                    "title",
+                                    "added"
                                 ],
                                 "properties": {
                                     "id": {
@@ -18182,6 +18195,9 @@
                                     },
                                     "title": {
                                         "type": "string"
+                                    },
+                                    "added": {
+                                        "type": "boolean"
                                     }
                                 }
                             },
@@ -18550,7 +18566,8 @@
                                 ],
                                 "required": [
                                     "id",
-                                    "title"
+                                    "title",
+                                    "added"
                                 ],
                                 "properties": {
                                     "id": {
@@ -18559,6 +18576,9 @@
                                     },
                                     "title": {
                                         "type": "string"
+                                    },
+                                    "added": {
+                                        "type": "boolean"
                                     }
                                 }
                             },
@@ -19064,7 +19084,8 @@
                                 ],
                                 "required": [
                                     "id",
-                                    "title"
+                                    "title",
+                                    "added"
                                 ],
                                 "properties": {
                                     "id": {
@@ -19073,6 +19094,9 @@
                                     },
                                     "title": {
                                         "type": "string"
+                                    },
+                                    "added": {
+                                        "type": "boolean"
                                     }
                                 }
                             },

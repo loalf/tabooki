@@ -54,10 +54,10 @@ final class PacksTest extends ApiTestCase
         $this->client->request('POST', '/api/packs/'.$pack->getId().'/subscription');
         self::assertResponseStatusCodeSame(204);
 
-        /** @var list<array{title: string, fromPack: array{id: string, title: string}|null}> $recipes */
+        /** @var list<array{title: string, fromPack: array{id: string, title: string, added: bool}|null}> $recipes */
         $recipes = $this->client->request('GET', '/api/recipes')->toArray();
         self::assertEqualsCanonicalizing(['Salmón al horno', 'Pasta al limón'], array_column($recipes, 'title'));
-        self::assertSame(['id' => $pack->getId()->toRfc4122(), 'title' => 'Cenas rápidas'], $recipes[0]['fromPack']);
+        self::assertSame(['id' => $pack->getId()->toRfc4122(), 'title' => 'Cenas rápidas', 'added' => true], $recipes[0]['fromPack']);
         /** @var list<array{added: bool}> $packs */
         $packs = $this->client->request('GET', '/api/packs')->toArray();
         self::assertTrue($packs[0]['added']);
@@ -96,6 +96,38 @@ final class PacksTest extends ApiTestCase
         self::assertArrayNotHasKey('rating', $theirs);
         self::assertArrayNotHasKey('householdNote', $theirs);
         self::assertSame([], $leosClient->request('GET', '/api/recipes?favorite=true')->toArray());
+    }
+
+    public function testAPacksRecipesOpenBeforeItIsAdded(): void
+    {
+        $pack = $this->pack('Cenas rápidas', ['Salmón al horno']);
+        $unpublished = $this->packRecipe($pack, 'Pasta al limón')->recipe();
+        $published = $pack->getRecipes()[0]->recipe();
+        $draft = $this->pack('Borrador', ['Nada'], publish: false)->getRecipes()[0]->recipe();
+        self::assertNotNull($unpublished);
+        self::assertNotNull($published);
+        self::assertNotNull($draft);
+
+        /** @var array{title: string, ingredients: list<mixed>, fromPack: array{id: string, title: string, added: bool}|null} $recipe */
+        $recipe = $this->client->request('GET', '/api/recipes/'.$published->getId())->toArray();
+        self::assertSame(['Salmón al horno', 1], [$recipe['title'], \count($recipe['ingredients'])]);
+        self::assertSame(['id' => $pack->getId()->toRfc4122(), 'title' => 'Cenas rápidas', 'added' => false], $recipe['fromPack']);
+        self::assertSame([], $this->titles(), 'read, not in the library');
+
+        $this->client->request('GET', '/api/recipes/'.$unpublished->getId());
+        self::assertResponseStatusCodeSame(404, 'not published in the pack yet');
+        $this->client->request('GET', '/api/recipes/'.$draft->getId());
+        self::assertResponseStatusCodeSame(404, 'nor its pack');
+
+        $this->client->request('PATCH', '/api/recipes/'.$published->getId(), ['headers' => ['Content-Type' => 'application/merge-patch+json'], 'json' => ['favorite' => true]]);
+        self::assertResponseStatusCodeSame(404, 'only read');
+        $this->client->request('POST', '/api/meal-plans/choose', ['json' => ['date' => new \DateTimeImmutable('tomorrow')->format('Y-m-d'), 'slot' => 'dinner', 'recipe' => $published->getId()->toRfc4122()]]);
+        self::assertResponseStatusCodeSame(422);
+
+        $this->subscribe($pack, $this->ana);
+        /** @var array{fromPack: array{added: bool}} $recipe */
+        $recipe = $this->client->request('GET', '/api/recipes/'.$published->getId())->toArray();
+        self::assertTrue($recipe['fromPack']['added']);
     }
 
     public function testPackRecipesCantBeEditedOrDeleted(): void
@@ -163,8 +195,9 @@ final class PacksTest extends ApiTestCase
         self::assertSame($salmon, $past['recipe']['id'] ?? null, 'past weeks keep it');
         $this->client->request('GET', '/api/recipes/'.$salmon);
         self::assertResponseIsSuccessful('a past meal still opens its recipe');
-        $this->client->request('GET', '/api/recipes/'.$pasta);
-        self::assertResponseStatusCodeSame(404);
+        /** @var array{fromPack: array{added: bool}|null} $left */
+        $left = $this->client->request('GET', '/api/recipes/'.$pasta)->toArray();
+        self::assertFalse($left['fromPack']['added'] ?? null, 'it opens as any recipe of a pack not added');
     }
 
     public function testPublishingAddsAndRetiresRecipesForEveryHouseholdThatHasThePack(): void

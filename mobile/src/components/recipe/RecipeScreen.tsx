@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ArrowLeft, ArrowUpRight, CalendarCheck, CalendarPlus, Check, ChefHat, ChevronRight, Ellipsis, Heart, ListChecks, Package, Pencil, Star } from 'lucide-react-native';
+import { ArrowLeft, ArrowUpRight, CalendarCheck, CalendarPlus, Check, ChefHat, ChevronRight, Ellipsis, Heart, ListChecks, Package, Pencil, Plus, Star } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ApiError } from '@/api/client';
 import { type Ingredient, platformLabel, type Recipe as RecipeData, useRecipe, useUpdateRecipe } from '@/api/library';
+import { useAddPacks, usePack } from '@/api/packs';
 import { useOnMenu } from '@/api/plan';
 import { Button } from '@/components/Button';
 import { OnMenuBadge, PlatformIcon } from '@/components/library/bits';
@@ -48,6 +49,8 @@ export function RecipeScreen() {
 /**
  * The photo with back, heart and "…" over it; the recipe on a sheet that slides over the photo;
  * once the photo scrolls away, a bar with the title. "Al menú" and "Cocinar" stay at the bottom.
+ * A recipe of a pack the household hasn't added ("Receta de un pack · sin añadir") is only read:
+ * no heart, "…", "Más como esta" or "Avisar", and the bottom adds the pack.
  */
 function RecipeView({ recipe }: { recipe: RecipeData }) {
   const { t } = useTranslation();
@@ -63,6 +66,7 @@ function RecipeView({ recipe }: { recipe: RecipeData }) {
   const source = recipe.source;
   const hasPhoto = Boolean(source?.thumbnail);
   const canCook = (recipe.steps ?? []).length > 0 || (recipe.ingredients ?? []).length > 0;
+  const preview = recipe.fromPack != null && !recipe.fromPack.added;
 
   const heart = (
     <Heart size={19} color={colors.action} fill={recipe.favorite ? colors.action : 'transparent'} strokeWidth={2.25} />
@@ -125,8 +129,8 @@ function RecipeView({ recipe }: { recipe: RecipeData }) {
           <Ingredients recipe={recipe} servings={servings} onServings={setServings} onSubstitutes={setSubstitutes} />
           <Steps recipe={recipe} />
           {recipe.nutrition ? <NutritionCard nutrition={recipe.nutrition} /> : null}
-          <Similar id={id} />
-          <Origin recipe={recipe} onOriginal={() => setSheet('original')} onReextract={() => setSheet('more')} onReport={() => setSheet('report')} />
+          {preview ? null : <Similar id={id} />}
+          <Origin recipe={recipe} onOriginal={() => setSheet('original')} onReextract={() => setSheet('more')} onReport={preview ? undefined : () => setSheet('report')} />
         </View>
       </ScrollView>
 
@@ -139,12 +143,16 @@ function RecipeView({ recipe }: { recipe: RecipeData }) {
           <Text style={styles.barTitle} numberOfLines={1}>
             {scrolled ? recipe.title : ''}
           </Text>
-          <Pressable onPress={toggleFavorite} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('recipe.favorite')} accessibilityState={{ selected: recipe.favorite }}>
-            {heart}
-          </Pressable>
-          <Pressable onPress={() => setSheet('more')} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('recipe.more')}>
-            <Ellipsis size={22} color={colors.ink} strokeWidth={2.25} />
-          </Pressable>
+          {preview ? null : (
+            <>
+              <Pressable onPress={toggleFavorite} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('recipe.favorite')} accessibilityState={{ selected: recipe.favorite }}>
+                {heart}
+              </Pressable>
+              <Pressable onPress={() => setSheet('more')} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('recipe.more')}>
+                <Ellipsis size={22} color={colors.ink} strokeWidth={2.25} />
+              </Pressable>
+            </>
+          )}
         </View>
       ) : (
         <View style={[styles.floating, { top: insets.top + 12 }]}>
@@ -152,26 +160,34 @@ function RecipeView({ recipe }: { recipe: RecipeData }) {
             <ArrowLeft size={19} color={colors.ink} strokeWidth={2.25} />
           </RoundButton>
           <View style={{ flex: 1 }} />
-          <RoundButton label={t('recipe.favorite')} onPress={toggleFavorite} selected={recipe.favorite}>
-            {heart}
-          </RoundButton>
-          <RoundButton label={t('recipe.more')} onPress={() => setSheet('more')}>
-            <Ellipsis size={19} color={colors.ink} strokeWidth={2.25} />
-          </RoundButton>
+          {preview ? null : (
+            <>
+              <RoundButton label={t('recipe.favorite')} onPress={toggleFavorite} selected={recipe.favorite}>
+                {heart}
+              </RoundButton>
+              <RoundButton label={t('recipe.more')} onPress={() => setSheet('more')}>
+                <Ellipsis size={19} color={colors.ink} strokeWidth={2.25} />
+              </RoundButton>
+            </>
+          )}
         </View>
       )}
 
-      <View style={styles.actions}>
-        <Button label={t('recipe.toMenu')} tone="secondary" icon={CalendarPlus} onPress={() => setSheet('menu')} />
-        {canCook ? (
-          <Button
-            label={t('recipe.cookFor', { count: servings })}
-            icon={ChefHat}
-            style={{ flex: 1 }}
-            onPress={() => router.push({ pathname: '/cook/[id]', params: { id, servings: String(servings), from: 'recipe' } })}
-          />
-        ) : null}
-      </View>
+      {preview ? (
+        <AddPackBar pack={recipe.fromPack!.id} />
+      ) : (
+        <View style={styles.actions}>
+          <Button label={t('recipe.toMenu')} tone="secondary" icon={CalendarPlus} onPress={() => setSheet('menu')} />
+          {canCook ? (
+            <Button
+              label={t('recipe.cookFor', { count: servings })}
+              icon={ChefHat}
+              style={{ flex: 1 }}
+              onPress={() => router.push({ pathname: '/cook/[id]', params: { id, servings: String(servings), from: 'recipe' } })}
+            />
+          ) : null}
+        </View>
+      )}
 
       <MoreSheet
         recipe={recipe}
@@ -190,6 +206,24 @@ function RecipeView({ recipe }: { recipe: RecipeData }) {
       <OriginalTextSheet recipe={recipe} open={sheet === 'original'} onClose={() => setSheet(null)} />
       <AddToMenuSheet recipe={recipe} open={sheet === 'menu'} onClose={() => setSheet(null)} />
       <SubstitutesSheet recipe={recipe} ingredient={substitutes} factor={factor} onClose={() => setSubstitutes(null)} />
+    </View>
+  );
+}
+
+/** A pack comes whole: from one of its recipes, the household adds all of it. */
+function AddPackBar({ pack }: { pack: string }) {
+  const { t } = useTranslation();
+  const data = usePack(pack).data;
+  const add = useAddPacks();
+  return (
+    <View style={[styles.actions, { flexDirection: 'column', alignItems: 'stretch', gap: 6 }]}>
+      <Button
+        label={data ? t('packs.recipe.addPackCount', { recipes: t('packs.recipeCount', { count: data.recipeCount }) }) : t('packs.recipe.addPack')}
+        icon={Plus}
+        busy={add.isPending}
+        onPress={() => add.mutate([pack])}
+      />
+      {add.isError ? <Text style={[text.small, { color: colors.action }]}>{t('packs.error')}</Text> : null}
     </View>
   );
 }
