@@ -1,0 +1,489 @@
+---
+/**
+ * The landing page (kaku page Inicio): Web/Hero, Web/Cómo funciona, Web/Funciones and
+ * Web/Empieza, in either language.
+ */
+import { Image } from 'astro:assets';
+import hoy from '../assets/screens/hoy.png';
+import pasta from '../assets/pasta.jpg';
+import { APP_URL } from '../site';
+import { t, type Lang } from '../i18n';
+import type { IconName } from '../icons';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import Sello from './Sello.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const s = t[lang];
+const sources: { icon: IconName; label: string }[] = [
+  { icon: 'instagram', label: 'Instagram' },
+  { icon: 'music-2', label: 'TikTok' },
+  { icon: 'youtube', label: 'YouTube' },
+  { icon: 'facebook', label: 'Facebook' },
+  { icon: 'globe', label: s.hero.anyBlog },
+];
+---
+
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="copy">
+    <p class="pill"><Icon name="sparkles" class="pill-icon" />{s.hero.eyebrow}</p>
+    <h1 id="hero-title" class="display">{s.hero.headline[0]}<br />{s.hero.headline[1]}</h1>
+    <p class="lead">{s.hero.lead}</p>
+    <div class="buttons">
+      <Button href={APP_URL}>{s.hero.primary}</Button>
+      <Button href={`#${s.anchors.how}`} kind="secondary">{s.hero.secondary}</Button>
+    </div>
+    <p class="small fineprint">
+      <span>{s.hero.fineprint[0]}</span><span class="dot" aria-hidden="true"> · </span><span>{s.hero.fineprint[1]}</span>
+    </p>
+    <div class="sources">
+      <p class="small" id="sources-label">{s.hero.sourcesLabel}</p>
+      <ul class="chips" aria-labelledby="sources-label">
+        {
+          sources.map((src) => (
+            <li class="chip">
+              <Icon name={src.icon} />
+              {src.label}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="art">
+    <div class="blob" aria-hidden="true"></div>
+    <Image class="phone" src={hoy} widths={[300, 600, 900]} sizes="300px" alt={s.hero.shotAlt} loading="eager" fetchpriority="high" />
+    <div class="toast" aria-hidden="true">
+      <Image class="thumb" src={pasta} widths={[48, 96, 144]} sizes="48px" alt="" />
+      <span class="toast-words">
+        <span class="eyebrow toast-kicker">{s.hero.toastKicker}</span>
+        <span class="toast-dish">{s.hero.toastDish}</span>
+      </span>
+    </div>
+    <div class="link-chip" aria-hidden="true"><Icon name="link" />instagram.com/reel/…</div>
+  </div>
+</section>
+
+<section id={s.anchors.how} class="how" aria-labelledby="how-title">
+  <div class="wrap section">
+    <header class="cabecera">
+      <p class="eyebrow">{s.how.eyebrow}</p>
+      <h2 id="how-title" class="h2">{s.how.title}</h2>
+      <p class="lead">{s.how.lead}</p>
+    </header>
+    <ol class="steps">
+      {
+        s.how.steps.map((step, i) => (
+          <li class="card step">
+            <div class="step-words">
+              <span class="badge" aria-hidden="true">{i + 1}</span>
+              <h3 class="h3">
+                <span class="visually-hidden">{i + 1}. </span>
+                {step.title}
+              </h3>
+              <p class="body muted">{step.body}</p>
+            </div>
+            <div class="shot-area">
+              <Image class="shot" src={step.shot} widths={[260, 520, 780]} sizes="260px" alt={step.alt} />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<section id={s.anchors.features} class="features" aria-labelledby="features-title">
+  <div class="wrap section">
+    <header class="cabecera">
+      <p class="eyebrow">{s.features.eyebrow}</p>
+      <h2 id="features-title" class="h2">{s.features.title}</h2>
+      <p class="lead">{s.features.lead}</p>
+    </header>
+    <ul class="grid">
+      {
+        s.features.items.map((f) => (
+          <li class="card feature">
+            <span class="tile" aria-hidden="true">
+              <Icon name={f.icon} />
+            </span>
+            <div class="feature-words">
+              <h3 class="h3">{f.title}</h3>
+              <p class="body muted">{f.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="empieza wrap" aria-labelledby="cta-title">
+  <div class="panel">
+    <div class="panel-text">
+      <h2 id="cta-title" class="h2">{s.cta.title[0]}<br />{s.cta.title[1]}</h2>
+      <p class="lead">{s.cta.lead}</p>
+      <Button href={APP_URL} kind="secondary" class="go">{s.cta.button}</Button>
+      <p class="small">{s.cta.soon}</p>
+    </div>
+    <Sello size={256} class="sello" />
+  </div>
+</section>
+
+<style>
+  /* ---- Web/Hero: copy 656 and the 480 art, 64 apart ---- */
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    padding-top: var(--space-xxxl);
+    padding-bottom: var(--space-section);
+  }
+  .copy {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xl);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--olla-tint);
+    font: var(--type-btn-s);
+  }
+  .pill :global(.pill-icon) {
+    color: var(--olla-action);
+  }
+  .buttons {
+    display: flex;
+    gap: var(--space-md);
+  }
+  .sources {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding-top: var(--space-sm);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px 0 10px;
+    border: 1.5px solid var(--olla-line);
+    border-radius: 16px;
+    background: var(--olla-surface);
+    font: var(--type-btn-s);
+  }
+
+  /* Web/Hero arte, size L: 480x720, the phone 300x649 at 90,36 on a 230 Tinte circle. */
+  .art {
+    position: relative;
+    flex: none;
+    width: 480px;
+    height: 720px;
+  }
+  .blob {
+    position: absolute;
+    left: 10px;
+    top: 140px;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: var(--olla-tint);
+  }
+  .art :global(.phone) {
+    position: absolute;
+    left: 90px;
+    top: 36px;
+    width: 300px;
+    height: 649px;
+    border: 3px solid var(--olla-ink);
+    border-radius: 40px;
+    box-shadow: 6px 6px 0 0 var(--olla-ink);
+  }
+  /* The toast the app shows when a link becomes a recipe, and the link it came from. */
+  .toast {
+    position: absolute;
+    left: 0;
+    top: 540px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: 10px 16px 10px 10px;
+    border: 2px solid var(--olla-ink);
+    border-radius: var(--radius-button);
+    background: var(--olla-surface);
+    box-shadow: 0 4px 0 0 var(--olla-ink);
+  }
+  .toast :global(.thumb) {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border: 1.5px solid var(--olla-ink);
+    border-radius: var(--radius-small);
+  }
+  .toast-words {
+    display: flex;
+    flex-direction: column;
+  }
+  .toast-kicker {
+    color: var(--olla-action);
+  }
+  .toast-dish {
+    font: var(--type-btn-s);
+  }
+  .link-chip {
+    position: absolute;
+    left: 262px;
+    top: 96px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    height: 36px;
+    padding: 0 14px 0 12px;
+    border: 2px solid var(--olla-ink);
+    border-radius: 18px;
+    background: var(--olla-surface);
+    box-shadow: 0 3px 0 0 var(--olla-ink);
+    font: var(--type-btn-s);
+    white-space: nowrap;
+  }
+
+  /* One column: the art under the copy, at size M (350x620, the phone 260x563 at 45,28). */
+  @media (max-width: 1119px) {
+    .hero {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-xxl);
+    }
+    .art {
+      align-self: center;
+      width: 350px;
+      height: 620px;
+    }
+    .blob {
+      left: 5px;
+      width: 340px;
+      height: 340px;
+    }
+    .art :global(.phone) {
+      left: 45px;
+      top: 28px;
+      width: 260px;
+      height: 563px;
+      border-radius: 34px;
+      box-shadow: 5px 5px 0 0 var(--olla-ink);
+    }
+    .toast {
+      top: 470px;
+    }
+    /* It would cover the phone's header. */
+    .link-chip {
+      display: none;
+    }
+  }
+
+  /* Phones narrower than the design's 390: the art shrinks to fit (280 wide at 320). */
+  @media (max-width: 389px) {
+    .art {
+      zoom: 0.8;
+    }
+  }
+
+  @media (max-width: 959px) {
+    .hero {
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-section-m);
+    }
+    .buttons {
+      flex-direction: column;
+      align-self: stretch;
+    }
+    .fineprint span:not(.dot) {
+      display: block;
+    }
+    .fineprint .dot {
+      display: none;
+    }
+  }
+
+  /* ---- Sections with a Web/Cabecera ---- */
+  .section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xxxl);
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+  }
+  .cabecera {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    max-width: 720px;
+    text-align: center;
+  }
+  @media (max-width: 959px) {
+    .section {
+      align-items: stretch;
+      gap: var(--space-xxl);
+      padding-top: var(--space-section-m);
+      padding-bottom: var(--space-section-m);
+    }
+    .cabecera {
+      align-items: flex-start;
+      max-width: none;
+      text-align: left;
+    }
+  }
+
+  /* ---- Web/Cómo funciona: three Web/Paso in 3 columns of 384 ---- */
+  .how {
+    background: var(--olla-sunk);
+  }
+  .steps,
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-xl);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    padding: 28px 28px 0;
+    overflow: hidden;
+  }
+  .step-words {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-lg);
+  }
+  .badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--olla-ink);
+    border-radius: 50%;
+    background: var(--olla-yolk);
+    font: var(--type-section);
+  }
+  .shot-area {
+    display: flex;
+    justify-content: center;
+  }
+  /* The top of the screen, rising from the card's bottom edge. */
+  .shot-area :global(.shot) {
+    width: 260px;
+    height: auto;
+    aspect-ratio: 260 / 292;
+    border: 2.5px solid var(--olla-ink);
+    border-bottom: 0;
+    border-radius: 32px 32px 0 0;
+  }
+
+  /* ---- Web/Funciones: six Web/Función in 3 columns ---- */
+  .feature {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding: 28px;
+  }
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--olla-tint);
+    color: var(--olla-action);
+  }
+  .feature-words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  @media (max-width: 959px) {
+    .steps,
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+  }
+  /* Between a phone and a desktop: the features two by two. */
+  @media (min-width: 600px) and (max-width: 959px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ---- Web/Empieza: the Acción panel with the big sello ---- */
+  .empieza {
+    padding-bottom: var(--space-section);
+  }
+  .panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xxxl);
+    padding: var(--space-xxxl) 64px;
+    border: 2px solid var(--olla-ink);
+    border-radius: var(--radius-panel);
+    background: var(--olla-action);
+    box-shadow: 0 6px 0 0 var(--olla-ink);
+    color: var(--olla-on-action);
+  }
+  .panel-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xl);
+  }
+  .panel .lead,
+  .panel .small {
+    color: var(--olla-on-action);
+  }
+  .panel :global(.sello) {
+    flex: none;
+  }
+  @media (max-width: 959px) {
+    .empieza {
+      padding-bottom: var(--space-section-m);
+    }
+    .panel {
+      padding: var(--space-xxl) var(--space-xl);
+    }
+    .panel-text {
+      align-items: stretch;
+    }
+    .panel :global(.sello) {
+      display: none;
+    }
+  }
+</style>

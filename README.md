@@ -12,8 +12,8 @@ See [docs/PLAN.md](docs/PLAN.md) for the product and architecture plan, and
 - **backend/**: Symfony 7.4 LTS + API Platform, Doctrine/PostgreSQL, Messenger, Mercure,
   served by FrankenPHP (Caddy)
 - **mobile/**: Expo (React Native) app for iOS and Android, and the v3 UI going forward
-  (`make mobile-install`, then `make mobile`). Exported for the web, it is also the site in
-  production (since 2026-11-29)
+  (`make mobile-install`, then `make mobile`). Exported for the web, it is also the web app in
+  production (since 2026-11-29), at app.tabooki.xyz
 - **frontend/**: the old React + Vite + TypeScript SPA (PWA), TanStack Query, React Router,
   Tailwind CSS, react-i18next (es/en). Still what https://localhost shows in development, and
   where the OpenAPI spec is written; no longer built for production
@@ -22,7 +22,11 @@ See [docs/PLAN.md](docs/PLAN.md) for the product and architecture plan, and
   `make backoffice-install`, then `make backoffice` (http://localhost:5176, or
   https://admin.localhost through Caddy). Admins are made with `app:admin:create`. In
   production it has a host of its own, admin.tabooki.xyz
-- One origin for everything: Caddy serves `/api/*` from Symfony, `/.well-known/mercure`
+- **www/**: the public site (www.tabooki.xyz): what Tabooki is, and the privacy policy, in
+  Spanish (`/`) and English (`/en/`). Static pages built with Astro from the design in
+  docs/design/public_website.kaku. `make www-install`, then `make www` (http://localhost:5177, or
+  https://www.localhost through Caddy). The policy's blanks are in `www/src/site.ts`
+- One origin for the app: Caddy serves `/api/*` from Symfony, `/.well-known/mercure`
   from the Mercure hub, and every other path from the web app (the Vite dev server in
   development, the Expo web export in production)
 

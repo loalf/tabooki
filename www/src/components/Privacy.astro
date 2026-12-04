@@ -1,0 +1,251 @@
+---
+/**
+ * The privacy policy (kaku Web/Política and Web/Política texto). Desktop: the contents on the
+ * left (280, sticky) and the text in a 720 measure, 200 apart. Phone: the text alone.
+ * The facts it depends on, and its blanks, are in src/site.ts.
+ */
+import { legal } from '../site';
+import { rich, t, type Lang } from '../i18n';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = t[lang].privacy;
+const toc = [{ id: p.summaryId, title: p.summaryTitle }, ...p.sections.map(({ id, title }) => ({ id, title }))];
+---
+
+<div class="politica wrap">
+  <header class="head">
+    <p class="eyebrow">{p.eyebrow}</p>
+    <h1 class="display">{p.title}</h1>
+    <p class="small">{p.updated}</p>
+  </header>
+
+  <div class="columns">
+    <nav class="toc" aria-labelledby="toc-title">
+      <p id="toc-title" class="eyebrow">{p.toc}</p>
+      <ul>
+        {
+          toc.map((item, i) => (
+            <li>
+              <a href={`#${item.id}`} class="small" aria-current={i === 0 ? 'true' : undefined}>
+                {item.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <article class="text">
+      <section id={p.summaryId} class="card summary" aria-labelledby={`${p.summaryId}-h`}>
+        <h2 id={`${p.summaryId}-h`} class="h3">{p.summaryTitle}</h2>
+        <ul class="points">
+          {
+            p.summary.map((point) => (
+              <li class="point">
+                <span class="check" aria-hidden="true">
+                  <Icon name="check" />
+                </span>
+                <span class="body">{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      {
+        p.sections.map((sec) => (
+          <section id={sec.id} class="sec" aria-labelledby={`${sec.id}-h`}>
+            <h2 id={`${sec.id}-h`} class="h3">
+              {sec.title}
+            </h2>
+            {'paragraphs' in sec && sec.paragraphs?.map((para) => <p class="body" set:html={rich(para)} />)}
+            {'bullets' in sec && sec.bullets && (
+              <ul class="bullets">
+                {sec.bullets.map((b) => (
+                  <li class="body" set:html={rich(b)} />
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+
+      <aside class="contact">
+        <div class="contact-words">
+          <h2 class="h3">{p.contactTitle}</h2>
+          <p class="body muted">{p.contactBody}</p>
+        </div>
+        <Button href={`mailto:${legal.email}`} kind="secondary" size="s">{legal.email}</Button>
+      </aside>
+    </article>
+  </div>
+</div>
+
+<script>
+  // Marks the section being read in the contents, as the design shows ("En pocas palabras").
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const sections = links.map((a) => document.getElementById(a.hash.slice(1))).filter((s): s is HTMLElement => s !== null);
+  const mark = () => {
+    const line = window.innerHeight * 0.3;
+    let current = sections[0];
+    for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections[sections.length - 1];
+    for (const a of links) {
+      if (a.hash === `#${current.id}`) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  };
+  document.addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>
+
+<style>
+  .politica {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xxxl);
+    padding-top: var(--space-xxxl);
+    padding-bottom: var(--space-section);
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 720px);
+    justify-content: space-between;
+    gap: var(--space-xxxl);
+    align-items: start;
+  }
+  .toc {
+    position: sticky;
+    top: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  .toc ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  .toc a {
+    text-decoration: none;
+  }
+  .toc a:hover {
+    color: var(--olla-ink);
+  }
+  .toc a[aria-current] {
+    font: var(--type-body);
+    font-weight: 700;
+    color: var(--olla-action);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xxxl);
+  }
+  .summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding: 28px;
+  }
+  .points {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+  /* Web/Punto: a check in a 24 Tinte circle, centred on the first line. */
+  .point {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+  .check {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--olla-tint);
+    color: var(--olla-action);
+  }
+  .sec {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  .sec :global(strong) {
+    font-weight: 700;
+  }
+  .sec :global(a) {
+    color: var(--olla-action);
+    font-weight: 700;
+  }
+  .bullets {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  /* Web/Viñeta: a 6 paprika dot centred on the first line (23.2 high at 16/1.448). */
+  .bullets li {
+    position: relative;
+    padding-left: 24px;
+  }
+  .bullets li::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 8.5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--olla-paprika);
+  }
+  .contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    padding: var(--space-xl);
+    border-radius: var(--radius-card);
+    background: var(--olla-sunk);
+  }
+  .contact-words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  @media (max-width: 959px) {
+    .politica {
+      gap: var(--space-xxl);
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-section-m);
+    }
+    .columns {
+      display: block;
+    }
+    .toc {
+      display: none;
+    }
+    .summary {
+      padding: var(--space-xl);
+    }
+    .contact {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

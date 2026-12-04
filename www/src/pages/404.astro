@@ -1,0 +1,28 @@
+---
+/** Served by Caddy for any path that isn't a page. In Spanish, with the English underneath. */
+import Button from '../components/Button.astro';
+import Layout from '../components/Layout.astro';
+import { paths, t } from '../i18n';
+---
+
+<Layout lang="es" page="home" title={`${t.es.notFound.title} · Tabooki`} description={t.es.notFound.body}>
+  <div class="wrap nf">
+    <h1 class="display">{t.es.notFound.title}</h1>
+    <p class="lead">{t.es.notFound.body}</p>
+    <Button href={paths.es.home}>{t.es.notFound.back}</Button>
+    <p class="small" lang="en">
+      {t.en.notFound.title}. {t.en.notFound.body} <a href={paths.en.home}>{t.en.notFound.back}</a>
+    </p>
+  </div>
+</Layout>
+
+<style>
+  .nf {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xl);
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+  }
+</style>

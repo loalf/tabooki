@@ -148,7 +148,7 @@ final readonly class PasswordReset
 
     private function url(string $path): string
     {
-        // DEFAULT_URI is e.g. https://tabooki.xyz:443; links read better without the default port.
+        // DEFAULT_URI is e.g. https://app.tabooki.xyz:443; links read better without the default port.
         return rtrim((string) preg_replace('#^(https://[^/:]+):443(?=/|$)#', '$1', $this->appUrl), '/').$path;
     }
 

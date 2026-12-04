@@ -1,0 +1,54 @@
+---
+/** Every page: head (title, description, hreflang, icons), the nav, the page, the footer. */
+import '@fontsource/mochiy-pop-one/400.css';
+import '@fontsource/zen-maru-gothic/500.css';
+import '@fontsource/zen-maru-gothic/700.css';
+import '../styles/global.css';
+import { SITE_URL } from '../site';
+import { paths, t, type Lang, type Page } from '../i18n';
+import Footer from './Footer.astro';
+import Nav from './Nav.astro';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+  title: string;
+  description: string;
+}
+
+const { lang, page, title, description } = Astro.props;
+const url = (l: Lang) => new URL(paths[l][page], SITE_URL).href;
+const skip = lang === 'es' ? 'Saltar al contenido' : 'Skip to content';
+---
+
+<!doctype html>
+<html lang={t[lang].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url(lang)} />
+    <link rel="alternate" hreflang="es" href={url('es')} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="x-default" href={url('es')} />
+    <meta name="theme-color" content="#FFF6E6" />
+    <link rel="icon" href="/sello.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tabooki" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{skip}</a>
+    <Nav lang={lang} page={page} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} page={page} />
+  </body>
+</html>

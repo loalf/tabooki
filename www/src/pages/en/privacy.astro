@@ -1,0 +1,11 @@
+---
+import Layout from '../../components/Layout.astro';
+import Privacy from '../../components/Privacy.astro';
+import { t } from '../../i18n';
+
+const s = t.en;
+---
+
+<Layout lang="en" page="privacy" title={s.meta.privacyTitle} description={s.meta.privacyDescription}>
+  <Privacy lang="en" />
+</Layout>

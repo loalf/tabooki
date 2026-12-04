@@ -1,8 +1,16 @@
 # Deploying Tabooki
 
-Tabooki runs at **https://tabooki.xyz** on a shared Ubuntu server (`demo.rootware.xyz` in
-`~/.ssh/config`, 13.140.143.9). It's public: sign-in protects everything but the sign-in page,
-with login throttling. Anyone with a Google account can sign up (see "Sign in with Google"). Images are built on the server, so the Mac's ARM vs the server's x86
+Tabooki runs on a shared Ubuntu server (`demo.rootware.xyz` in `~/.ssh/config`, 13.140.143.9),
+on four hosts, all served by the same FrankenPHP container:
+
+| Host | What | Built from |
+|---|---|---|
+| **www.tabooki.xyz** | the public site: what Tabooki is, and the privacy policy (ES at `/`, EN at `/en/`) | `www/` |
+| **app.tabooki.xyz** | the app: the API, Mercure and the Expo app built for the web | `backend/`, `mobile/` |
+| **admin.tabooki.xyz** | the back office | `backoffice/` |
+| **tabooki.xyz** | redirects to www (see "Hosts" below) | |
+
+The app is public: sign-in protects everything but the sign-in page, with login throttling. Anyone with a Google account can sign up (see "Sign in with Google"). Images are built on the server, so the Mac's ARM vs the server's x86
 doesn't matter.
 
 ## How the server is shared
@@ -17,7 +25,7 @@ Other apps run on the same server, so Tabooki doesn't own ports 80/443:
 | gamen | `/opt/gamen` | 8787, untouched |
 
 HAProxy reads the hostname of each connection (the TLS SNI name, or the `Host` header on port
-80) and hands it over: `tabooki.xyz` to Tabooki, everything else to rootware. HTTPS stays
+80) and hands it over: `tabooki.xyz` and its subdomains to Tabooki, everything else to rootware. HTTPS stays
 encrypted end to end, so each app's Caddy gets and renews its own Let's Encrypt certificate as
 if it had the ports itself. Tabooki also receives the visitor's IP address (PROXY protocol);
 rootware sees connections from 127.0.0.1.
@@ -41,7 +49,9 @@ To add another app later: give it localhost ports, add a `use_backend` line and 
 2. Copy the project (see Update), then create `/opt/tabooki/.env` (mode 600, never committed):
 
    ```sh
-   SERVER_NAME=tabooki.xyz
+   SERVER_NAME=app.tabooki.xyz         # the app (tabooki.xyz until 2026-12-04, see Hosts)
+   WWW_SERVER_NAME=www.tabooki.xyz     # the public site
+   APEX_SERVER_NAME=tabooki.xyz        # redirects to www
    APP_SECRET=...                 # openssl rand -hex 32
    CADDY_MERCURE_JWT_SECRET=...   # openssl rand -hex 32
    CADDY_MERCURE_JWT_ISSUER=https://tabooki.xyz
@@ -67,6 +77,41 @@ To add another app later: give it localhost ports, add a `use_backend` line and 
 
 **Undo the edge** (rootware back on 80/443): `docker compose down` in `/opt/edge`, delete the two
 port lines from rootware's `.env`, and recreate its web container as in step 4.
+
+## Hosts: www and app (moved 2026-12-04)
+
+Until 2026-12-04 the app was at tabooki.xyz. Now the public site is www.tabooki.xyz, the app is
+app.tabooki.xyz, and tabooki.xyz redirects to www with three exceptions, so nothing that pointed at
+the old address breaks:
+
+- `/unirse/…` and `/reset-password` (the links in invites and password emails already sent) go to
+  the same path on app.tabooki.xyz;
+- `/api` keeps answering there, for phone builds made before the move (their API address is
+  built in, `mobile/.env.production`). Once no installed build uses it, drop the `@api` handle
+  from the bare domain's block in `backend/frankenphp/Caddyfile`.
+
+The move, once:
+
+1. DNS (GoDaddy): A records for `www` and `app` → 13.140.143.9. Keep the one for `tabooki.xyz`.
+2. In `/opt/tabooki/.env`: `SERVER_NAME=app.tabooki.xyz`, `WWW_SERVER_NAME=www.tabooki.xyz`,
+   `APEX_SERVER_NAME=tabooki.xyz`. Leave `CADDY_MERCURE_JWT_ISSUER` as it is: it's only a name
+   Symfony and the hub agree on. Links in emails follow `SERVER_NAME` (`DEFAULT_URI`).
+3. Edge: `deploy/edge/haproxy.cfg` routes `www` and `app` to Tabooki. Copy it to `/opt/edge`,
+   check it (First install, step 4) and `docker compose restart` there.
+4. Deploy (see Update). Caddy gets the certificates for the new hosts by itself, once DNS
+   answers with the server's address.
+5. Google (see Sign in with Google): add the redirect URI
+   `https://app.tabooki.xyz/api/auth/google/callback`, and in **Branding** set the homepage to
+   `https://www.tabooki.xyz` and the privacy policy to `https://www.tabooki.xyz/privacidad`.
+6. Everyone is signed out of the web app once (it keeps its token per host) and signs in again
+   on app.tabooki.xyz. Phone builds made from now on call app.tabooki.xyz.
+
+Check it: `curl -sI https://tabooki.xyz/` answers 301 to www, `curl -sI https://www.tabooki.xyz/privacidad`
+200, and the app signs in at https://app.tabooki.xyz.
+
+The public site's privacy policy has blanks ("[nombre]", "[dirección]", the server provider, how
+long logs are kept, and a placeholder contact address). They are in `www/src/site.ts`; fill them
+in before giving the policy's address to Google, Apple or Google Play.
 
 ## Update
 
@@ -111,7 +156,7 @@ first deploy with it rebuilds and restarts the database container; its data volu
 ## Back office (admin.tabooki.xyz)
 
 The back office (docs/RECIPE-PACKS.md) is built into the same image and served by the same
-container on a host of its own: `/api` goes to Symfony as on tabooki.xyz, everything else to
+container on a host of its own: `/api` goes to Symfony as on app.tabooki.xyz, everything else to
 the back office's build. Admins sign in on their own firewall, with a cookie for that host
 only. To set it up (once):
 
@@ -181,11 +226,13 @@ signed up with Google can add a password in Settings.
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), create a project (or reuse one),
    then open **Google Auth Platform**.
-2. **Branding**: app name Tabooki, a support email, and `tabooki.xyz` as an authorized domain.
+2. **Branding**: app name Tabooki, a support email, `https://www.tabooki.xyz` as the homepage,
+   `https://www.tabooki.xyz/privacidad` as the privacy policy, and `tabooki.xyz` as an authorized
+   domain (it covers www and app).
    **Audience**: External, then **Publish app**. While it's in "Testing" only the test users
    listed there can sign in. The scopes we ask for (`openid email profile`) need no verification.
 3. **Clients → Create client**: type *Web application*, authorized redirect URIs
-   `https://tabooki.xyz/api/auth/google/callback` (and `https://localhost/api/auth/google/callback`
+   `https://app.tabooki.xyz/api/auth/google/callback` (and `https://localhost/api/auth/google/callback`
    to try it in development, or use a second client for that).
 4. Put the client ID and secret in `/opt/tabooki/.env`, then recreate the containers
    (`docker compose -f compose.yaml -f compose.prod.yaml up -d --wait`):
@@ -203,7 +250,7 @@ logged as `Google sign-in failed` in `docker compose -f compose.yaml -f compose.
 
 ## Phones
 
-Open https://tabooki.xyz, sign in, and install it: **Share → Add to Home Screen** (iPhone Safari)
+Open https://app.tabooki.xyz, sign in, and install it: **Share → Add to Home Screen** (iPhone Safari)
 or **⋮ → Install app** (Android Chrome). Links are saved by pasting them in "Añadir receta".
 
 ## Backups (to do before real data goes in)

@@ -1,0 +1,219 @@
+/*
+ * The public site's look: docs/design/public_website.kaku, which is the source. Its token sets
+ * are translated one to one, same names:
+ *   Olla  the app's tokens (docs/design/kaku/tabooki.kaku, mobile/src/theme.ts): colours,
+ *         fonts and type.*, all at line height 1.448.
+ *   Web   what a website adds: spacing, radii, and the hero, h2 and lead sizes.
+ * Ink outline and hard shadow only on what you can tap (and the phone shots).
+ *
+ * Layout: content 1200 in 120 margins at 1440; 350 in 20 margins on phones. One breakpoint for
+ * the phone layout (960) and one for the two-column hero (1120).
+ */
+
+/* Olla */
+:root {
+  --olla-bg: #fff6e6;
+  --olla-surface: #fffdf8;
+  --olla-sunk: #f8ebd3;
+  --olla-ink: #3a2213;
+  --olla-muted: #7a5e4a;
+  --olla-line: #ead6b4;
+  --olla-paprika: #d2531a;
+  --olla-action: #c04a15;
+  --olla-on-action: #fff9ec;
+  --olla-tint: #fbe3d2;
+  --olla-yolk: #f3a81c;
+
+  --font-olla-display: 'Mochiy Pop One', 'Zen Maru Gothic', ui-rounded, system-ui, sans-serif;
+  --font-olla-ui: 'Zen Maru Gothic', ui-rounded, system-ui, sans-serif;
+
+  --lh: 1.448;
+  --type-display: 400 30px / var(--lh) var(--font-olla-display);
+  --type-section: 400 20px / var(--lh) var(--font-olla-display);
+  --type-title: 700 20px / var(--lh) var(--font-olla-ui);
+  --type-body: 500 16px / var(--lh) var(--font-olla-ui);
+  --type-meta: 500 14px / var(--lh) var(--font-olla-ui);
+  --type-eyebrow: 700 12px / var(--lh) var(--font-olla-ui);
+  --type-eyebrow-ls: 1.2px;
+
+  /* Web */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-xxl: 32px;
+  --space-xxxl: 48px;
+  --space-section: 96px;
+  --space-section-m: 64px;
+  --space-margin: 120px;
+  --space-margin-m: 20px;
+
+  --radius-button: 16px;
+  --radius-small: 12px;
+  --radius-card: 22px;
+  --radius-panel: 32px;
+  --radius-pill: 999px;
+
+  --web-hero: 400 60px / var(--lh) var(--font-olla-display);
+  --web-hero-m: 400 40px / var(--lh) var(--font-olla-display);
+  --web-h2: 400 40px / var(--lh) var(--font-olla-display);
+  --web-lead: 500 20px / var(--lh) var(--font-olla-ui);
+
+  /* Buttons, as the app's Botón components: 17 bold, and 13 bold for the small ones. */
+  --type-btn: 700 17px / var(--lh) var(--font-olla-ui);
+  --type-btn-s: 700 13px / var(--lh) var(--font-olla-ui);
+
+  /* The page's side margin: 20 on phones, growing to 120 at 1440. */
+  --margin: clamp(var(--space-margin-m), 8.333vw, var(--space-margin));
+  --content: 1200px;
+  --nav-h: 112px;
+}
+
+@media (max-width: 959px) {
+  :root {
+    --nav-h: 80px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--olla-bg);
+  color: var(--olla-ink);
+  font: var(--type-body);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: var(--space-xl);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--olla-yolk);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--margin);
+  top: -100px;
+  z-index: 10;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--olla-surface);
+  border: 2px solid var(--olla-ink);
+  border-radius: var(--radius-small);
+  font: var(--type-btn-s);
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+/* A section's content box: 1200 wide in the page's margins. */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--content) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+/* Text styles (the .kaku file's `style` lines). */
+.display {
+  font: var(--web-hero);
+}
+.h2 {
+  font: var(--web-h2);
+}
+.h3 {
+  font: var(--type-title);
+}
+.lead {
+  font: var(--web-lead);
+  color: var(--olla-muted);
+}
+.body {
+  font: var(--type-body);
+}
+.muted {
+  color: var(--olla-muted);
+}
+.small {
+  font: var(--type-meta);
+  color: var(--olla-muted);
+}
+.nav-text {
+  font: var(--type-body);
+  font-weight: 700;
+}
+.eyebrow {
+  font: var(--type-eyebrow);
+  letter-spacing: var(--type-eyebrow-ls);
+  color: var(--olla-muted);
+}
+
+@media (max-width: 959px) {
+  .display {
+    font: var(--web-hero-m);
+  }
+  .h2 {
+    font: var(--type-display);
+  }
+  .lead {
+    font: var(--type-body);
+  }
+}
+
+/* A card: Superficie on a 1.5 Línea outline, as in the app. */
+.card {
+  background: var(--olla-surface);
+  border: 1.5px solid var(--olla-line);
+  border-radius: var(--radius-card);
+}

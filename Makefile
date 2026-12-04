@@ -1,6 +1,6 @@
 # Tabooki: developer commands. Run `make` to list them.
 .DEFAULT_GOAL := help
-.PHONY: help build up down restart logs ps sh console composer migrate migration user front front-install backoffice backoffice-install \
+.PHONY: help build up down restart logs ps sh console composer migrate migration user front front-install backoffice backoffice-install www www-install www-build \
         api-types mobile mobile-install mobile-android mobile-ios test phpstan cs cs-fix check prod-up prod-logs
 
 DC      := docker compose
@@ -74,6 +74,16 @@ backoffice-install: ## Install the back office's dependencies
 
 backoffice: ## Start the back office dev server (http://localhost:5176, API through https://localhost)
 	cd backoffice && npm run dev
+
+## —— Public site (www.tabooki.xyz) ———————————————————————————
+www-install: ## Install the public site's dependencies
+	cd www && npm install
+
+www: ## Start the public site's dev server (http://localhost:5177, or https://www.localhost)
+	cd www && npm run dev
+
+www-build: ## Type-check and build the public site into www/dist
+	cd www && npm run build
 
 ## —— Mobile (Expo: iOS, Android, web) ——————————————————————————
 mobile-install: ## Install the Expo app's dependencies

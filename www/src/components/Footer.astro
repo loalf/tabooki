@@ -1,0 +1,129 @@
+---
+/** kaku Web/Pie: the lockup and tagline, two columns of links, and the languages. */
+import { APP_URL, legal } from '../site';
+import { paths, t, type Lang, type Page } from '../i18n';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+
+const { lang, page } = Astro.props;
+const s = t[lang];
+const home = paths[lang].home;
+---
+
+<footer class="pie">
+  <div class="wrap inner">
+    <div class="top">
+      <div class="brand">
+        <Logo href={home} label={s.nav.home} />
+        <p class="small tagline">{s.footer.tagline}</p>
+      </div>
+      <div class="columns">
+        <nav aria-labelledby="pie-app">
+          <h2 id="pie-app" class="nav-text">{s.footer.app}</h2>
+          <ul>
+            <li><a class="small" href={`${home}#${s.anchors.how}`}>{s.nav.how}</a></li>
+            <li><a class="small" href={`${home}#${s.anchors.features}`}>{s.nav.features}</a></li>
+            <li><a class="small" href={APP_URL}>{s.nav.signIn}</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="pie-legal">
+          <h2 id="pie-legal" class="nav-text">{s.footer.legal}</h2>
+          <ul>
+            <li><a class="small" href={paths[lang].privacy}>{s.nav.privacy}</a></li>
+            <li><a class="small" href={`mailto:${legal.email}`}>{s.footer.contact}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <hr />
+    <div class="bottom">
+      <p class="small">{s.footer.copyright}</p>
+      <p class="small langs">
+        <a href={paths.es[page]} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined}>Español</a>
+        <span aria-hidden="true"> · </span>
+        <a href={paths.en[page]} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>English</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    background: var(--olla-sunk);
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xxxl);
+    padding-top: var(--space-section-m);
+    padding-bottom: var(--space-xxl);
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    gap: 64px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-lg);
+  }
+  .tagline {
+    max-width: 280px;
+  }
+  .columns {
+    display: flex;
+    gap: 80px;
+  }
+  .columns nav,
+  .columns ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  h2 {
+    margin: 0;
+  }
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--olla-action);
+    text-decoration: underline;
+  }
+  hr {
+    width: 100%;
+    height: 1.5px;
+    margin: 0;
+    border: 0;
+    background: var(--olla-line);
+  }
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .langs a[aria-current] {
+    color: var(--olla-ink);
+  }
+  @media (max-width: 959px) {
+    .inner {
+      gap: var(--space-xxl);
+      padding-top: var(--space-xxxl);
+    }
+    .top {
+      flex-direction: column;
+      gap: var(--space-xxl);
+    }
+    .bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+  }
+</style>

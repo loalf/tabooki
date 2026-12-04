@@ -15,3 +15,8 @@
 # Back office
 /backoffice/node_modules/
 /backoffice/dist/
+
+# Public site
+/www/node_modules/
+/www/dist/
+/www/.astro/

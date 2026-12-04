@@ -1,0 +1,76 @@
+---
+/**
+ * kaku Web/Nav. Desktop: the lockup, three links, the ES/EN switch and Entrar (112 high).
+ * Phone: the small lockup, the switch and Entrar (80 high); the links are in the footer.
+ */
+import { APP_URL } from '../site';
+import { paths, t, type Lang, type Page } from '../i18n';
+import Button from './Button.astro';
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+
+const { lang, page } = Astro.props;
+const s = t[lang];
+const home = paths[lang].home;
+---
+
+<header class="nav wrap">
+  <Logo class="lockup" href={home} label={s.nav.home} />
+  <Logo class="lockup-s" href={home} label={s.nav.home} small />
+  <div class="right">
+    <nav class="links" aria-label="Tabooki">
+      <a class="nav-text" href={`${home}#${s.anchors.how}`}>{s.nav.how}</a>
+      <a class="nav-text" href={`${home}#${s.anchors.features}`}>{s.nav.features}</a>
+      <a class="nav-text" href={paths[lang].privacy} aria-current={page === 'privacy' ? 'page' : undefined}>{s.nav.privacy}</a>
+    </nav>
+    <div class="switch-l"><LangSwitch lang={lang} page={page} /></div>
+    <div class="switch-s"><LangSwitch lang={lang} page={page} small /></div>
+    <Button href={APP_URL} kind="secondary" size="s">{s.nav.signIn}</Button>
+  </div>
+</header>
+
+<style>
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-h);
+  }
+  .right,
+  .links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xxl);
+  }
+  .links a {
+    text-decoration: none;
+  }
+  .links a:hover,
+  .links a[aria-current='page'] {
+    color: var(--olla-action);
+  }
+  /* The lockups are Logo's elements: reached with :global from here. */
+  .nav :global(.lockup-s),
+  .switch-s {
+    display: none;
+  }
+  @media (max-width: 959px) {
+    .nav :global(.lockup),
+    .links,
+    .switch-l {
+      display: none;
+    }
+    .nav :global(.lockup-s),
+    .switch-s {
+      display: inline-flex;
+    }
+    .right {
+      gap: var(--space-sm);
+    }
+  }
+</style>

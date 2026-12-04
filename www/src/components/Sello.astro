@@ -1,0 +1,15 @@
+---
+/**
+ * The olla sello (docs/design/brand/sello.svg, the same as kaku's Marca/Sello L, M and 40, which
+ * are exact scales of it). `size` is the square without its hard shadow, as in the design.
+ */
+interface Props {
+  size: number;
+  class?: string;
+}
+
+const { size, class: className } = Astro.props;
+const box = Math.round(((size * 262.4) / 256) * 100) / 100;
+---
+
+<img class={className} src="/sello.svg" width={box} height={box} alt="" />

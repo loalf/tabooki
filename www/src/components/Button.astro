@@ -1,0 +1,62 @@
+---
+/**
+ * The app's buttons (kaku Web/Botón): Acción or Superficie, ink outline, hard shadow.
+ * L is 52 high (17 bold), S is 36 (13 bold), as the app's small Planificar button.
+ */
+interface Props {
+  href: string;
+  kind?: 'primary' | 'secondary';
+  size?: 'l' | 's';
+  class?: string;
+  [attr: string]: unknown;
+}
+
+const { href, kind = 'primary', size = 'l', class: className, ...attrs } = Astro.props;
+---
+
+<a class:list={['btn', kind, size, className]} href={href} {...attrs}><slot /></a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 22px;
+    border: 2px solid var(--olla-ink);
+    border-radius: var(--radius-button);
+    box-shadow: 0 3px 0 0 var(--olla-ink);
+    font: var(--type-btn);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      transform 80ms ease-out,
+      box-shadow 80ms ease-out;
+  }
+  .primary {
+    background: var(--olla-action);
+    color: var(--olla-on-action);
+  }
+  .secondary {
+    background: var(--olla-surface);
+    color: var(--olla-ink);
+  }
+  .s {
+    height: 36px;
+    padding: 0 14px;
+    border-width: 1.5px;
+    border-radius: var(--radius-small);
+    box-shadow: 0 2px 0 0 var(--olla-ink);
+    font: var(--type-btn-s);
+  }
+  /* Pressed: it sinks onto its shadow, as in the app. */
+  .btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 0 var(--olla-ink);
+  }
+  .s:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 0 var(--olla-ink);
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+/**
+ * The full lockup (kaku Marca/Logo, docs/design/brand/logo-lockup.png): Sello M, "tabooki" and
+ * タ ブ ー キ. `small` is Marca/Logo S, the same at 0.625 for the phone nav.
+ */
+import Sello from './Sello.astro';
+
+interface Props {
+  href: string;
+  label: string;
+  small?: boolean;
+  class?: string;
+}
+
+const { href, label, small = false, class: className } = Astro.props;
+---
+
+<a class:list={['logo', { small }, className]} href={href} aria-label={label}>
+  <Sello size={small ? 40 : 64} />
+  <span class="words" aria-hidden="true">
+    <span class="word">tabooki</span>
+    <span class="kana">タ ブ ー キ</span>
+  </span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+  }
+  .words {
+    display: flex;
+    flex-direction: column;
+  }
+  .word {
+    font: 400 48px / 1.05 var(--font-olla-display);
+    color: var(--olla-paprika);
+  }
+  .kana {
+    font: 700 13px / var(--lh) var(--font-olla-ui);
+    letter-spacing: 5px;
+    color: var(--olla-muted);
+  }
+  .small {
+    gap: 10px;
+  }
+  .small .word {
+    font-size: 30px;
+  }
+  .small .kana {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+</style>

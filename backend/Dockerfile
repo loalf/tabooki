@@ -4,6 +4,7 @@
 # - build context is ./backend, with ./mobile and ./backoffice passed as additional contexts
 # - the Expo app is exported for the web in a Node stage and served by Caddy from /app/spa in prod
 # - the back office is built in another and served from /app/backoffice (on its own host)
+# - the public site (www/) is built in a third and served from /app/www (on its own host)
 
 # Versions
 FROM dunglas/frankenphp:1-php8.5 AS frankenphp_upstream
@@ -26,6 +27,15 @@ COPY --from=backoffice package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY --from=backoffice . ./
 RUN npm run build
+
+# The public site (production only, www/): static pages. Its links to the app go to PUBLIC_APP_URL.
+FROM node_upstream AS www_build
+WORKDIR /www
+COPY --from=www package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY --from=www . ./
+ARG PUBLIC_APP_URL=https://app.tabooki.xyz
+RUN PUBLIC_APP_URL="$PUBLIC_APP_URL" npx astro build
 
 # The different stages of this Dockerfile are meant to be built into separate images
 # https://docs.docker.com/build/building/multi-stage/#stop-at-a-specific-build-stage
@@ -218,6 +228,7 @@ EOF
 COPY --link --exclude=var --from=frankenphp_prod_builder /app /app
 COPY --link --from=spa_build /spa/dist /app/spa
 COPY --link --from=backoffice_build /backoffice/dist /app/backoffice
+COPY --link --from=www_build /www/dist /app/www
 # Group 0 + g=u for arbitrary-UID runtimes (e.g. OpenShift).
 COPY --chown=www-data:0 --from=frankenphp_prod_builder /app/var /app/var
 RUN chmod g=u /app/var

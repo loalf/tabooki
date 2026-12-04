@@ -23,11 +23,19 @@ services:
         mobile: ./mobile
         # The back office (backoffice/), served on its own host (ADMIN_SERVER_NAME).
         backoffice: ./backoffice
+        # The public site (www/), served on its own host (WWW_SERVER_NAME).
+        www: ./www
     restart: unless-stopped
     environment:
       <<: *app-env
       SERVER_NAME: ${SERVER_NAME:-localhost}, php:80
       ADMIN_SERVER_NAME: ${ADMIN_SERVER_NAME:-admin.localhost}
+      # The public site, and the bare domain that redirects to it (docs/DEPLOY.md). In development
+      # the site is https://www.localhost and the bare domain has no real counterpart.
+      WWW_SERVER_NAME: ${WWW_SERVER_NAME:-www.localhost}
+      APEX_SERVER_NAME: ${APEX_SERVER_NAME:-apex.localhost}
+      # The app's host alone (SERVER_NAME above is a list), for the bare domain's redirects.
+      APP_HOST: ${SERVER_NAME:-localhost}
       MERCURE_TRUSTED_ISSUERS: ${CADDY_MERCURE_JWT_ISSUER:-https://localhost}
       MERCURE_PUBLISHER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET:-!ChangeThisMercureHubJWTSecretKey!}
       MERCURE_SUBSCRIBER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET:-!ChangeThisMercureHubJWTSecretKey!}

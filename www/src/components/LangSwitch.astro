@@ -1,0 +1,67 @@
+---
+/** The ES/EN switch (kaku Web/Idioma): links to this page in the other language. */
+import { paths, t, type Lang, type Page } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+  small?: boolean;
+}
+
+const { lang, page, small = false } = Astro.props;
+const options = [
+  { code: 'es' as const, label: 'ES', name: 'Español' },
+  { code: 'en' as const, label: 'EN', name: 'English' },
+];
+---
+
+<nav class:list={['switch', { small }]} aria-label={t[lang].nav.languages}>
+  {
+    options.map((o) =>
+      o.code === lang ? (
+        <span class="opt current" aria-current="true" title={o.name}>
+          {o.label}
+        </span>
+      ) : (
+        <a class="opt" href={paths[o.code][page]} hreflang={o.code} lang={o.code} title={o.name}>
+          <span aria-hidden="true">{o.label}</span>
+          <span class="visually-hidden">{o.name}</span>
+        </a>
+      ),
+    )
+  }
+</nav>
+
+<style>
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 36px;
+    padding: 3px;
+    border-radius: 18px;
+    background: var(--olla-sunk);
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 30px;
+    border-radius: 15px;
+    font: var(--type-btn-s);
+    color: var(--olla-muted);
+    text-decoration: none;
+  }
+  .small .opt {
+    width: 32px;
+  }
+  a.opt:hover {
+    color: var(--olla-ink);
+  }
+  .current {
+    background: var(--olla-surface);
+    border: 1.5px solid var(--olla-line);
+    color: var(--olla-ink);
+  }
+</style>

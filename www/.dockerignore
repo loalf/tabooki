@@ -1,0 +1,7 @@
+# The image build (backend/Dockerfile, www_build) only needs the sources.
+node_modules/
+dist/
+.astro/
+.env.development
+*.log
+.DS_Store

@@ -58,6 +58,29 @@
 	reverse_proxy {$BACKOFFICE_UPSTREAM:host.docker.internal:5176}
 }
 
+# The public site (www/, docs/design/public_website.kaku) in production: static pages built into
+# /app/www. /privacidad is privacidad/index.html; anything else is the site's 404 page.
+(www_static) {
+	root * /app/www
+	@hashed path /_astro/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	try_files {path} {path}/index.html
+	file_server
+	handle_errors 404 {
+		root * /app/www
+		rewrite * /404.html
+		file_server {
+			status 404
+		}
+	}
+}
+
+# The public site in development: the Astro dev server on the host (`make www`).
+(www_dev) {
+	reverse_proxy {$WWW_UPSTREAM:host.docker.internal:5177}
+}
+
+# The app (app.tabooki.xyz): the API, Mercure and the Expo app built for the web.
 {$SERVER_NAME:localhost} {
 	log {
 		{$CADDY_SERVER_LOG_OPTIONS}
@@ -120,5 +143,45 @@
 
 	handle {
 		import backoffice_{$SPA_MODE:static}
+	}
+}
+
+# The public site's host (www.tabooki.xyz): what Tabooki is, and the privacy policy. No API.
+{$WWW_SERVER_NAME:www.localhost} {
+	log {
+		{$CADDY_SERVER_LOG_OPTIONS}
+	}
+
+	encode zstd br gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+
+	import www_{$SPA_MODE:static}
+}
+
+# The bare domain (tabooki.xyz) sends people to www. It was the app's address until 2026-12-04, so
+# what still points at the app keeps reaching it: the links in emails already sent (invites,
+# password resets) go to the app's host, and /api keeps answering for phone builds made before the
+# move (their API address is built in). The /api part can go once no installed build uses it.
+{$APEX_SERVER_NAME:apex.localhost} {
+	log {
+		{$CADDY_SERVER_LOG_OPTIONS}
+	}
+
+	@api path /api /api/*
+	handle @api {
+		import symfony
+	}
+
+	@app path /unirse/* /reset-password /reset-password/*
+	handle @app {
+		redir https://{$APP_HOST:localhost}{uri} 308
+	}
+
+	handle {
+		redir https://{$WWW_SERVER_NAME:www.localhost}{uri} 301
 	}
 }
