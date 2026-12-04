@@ -1,4 +1,4 @@
-import { Globe, ImageOff, Music2, X } from 'lucide-react'
+import { Check, Globe, ImageOff, Minus, Music2, X } from 'lucide-react'
 import { type ButtonHTMLAttributes, type ReactNode, useEffect, useRef, useState } from 'react'
 import type { RecipeState } from '@/api/admin'
 import { cn } from '@/lib/cn'
@@ -49,6 +49,23 @@ export function StatePill({ state, pack, label: text }: { state: string; pack?: 
       <span className={cn('size-2 rounded-full', s.dot)} />
       {label}
     </span>
+  )
+}
+
+/** BO/Casilla: ticked, partly ticked (some of a list) or not. */
+export function Checkbox({ checked, mixed, onChange, label }: { checked: boolean; mixed?: boolean; onChange: () => void; label: string }) {
+  const on = checked || mixed
+  return (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={mixed ? 'mixed' : checked}
+      aria-label={label}
+      onClick={onChange}
+      className={cn('grid size-[18px] place-items-center rounded-[5px] border-[1.5px] border-ink', on ? 'bg-ink text-on-action' : 'bg-surface hover:bg-tint')}
+    >
+      {mixed ? <Minus size={13} strokeWidth={3} /> : checked && <Check size={12} strokeWidth={3.5} />}
+    </button>
   )
 }
 

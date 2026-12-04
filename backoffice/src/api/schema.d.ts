@@ -292,6 +292,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/packs/{id}/ready": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_ready"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/packs/{id}/recipes/order": {
         parameters: {
             query?: never;
@@ -1857,6 +1877,11 @@ export interface components {
         "AdminPack.AdminRetireInput": {
             /** @default true */
             retire: boolean;
+        };
+        /** @description Mark the chosen recipes waiting for review as checked: the next publish sends them. Others are left as they are. */
+        "AdminPack.AdminSelectionInput": {
+            /** @description pack recipe ids */
+            ids?: string[];
         };
         /** @description Every pack, in the order the app lists them. */
         "AdminPack.jsonld": components["schemas"]["HydraItemBaseSchema"] & {
@@ -6680,6 +6705,69 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description AdminPack resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.jsonld"];
+                    "application/json": components["schemas"]["AdminPack"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    admin_pack_ready: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description The new AdminPack resource */
+        requestBody: {
+            content: {
+                "application/ld+json": components["schemas"]["AdminPack.AdminSelectionInput"];
+                "application/json": components["schemas"]["AdminPack.AdminSelectionInput"];
+            };
+        };
         responses: {
             /** @description AdminPack resource created */
             200: {

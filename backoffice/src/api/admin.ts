@@ -104,6 +104,8 @@ export const useDiscard = (id: string) => usePackAction(() => api<Pack>(`/api/ad
 export const useRetirePack = (id: string) => usePackAction(() => api<Pack>(`/api/admin/packs/${id}/retire`, { method: 'POST' }))
 export const useOrderRecipes = (id: string) =>
   usePackAction((ids: string[]) => api<Pack>(`/api/admin/packs/${id}/recipes/order`, { method: 'POST', json: { ids } }))
+/** Several recipes waiting for review checked at once (the others chosen are left as they are). */
+export const useMarkManyReady = (id: string) => usePackAction((ids: string[]) => api<Pack>(`/api/admin/packs/${id}/ready`, { method: 'POST', json: { ids } }))
 export const useMarkReady = () => usePackAction((packRecipe: string) => api<Pack>(`/api/admin/pack-recipes/${packRecipe}/ready`, { method: 'POST' }))
 export const useExtractAgain = () => usePackAction((packRecipe: string) => api<Pack>(`/api/admin/pack-recipes/${packRecipe}/extract`, { method: 'POST' }))
 export const useRetireRecipe = () =>

@@ -13,6 +13,7 @@ use App\Dto\Admin\AdminLinksInput;
 use App\Dto\Admin\AdminOrderInput;
 use App\Dto\Admin\AdminPackInput;
 use App\Dto\Admin\AdminRetireInput;
+use App\Dto\Admin\AdminSelectionInput;
 use App\Entity\Pack;
 use App\Entity\PackRecipe;
 use App\Enum\Language;
@@ -60,6 +61,7 @@ final readonly class AdminPackProcessor implements ProcessorInterface
             'admin_pack_cover' => $this->cover($this->provider->pack($id), $context['request'] ?? null),
             'admin_pack_links' => $this->links($this->provider->pack($id), $data),
             'admin_pack_recipes_order' => $this->recipesOrder($this->provider->pack($id), $data),
+            'admin_pack_ready' => $this->readyMany($this->provider->pack($id), $data),
             'admin_pack_publish' => $this->publish($this->provider->pack($id)),
             'admin_pack_discard' => $this->discard($this->provider->pack($id)),
             'admin_pack_retire' => $this->retire($this->provider->pack($id)),
@@ -191,6 +193,14 @@ final readonly class AdminPackProcessor implements ProcessorInterface
         $this->authoring->markReady($packRecipe);
 
         return $this->provider->detail($packRecipe->getPack());
+    }
+
+    private function readyMany(Pack $pack, mixed $input): AdminPack
+    {
+        \assert($input instanceof AdminSelectionInput);
+        $this->authoring->markAllReady($pack, $input->ids);
+
+        return $this->provider->detail($pack);
     }
 
     private function retireRecipe(PackRecipe $packRecipe, mixed $input): AdminPack

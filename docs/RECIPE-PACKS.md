@@ -166,6 +166,7 @@ POST   /api/admin/packs/order           { ids[] }  the app's order
 POST   /api/admin/packs/{id}/cover      multipart "file": JPEG, PNG or WebP up to 5 MB
 POST   /api/admin/packs/{id}/links      { urls[] } → sources in the pack household, extraction queued
 POST   /api/admin/packs/{id}/recipes/order · /publish · /discard · /retire
+POST   /api/admin/packs/{id}/ready      { ids[] } those of them waiting for review are checked at once
 POST   /api/admin/pack-recipes/{id}/ready · /retire { retire } · /extract   DELETE (never published only)
 GET    /api/admin/recipes/{id}          the recipe, its source text, its pending corrections
 PATCH  /api/admin/recipes/{id}          direct for drafts, corrections once published

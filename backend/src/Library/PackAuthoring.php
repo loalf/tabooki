@@ -94,16 +94,25 @@ final readonly class PackAuthoring
         $this->entityManager->flush();
     }
 
-    /** @return int how many extracted drafts are now ready */
-    public function markAllReady(Pack $pack): int
+    /**
+     * Extracted drafts checked at once: all of them, or those of $ids (pack recipe ids). Recipes not
+     * waiting for review are left as they are.
+     *
+     * @param list<string>|null $ids
+     *
+     * @return int how many extracted drafts are now ready
+     */
+    public function markAllReady(Pack $pack, ?array $ids = null): int
     {
         $ready = 0;
         foreach ($pack->getRecipes() as $packRecipe) {
-            if ('review' === $packRecipe->state()) {
-                $this->markReady($packRecipe);
+            if ('review' === $packRecipe->state() && (null === $ids || \in_array($packRecipe->getId()->toRfc4122(), $ids, true))) {
+                $packRecipe->markReady();
+                $packRecipe->recipe()?->setNeedsReview(false);
                 ++$ready;
             }
         }
+        $this->entityManager->flush();
 
         return $ready;
     }

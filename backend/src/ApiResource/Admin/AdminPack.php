@@ -15,6 +15,7 @@ use App\Dto\Admin\AdminLinksInput;
 use App\Dto\Admin\AdminOrderInput;
 use App\Dto\Admin\AdminPackInput;
 use App\Dto\Admin\AdminRetireInput;
+use App\Dto\Admin\AdminSelectionInput;
 use App\State\Admin\AdminPackImportProcessor;
 use App\State\Admin\AdminPackProcessor;
 use App\State\Admin\AdminPackProvider;
@@ -66,6 +67,7 @@ use App\State\Admin\AdminPackProvider;
         ),
         new Post(status: 200, uriTemplate: '/admin/packs/{id}/links', input: AdminLinksInput::class, output: AdminLinksResult::class, read: false, processor: AdminPackProcessor::class, name: 'admin_pack_links', description: 'Add links: each goes through extraction, then waits to be checked.'),
         new Post(status: 200, uriTemplate: '/admin/packs/{id}/recipes/order', input: AdminOrderInput::class, read: false, processor: AdminPackProcessor::class, name: 'admin_pack_recipes_order'),
+        new Post(status: 200, uriTemplate: '/admin/packs/{id}/ready', input: AdminSelectionInput::class, read: false, processor: AdminPackProcessor::class, name: 'admin_pack_ready', description: 'Mark the chosen recipes waiting for review as checked: the next publish sends them. Others are left as they are.'),
         new Post(status: 200, uriTemplate: '/admin/packs/{id}/publish', input: false, read: false, processor: AdminPackProcessor::class, name: 'admin_pack_publish', description: 'Send what is waiting (ready recipes, fixes, retirements) to every household that has the pack.'),
         new Post(status: 200, uriTemplate: '/admin/packs/{id}/discard', input: false, read: false, processor: AdminPackProcessor::class, name: 'admin_pack_discard', description: 'Drop what is waiting: ready recipes go back to review, fixes and retirements are forgotten.'),
         new Post(status: 200, uriTemplate: '/admin/packs/{id}/retire', input: false, read: false, processor: AdminPackProcessor::class, name: 'admin_pack_retire', description: 'The whole pack leaves every library, and menus from today on.'),

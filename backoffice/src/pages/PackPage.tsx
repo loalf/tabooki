@@ -10,6 +10,7 @@ import {
   useDeleteRecipe,
   useDiscard,
   useExtractAgain,
+  useMarkManyReady,
   useMarkReady,
   useOrderRecipes,
   usePack,
@@ -23,7 +24,7 @@ import {
 import { Alert, FileBox, Note, OtherPacks, Outcomes, Skipped } from '@/components/bundles'
 import { keptNote, type Outcome, updateOutcomes, useBundlePicker } from '@/lib/bundles'
 import { PageHeader } from '@/components/Layout'
-import { Button, Card, Dialog, ErrorNote, inputClass, Label, PlatformIcon, Segmented, StatePill, Thumb } from '@/components/ui'
+import { Button, Card, Checkbox, Dialog, ErrorNote, inputClass, Label, PlatformIcon, Segmented, StatePill, Thumb } from '@/components/ui'
 import { cn } from '@/lib/cn'
 
 /** BO · Pack: its details, its recipes and where each stands, and what the next publish sends. */
@@ -163,15 +164,38 @@ function Details({ pack }: { pack: Pack }) {
 
 // —— Recipes ————————————————————————————————————————————————
 
-const ROW = 'grid grid-cols-[16px_minmax(0,1fr)_170px_90px_112px_28px] items-center gap-3 px-4'
+const ROW = 'grid grid-cols-[16px_18px_minmax(0,1fr)_170px_90px_112px_28px] items-center gap-3 px-4'
 
 function Recipes({ pack, onAddLinks }: { pack: Pack; onAddLinks: () => void }) {
   const [query, setQuery] = useState('')
   const [dragged, setDragged] = useState<string | null>(null)
+  const [picked, setPicked] = useState<ReadonlySet<string>>(new Set())
   const order = useOrderRecipes(pack.id)
+  const markReady = useMarkManyReady(pack.id)
   const recipes = pack.recipes ?? []
   const q = query.trim().toLowerCase()
   const shown = q ? recipes.filter((r) => r.title.toLowerCase().includes(q) || (r.author ?? '').toLowerCase().includes(q)) : recipes
+
+  // BO · Marcar como listas: only recipes waiting for review are picked, and only while they wait.
+  const inReview = recipes.filter((r) => r.state === 'review')
+  const chosen = inReview.filter((r) => picked.has(r.id)).map((r) => r.id)
+  const shownInReview = shown.filter((r) => r.state === 'review')
+  const allShownPicked = shownInReview.length > 0 && shownInReview.every((r) => picked.has(r.id))
+  const toggle = (id: string) =>
+    setPicked((now) => {
+      const next = new Set(now)
+      if (!next.delete(id)) next.add(id)
+      return next
+    })
+  const toggleAll = () =>
+    setPicked((now) => {
+      const next = new Set(now)
+      for (const r of shownInReview) {
+        if (allShownPicked) next.delete(r.id)
+        else next.add(r.id)
+      }
+      return next
+    })
 
   const drop = (target: string) => {
     if (!dragged || dragged === target || query) return
@@ -183,18 +207,43 @@ function Recipes({ pack, onAddLinks }: { pack: Pack; onAddLinks: () => void }) {
 
   return (
     <Card className="min-w-0 flex-1 overflow-visible">
-      <div className="flex h-16 items-center gap-3 px-4">
-        <h2 className="flex-1 text-[17px] font-bold">Recetas · {recipes.length}</h2>
-        <label className="flex h-10 w-[220px] items-center gap-2 rounded-xl border-[1.5px] border-line bg-bg px-3">
-          <Search size={17} className="text-muted" />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar en el pack" className="w-full bg-transparent text-sm outline-none placeholder:text-muted" />
-        </label>
-        <Button icon={<Link2 size={16} />} onClick={onAddLinks}>
-          Añadir enlaces
-        </Button>
-      </div>
+      {chosen.length > 0 ? (
+        <div className="flex h-16 items-center gap-3 px-4">
+          <h2 className="flex-1 text-[17px] font-bold">
+            {chosen.length} de {inReview.length} por revisar {chosen.length === 1 ? 'seleccionada' : 'seleccionadas'}
+          </h2>
+          {markReady.error && <ErrorNote error={markReady.error} />}
+          <Button kind="ghost" onClick={() => setPicked(new Set())}>
+            Quitar selección
+          </Button>
+          <Button kind="primary" icon={<Check size={16} />} disabled={markReady.isPending} onClick={() => markReady.mutate(chosen, { onSuccess: () => setPicked(new Set()) })}>
+            {markReady.isPending ? 'Marcando…' : `Marcar ${chosen.length} como ${chosen.length === 1 ? 'lista' : 'listas'}`}
+          </Button>
+        </div>
+      ) : (
+        <div className="flex h-16 items-center gap-3 px-4">
+          <h2 className="flex-1 text-[17px] font-bold">Recetas · {recipes.length}</h2>
+          <label className="flex h-10 w-[220px] items-center gap-2 rounded-xl border-[1.5px] border-line bg-bg px-3">
+            <Search size={17} className="text-muted" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar en el pack" className="w-full bg-transparent text-sm outline-none placeholder:text-muted" />
+          </label>
+          <Button icon={<Link2 size={16} />} onClick={onAddLinks}>
+            Añadir enlaces
+          </Button>
+        </div>
+      )}
       <div className={cn(ROW, 'h-[34px] bg-bg text-[11px] font-bold tracking-[0.1em] text-muted')}>
         <span />
+        <span className="flex">
+          {shownInReview.length > 0 && (
+            <Checkbox
+              checked={allShownPicked}
+              mixed={!allShownPicked && shownInReview.some((r) => picked.has(r.id))}
+              onChange={toggleAll}
+              label={allShownPicked ? 'No seleccionar ninguna' : 'Seleccionar todas las que están por revisar'}
+            />
+          )}
+        </span>
         <span>RECETA</span>
         <span>ORIGEN</span>
         <span>MIN · KCAL</span>
@@ -217,6 +266,8 @@ function Recipes({ pack, onAddLinks }: { pack: Pack; onAddLinks: () => void }) {
           packId={pack.id}
           last={i === shown.length - 1}
           dragging={dragged === recipe.id}
+          picked={picked.has(recipe.id)}
+          onPick={() => toggle(recipe.id)}
           onDragStart={() => setDragged(recipe.id)}
           onDrop={() => drop(recipe.id)}
         />
@@ -225,7 +276,25 @@ function Recipes({ pack, onAddLinks }: { pack: Pack; onAddLinks: () => void }) {
   )
 }
 
-function RecipeRow({ recipe, packId, last, dragging, onDragStart, onDrop }: { recipe: PackRecipe; packId: string; last: boolean; dragging: boolean; onDragStart: () => void; onDrop: () => void }) {
+function RecipeRow({
+  recipe,
+  packId,
+  last,
+  dragging,
+  picked,
+  onPick,
+  onDragStart,
+  onDrop,
+}: {
+  recipe: PackRecipe
+  packId: string
+  last: boolean
+  dragging: boolean
+  picked: boolean
+  onPick: () => void
+  onDragStart: () => void
+  onDrop: () => void
+}) {
   const navigate = useNavigate()
   const opens = recipe.recipeId && recipe.state !== 'extracting'
   const open = () => opens && navigate(`/recetas/${recipe.recipeId}`)
@@ -241,6 +310,7 @@ function RecipeRow({ recipe, packId, last, dragging, onDragStart, onDrop }: { re
       className={cn(ROW, 'h-[58px]', !last && 'border-b border-line', dragging && 'opacity-40', opens && 'hover:bg-bg')}
     >
       <span className="cursor-grab text-muted">⠿</span>
+      <span className="flex">{recipe.state === 'review' && <Checkbox checked={picked} onChange={onPick} label={`Seleccionar ${recipe.title}`} />}</span>
       <button type="button" onClick={open} disabled={!opens} className="flex min-w-0 items-center gap-3 text-left">
         {recipe.state === 'extracting' ? (
           <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-sunk text-muted">

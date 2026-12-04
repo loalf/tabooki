@@ -8293,6 +8293,19 @@ board "BO · Publicar" 1440x900 6080,56 {olla.bg}
         use "Icon/check-15" name=Icon Glyph={olla.on-action}
         text "Label" "Publicar 3 cambios" {olla.on-action} font={font.olla-ui} size=15 weight=700 lh=1.448
 
+# Marking recipes ready at once: tick the ones waiting for review (the box in the column head
+# ticks all of them, or none), and the head of the list turns into what to do with them.
+# Only recipes "Por revisar" have a box. Over the screen's head: 652 = 248 + 40 + 340 + 24.
+board "BO · Marcar como listas" 1440x900 7600,56 {olla.bg}
+  use "BO/Pantalla · Pack" 0,0 Pasta/Estado={olla.yolk} Pasta/Estado/Label="Por revisar" Pasta/Sel/Outer={olla.ink} Ensalada/Estado={olla.yolk} Ensalada/Estado/Label="Por revisar" Ensalada/Sel/Outer={olla.ink} Ensalada/Sel/Inner={olla.surface} Tortilla/Estado={olla.yolk} Tortilla/Estado/Label="Por revisar" Tortilla/Sel/Outer={olla.ink} Curry/Sel/Inner={olla.ink} Curry/Sel/Check/Glyph={olla.on-action} Pasta/Sel/Inner={olla.ink} Pasta/Sel/Check/Glyph={olla.on-action} Tortilla/Sel/Inner={olla.ink} Tortilla/Sel/Check/Glyph={olla.on-action} ColHead/Sel/Inner={olla.ink} ColHead/Sel/Minus/Glyph={olla.on-action} BarraPublicar/S="1 lista · 1 corregida · 1 se retira · llegan a 37 casas al publicar. 4 recetas siguen por revisar."
+  board "Selección" 652.75,119.05 {olla.surface} w=746.5 h=63.25 r=18 layout=row gap=12 padding=0,15.25 align-items=center
+    text "T" "3 de 4 por revisar seleccionadas" {olla.ink} w=fill font={font.olla-ui} size=17 weight=700 lh=1.448
+    board "Quitar selección" #00000000 w=hug h=40 r=12 layout=row gap=8 padding=0,16 align-items=center justify-content=center
+      text "Label" "Quitar selección" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+    board "Marcar como listas" {olla.action} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
+      use "Icon/check-15" name=Icon Glyph={olla.on-action}
+      text "Label" "Marcar 3 como listas" {olla.on-action} font={font.olla-ui} size=15 weight=700 lh=1.448
+
 text "Fila BO Recetas" 0,1020 "Recetas, avisos y costes" {olla.muted} typo={type.section}
 
 # A recipe just extracted: the source on the left to check against, the
@@ -10098,6 +10111,19 @@ component "BO/Estado" 1500,2900 {olla.sunk} w=hug h=26 r=13 layout=row gap=6 pad
   ellipse Dot {olla.ink} w=8 h=8
   text "Label" "Publicada" {olla.ink} font={font.olla-ui} size=12 weight=700 lh=1.448
 
+# A checkbox of the back office, from fills only (a copy can turn one state into another with
+# overrides): selects the recipes waiting for review, to mark them ready at once. Ninguna keeps
+# its place on rows that can't be selected, so the columns stay put.
+component "BO/Casilla" 18x18 1500,3100 none
+  variant Estado=Vacía
+  variant Estado=Marcada Inner={olla.ink} Check/Glyph={olla.on-action}
+  variant Estado=Algunas Inner={olla.ink} Minus/Glyph={olla.on-action}
+  variant Estado=Ninguna Outer=none Inner=none
+  rect Outer 0,0 18x18 {olla.ink} r=5
+  rect Inner 1.5,1.5 15x15 {olla.surface} r=3.5
+  use "Icon/check-12" name=Check 3,3 Glyph=none
+  use "Icon/minus-15" name=Minus 1.5,1.5 Glyph=none
+
 # One pack in the back office (also behind its dialogs).
 component "BO/Pantalla · Pack" 1440x900 0,3900 {olla.bg} layout=row
   use "BO/Barra lateral" h=fill Activo=Packs
@@ -10158,15 +10184,17 @@ component "BO/Pantalla · Pack" 1440x900 0,3900 {olla.bg} layout=row
             board "Añadir enlaces" {olla.surface} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
               use "Icon/link-16" name=Icon
               text "Label" "Añadir enlaces" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
-          board "Col head" {olla.bg} w=fill h=34 layout=row gap=12 padding=0,16 align-items=center
+          board ColHead {olla.bg} w=fill h=34 layout=row gap=12 padding=0,16 align-items=center
             board Grip none w=16 h=16
+            use "BO/Casilla" name=Sel Estado=Vacía
             text "Receta" "RECETA" {olla.muted} w=fill font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
             text "Origen" "ORIGEN" {olla.muted} w=170 font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
             text "Min" "MIN · KCAL" {olla.muted} w=90 font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
             text "Estado" "ESTADO" {olla.muted} w=112 font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
             board Menu none w=16 h=16
-          board "Gambas al ajillo" none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
+          board Gambas none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
             use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+            use "BO/Casilla" name=Sel Estado=Ninguna
             board Receta none w=fill h=hug layout=row gap=12 align-items=center
               board Photo {olla.sunk} w=40 h=40 r=10 layout=row align-items=center justify-content=center
                 use "Icon/loader-17" name=Icon Glyph={olla.muted}
@@ -10179,8 +10207,9 @@ component "BO/Pantalla · Pack" 1440x900 0,3900 {olla.bg} layout=row
               use "BO/Estado" name="Estado" Estado=Extrayendo
             use "Icon/ellipsis-16" name=Menu Glyph={olla.muted}
             rect "Border bottom" 0,57 748x1 {olla.line} absolute
-          board "Curry rápido de garbanzos" none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
+          board Curry none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
             use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+            use "BO/Casilla" name=Sel Estado=Vacía
             board Receta none w=fill h=hug layout=row gap=12 align-items=center
               image Photo "images/photo-1644946762933-8716dd20d0b1.jpg" w=40 h=40 r=10 stroke={olla.ink}/1.5
               text "T" "Curry rápido de garbanzos" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
@@ -10192,8 +10221,9 @@ component "BO/Pantalla · Pack" 1440x900 0,3900 {olla.bg} layout=row
               use "BO/Estado" name="Estado" Estado=Revisar
             use "Icon/ellipsis-16" name=Menu Glyph={olla.muted}
             rect "Border bottom" 0,57 748x1 {olla.line} absolute
-          board "Pollo al curry de Sara" none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
+          board Pollo none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
             use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+            use "BO/Casilla" name=Sel Estado=Ninguna
             board Receta none w=fill h=hug layout=row gap=12 align-items=center
               image Photo "images/photo-1518710339019-eee82fe8d97f.jpg" w=40 h=40 r=10 stroke={olla.ink}/1.5
               text "T" "Pollo al curry de Sara" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
@@ -10205,8 +10235,9 @@ component "BO/Pantalla · Pack" 1440x900 0,3900 {olla.bg} layout=row
               use "BO/Estado" name="Estado" Estado=Lista
             use "Icon/ellipsis-16" name=Menu Glyph={olla.muted}
             rect "Border bottom" 0,57 748x1 {olla.line} absolute
-          board "Salmón al horno" none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
+          board Salmón none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
             use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+            use "BO/Casilla" name=Sel Estado=Ninguna
             board Receta none w=fill h=hug layout=row gap=12 align-items=center
               image Photo "images/photo-1603894483323-d85f930fa0a3.jpg" w=40 h=40 r=10 stroke={olla.ink}/1.5
               text "T" "Salmón al horno" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
@@ -10218,8 +10249,9 @@ component "BO/Pantalla · Pack" 1440x900 0,3900 {olla.bg} layout=row
               use "BO/Estado" name="Estado" Estado=Corregida
             use "Icon/ellipsis-16" name=Menu Glyph={olla.muted}
             rect "Border bottom" 0,57 748x1 {olla.line} absolute
-          board "Pizza margarita casera" none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
+          board Pizza none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
             use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+            use "BO/Casilla" name=Sel Estado=Ninguna
             board Receta none w=fill h=hug layout=row gap=12 align-items=center
               image Photo "images/photo-1774806189222-2b35f325a3d6.jpg" w=40 h=40 r=10 stroke={olla.ink}/1.5
               text "T" "Pizza margarita casera" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
@@ -10231,8 +10263,9 @@ component "BO/Pantalla · Pack" 1440x900 0,3900 {olla.bg} layout=row
               use "BO/Estado" name="Estado" Estado=Retirando
             use "Icon/ellipsis-16" name=Menu Glyph={olla.muted}
             rect "Border bottom" 0,57 748x1 {olla.line} absolute
-          board "Pasta al limón con alcaparras" none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
+          board Pasta none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
             use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+            use "BO/Casilla" name=Sel Estado=Ninguna
             board Receta none w=fill h=hug layout=row gap=12 align-items=center
               image Photo "images/photo-1636926592349-776bde912256.jpg" w=40 h=40 r=10 stroke={olla.ink}/1.5
               text "T" "Pasta al limón con alcaparras" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
@@ -10244,8 +10277,9 @@ component "BO/Pantalla · Pack" 1440x900 0,3900 {olla.bg} layout=row
               use "BO/Estado" name="Estado" Estado=Publicada
             use "Icon/ellipsis-16" name=Menu Glyph={olla.muted}
             rect "Border bottom" 0,57 748x1 {olla.line} absolute
-          board "Ensalada griega" none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
+          board Ensalada none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
             use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+            use "BO/Casilla" name=Sel Estado=Ninguna
             board Receta none w=fill h=hug layout=row gap=12 align-items=center
               image Photo "images/photo-1600084804976-835d8f5df19f.jpg" w=40 h=40 r=10 stroke={olla.ink}/1.5
               text "T" "Ensalada griega" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
@@ -10257,8 +10291,9 @@ component "BO/Pantalla · Pack" 1440x900 0,3900 {olla.bg} layout=row
               use "BO/Estado" name="Estado" Estado=Publicada
             use "Icon/ellipsis-16" name=Menu Glyph={olla.muted}
             rect "Border bottom" 0,57 748x1 {olla.line} absolute
-          board "Tortilla de patatas jugosa" none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
+          board Tortilla none w=fill h=58 layout=row gap=12 padding=0,16 align-items=center
             use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+            use "BO/Casilla" name=Sel Estado=Ninguna
             board Receta none w=fill h=hug layout=row gap=12 align-items=center
               image Photo "images/photo-1696540008990-c79a946ac17d.jpg" w=40 h=40 r=10 stroke={olla.ink}/1.5
               text "T" "Tortilla de patatas jugosa" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
@@ -10269,7 +10304,7 @@ component "BO/Pantalla · Pack" 1440x900 0,3900 {olla.bg} layout=row
             board State none w=112 h=hug layout=row
               use "BO/Estado" name="Estado" Estado=Publicada
             use "Icon/ellipsis-16" name=Menu Glyph={olla.muted}
-    board "Barra publicar" {olla.surface} w=fill h=76 layout=row gap=16 padding=0,40 align-items=center
+    board BarraPublicar {olla.surface} w=fill h=76 layout=row gap=16 padding=0,40 align-items=center
       board Text none w=fill h=hug layout=column gap=2
         text "T" "3 cambios sin publicar" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
         text "S" "1 lista · 1 corregida · 1 se retira · llegan a 37 casas al publicar. 1 receta sigue por revisar." {olla.muted} font={font.olla-ui} size=13 weight=500 lh=1.448

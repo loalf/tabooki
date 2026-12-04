@@ -88,6 +88,24 @@ final class AdminPacksTest extends ApiTestCase
         self::assertSame(1, $this->packsCall('GET', '/api/admin/packs')[0]['households']);
     }
 
+    public function testSeveralRecipesAreMarkedReadyAtOnce(): void
+    {
+        $this->signInAdmin();
+        $pack = $this->packCall('POST', '/api/admin/packs', ['title' => 'La semana resuelta', 'language' => 'es']);
+        $this->linksCall('POST', '/api/admin/packs/'.$pack['id'].'/links', ['urls' => ['https://recetas.example/lentejas', 'https://recetas.example/tortilla', 'https://recetas.example/pisto', 'https://recetas.example/merluza']]);
+        $this->extracted('https://recetas.example/lentejas', 'Lentejas');
+        $this->extracted('https://recetas.example/tortilla', 'Tortilla');
+        $this->extracted('https://recetas.example/pisto', 'Pisto');
+        $recipes = $this->packCall('GET', '/api/admin/packs/'.$pack['id'])['recipes'];
+        self::assertSame(['review', 'review', 'review', 'extracting'], array_column($recipes, 'state'));
+
+        $detail = $this->packCall('POST', '/api/admin/packs/'.$pack['id'].'/ready', ['ids' => [$recipes[0]['id'], $recipes[2]['id'], $recipes[3]['id']]]);
+        self::assertSame(['ready', 'review', 'ready', 'extracting'], array_column($detail['recipes'], 'state'), 'only the chosen ones waiting for review');
+        self::assertSame(1, $detail['pending']['inReview']);
+
+        self::assertSame(422, $this->admin->request('POST', '/api/admin/packs/'.$pack['id'].'/ready', ['json' => ['ids' => []]])->getStatusCode());
+    }
+
     public function testFixesToAPublishedRecipeWaitForThePublish(): void
     {
         [$pack, $recipeId] = $this->publishedPack();
