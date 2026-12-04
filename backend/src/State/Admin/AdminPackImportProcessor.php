@@ -33,7 +33,9 @@ final readonly class AdminPackImportProcessor implements ProcessorInterface
         $request = $context['request'] ?? null;
         $file = $request instanceof Request ? $request->files->get('file') : null;
         if (!$file instanceof UploadedFile) {
-            throw new UnprocessableEntityHttpException('Send the pack bundle as a "file" field.');
+            // Over post_max_size, PHP drops the whole body: the request had a file, it was too big.
+            $length = $request instanceof Request ? $request->server->getInt('CONTENT_LENGTH') : 0;
+            throw new UnprocessableEntityHttpException($length > 0 ? 'The file is larger than the server takes (PHP\'s post_max_size).' : 'Send the pack bundle as a "file" field.');
         }
         if (!$file->isValid()) {
             throw new UnprocessableEntityHttpException(\UPLOAD_ERR_INI_SIZE === $file->getError() || \UPLOAD_ERR_FORM_SIZE === $file->getError() ? 'The file is larger than the server takes (PHP\'s upload_max_filesize).' : 'The file didn\'t arrive: try again.');

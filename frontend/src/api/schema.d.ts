@@ -128,6 +128,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/packs/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_import"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/packs/order": {
         parameters: {
             query?: never;
@@ -206,6 +226,26 @@ export interface paths {
          * @description Creates a AdminPack resource.
          */
         post: operations["admin_pack_discard"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/packs/{id}/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a AdminPack resource.
+         * @description Creates a AdminPack resource.
+         */
+        post: operations["admin_pack_import_into"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1714,6 +1754,60 @@ export interface components {
             /** @description only when one pack is read */
             recipes?: components["schemas"]["AdminPackRecipe"][] | null;
             pending?: components["schemas"]["AdminPendingChanges"] | null;
+        };
+        /** @description A pack bundle (a "file" field, made by /export) as a new draft pack: its recipes come checked or waiting for a look, as they were. */
+        "AdminPack.AdminImportResult": {
+            /** @description The pack as it is now, embedded (it is a resource of its own). */
+            pack?: components["schemas"]["AdminPack"];
+            /** @default 0 */
+            added: number;
+            /** @default 0 */
+            updated: number;
+            /** @default 0 */
+            corrected: number;
+            /** @default 0 */
+            retiring: number;
+            /** @default 0 */
+            unchanged: number;
+            /** @default 0 */
+            extracting: number;
+            /** @default 0 */
+            kept: number;
+            skipped?: {
+                url: string;
+                reason: string;
+            }[];
+            inOtherPacks?: {
+                url: string;
+                pack: string;
+            }[];
+        };
+        /** @description A pack bundle (a "file" field, made by /export) as a new draft pack: its recipes come checked or waiting for a look, as they were. */
+        "AdminPack.AdminImportResult.jsonld": components["schemas"]["HydraItemBaseSchema"] & {
+            /** @description The pack as it is now, embedded (it is a resource of its own). */
+            pack?: components["schemas"]["AdminPack.jsonld"];
+            /** @default 0 */
+            added: number;
+            /** @default 0 */
+            updated: number;
+            /** @default 0 */
+            corrected: number;
+            /** @default 0 */
+            retiring: number;
+            /** @default 0 */
+            unchanged: number;
+            /** @default 0 */
+            extracting: number;
+            /** @default 0 */
+            kept: number;
+            skipped?: {
+                url: string;
+                reason: string;
+            }[];
+            inOtherPacks?: {
+                url: string;
+                pack: string;
+            }[];
         };
         /** @description Add links: each goes through extraction, then waits to be checked. */
         "AdminPack.AdminLinksInput": {
@@ -6111,6 +6205,60 @@ export interface operations {
             };
         };
     };
+    admin_pack_import: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminPack resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.AdminImportResult.jsonld"];
+                    "application/json": components["schemas"]["AdminPack.AdminImportResult"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
     admin_pack_order: {
         parameters: {
             query?: never;
@@ -6364,6 +6512,63 @@ export interface operations {
                 content: {
                     "application/ld+json": components["schemas"]["AdminPack.jsonld"];
                     "application/json": components["schemas"]["AdminPack"];
+                };
+            };
+            /** @description Invalid input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["Error.jsonld"];
+                    "application/problem+json": components["schemas"]["Error"];
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description An error occurred */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["ConstraintViolation.jsonld"];
+                    "application/problem+json": components["schemas"]["ConstraintViolation"];
+                    "application/json": components["schemas"]["ConstraintViolation"];
+                };
+            };
+        };
+    };
+    admin_pack_import_into: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description AdminPack identifier */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description AdminPack resource created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/ld+json": components["schemas"]["AdminPack.AdminImportResult.jsonld"];
+                    "application/json": components["schemas"]["AdminPack.AdminImportResult"];
                 };
             };
             /** @description Invalid input */

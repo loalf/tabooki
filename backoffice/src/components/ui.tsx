@@ -40,10 +40,10 @@ const STATES: Record<RecipeState | 'draft' | 'retired', { label: string; classNa
 }
 
 /** A recipe's or a pack's state (BO/Estado in the design). */
-export function StatePill({ state, pack }: { state: string; pack?: boolean }) {
+export function StatePill({ state, pack, label: text }: { state: string; pack?: boolean; label?: string }) {
   const key = (pack && state === 'published' ? 'published' : state) as keyof typeof STATES
   const s = STATES[key] ?? STATES.draft
-  const label = pack && state === 'published' ? 'Publicado' : pack && state === 'retired' ? 'Retirado' : s.label
+  const label = text ?? (pack && state === 'published' ? 'Publicado' : pack && state === 'retired' ? 'Retirado' : s.label)
   return (
     <span className={cn('inline-flex h-[26px] items-center gap-1.5 rounded-full px-2.5 text-xs font-bold whitespace-nowrap', s.className)}>
       <span className={cn('size-2 rounded-full', s.dot)} />

@@ -1,7 +1,9 @@
-import { ChevronRight, GripVertical, Plus } from 'lucide-react'
-import { type FormEvent, useState } from 'react'
+import { ChevronRight, GripVertical, Plus, Upload } from 'lucide-react'
+import { type FormEvent, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { type Pack, useCreatePack, useOrderPacks, usePacks } from '@/api/admin'
+import { type Pack, useCreatePack, useImportPack, useOrderPacks, usePacks } from '@/api/admin'
+import { Alert, FileBox, Note, OtherPacks, Outcomes, Skipped } from '@/components/bundles'
+import { importOutcomes, useBundlePicker } from '@/lib/bundles'
 import { PageHeader } from '@/components/Layout'
 import { Button, Card, Dialog, ErrorNote, inputClass, Label, Segmented, StatePill, Thumb } from '@/components/ui'
 import { cn } from '@/lib/cn'
@@ -14,6 +16,8 @@ export function PacksPage() {
   const order = useOrderPacks()
   const navigate = useNavigate()
   const [creating, setCreating] = useState(false)
+  const [bundle, setBundle] = useState<File | null>(null)
+  const picker = useBundlePicker(setBundle)
   const [dragged, setDragged] = useState<string | null>(null)
 
   const list = packs.data ?? []
@@ -37,9 +41,14 @@ export function PacksPage() {
         title="Packs"
         sub={`${counts.published} publicados · ${counts.draft} ${counts.draft === 1 ? 'borrador' : 'borradores'} · ${counts.retired} ${counts.retired === 1 ? 'retirado' : 'retirados'}`}
         actions={
-          <Button kind="primary" icon={<Plus size={16} />} onClick={() => setCreating(true)}>
-            Nuevo pack
-          </Button>
+          <>
+            <Button icon={<Upload size={16} />} onClick={picker.open}>
+              Importar pack
+            </Button>
+            <Button kind="primary" icon={<Plus size={16} />} onClick={() => setCreating(true)}>
+              Nuevo pack
+            </Button>
+          </>
         }
       />
 
@@ -73,6 +82,8 @@ export function PacksPage() {
       </p>
 
       {creating && <NewPack onClose={() => setCreating(false)} onCreated={(id) => navigate(`/packs/${id}`)} />}
+      {picker.element}
+      {bundle && <ImportPack file={bundle} onChange={picker.open} onClose={() => setBundle(null)} onOpen={(id) => navigate(`/packs/${id}`)} />}
     </div>
   )
 }
@@ -150,6 +161,68 @@ function NewPack({ onClose, onCreated }: { onClose: () => void; onCreated: (id: 
         </div>
         <ErrorNote error={create.error} />
       </form>
+    </Dialog>
+  )
+}
+
+/** BO · Importar pack: a bundle as a new draft pack, then what it made (or why nothing). */
+function ImportPack({ file, onChange, onClose, onOpen }: { file: File; onChange: () => void; onClose: () => void; onOpen: (id: string) => void }) {
+  const importPack = useImportPack()
+  const { reset } = importPack
+  // Another file chosen: start again.
+  useEffect(() => reset(), [file, reset])
+  const result = importPack.data
+
+  if (result) {
+    return (
+      <Dialog
+        title="Pack importado"
+        onClose={onClose}
+        footer={
+          <>
+            <Button onClick={onClose}>Cerrar</Button>
+            <Button kind="primary" onClick={() => onOpen(result.pack.id)}>
+              Abrir el pack
+            </Button>
+          </>
+        }
+      >
+        <p className="text-sm text-muted">{result.pack.title} está en Packs como borrador, al final de la lista.</p>
+        <Outcomes rows={importOutcomes(result)} />
+        <OtherPacks result={result} />
+        <Skipped result={result} />
+      </Dialog>
+    )
+  }
+
+  return (
+    <Dialog
+      title="Importar pack"
+      onClose={onClose}
+      footer={
+        <>
+          <Button onClick={onClose}>Cancelar</Button>
+          {importPack.isError ? (
+            <Button icon={<Upload size={16} />} onClick={onChange}>
+              Elegir otro archivo
+            </Button>
+          ) : (
+            <Button kind="primary" icon={<Upload size={16} />} disabled={importPack.isPending} onClick={() => importPack.mutate(file)}>
+              {importPack.isPending ? 'Importando…' : 'Importar'}
+            </Button>
+          )}
+        </>
+      }
+    >
+      <p className="text-sm text-muted">
+        Un pack exportado desde tabooki (.tabooki-pack.zip). Entra como borrador, con cada receta revisada o por revisar como estaba: no se extrae ni se traduce nada otra vez.
+      </p>
+      <FileBox file={file} error={importPack.isError} onChange={onChange} disabled={importPack.isPending} />
+      {importPack.isError ? (
+        <Alert title="No se ha importado nada">{importPack.error.message}</Alert>
+      ) : (
+        <Note>Las casas no lo ven hasta que lo publiques.</Note>
+      )}
     </Dialog>
   )
 }

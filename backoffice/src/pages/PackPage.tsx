@@ -1,7 +1,8 @@
-import { Check, Ellipsis, Link2, Loader, Pencil, Plus, Search, TriangleAlert, Users } from 'lucide-react'
+import { Check, Download, Ellipsis, Link2, Loader, Pencil, Plus, Search, TriangleAlert, Upload, Users } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import {
+  exportUrl,
   type Pack,
   type PackRecipe,
   type RecipeState,
@@ -15,9 +16,12 @@ import {
   usePublish,
   useRetirePack,
   useRetireRecipe,
+  useUpdateFromFile,
   useUpdatePack,
   useUploadCover,
 } from '@/api/admin'
+import { Alert, FileBox, Note, OtherPacks, Outcomes, Skipped } from '@/components/bundles'
+import { keptNote, type Outcome, updateOutcomes, useBundlePicker } from '@/lib/bundles'
 import { PageHeader } from '@/components/Layout'
 import { Button, Card, Dialog, ErrorNote, inputClass, Label, PlatformIcon, Segmented, StatePill, Thumb } from '@/components/ui'
 import { cn } from '@/lib/cn'
@@ -27,6 +31,8 @@ export function PackPage() {
   const { id = '' } = useParams()
   const pack = usePack(id)
   const [dialog, setDialog] = useState<'links' | 'publish' | 'retire' | null>(null)
+  const [bundle, setBundle] = useState<File | null>(null)
+  const picker = useBundlePicker(setBundle)
 
   if (pack.isPending) return <p className="p-10 text-sm text-muted">Cargando…</p>
   if (pack.isError) return <p className="p-10 text-sm text-muted">Este pack no existe.</p>
@@ -40,11 +46,21 @@ export function PackPage() {
           title={p.title}
           state={<StatePill state={p.status} pack />}
           actions={
-            p.status !== 'retired' && (
-              <Button kind="danger" onClick={() => setDialog('retire')}>
-                Retirar pack
+            <>
+              <Button kind="ghost" icon={<Download size={16} />} onClick={() => window.location.assign(exportUrl(p.id))}>
+                Exportar
               </Button>
-            )
+              {p.status !== 'retired' && (
+                <>
+                  <Button kind="ghost" icon={<Upload size={16} />} onClick={picker.open}>
+                    Actualizar desde archivo
+                  </Button>
+                  <Button kind="danger" onClick={() => setDialog('retire')}>
+                    Retirar pack
+                  </Button>
+                </>
+              )}
+            </>
           }
         />
         <div className="flex items-start gap-6">
@@ -57,6 +73,8 @@ export function PackPage() {
       {dialog === 'links' && <AddLinks pack={p} onClose={() => setDialog(null)} />}
       {dialog === 'publish' && <Publish pack={p} onClose={() => setDialog(null)} />}
       {dialog === 'retire' && <RetirePack pack={p} onClose={() => setDialog(null)} />}
+      {picker.element}
+      {bundle && <UpdateFromFile pack={p} file={bundle} onChange={picker.open} onClose={() => setBundle(null)} />}
     </div>
   )
 }
@@ -498,3 +516,79 @@ function AddLinks({ pack, onClose }: { pack: Pack; onClose: () => void }) {
   )
 }
 
+// —— Updating from a file ——————————————————————————————————————
+
+/** What a file does to the pack (PackImporter::update()), before it is chosen. */
+const RULES: Outcome[] = [
+  { key: 'new', title: 'Enlaces nuevos', sub: 'Entran revisados o por revisar, como vengan', state: 'ready', label: 'Se añade' },
+  { key: 'changed', title: 'Publicadas con cambios', sub: 'Los cambios esperan a la publicación', state: 'corrected' },
+  { key: 'gone', title: 'Publicadas que no están', sub: 'Salen de las casas al publicar', state: 'retiring' },
+  { key: 'drafts', title: 'Borradores que no están', sub: 'Se quedan en el pack', state: 'draft' },
+]
+
+/** BO · Actualizar desde archivo, then what the file changed (BO · Pack actualizado). */
+function UpdateFromFile({ pack, file, onChange, onClose }: { pack: Pack; file: File; onChange: () => void; onClose: () => void }) {
+  const update = useUpdateFromFile(pack.id)
+  const { reset } = update
+  // Another file chosen: start again.
+  useEffect(() => reset(), [file, reset])
+  const result = update.data
+
+  if (result) {
+    const kept = keptNote(result)
+    return (
+      <Dialog
+        title={`${result.pack.title}, actualizado`}
+        onClose={onClose}
+        footer={
+          <Button kind="primary" onClick={onClose}>
+            {result.pack.changes > 0 ? 'Ver los cambios' : 'Hecho'}
+          </Button>
+        }
+      >
+        <p className="text-sm text-muted">
+          {result.pack.changes > 0 ? 'Nada ha llegado a las casas todavía: publica para enviarlo, o descártalo.' : 'El archivo no cambia ninguna receta: el pack ya estaba así.'}
+        </p>
+        <Outcomes rows={updateOutcomes(result)} />
+        {kept && <Note>{kept}</Note>}
+        <OtherPacks result={result} />
+        <Skipped result={result} />
+      </Dialog>
+    )
+  }
+
+  return (
+    <Dialog
+      title="Actualizar desde archivo"
+      onClose={onClose}
+      footer={
+        <>
+          <Button onClick={onClose}>Cancelar</Button>
+          {update.isError ? (
+            <Button icon={<Upload size={16} />} onClick={onChange}>
+              Elegir otro archivo
+            </Button>
+          ) : (
+            <Button kind="primary" icon={<Upload size={16} />} disabled={update.isPending} onClick={() => update.mutate(file)}>
+              {update.isPending ? 'Actualizando…' : 'Actualizar'}
+            </Button>
+          )}
+        </>
+      }
+    >
+      <p className="text-sm text-muted">
+        Las recetas se emparejan por su enlace. Lo que cambie espera a que publiques:{' '}
+        {pack.status === 'published' && pack.households > 0 ? `${theHouseholds(pack.households)} siguen viendo el pack como está.` : 'hasta entonces, las casas no ven nada.'}
+      </p>
+      <FileBox file={file} error={update.isError} onChange={onChange} disabled={update.isPending} />
+      {update.isError ? (
+        <Alert title="No se ha cambiado nada">{update.error.message}</Alert>
+      ) : (
+        <>
+          <Outcomes rows={RULES} />
+          <Note>El título, la descripción, el idioma y la portada cambian ya, como al editarlos.</Note>
+        </>
+      )}
+    </Dialog>
+  )
+}

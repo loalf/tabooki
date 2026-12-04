@@ -676,6 +676,98 @@
                 }
             }
         },
+        "/api/admin/packs/import": {
+            "post": {
+                "operationId": "admin_pack_import",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.AdminImportResult.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.AdminImportResult"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminPack resource.",
+                "description": "Creates a AdminPack resource.",
+                "parameters": []
+            }
+        },
         "/api/admin/packs/order": {
             "post": {
                 "operationId": "admin_pack_order",
@@ -1113,6 +1205,111 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/AdminPack"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a AdminPack resource.",
+                "description": "Creates a AdminPack resource.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "AdminPack identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/admin/packs/{id}/import": {
+            "post": {
+                "operationId": "admin_pack_import_into",
+                "tags": [
+                    "AdminPack"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AdminPack resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.AdminImportResult.jsonld"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPack.AdminImportResult"
                                 }
                             }
                         },
@@ -9419,6 +9616,161 @@
                         ]
                     }
                 }
+            },
+            "AdminPack.AdminImportResult": {
+                "type": "object",
+                "description": "A pack bundle (a \"file\" field, made by /export) as a new draft pack: its recipes come checked or waiting for a look, as they were.",
+                "properties": {
+                    "pack": {
+                        "description": "The pack as it is now, embedded (it is a resource of its own).",
+                        "$ref": "#/components/schemas/AdminPack"
+                    },
+                    "added": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "updated": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "corrected": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "retiring": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "unchanged": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "extracting": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "kept": {
+                        "default": 0,
+                        "type": "integer"
+                    },
+                    "skipped": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "url",
+                                "reason"
+                            ],
+                            "properties": {
+                                "url": {
+                                    "type": "string"
+                                },
+                                "reason": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "inOtherPacks": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "url",
+                                "pack"
+                            ],
+                            "properties": {
+                                "url": {
+                                    "type": "string"
+                                },
+                                "pack": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "AdminPack.AdminImportResult.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "pack": {
+                                "description": "The pack as it is now, embedded (it is a resource of its own).",
+                                "$ref": "#/components/schemas/AdminPack.jsonld"
+                            },
+                            "added": {
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "updated": {
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "corrected": {
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "retiring": {
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "unchanged": {
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "extracting": {
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "kept": {
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "skipped": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "required": [
+                                        "url",
+                                        "reason"
+                                    ],
+                                    "properties": {
+                                        "url": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            },
+                            "inOtherPacks": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "required": [
+                                        "url",
+                                        "pack"
+                                    ],
+                                    "properties": {
+                                        "url": {
+                                            "type": "string"
+                                        },
+                                        "pack": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ],
+                "description": "A pack bundle (a \"file\" field, made by /export) as a new draft pack: its recipes come checked or waiting for a look, as they were."
             },
             "AdminPack.AdminLinksInput": {
                 "type": "object",

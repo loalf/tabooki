@@ -8202,136 +8202,8 @@ board "BO · Entrar" 1440x900 0,56 {olla.bg} layout=column align-items=center ju
       text "T" "Solo para el equipo de Tabooki. Las cuentas se crean desde la consola." {olla.muted} w=fill font={font.olla-ui} size=12 weight=500 lh=1.4
 
 # Every pack, in the order the app lists them (drag a row to move it).
-board "BO · Packs" 1440x900 1520,56 {olla.bg} layout=row
-  use "BO/Barra lateral" h=fill Activo=Packs
-  board Main none w=fill h=fill layout=column gap=24 padding=28,40,28,40
-    board Header none w=fill h=hug layout=row gap=24 align-items=end justify-content=space-between
-      board "Title block" none w=fill h=hug layout=column gap=4
-        board Row none w=hug h=hug layout=row gap=12 align-items=center
-          text Title "Packs" {olla.ink} typo={type.display}
-        text "Sub" "6 publicados · 1 borrador · 1 retirado" {olla.muted} font={font.olla-ui} size=14 weight=500 lh=1.448
-      board Actions none w=hug h=hug layout=row gap=10 align-items=center
-        board "Nuevo pack" {olla.action} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
-          use "Icon/plus-16" name=Icon Glyph={olla.on-action}
-          text "Label" "Nuevo pack" {olla.on-action} font={font.olla-ui} size=15 weight=700 lh=1.448
-    board "Tabla" {olla.surface} w=fill h=hug r=18 stroke={olla.line}/1.5 layout=column gap=0 padding=0
-      board "Head row" none w=fill h=40 layout=row gap=16 padding=0,16 align-items=center
-        board Grip none w=16 h=16
-        text "Pack" "PACK" {olla.muted} w=fill font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
-        text "Idioma" "IDIOMA" {olla.muted} w=64 font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
-        text "Recetas" "RECETAS" {olla.muted} w=72 font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
-        text "Casas" "CASAS" {olla.muted} w=64 font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
-        text "Sin publicar" "SIN PUBLICAR" {olla.muted} w=150 font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
-        text "Estado" "ESTADO" {olla.muted} w=112 font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
-        board Chev none w=16 h=16
-        rect "Border bottom" 0,39 1112x1 {olla.line} absolute
-      board "Cenas rápidas" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center
-        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
-        board Pack none w=fill h=hug layout=row gap=12 align-items=center
-          image Cover "images/photo-1603894483323-d85f930fa0a3.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
-          board Text none w=fill h=hug layout=column gap=1
-            text "Title" "Cenas rápidas" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
-            text "Desc" "Listas en 30 minutos o menos, para entre semana." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
-        text "Idioma" "ES" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Recetas" "24" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Casas" "37" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Sin publicar" "3 cambios" {olla.action} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
-        board State none w=112 h=hug layout=row
-          use "BO/Estado" name="Estado" Estado=Publicado
-        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
-        rect "Border bottom" 0,71 1112x1 {olla.line} absolute
-      board "Cuchara de siempre" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center
-        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
-        board Pack none w=fill h=hug layout=row gap=12 align-items=center
-          image Cover "images/photo-1601941187195-182cd1e7fc5c.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
-          board Text none w=fill h=hug layout=column gap=1
-            text "Title" "Cuchara de siempre" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
-            text "Desc" "Lentejas, garbanzos y guisos de los de toda la vida." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
-        text "Idioma" "ES" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Recetas" "18" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Casas" "29" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Sin publicar" "—" {olla.muted} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
-        board State none w=112 h=hug layout=row
-          use "BO/Estado" name="Estado" Estado=Publicado
-        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
-        rect "Border bottom" 0,71 1112x1 {olla.line} absolute
-      board "Verde y ligero" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center
-        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
-        board Pack none w=fill h=hug layout=row gap=12 align-items=center
-          image Cover "images/photo-1600084804976-835d8f5df19f.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
-          board Text none w=fill h=hug layout=column gap=1
-            text "Title" "Verde y ligero" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
-            text "Desc" "Vegetarianas, con mucha verdura y sin complicarse." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
-        text "Idioma" "ES" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Recetas" "22" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Casas" "12" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Sin publicar" "—" {olla.muted} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
-        board State none w=112 h=hug layout=row
-          use "BO/Estado" name="Estado" Estado=Publicado
-        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
-        rect "Border bottom" 0,71 1112x1 {olla.line} absolute
-      board "Domingo de batch cooking" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center
-        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
-        board Pack none w=fill h=hug layout=row gap=12 align-items=center
-          image Cover "images/photo-1639667870243-ec729a155145.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
-          board Text none w=fill h=hug layout=column gap=1
-            text "Title" "Domingo de batch cooking" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
-            text "Desc" "Dos horas de cocina el domingo, comida para toda la semana." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
-        text "Idioma" "ES" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Recetas" "16" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Casas" "8" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Sin publicar" "1 cambio" {olla.action} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
-        board State none w=112 h=hug layout=row
-          use "BO/Estado" name="Estado" Estado=Publicado
-        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
-        rect "Border bottom" 0,71 1112x1 {olla.line} absolute
-      board "Pasta night" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center
-        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
-        board Pack none w=fill h=hug layout=row gap=12 align-items=center
-          image Cover "images/photo-1636926592349-776bde912256.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
-          board Text none w=fill h=hug layout=column gap=1
-            text "Title" "Pasta night" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
-            text "Desc" "Weeknight pasta dinners, ready in 20 minutes." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
-        text "Idioma" "EN" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Recetas" "15" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Casas" "3" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Sin publicar" "—" {olla.muted} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
-        board State none w=112 h=hug layout=row
-          use "BO/Estado" name="Estado" Estado=Publicado
-        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
-        rect "Border bottom" 0,71 1112x1 {olla.line} absolute
-      board "Navidad en casa" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center
-        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
-        board Pack none w=fill h=hug layout=row gap=12 align-items=center
-          image Cover "images/photo-1518710339019-eee82fe8d97f.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
-          board Text none w=fill h=hug layout=column gap=1
-            text "Title" "Navidad en casa" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
-            text "Desc" "Para las cenas de diciembre, con antelación y sin agobios." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
-        text "Idioma" "ES" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Recetas" "9" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Casas" "—" {olla.muted} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Sin publicar" "—" {olla.muted} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
-        board State none w=112 h=hug layout=row
-          use "BO/Estado" name="Estado" Estado=Borrador
-        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
-        rect "Border bottom" 0,71 1112x1 {olla.line} absolute
-      board "Verano 2026" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center opacity=0.55
-        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
-        board Pack none w=fill h=hug layout=row gap=12 align-items=center
-          image Cover "images/photo-1696540008990-c79a946ac17d.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
-          board Text none w=fill h=hug layout=column gap=1
-            text "Title" "Verano 2026" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
-            text "Desc" "Fresquito y sin encender el horno." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
-        text "Idioma" "ES" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Recetas" "20" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Casas" "—" {olla.muted} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
-        text "Sin publicar" "—" {olla.muted} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
-        board State none w=112 h=hug layout=row
-          use "BO/Estado" name="Estado" Estado=Retirado
-        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
-    board Note none w=fill h=hug layout=row gap=6 align-items=center
-      use "Icon/grip-vertical-16" name=Icon Glyph={olla.muted}
-      text "T" "Arrastra las filas para cambiar el orden en que salen en la app. Los retirados no salen." {olla.muted} font={font.olla-ui} size=13 weight=500 lh=1.448
+board "BO · Packs" 1440x900 1520,56 {olla.bg}
+  use "BO/Pantalla · Packs" 0,0
 
 # One pack: its details on the left, its recipes on the right, and the
 # unpublished changes in a bar that only shows when there are some.
@@ -8904,6 +8776,202 @@ board "BO · Costes" 1440x900 4560,1076 {olla.bg} layout=row
         text "Why" "El vídeo ya no existe" {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
         text "Cost" "0,00 $" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
 
+
+text "Fila BO Archivos" 0,2040 "Importar y exportar" {olla.muted} typo={type.section}
+
+# A pack as one zip file (docs/RECIPE-PACKS.md, "Pack bundles"): Exportar on a
+# pack downloads it; Importar pack on the list makes a new draft from one;
+# Actualizar desde archivo on a pack brings a file into it. Nothing reaches
+# households before Publicar.
+
+# Importar pack, with a file chosen (the file picker opens first).
+board "BO · Importar pack" 1440x900 0,2096 {olla.bg}
+  use "BO/Pantalla · Packs" 0,0
+  rect Scrim 0,0 1440x900 #3A221399
+  board Dialog 440,282.15 {olla.bg} w=560 h=hug r=24 stroke={olla.ink}/2 shadow=0,4,0,0,{olla.ink} layout=column gap=16 padding=24
+    board Head none w=fill h=hug layout=row align-items=center justify-content=space-between
+      text Title "Importar pack" {olla.ink} font={font.olla-display} size=22 lh=1.448
+      board Close {olla.surface} w=36 h=36 r=18 stroke={olla.ink}/1.5 layout=row align-items=center justify-content=center
+        use "Icon/x-17" name=Icon
+    text "Text" "Un pack exportado desde tabooki (.tabooki-pack.zip). Entra como borrador, con cada receta revisada o por revisar como estaba: no se extrae ni se traduce nada otra vez." {olla.muted} w=fill font={font.olla-ui} size=14 weight=500 lh=1.45
+    board File {olla.surface} w=fill h=hug r=14 stroke={olla.ink}/1.5 layout=row gap=12 padding=12,14 align-items=center
+      board Badge {olla.tint} w=40 h=40 r=10 layout=row align-items=center justify-content=center
+        use "Icon/package-17" name=Icon Glyph={olla.action}
+      board Text none w=fill h=hug layout=column
+        text "T" "comer-bien-gastando-poco.tabooki-pack.zip" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "S" "2,4 MB" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+      board "Cambiar" #00000000 w=hug h=32 r=10 layout=row padding=0,10 align-items=center
+        text "Label" "Cambiar" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+    board Note none w=fill h=hug layout=row gap=6 align-items=center
+      use "Icon/info-13" name=Icon Glyph={olla.muted}
+      text "T" "Las casas no lo ven hasta que lo publiques." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+    board Footer none w=fill h=hug layout=row gap=10 padding=4,0,0,0 justify-content=end
+        board "Cancelar" {olla.surface} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
+          text "Label" "Cancelar" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+        board "Importar" {olla.action} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
+          use "Icon/upload-16" name=Icon Glyph={olla.on-action}
+          text "Label" "Importar" {olla.on-action} font={font.olla-ui} size=15 weight=700 lh=1.448
+
+# What the import made. Links other packs have too are flagged: a household
+# with both packs would see those recipes twice.
+board "BO · Pack importado" 1440x900 1520,2096 {olla.bg}
+  use "BO/Pantalla · Packs" 0,0
+  rect Scrim 0,0 1440x900 #3A221399
+  board Dialog 440,218.5 {olla.bg} w=560 h=hug r=24 stroke={olla.ink}/2 shadow=0,4,0,0,{olla.ink} layout=column gap=16 padding=24
+    board Head none w=fill h=hug layout=row align-items=center justify-content=space-between
+      text Title "Pack importado" {olla.ink} font={font.olla-display} size=22 lh=1.448
+      board Close {olla.surface} w=36 h=36 r=18 stroke={olla.ink}/1.5 layout=row align-items=center justify-content=center
+        use "Icon/x-17" name=Icon
+    text "Text" "Comer bien gastando poco está en Packs como borrador, al final de la lista." {olla.muted} w=fill font={font.olla-ui} size=14 weight=500 lh=1.45
+    board Cambios {olla.surface} w=fill h=hug r=14 stroke={olla.line}/1.5 layout=column padding=0,14
+      board "16 recetas revisadas" none w=fill h=56 layout=row gap=12 align-items=center
+        board Text none w=fill h=hug layout=column
+          text "T" "16 recetas revisadas" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text "S" "Se publican con el pack" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+        use "BO/Estado" name="Estado" Estado=Lista
+        rect "Border bottom" 0,55 484x1 {olla.line} absolute
+      board "2 por revisar" none w=fill h=56 layout=row gap=12 align-items=center
+        board Text none w=fill h=hug layout=column
+          text "T" "2 por revisar" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text "S" "Revísalas antes de publicar" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+        use "BO/Estado" name="Estado" Estado=Revisar
+        rect "Border bottom" 0,55 484x1 {olla.line} absolute
+      board "1 enlace sin receta" none w=fill h=56 layout=row gap=12 align-items=center
+        board Text none w=fill h=hug layout=column
+          text "T" "1 enlace sin receta" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text "S" "Se está extrayendo ahora" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+        use "BO/Estado" name="Estado" Estado=Extrayendo
+    board Aviso {olla.tint} w=fill h=hug r=14 layout=row gap=10 padding=12,14 align-items=start
+      use "Icon/triangle-alert-17" name=Icon Glyph={olla.action}
+      board Text none w=fill h=hug layout=column gap=2
+        text "T" "3 enlaces están también en Cuchara de siempre" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "S" "Una casa con los dos packs vería esas recetas dos veces. Quítalas de uno de los dos antes de publicar." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.4
+    board Footer none w=fill h=hug layout=row gap=10 padding=4,0,0,0 justify-content=end
+        board "Cerrar" {olla.surface} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
+          text "Label" "Cerrar" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+        board "Abrir el pack" {olla.action} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
+          text "Label" "Abrir el pack" {olla.on-action} font={font.olla-ui} size=15 weight=700 lh=1.448
+
+# A file that can't be imported: nothing is made, and the server says which
+# file of the zip and what to fix (in its words).
+board "BO · Archivo no válido" 1440x900 3040,2096 {olla.bg}
+  use "BO/Pantalla · Packs" 0,0
+  rect Scrim 0,0 1440x900 #3A221399
+  board Dialog 440,250.2 {olla.bg} w=560 h=hug r=24 stroke={olla.ink}/2 shadow=0,4,0,0,{olla.ink} layout=column gap=16 padding=24
+    board Head none w=fill h=hug layout=row align-items=center justify-content=space-between
+      text Title "Importar pack" {olla.ink} font={font.olla-display} size=22 lh=1.448
+      board Close {olla.surface} w=36 h=36 r=18 stroke={olla.ink}/1.5 layout=row align-items=center justify-content=center
+        use "Icon/x-17" name=Icon
+    text "Text" "Un pack exportado desde tabooki (.tabooki-pack.zip). Entra como borrador, con cada receta revisada o por revisar como estaba: no se extrae ni se traduce nada otra vez." {olla.muted} w=fill font={font.olla-ui} size=14 weight=500 lh=1.45
+    board File {olla.surface} w=fill h=hug r=14 stroke={olla.action}/2 layout=row gap=12 padding=12,14 align-items=center
+      board Badge {olla.tint} w=40 h=40 r=10 layout=row align-items=center justify-content=center
+        use "Icon/package-17" name=Icon Glyph={olla.action}
+      board Text none w=fill h=hug layout=column
+        text "T" "comer-bien-gastando-poco.tabooki-pack.zip" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "S" "2,4 MB" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+      board "Cambiar" #00000000 w=hug h=32 r=10 layout=row padding=0,10 align-items=center
+        text "Label" "Cambiar" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+    board Aviso {olla.tint} w=fill h=hug r=14 layout=row gap=10 padding=12,14 align-items=start
+      use "Icon/triangle-alert-17" name=Icon Glyph={olla.action}
+      board Text none w=fill h=hug layout=column gap=2
+        text "T" "No se ha importado nada" {olla.ink} w=fill font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "S" "recipes/03-lentejas-estofadas.json: servings: This value should be between 1 and 50." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.4
+    board Footer none w=fill h=hug layout=row gap=10 padding=4,0,0,0 justify-content=end
+        board "Cancelar" {olla.surface} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
+          text "Label" "Cancelar" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+        board "Elegir otro archivo" {olla.surface} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
+          use "Icon/upload-16" name=Icon
+          text "Label" "Elegir otro archivo" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+
+# Actualizar desde archivo: what a file does to the pack, before choosing it.
+board "BO · Actualizar desde archivo" 1440x900 4560,2096 {olla.bg}
+  use "BO/Pantalla · Pack" 0,0
+  rect Scrim 0,0 1440x900 #3A221399
+  board Dialog 440,172.3 {olla.bg} w=560 h=hug r=24 stroke={olla.ink}/2 shadow=0,4,0,0,{olla.ink} layout=column gap=16 padding=24
+    board Head none w=fill h=hug layout=row align-items=center justify-content=space-between
+      text Title "Actualizar desde archivo" {olla.ink} font={font.olla-display} size=22 lh=1.448
+      board Close {olla.surface} w=36 h=36 r=18 stroke={olla.ink}/1.5 layout=row align-items=center justify-content=center
+        use "Icon/x-17" name=Icon
+    text "Text" "Las recetas se emparejan por su enlace. Lo que cambie espera a que publiques: las 37 casas siguen viendo el pack como está." {olla.muted} w=fill font={font.olla-ui} size=14 weight=500 lh=1.45
+    board File {olla.surface} w=fill h=hug r=14 stroke={olla.ink}/1.5 layout=row gap=12 padding=12,14 align-items=center
+      board Badge {olla.tint} w=40 h=40 r=10 layout=row align-items=center justify-content=center
+        use "Icon/package-17" name=Icon Glyph={olla.action}
+      board Text none w=fill h=hug layout=column
+        text "T" "cenas-rapidas.tabooki-pack.zip" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "S" "1,8 MB" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+      board "Cambiar" #00000000 w=hug h=32 r=10 layout=row padding=0,10 align-items=center
+        text "Label" "Cambiar" {olla.ink} font={font.olla-ui} size=13 weight=700 lh=1.448
+    board Cambios {olla.surface} w=fill h=hug r=14 stroke={olla.line}/1.5 layout=column padding=0,14
+      board "Enlaces nuevos" none w=fill h=56 layout=row gap=12 align-items=center
+        board Text none w=fill h=hug layout=column
+          text "T" "Enlaces nuevos" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text "S" "Entran revisados o por revisar, como vengan" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+        use "BO/Estado" name="Estado" Estado=Lista Label="Se añade"
+        rect "Border bottom" 0,55 484x1 {olla.line} absolute
+      board "Publicadas con cambios" none w=fill h=56 layout=row gap=12 align-items=center
+        board Text none w=fill h=hug layout=column
+          text "T" "Publicadas con cambios" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text "S" "Los cambios esperan a la publicación" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+        use "BO/Estado" name="Estado" Estado=Corregida
+        rect "Border bottom" 0,55 484x1 {olla.line} absolute
+      board "Publicadas que no están" none w=fill h=56 layout=row gap=12 align-items=center
+        board Text none w=fill h=hug layout=column
+          text "T" "Publicadas que no están" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text "S" "Salen de las casas al publicar" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+        use "BO/Estado" name="Estado" Estado=Retirando
+        rect "Border bottom" 0,55 484x1 {olla.line} absolute
+      board "Borradores que no están" none w=fill h=56 layout=row gap=12 align-items=center
+        board Text none w=fill h=hug layout=column
+          text "T" "Borradores que no están" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+          text "S" "Se quedan en el pack" {olla.muted} font={font.olla-ui} size=12 weight=500 lh=1.448
+        use "BO/Estado" name="Estado" Estado=Borrador
+    board Note none w=fill h=hug layout=row gap=6 align-items=center
+      use "Icon/info-13" name=Icon Glyph={olla.muted}
+      text "T" "El título, la descripción, el idioma y la portada cambian ya, como al editarlos." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+    board Footer none w=fill h=hug layout=row gap=10 padding=4,0,0,0 justify-content=end
+        board "Cancelar" {olla.surface} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
+          text "Label" "Cancelar" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+        board "Actualizar" {olla.action} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
+          use "Icon/upload-16" name=Icon Glyph={olla.on-action}
+          text "Label" "Actualizar" {olla.on-action} font={font.olla-ui} size=15 weight=700 lh=1.448
+
+# What the file changed. It closes onto the pack, where the publish bar
+# shows the same changes.
+board "BO · Pack actualizado" 1440x900 6080,2096 {olla.bg}
+  use "BO/Pantalla · Pack" 0,0
+  rect Scrim 0,0 1440x900 #3A221399
+  board Dialog 440,222.45 {olla.bg} w=560 h=hug r=24 stroke={olla.ink}/2 shadow=0,4,0,0,{olla.ink} layout=column gap=16 padding=24
+    board Head none w=fill h=hug layout=row align-items=center justify-content=space-between
+      text Title "Cenas rápidas, actualizado" {olla.ink} font={font.olla-display} size=22 lh=1.448
+      board Close {olla.surface} w=36 h=36 r=18 stroke={olla.ink}/1.5 layout=row align-items=center justify-content=center
+        use "Icon/x-17" name=Icon
+    text "Text" "Nada ha llegado a las casas todavía: publica para enviarlo, o descártalo." {olla.muted} w=fill font={font.olla-ui} size=14 weight=500 lh=1.45
+    board Cambios {olla.surface} w=fill h=hug r=14 stroke={olla.line}/1.5 layout=column padding=0,14
+      board "1 receta nueva" none w=fill h=56 layout=row gap=12 align-items=center
+        board Text none w=fill h=hug layout=column
+          text "T" "1 receta nueva" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+        use "BO/Estado" name="Estado" Estado=Lista
+        rect "Border bottom" 0,55 484x1 {olla.line} absolute
+      board "1 con cambios" none w=fill h=56 layout=row gap=12 align-items=center
+        board Text none w=fill h=hug layout=column
+          text "T" "1 con cambios" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+        use "BO/Estado" name="Estado" Estado=Corregida
+        rect "Border bottom" 0,55 484x1 {olla.line} absolute
+      board "1 sale del pack" none w=fill h=56 layout=row gap=12 align-items=center
+        board Text none w=fill h=hug layout=column
+          text "T" "1 sale del pack" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+        use "BO/Estado" name="Estado" Estado=Retirando
+        rect "Border bottom" 0,55 484x1 {olla.line} absolute
+      board "20 sin cambios" none w=fill h=56 layout=row gap=12 align-items=center
+        board Text none w=fill h=hug layout=column
+          text "T" "20 sin cambios" {olla.ink} font={font.olla-ui} size=14 weight=700 lh=1.448
+        use "BO/Estado" name="Estado" Estado=Publicada
+    board Note none w=fill h=hug layout=row gap=6 align-items=center
+      use "Icon/info-13" name=Icon Glyph={olla.muted}
+      text "T" "1 borrador no estaba en el archivo y sigue en el pack." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+    board Footer none w=fill h=hug layout=row gap=10 padding=4,0,0,0 justify-content=end
+        board "Ver los cambios" {olla.action} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
+          text "Label" "Ver los cambios" {olla.on-action} font={font.olla-ui} size=15 weight=700 lh=1.448
 
 page Marca
 
@@ -10043,6 +10111,12 @@ component "BO/Pantalla · Pack" 1440x900 0,3900 {olla.bg} layout=row
             text Title "Cenas rápidas" {olla.ink} typo={type.display}
             use "BO/Estado" name="Estado" Estado=Publicado
         board Actions none w=hug h=hug layout=row gap=10 align-items=center
+          board "Exportar" #00000000 w=hug h=40 r=12 layout=row gap=8 padding=0,16 align-items=center justify-content=center
+            use "Icon/download-16" name=Icon
+            text "Label" "Exportar" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+          board "Actualizar desde archivo" #00000000 w=hug h=40 r=12 layout=row gap=8 padding=0,16 align-items=center justify-content=center
+            use "Icon/upload-16" name=Icon
+            text "Label" "Actualizar desde archivo" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
           board "Ver en la app" #00000000 w=hug h=40 r=12 layout=row gap=8 padding=0,16 align-items=center justify-content=center
             use "Icon/arrow-up-right-14" name=Icon
             text "Label" "Ver en la app" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
@@ -10205,6 +10279,141 @@ component "BO/Pantalla · Pack" 1440x900 0,3900 {olla.bg} layout=row
         use "Icon/check-15" name=Icon Glyph={olla.on-action}
         text "Label" "Publicar" {olla.on-action} font={font.olla-ui} size=15 weight=700 lh=1.448
       rect "Border top" 0,0 1192x2 {olla.ink} absolute
+
+# The list of packs (also behind its dialogs).
+component "BO/Pantalla · Packs" 1440x900 1520,3900 {olla.bg} layout=row
+  use "BO/Barra lateral" h=fill Activo=Packs
+  board Main none w=fill h=fill layout=column gap=24 padding=28,40,28,40
+    board Header none w=fill h=hug layout=row gap=24 align-items=end justify-content=space-between
+      board "Title block" none w=fill h=hug layout=column gap=4
+        board Row none w=hug h=hug layout=row gap=12 align-items=center
+          text Title "Packs" {olla.ink} typo={type.display}
+        text "Sub" "6 publicados · 1 borrador · 1 retirado" {olla.muted} font={font.olla-ui} size=14 weight=500 lh=1.448
+      board Actions none w=hug h=hug layout=row gap=10 align-items=center
+        board "Importar pack" {olla.surface} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
+          use "Icon/upload-16" name=Icon
+          text "Label" "Importar pack" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+        board "Nuevo pack" {olla.action} w=hug h=40 r=12 stroke={olla.ink}/2 shadow=0,2,0,0,{olla.ink} layout=row gap=8 padding=0,16 align-items=center justify-content=center
+          use "Icon/plus-16" name=Icon Glyph={olla.on-action}
+          text "Label" "Nuevo pack" {olla.on-action} font={font.olla-ui} size=15 weight=700 lh=1.448
+    board "Tabla" {olla.surface} w=fill h=hug r=18 stroke={olla.line}/1.5 layout=column gap=0 padding=0
+      board "Head row" none w=fill h=40 layout=row gap=16 padding=0,16 align-items=center
+        board Grip none w=16 h=16
+        text "Pack" "PACK" {olla.muted} w=fill font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        text "Idioma" "IDIOMA" {olla.muted} w=64 font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        text "Recetas" "RECETAS" {olla.muted} w=72 font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        text "Casas" "CASAS" {olla.muted} w=64 font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        text "Sin publicar" "SIN PUBLICAR" {olla.muted} w=150 font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        text "Estado" "ESTADO" {olla.muted} w=112 font={font.olla-ui} size=11 weight=700 lh=1.448 ls=1.2
+        board Chev none w=16 h=16
+        rect "Border bottom" 0,39 1112x1 {olla.line} absolute
+      board "Cenas rápidas" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center
+        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+        board Pack none w=fill h=hug layout=row gap=12 align-items=center
+          image Cover "images/photo-1603894483323-d85f930fa0a3.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
+          board Text none w=fill h=hug layout=column gap=1
+            text "Title" "Cenas rápidas" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+            text "Desc" "Listas en 30 minutos o menos, para entre semana." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+        text "Idioma" "ES" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Recetas" "24" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Casas" "37" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Sin publicar" "3 cambios" {olla.action} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
+        board State none w=112 h=hug layout=row
+          use "BO/Estado" name="Estado" Estado=Publicado
+        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
+        rect "Border bottom" 0,71 1112x1 {olla.line} absolute
+      board "Cuchara de siempre" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center
+        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+        board Pack none w=fill h=hug layout=row gap=12 align-items=center
+          image Cover "images/photo-1601941187195-182cd1e7fc5c.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
+          board Text none w=fill h=hug layout=column gap=1
+            text "Title" "Cuchara de siempre" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+            text "Desc" "Lentejas, garbanzos y guisos de los de toda la vida." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+        text "Idioma" "ES" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Recetas" "18" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Casas" "29" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Sin publicar" "—" {olla.muted} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
+        board State none w=112 h=hug layout=row
+          use "BO/Estado" name="Estado" Estado=Publicado
+        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
+        rect "Border bottom" 0,71 1112x1 {olla.line} absolute
+      board "Verde y ligero" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center
+        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+        board Pack none w=fill h=hug layout=row gap=12 align-items=center
+          image Cover "images/photo-1600084804976-835d8f5df19f.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
+          board Text none w=fill h=hug layout=column gap=1
+            text "Title" "Verde y ligero" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+            text "Desc" "Vegetarianas, con mucha verdura y sin complicarse." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+        text "Idioma" "ES" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Recetas" "22" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Casas" "12" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Sin publicar" "—" {olla.muted} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
+        board State none w=112 h=hug layout=row
+          use "BO/Estado" name="Estado" Estado=Publicado
+        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
+        rect "Border bottom" 0,71 1112x1 {olla.line} absolute
+      board "Domingo de batch cooking" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center
+        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+        board Pack none w=fill h=hug layout=row gap=12 align-items=center
+          image Cover "images/photo-1639667870243-ec729a155145.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
+          board Text none w=fill h=hug layout=column gap=1
+            text "Title" "Domingo de batch cooking" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+            text "Desc" "Dos horas de cocina el domingo, comida para toda la semana." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+        text "Idioma" "ES" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Recetas" "16" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Casas" "8" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Sin publicar" "1 cambio" {olla.action} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
+        board State none w=112 h=hug layout=row
+          use "BO/Estado" name="Estado" Estado=Publicado
+        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
+        rect "Border bottom" 0,71 1112x1 {olla.line} absolute
+      board "Pasta night" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center
+        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+        board Pack none w=fill h=hug layout=row gap=12 align-items=center
+          image Cover "images/photo-1636926592349-776bde912256.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
+          board Text none w=fill h=hug layout=column gap=1
+            text "Title" "Pasta night" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+            text "Desc" "Weeknight pasta dinners, ready in 20 minutes." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+        text "Idioma" "EN" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Recetas" "15" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Casas" "3" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Sin publicar" "—" {olla.muted} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
+        board State none w=112 h=hug layout=row
+          use "BO/Estado" name="Estado" Estado=Publicado
+        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
+        rect "Border bottom" 0,71 1112x1 {olla.line} absolute
+      board "Navidad en casa" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center
+        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+        board Pack none w=fill h=hug layout=row gap=12 align-items=center
+          image Cover "images/photo-1518710339019-eee82fe8d97f.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
+          board Text none w=fill h=hug layout=column gap=1
+            text "Title" "Navidad en casa" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+            text "Desc" "Para las cenas de diciembre, con antelación y sin agobios." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+        text "Idioma" "ES" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Recetas" "9" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Casas" "—" {olla.muted} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Sin publicar" "—" {olla.muted} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
+        board State none w=112 h=hug layout=row
+          use "BO/Estado" name="Estado" Estado=Borrador
+        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
+        rect "Border bottom" 0,71 1112x1 {olla.line} absolute
+      board "Verano 2026" none w=fill h=72 layout=row gap=16 padding=0,16 align-items=center opacity=0.55
+        use "Icon/grip-vertical-16" name=Grip Glyph={olla.muted}
+        board Pack none w=fill h=hug layout=row gap=12 align-items=center
+          image Cover "images/photo-1696540008990-c79a946ac17d.jpg" w=48 h=48 r=10 stroke={olla.ink}/1.5
+          board Text none w=fill h=hug layout=column gap=1
+            text "Title" "Verano 2026" {olla.ink} font={font.olla-ui} size=15 weight=700 lh=1.448
+            text "Desc" "Fresquito y sin encender el horno." {olla.muted} w=fill font={font.olla-ui} size=13 weight=500 lh=1.448
+        text "Idioma" "ES" {olla.ink} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Recetas" "20" {olla.ink} w=72 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Casas" "—" {olla.muted} w=64 font={font.olla-ui} size=14 weight=700 lh=1.448
+        text "Sin publicar" "—" {olla.muted} w=150 font={font.olla-ui} size=14 weight=700 lh=1.448
+        board State none w=112 h=hug layout=row
+          use "BO/Estado" name="Estado" Estado=Retirado
+        use "Icon/chevron-right-16" name=Chevron Glyph={olla.muted}
+    board Note none w=fill h=hug layout=row gap=6 align-items=center
+      use "Icon/grip-vertical-16" name=Icon Glyph={olla.muted}
+      text "T" "Arrastra las filas para cambiar el orden en que salen en la app. Los retirados no salen." {olla.muted} font={font.olla-ui} size=13 weight=500 lh=1.448
 
 page Iconos
 # One component per Lucide icon and size, from pen's own outlines of
@@ -10643,3 +10852,9 @@ component "Icon/eye-off-14" 14x14 1120,120 none
   path Glyph "M1.08,0.6 Q0.79,0.62 0.65,0.9 Q0.52,1.17 0.66,1.44 Q0.69,1.51 1.79,2.61 Q2.89,3.7 2.85,3.73 L2.66,3.89 Q2.41,4.09 2.07,4.44 Q1.73,4.79 1.51,5.09 Q1.27,5.41 1.03,5.82 Q0.8,6.21 0.67,6.55 Q0.52,6.95 0.61,7.29 Q0.71,7.6 0.97,8.08 Q1.23,8.54 1.51,8.92 Q1.73,9.21 2.08,9.57 Q2.42,9.93 2.71,10.16 Q3.82,11.05 5.18,11.43 Q6.54,11.8 7.93,11.61 Q8.91,11.47 9.8,11.06 L10.09,10.93 L11.3,12.13 Q12.49,13.31 12.56,13.35 Q12.74,13.44 12.93,13.41 Q13.24,13.35 13.35,13.1 Q13.48,12.83 13.35,12.56 Q13.31,12.5 7.47,6.66 Q1.64,0.8 1.51,0.71 Q1.34,0.56 1.08,0.6 Z M6.71,2.35 Q6.27,2.37 6.12,2.41 Q5.96,2.46 5.85,2.56 Q5.64,2.77 5.69,3.07 Q5.74,3.36 6.03,3.5 Q6.12,3.52 6.22,3.53 Q6.33,3.54 6.66,3.51 Q7.4,3.46 8.17,3.63 Q9.48,3.9 10.54,4.74 Q11.61,5.59 12.17,6.81 L12.26,7 L12.18,7.15 Q11.94,7.67 11.58,8.18 Q11.46,8.37 11.4,8.48 Q11.37,8.57 11.38,8.69 Q11.4,9.02 11.72,9.19 Q11.8,9.23 11.95,9.23 Q12.15,9.23 12.28,9.13 Q12.41,9.05 12.61,8.74 Q12.88,8.36 13.11,7.9 Q13.34,7.46 13.39,7.24 Q13.44,7 13.4,6.8 Q13.35,6.59 13.17,6.21 Q12.84,5.49 12.3,4.84 Q11.76,4.19 11.1,3.69 Q10.5,3.25 9.81,2.94 Q9.13,2.63 8.41,2.48 Q7.87,2.37 7.43,2.35 L7.09,2.34 Q6.97,2.34 6.71,2.35 Z M4.35,5.18 L4.99,5.83 L4.91,5.98 Q4.79,6.21 4.74,6.43 Q4.7,6.63 4.67,6.94 Q4.66,7.24 4.72,7.5 Q4.77,7.75 4.91,8.02 Q5.15,8.54 5.61,8.87 Q6.06,9.2 6.63,9.32 Q6.81,9.34 7.09,9.33 Q7.37,9.32 7.57,9.26 Q7.79,9.21 8.02,9.09 L8.17,9.01 L8.69,9.52 Q9.2,10.04 9.2,10.05 Q9.2,10.05 9.04,10.11 Q8.87,10.18 8.71,10.23 Q7.98,10.47 7.15,10.5 Q5.78,10.54 4.53,9.94 Q3.3,9.34 2.46,8.23 Q2.15,7.84 1.91,7.32 L1.74,7 L1.83,6.81 Q2.43,5.51 3.55,4.66 Q3.69,4.54 3.7,4.54 Q3.73,4.54 4.35,5.18 Z M7.26,8.15 Q7.18,8.16 6.99,8.16 Q6.8,8.16 6.71,8.13 Q6.4,8.04 6.17,7.81 Q5.93,7.57 5.87,7.28 Q5.85,7.19 5.85,7.02 Q5.84,6.86 5.85,6.77 L5.87,6.69 L7.06,7.9 Q7.23,8.07 7.25,8.1 Q7.28,8.13 7.25,8.15 Z" {olla.ink}
 component "Icon/eye-off-17" 17x17 1120,240 none
   path Glyph "M1.31,0.73 Q0.95,0.76 0.78,1.1 Q0.63,1.43 0.8,1.75 Q0.84,1.83 2.17,3.16 Q3.5,4.5 3.47,4.52 L3.23,4.72 Q2.93,4.97 2.51,5.39 Q2.11,5.82 1.83,6.19 Q1.54,6.56 1.26,7.06 Q0.97,7.55 0.81,7.95 Q0.63,8.43 0.75,8.85 Q0.86,9.23 1.18,9.81 Q1.49,10.37 1.83,10.83 Q2.11,11.18 2.52,11.63 Q2.94,12.06 3.3,12.33 Q4.64,13.42 6.29,13.87 Q7.94,14.33 9.62,14.1 Q10.81,13.93 11.9,13.43 L12.25,13.27 L13.72,14.72 Q15.17,16.16 15.25,16.22 Q15.47,16.32 15.71,16.28 Q16.07,16.22 16.22,15.9 Q16.37,15.57 16.22,15.25 Q16.16,15.18 9.08,8.08 Q1.99,0.97 1.83,0.86 Q1.62,0.68 1.31,0.73 Z M8.15,2.85 Q7.61,2.88 7.43,2.93 Q7.23,2.98 7.1,3.11 Q6.85,3.36 6.9,3.73 Q6.97,4.08 7.32,4.25 Q7.43,4.28 7.56,4.29 Q7.69,4.3 8.08,4.26 Q8.98,4.2 9.93,4.41 Q11.51,4.73 12.8,5.75 Q14.1,6.79 14.78,8.26 L14.88,8.5 L14.79,8.68 Q14.5,9.31 14.06,9.94 Q13.91,10.16 13.85,10.29 Q13.81,10.41 13.82,10.55 Q13.85,10.96 14.23,11.15 Q14.33,11.21 14.52,11.21 Q14.75,11.21 14.91,11.09 Q15.06,10.98 15.31,10.62 Q15.64,10.15 15.91,9.6 Q16.2,9.06 16.25,8.79 Q16.32,8.5 16.27,8.25 Q16.22,8 15.99,7.55 Q15.59,6.67 14.93,5.87 Q14.28,5.09 13.48,4.49 Q12.75,3.95 11.91,3.57 Q11.09,3.19 10.21,3.01 Q9.56,2.88 9.02,2.85 L8.6,2.84 Q8.46,2.84 8.15,2.85 Z M5.28,6.29 L6.05,7.07 L5.96,7.26 Q5.82,7.55 5.75,7.81 Q5.7,8.06 5.68,8.42 Q5.66,8.79 5.73,9.1 Q5.79,9.42 5.96,9.74 Q6.25,10.37 6.81,10.78 Q7.36,11.17 8.06,11.31 Q8.26,11.34 8.6,11.32 Q8.94,11.31 9.19,11.25 Q9.45,11.18 9.74,11.04 L9.93,10.95 L10.55,11.56 Q11.17,12.19 11.17,12.2 Q11.17,12.2 10.97,12.28 Q10.78,12.36 10.58,12.42 Q9.69,12.71 8.68,12.75 Q7.02,12.8 5.51,12.07 Q4,11.34 2.98,9.99 Q2.62,9.52 2.31,8.89 L2.12,8.5 L2.22,8.26 Q2.96,6.7 4.32,5.66 Q4.49,5.52 4.5,5.52 Q4.52,5.52 5.28,6.29 Z M8.81,9.9 Q8.72,9.91 8.49,9.91 Q8.25,9.91 8.15,9.87 Q7.77,9.77 7.49,9.48 Q7.21,9.19 7.13,8.84 Q7.1,8.74 7.1,8.53 Q7.09,8.33 7.1,8.23 L7.13,8.12 L8.58,9.6 Q8.77,9.79 8.8,9.83 Q8.84,9.87 8.8,9.9 Z" {olla.ink}
+
+# Bundles (2026-12-04): Lucide download and upload, drawn as filled outlines at 16.
+component "Icon/download-16" 16x16 1520,200 none
+  path Glyph "M7.33,2 L8.67,2 L8.67,9.5 L7.33,9.5 Z M4.2,7.14 L5.14,6.2 L8,9.06 L10.86,6.2 L11.8,7.14 L8,10.94 Z M2,10 L2,12.67 Q2,14 3.33,14 L12.67,14 Q14,14 14,12.67 L14,10 L12.67,10 L12.67,12 Q12.67,12.67 12,12.67 L4,12.67 Q3.33,12.67 3.33,12 L3.33,10 Z" {olla.ink}
+component "Icon/upload-16" 16x16 1560,200 none
+  path Glyph "M7.33,3 L8.67,3 L8.67,10 L7.33,10 Z M4.2,5.86 L8,2.06 L11.8,5.86 L10.86,6.8 L8,3.94 L5.14,6.8 Z M2,10 L2,12.67 Q2,14 3.33,14 L12.67,14 Q14,14 14,12.67 L14,10 L12.67,10 L12.67,12 Q12.67,12.67 12,12.67 L4,12.67 Q3.33,12.67 3.33,12 L3.33,10 Z" {olla.ink}

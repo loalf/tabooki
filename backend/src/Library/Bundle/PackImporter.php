@@ -176,8 +176,11 @@ final readonly class PackImporter
                 ++$result->updated;
             }
         }
+        // Then those the file doesn't have, in their order; retired ones last.
+        $retired = [];
         foreach ($existing as $packRecipe) {
             if (PackRecipeStatus::Retired === $packRecipe->getStatus()) {
+                $retired[] = $packRecipe;
                 continue;
             }
             if ($packRecipe->isPublished()) {
@@ -186,6 +189,9 @@ final readonly class PackImporter
             } else {
                 ++$result->kept;
             }
+            $packRecipe->setPosition($position++);
+        }
+        foreach ($retired as $packRecipe) {
             $packRecipe->setPosition($position++);
         }
         $this->entityManager->flush();

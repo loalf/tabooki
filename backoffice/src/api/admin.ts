@@ -17,6 +17,8 @@ export type Ingredient = Schemas['RecipeIngredient-recipe.read']
 export type IngredientInput = Schemas['RecipeIngredient-recipe.write']
 /** What the back office sends to change a recipe: the fields of a household's PATCH. */
 export type RecipeFields = Partial<Omit<Schemas['Recipe-recipe.write'], 'ingredients'>> & { ingredients?: IngredientInput[] }
+/** What importing a pack bundle did, and the pack as it is now. */
+export type ImportResult = Required<Schemas['AdminPack.AdminImportResult']>
 export type Report = Required<Schemas['AdminReport']>
 export type Costs = Required<Schemas['AdminCosts']>
 export type Admin = { id: string; email: string; name: string }
@@ -124,6 +126,32 @@ export function useAddLinks(packId: string) {
     onSuccess: () => client.invalidateQueries({ queryKey: keys.pack(packId) }),
   })
 }
+
+// —— Bundles (a pack as one .tabooki-pack.zip) ——————————————————
+
+/** The pack as a bundle: the browser downloads it (the session cookie goes along). */
+export const exportUrl = (id: string) => `/api/admin/packs/${id}/export`
+
+function useBundleUpload(path: string) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (file: File) => {
+      const form = new FormData()
+      form.append('file', file)
+      return api<ImportResult>(path, { method: 'POST', form })
+    },
+    onSuccess: (result) => {
+      client.setQueryData(keys.pack(result.pack.id), result.pack)
+      void client.invalidateQueries({ queryKey: keys.packs, exact: true })
+    },
+  })
+}
+
+/** A bundle as a new draft pack. */
+export const useImportPack = () => useBundleUpload('/api/admin/packs/import')
+
+/** The pack updated from a bundle: what changes waits for the next publish. */
+export const useUpdateFromFile = (id: string) => useBundleUpload(`/api/admin/packs/${id}/import`)
 
 export function useOrderPacks() {
   const client = useQueryClient()
