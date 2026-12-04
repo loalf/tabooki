@@ -15,3 +15,7 @@ api_platform:
             vary: ['Content-Type', 'Cookie', 'Origin']
     mercure:
         enabled: true
+    validator:
+        # The app reads these from a violation's payload (a link already in the library from a
+        # pack: CreateSourceProcessor::IN_PACK_ERROR names the recipe and the pack).
+        serialize_payload_fields: [recipe, pack]

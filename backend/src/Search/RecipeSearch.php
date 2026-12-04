@@ -12,6 +12,7 @@ use App\Llm\Embedding;
 use App\Llm\EmbeddingClient;
 use App\Llm\LlmException;
 use App\Llm\Pricing;
+use App\Repository\LibraryEntryRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Cache\CacheInterface;
@@ -63,7 +64,7 @@ final readonly class RecipeSearch
         }
 
         $vector = $this->queryVector($household, $wanted);
-        $conditions = ['r.household_id = :household', 'e.model = :model'];
+        $conditions = [LibraryEntryRepository::IN_LIBRARY_SQL, 'e.model = :model'];
         $parameters = ['household' => $household->getId()->toRfc4122(), 'model' => $this->model, 'query' => VectorType::literal($vector)];
         foreach (\array_slice($without, 0, 10) as $i => $word) {
             if (mb_strlen($word) > 3 && str_ends_with($word, 's')) {

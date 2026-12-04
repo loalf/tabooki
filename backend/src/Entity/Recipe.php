@@ -13,20 +13,25 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
+use App\Dto\PackReportInput;
+use App\Dto\RecipeLibraryInput;
 use App\Enum\Allergen;
 use App\Enum\Course;
 use App\Enum\Diet;
 use App\Enum\FoodGroup;
 use App\Enum\Heaviness;
 use App\Enum\Language;
+use App\Enum\LibraryOrigin;
 use App\Enum\MealType;
 use App\Enum\SourceStatus;
+use App\Filter\RecipeFavoriteFilter;
 use App\Filter\RecipeSearchFilter;
 use App\Filter\RecipeTagsFilter;
 use App\Food\Nutrition;
 use App\Library\SearchText;
 use App\Planning\RecipeFacts;
 use App\Repository\RecipeRepository;
+use App\State\PackRecipeProcessor;
 use App\State\RecipeProcessor;
 use App\State\RecipeProvider;
 use App\State\ReextractRecipeProcessor;
@@ -35,6 +40,7 @@ use App\Taste\Names;
 use App\Translation\RecipeText;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\Common\Collections\Criteria;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Types\UuidType;
@@ -78,12 +84,9 @@ use Symfony\Component\Validator\Constraints as Assert;
                     castToArray: false,
                 ),
                 'favorite' => new QueryParameter(
-                    filter: new ExactFilter(),
-                    property: 'favorite',
+                    filter: RecipeFavoriteFilter::class,
                     schema: ['type' => 'boolean'],
                     description: 'Only favorites (true) or only non-favorites (false)',
-                    nativeType: new BuiltinType(TypeIdentifier::BOOL),
-                    castToNativeType: true,
                     castToArray: false,
                 ),
             ],
@@ -100,7 +103,30 @@ use Symfony\Component\Validator\Constraints as Assert;
             processor: ReextractRecipeProcessor::class,
             name: 'recipe_reextract',
         ),
-        new Delete(),
+        new Post(
+            uriTemplate: '/recipes/{id}/library',
+            status: 204,
+            description: 'Hide a recipe that came with a pack (it leaves the library and the menus from today on, and stays out when the pack is updated), or bring it back.',
+            input: RecipeLibraryInput::class,
+            denormalizationContext: ['groups' => ['recipe:pack']],
+            output: false,
+            read: false,
+            processor: PackRecipeProcessor::class,
+            name: 'recipe_library',
+        ),
+        new Post(
+            uriTemplate: '/recipes/{id}/report',
+            status: 204,
+            description: 'Say what is wrong with a recipe that came with a pack: Tabooki fixes it for everyone who has it.',
+            input: PackReportInput::class,
+            denormalizationContext: ['groups' => ['recipe:pack']],
+            output: false,
+            read: false,
+            processor: PackRecipeProcessor::class,
+            name: 'recipe_report',
+        ),
+        // Only its owner deletes a recipe: a pack recipe is hidden or its pack left instead.
+        new Delete(security: 'object.isOwnedBy(user.getHousehold())'),
     ],
     normalizationContext: ['groups' => ['recipe:read']],
     denormalizationContext: ['groups' => ['recipe:write']],
@@ -186,19 +212,31 @@ class Recipe implements HouseholdOwned
     #[Assert\Length(max: 10000)]
     private ?string $notes = null;
 
-    #[ORM\Column(options: ['default' => false])]
+    /**
+     * Favourite, rating and wanted next are the reading household's, kept in its LibraryEntry
+     * (see viewAs()): these mirror them for the API, and hold what was set before the recipe had
+     * an entry (a new recipe, until assignHousehold()).
+     */
     #[Groups(['recipe:read', 'recipe:list', 'recipe:write'])]
     private bool $favorite = false;
 
-    #[ORM\Column(type: Types::SMALLINT, nullable: true)]
     #[Groups(['recipe:read', 'recipe:list', 'recipe:write'])]
     #[Assert\Range(min: 1, max: 5)]
     private ?int $rating = null;
 
     /** Wanted in the next menu: the planner picks it before anything else, then sets this back to false. */
-    #[ORM\Column(options: ['default' => false])]
     #[Groups(['recipe:read', 'recipe:list', 'recipe:write'])]
     private bool $planNext = false;
+
+    /** @var Collection<int, LibraryEntry> every household's entry for it (EXTRA_LAZY: read through entryFor()) */
+    #[ORM\OneToMany(targetEntity: LibraryEntry::class, mappedBy: 'recipe', cascade: ['persist'], fetch: 'EXTRA_LAZY')]
+    private Collection $entries;
+
+    /** The household reading the recipe (not stored): whose favourite, rating and notes judgement it shows. */
+    private ?Household $viewer = null;
+
+    /** @var array<string, LibraryEntry|null> entries already looked up, by household id (not stored) */
+    private array $boundEntries = [];
 
     /**
      * What it has against the household's likings (App\Taste\Taste::conflicts()), firmest first.
@@ -232,16 +270,6 @@ class Recipe implements HouseholdOwned
         ]],
     ])]
     private array $substitutes = [];
-
-    /**
-     * What the text model made of the recipe against the household's free-text notes
-     * (App\Taste\NotesJudge), and what it read: the notes (hash) and the recipe
-     * (factsFingerprint()). Stale as soon as either changes; see notesJudgementFor().
-     *
-     * @var array{notes: string, recipe: string, fit: string, when: string, reason: array{es: string, en: string}|null}|null
-     */
-    #[ORM\Column(type: Types::JSON, nullable: true, options: ['jsonb' => true])]
-    private ?array $notesJudgement = null;
 
     /**
      * The judgement for the household's notes as they are now, when it is good or poor.
@@ -381,6 +409,7 @@ class Recipe implements HouseholdOwned
     {
         $this->id = Uuid::v7();
         $this->ingredients = new ArrayCollection();
+        $this->entries = new ArrayCollection();
         $this->createdAt = new \DateTimeImmutable();
         $this->updatedAt = $this->createdAt;
     }
@@ -395,9 +424,97 @@ class Recipe implements HouseholdOwned
         return $this->household;
     }
 
+    /** Its owner, which gets it in its library (with whatever favourite or rating was set before). */
     public function assignHousehold(Household $household): void
     {
         $this->household = $household;
+        $entry = $this->entryFor($household);
+        if (null === $entry) {
+            $entry = new LibraryEntry($household, $this, LibraryOrigin::Own);
+            $entry->setFavorite($this->favorite);
+            $entry->setRating($this->rating);
+            $entry->setPlanNext($this->planNext);
+            $this->entries->add($entry);
+            $this->bindEntry($household, $entry);
+        }
+        $this->viewAs($household);
+    }
+
+    /** Whose favourite, rating, wanted-next and notes judgement the recipe shows from now on. */
+    public function viewAs(Household $household): void
+    {
+        $this->viewer = $household;
+    }
+
+    public function getViewer(): ?Household
+    {
+        return $this->viewer;
+    }
+
+    /** Entries changed in the database behind Doctrine's back (App\Library\Packs): look them up again. */
+    public function forgetEntries(): void
+    {
+        // The collection stays uninitialized (EXTRA_LAZY): entryFor() asks the database.
+        $this->boundEntries = [];
+    }
+
+    /** What a household made of it, already looked up (see LibraryEntryRepository::bind()). */
+    public function bindEntry(Household $household, ?LibraryEntry $entry): void
+    {
+        $this->boundEntries[$household->getId()->toRfc4122()] = $entry;
+    }
+
+    /** The household's entry for this recipe: none when it isn't in its library and never was. */
+    public function entryFor(Household $household): ?LibraryEntry
+    {
+        $key = $household->getId()->toRfc4122();
+        if (!\array_key_exists($key, $this->boundEntries)) {
+            $found = $this->entries->matching(Criteria::create()->where(Criteria::expr()->eq('household', $household)))->first();
+            $this->boundEntries[$key] = false === $found ? null : $found;
+        }
+
+        return $this->boundEntries[$key];
+    }
+
+    private function viewerEntry(): ?LibraryEntry
+    {
+        return null === $this->viewer ? null : $this->entryFor($this->viewer);
+    }
+
+    /**
+     * The pack it came with, for the household reading it; null for its own recipes.
+     *
+     * @return array{id: string, title: string}|null
+     */
+    #[Groups(['recipe:read', 'recipe:list'])]
+    #[ApiProperty(description: 'The pack it came with: it can be favourited, rated, planned and hidden, but not edited. Null for the household\'s own recipes.', schema: [
+        'type' => ['object', 'null'], 'required' => ['id', 'title'],
+        'properties' => ['id' => ['type' => 'string', 'format' => 'uuid'], 'title' => ['type' => 'string']],
+    ])]
+    public function getFromPack(): ?array
+    {
+        $pack = $this->viewerEntry()?->getSubscription()?->getPack();
+
+        return null === $pack ? null : ['id' => $pack->getId()->toRfc4122(), 'title' => $pack->getTitle()];
+    }
+
+    /** The household's own note on a recipe that came with a pack (whose notes are Tabooki's). */
+    #[Groups(['recipe:read', 'recipe:write'])]
+    #[Assert\Length(max: 10000)]
+    public function getHouseholdNote(): ?string
+    {
+        return $this->viewerEntry()?->getNote();
+    }
+
+    public function setHouseholdNote(?string $note): void
+    {
+        $this->viewerEntry()?->setNote($note);
+    }
+
+    /** Whether the household owns it (it saved or typed it), rather than having it from a pack. */
+    public function isOwnedBy(Household $household): bool
+    {
+        return isset($this->household) && $this->household->getId()->equals($household->getId());
     }
 
     public function getSource(): ?Source
@@ -578,32 +695,37 @@ class Recipe implements HouseholdOwned
 
     public function isFavorite(): bool
     {
-        return $this->favorite;
+        return $this->viewerEntry()?->isFavorite() ?? $this->favorite;
     }
 
     public function setFavorite(bool $favorite): void
     {
         $this->favorite = $favorite;
+        $this->viewerEntry()?->setFavorite($favorite);
     }
 
     public function getRating(): ?int
     {
-        return $this->rating;
+        $entry = $this->viewerEntry();
+
+        return null === $entry ? $this->rating : $entry->getRating();
     }
 
     public function setRating(?int $rating): void
     {
         $this->rating = $rating;
+        $this->viewerEntry()?->setRating($rating);
     }
 
     public function isPlanNext(): bool
     {
-        return $this->planNext;
+        return $this->viewerEntry()?->isPlanNext() ?? $this->planNext;
     }
 
     public function setPlanNext(bool $planNext): void
     {
         $this->planNext = $planNext;
+        $this->viewerEntry()?->setPlanNext($planNext);
     }
 
     /** Last day it was on the menu, up to today (YYYY-MM-DD); null if never. */
@@ -666,7 +788,7 @@ class Recipe implements HouseholdOwned
      */
     public function notesJudgementFor(?string $notesHash): ?array
     {
-        $judgement = $this->notesJudgement;
+        $judgement = $this->viewerEntry()?->getNotesJudgement();
         if (null === $notesHash || null === $judgement || $judgement['notes'] !== $notesHash || $judgement['recipe'] !== $this->factsFingerprint()) {
             return null;
         }
@@ -689,10 +811,11 @@ class Recipe implements HouseholdOwned
      */
     public function judgeNotes(string $notesHash, string $from, string $fit, string $when, ?array $reason): bool
     {
-        if ($from !== $this->factsFingerprint()) {
+        $entry = $this->viewerEntry();
+        if (null === $entry || $from !== $this->factsFingerprint()) {
             return false;
         }
-        $this->notesJudgement = ['notes' => $notesHash, 'recipe' => $from, 'fit' => $fit, 'when' => $when, 'reason' => $reason];
+        $entry->setNotesJudgement(['notes' => $notesHash, 'recipe' => $from, 'fit' => $fit, 'when' => $when, 'reason' => $reason]);
 
         return true;
     }

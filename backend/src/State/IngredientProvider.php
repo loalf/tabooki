@@ -48,7 +48,7 @@ final readonly class IngredientProvider implements ProviderInterface
             $ingredients = $this->collection->provide($operation, $uriVariables, $context);
             $counts = [];
             foreach ($this->entityManager->getConnection()->fetchAllAssociative(
-                'SELECT ri.canonical_key, COUNT(DISTINCT r.id) AS n FROM recipe_ingredient ri JOIN recipe r ON r.id = ri.recipe_id WHERE r.household_id = ? GROUP BY ri.canonical_key',
+                'SELECT ri.canonical_key, COUNT(DISTINCT le.recipe_id) AS n FROM recipe_ingredient ri JOIN library_entry le ON le.recipe_id = ri.recipe_id WHERE le.household_id = ? AND le.state = \'visible\' GROUP BY ri.canonical_key',
                 [$household->getId()->toRfc4122()],
             ) as $row) {
                 if (\is_string($row['canonical_key'] ?? null) && is_numeric($row['n'] ?? null)) {

@@ -13,6 +13,7 @@ use ApiPlatform\State\ProviderInterface;
 use App\Entity\Recipe;
 use App\Food\Substitutes;
 use App\Planning\Candidate;
+use App\Repository\LibraryEntryRepository;
 use App\Repository\MealPlanRepository;
 use App\Repository\TasteProfileRepository;
 use App\Security\CurrentHousehold;
@@ -44,6 +45,7 @@ final readonly class RecipeProvider implements ProviderInterface
         private TasteProfileRepository $tastes,
         private EntityManagerInterface $entityManager,
         private Substitutes $substitutes,
+        private LibraryEntryRepository $library,
     ) {
     }
 
@@ -81,6 +83,7 @@ final readonly class RecipeProvider implements ProviderInterface
         if (null === $household) {
             return $result;
         }
+        $this->library->bind($household, $recipes);
         if ($result instanceof Recipe) {
             $keys = array_values(array_filter(array_map(static fn ($i): ?string => $i->getCanonicalKey(), $result->getIngredients())));
             $result->setSubstitutes($this->substitutes->forKeys($household, $keys));

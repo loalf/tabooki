@@ -10,6 +10,7 @@ use App\ApiResource\Me;
 use App\Entity\User;
 use App\Extraction\RecipeExtractor;
 use App\Household\Invites;
+use App\Library\Packs;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
@@ -23,7 +24,7 @@ final readonly class MeProcessor implements ProcessorInterface
 {
     public function __construct(
         private Security $security,
-        private RecipeExtractor $extractor, private Invites $invites,
+        private RecipeExtractor $extractor, private Invites $invites, private Packs $packs,
         private EntityManagerInterface $entityManager,
     ) {
     }
@@ -38,8 +39,11 @@ final readonly class MeProcessor implements ProcessorInterface
 
         $user->setDisplayName($data->displayName);
         $user->setLocale($data->locale);
+        if (!$data->offerPacks) {
+            $user->getHousehold()->markOfferedPacks();
+        }
         $this->entityManager->flush();
 
-        return Me::fromUser($user, [$this->extractor->textModel()], $this->invites->members($user->getHousehold()));
+        return Me::fromUser($user, [$this->extractor->textModel()], $this->invites->members($user->getHousehold()), $this->packs->shouldOffer($user->getHousehold()));
     }
 }

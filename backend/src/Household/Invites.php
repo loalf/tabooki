@@ -183,6 +183,9 @@ final readonly class Invites
                     SELECT 1 FROM source t WHERE t.household_id = :to AND t.normalized_url = s.normalized_url)', $ids);
                 $sql->executeStatement('UPDATE recipe SET household_id = :to WHERE household_id = :from AND (
                     source_id IS NULL OR source_id IN (SELECT id FROM source WHERE household_id = :to))', $ids);
+                // What the newcomer made of the recipes they bring (favourite, rating) comes with them.
+                $sql->executeStatement("UPDATE library_entry e SET household_id = :to FROM recipe r
+                    WHERE e.recipe_id = r.id AND r.household_id = :to AND e.household_id = :from AND e.origin = 'own'", $ids);
                 $sql->executeStatement('UPDATE extraction_run SET household_id = :to WHERE household_id = :from AND
                     source_id IN (SELECT id FROM source WHERE household_id = :to)', $ids);
                 $sql->executeStatement('UPDATE ingredient i SET household_id = :to WHERE household_id = :from AND NOT EXISTS (

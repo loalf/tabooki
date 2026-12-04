@@ -4,7 +4,7 @@ A recipe pack is a list of recipes chosen by hand and maintained by tabooki's ad
 
 Packs matter most for **onboarding**: since open Google sign-up, every new account starts in an empty household, and an empty library gives the planner nothing to work with. With a pack, a new household can plan its first week within a minute of signing in.
 
-Agreed 2026-12-04. Status: spec only, nothing built yet.
+Agreed 2026-12-04. Status: the household side of the backend is built (library entries, packs, sync, the endpoints below, `app:pack` to write packs from the console). Not built yet: the back office and its admin API, working copies of published recipes, cover upload, the origin filter, and the app screens.
 
 ## Decisions
 
@@ -126,16 +126,18 @@ Rework the surrounding screens too, not just the new ones. For example, the onbo
 ### Endpoints
 
 ```
-GET    /api/packs                       published packs (+ subscribed flag), locale first
-GET    /api/packs/{id}                  one pack with its published recipes (light shape)
+GET    /api/packs                       published packs: added, recipeCount, hiddenCount; reader's language first
+GET    /api/packs/{id}                  one pack, with its recipes and which the household hid
 POST   /api/packs/{id}/subscription     add pack            → creates entries
-DELETE /api/packs/{id}/subscription     leave pack          → removes entries, clears future slots
-GET    /api/packs/{id}/hidden           this household's hidden recipes of the pack
-PATCH  /api/recipes/{id}/library        { hidden: true|false }
-POST   /api/recipes/{id}/report         { text }
+DELETE /api/packs/{id}/subscription     leave pack          → removes entries, clears meals from today on
+POST   /api/recipes/{id}/library        { hidden: true|false }
+POST   /api/recipes/{id}/report         { kind: amount|ingredient|step|photo|other, text }
 ```
 
-`/api/recipes` gains `origin` (`own` or `{ pack: { id, title } }`) and an `origin` filter.
+- Recipes gain `fromPack` (`{ id, title }`, null for the household's own) and `householdNote` (the household's note on a pack recipe). `favorite`, `rating` and `planNext` are the reading household's.
+- `/api/me` gains `offerPacks`: true once, for an empty household that has added no pack. PATCH it to false to skip the picker.
+- Saving a link that one of the household's packs already has answers 422 with code `7c1d9e40-2b6a-4f3e-8d15-a9c4e2f0b7d3` and `payload: { recipe, pack: { id, title } }`, so the app opens that recipe.
+- Still to do: an `origin` filter on `/api/recipes` for the filter sheet.
 
 ## Back office
 

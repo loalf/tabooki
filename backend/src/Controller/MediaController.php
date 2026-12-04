@@ -5,13 +5,18 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Media\MediaStorage;
+use App\Repository\HouseholdRepository;
 use App\Security\CurrentHousehold;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Uid\Uuid;
 
-/** Serves stored media (cached thumbnails, ...) to members of the household that owns it. */
+/**
+ * Serves stored media (cached thumbnails, ...) to members of the household that owns it. A recipe
+ * pack's (its cover, its recipes' photos) goes to anyone signed in: they are shown before adding it.
+ */
 #[AsController]
 final readonly class MediaController
 {
@@ -22,6 +27,7 @@ final readonly class MediaController
     public function __construct(
         private MediaStorage $media,
         private CurrentHousehold $current,
+        private HouseholdRepository $households,
     ) {
     }
 
@@ -29,7 +35,8 @@ final readonly class MediaController
     public function __invoke(string $path): BinaryFileResponse
     {
         $householdId = explode('/', $path, 2)[0];
-        if ($householdId !== $this->current->household()->getId()->toRfc4122() || !$this->media->exists($path)) {
+        $mine = $householdId === $this->current->household()->getId()->toRfc4122();
+        if ((!$mine && !$this->isPack($householdId)) || !$this->media->exists($path)) {
             throw new NotFoundHttpException();
         }
 
@@ -42,5 +49,10 @@ final readonly class MediaController
         $response->setImmutable();
 
         return $response;
+    }
+
+    private function isPack(string $householdId): bool
+    {
+        return Uuid::isValid($householdId) && true === $this->households->find(Uuid::fromString($householdId))?->isPack();
     }
 }

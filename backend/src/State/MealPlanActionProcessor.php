@@ -15,6 +15,7 @@ use App\Entity\MealPlanEntry;
 use App\Entity\Recipe;
 use App\Enum\MealType;
 use App\Planning\Planner;
+use App\Repository\LibraryEntryRepository;
 use App\Repository\MealPlanRepository;
 use App\Security\CurrentHousehold;
 use App\Taste\WeekTweak;
@@ -38,6 +39,7 @@ final readonly class MealPlanActionProcessor implements ProcessorInterface
         private Planner $planner,
         private WeekTweak $tweak,
         private EntityManagerInterface $entityManager,
+        private LibraryEntryRepository $library,
     ) {
     }
 
@@ -172,7 +174,7 @@ final readonly class MealPlanActionProcessor implements ProcessorInterface
     private function recipe(MealPlan $plan, string $id): Recipe
     {
         $recipe = $this->entityManager->find(Recipe::class, Uuid::fromString($id));
-        if (null === $recipe || !$recipe->getHousehold()->getId()->equals($plan->getHousehold()->getId())) {
+        if (null === $recipe || !$this->library->inLibrary($plan->getHousehold(), $recipe)) {
             throw new UnprocessableEntityHttpException('That recipe is not in your library.');
         }
 

@@ -66,10 +66,10 @@ class SwapFeedback implements HouseholdOwned
     private \DateTimeImmutable $createdAt;
 
     /** @param array{kind: string, value?: string, name?: array{es: string, en: string}}|null $what */
-    public function __construct(Recipe $recipe, SwapReason $reason, ?array $what, MealType $slot, bool $weekday, ?User $by)
+    public function __construct(Household $household, Recipe $recipe, SwapReason $reason, ?array $what, MealType $slot, bool $weekday, ?User $by)
     {
         $this->id = Uuid::v7();
-        $this->household = $recipe->getHousehold();
+        $this->household = $household;
         $this->recipe = $recipe;
         $this->recipeTitle = $recipe->getTitle();
         $this->reason = $reason;

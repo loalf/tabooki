@@ -73,6 +73,13 @@ final class Me
     #[Groups(['me:read'])]
     public string $householdName = '';
 
+    /**
+     * Show the recipe packs to start with (once, right after the first sign-in, while the library
+     * is empty). Send false to skip them.
+     */
+    #[Groups(['me:read', 'me:write'])]
+    public bool $offerPacks = false;
+
     #[Groups(['me:read'])]
     public int $defaultServings = 4;
 
@@ -97,7 +104,7 @@ final class Me
      * @param list<string> $extractionModels
      * @param list<User>   $members
      */
-    public static function fromUser(User $user, array $extractionModels = [], array $members = []): self
+    public static function fromUser(User $user, array $extractionModels = [], array $members = [], bool $offerPacks = false): self
     {
         $me = new self();
         $me->id = $user->getId()->toRfc4122();
@@ -109,6 +116,7 @@ final class Me
         $me->householdName = $user->getHousehold()->getName();
         $me->defaultServings = $user->getHousehold()->getDefaultServings();
         $me->extractionModels = $extractionModels;
+        $me->offerPacks = $offerPacks;
         $me->members = array_map(static fn (User $member): HouseholdMember => new HouseholdMember($member->getId()->toRfc4122(), $member->getDisplayName()), $members);
 
         return $me;

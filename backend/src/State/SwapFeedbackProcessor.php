@@ -13,6 +13,7 @@ use App\Enum\FoodGroup;
 use App\Enum\Language;
 use App\Enum\MealType;
 use App\Enum\SwapReason;
+use App\Repository\LibraryEntryRepository;
 use App\Security\CurrentHousehold;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
@@ -29,19 +30,21 @@ final readonly class SwapFeedbackProcessor implements ProcessorInterface
     public function __construct(
         private CurrentHousehold $current,
         private EntityManagerInterface $entityManager,
+        private LibraryEntryRepository $library,
     ) {
     }
 
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): null
     {
         $recipe = $this->entityManager->find(Recipe::class, Uuid::fromString($data->recipe));
-        if (null === $recipe || !$recipe->getHousehold()->getId()->equals($this->current->household()->getId())) {
+        if (null === $recipe || !$this->library->inLibrary($this->current->household(), $recipe)) {
             throw new UnprocessableEntityHttpException('That recipe is not in your library.');
         }
         $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $data->date) ?: throw new UnprocessableEntityHttpException('Dates are YYYY-MM-DD.');
         $reason = SwapReason::from($data->reason);
 
         $this->entityManager->persist(new SwapFeedback(
+            $this->current->household(),
             $recipe,
             $reason,
             SwapReason::Dislike === $reason ? $this->what($recipe, $data) : null,

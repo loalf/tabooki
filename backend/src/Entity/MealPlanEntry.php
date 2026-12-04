@@ -229,7 +229,7 @@ class MealPlanEntry
         $this->sideRating = $rating;
         $this->cooked = true;
         $this->locked = true;
-        $this->side?->setRating($rating);
+        $this->side?->entryFor($this->plan->getHousehold())?->setRating($rating);
     }
 
     /** Back as it was before being taken off the menu: the recipe already has this rating. */
@@ -284,7 +284,7 @@ class MealPlanEntry
         $this->rating = $rating;
         $this->cooked = true;
         $this->locked = true;
-        $this->recipe?->setRating($rating);
+        $this->recipe?->entryFor($this->plan->getHousehold())?->setRating($rating);
     }
 
     /** Back as it was before being taken off the menu: the recipe already has this rating. */

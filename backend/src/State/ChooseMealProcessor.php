@@ -13,6 +13,7 @@ use App\Entity\Recipe;
 use App\Enum\Course;
 use App\Enum\MealType;
 use App\Planning\Planner;
+use App\Repository\LibraryEntryRepository;
 use App\Repository\MealPlanRepository;
 use App\Security\CurrentHousehold;
 use Doctrine\ORM\EntityManagerInterface;
@@ -33,6 +34,7 @@ final readonly class ChooseMealProcessor implements ProcessorInterface
         private MealPlanRepository $plans,
         private Planner $planner,
         private EntityManagerInterface $entityManager,
+        private LibraryEntryRepository $library,
     ) {
     }
 
@@ -43,7 +45,7 @@ final readonly class ChooseMealProcessor implements ProcessorInterface
         $date = CreateMealPlanProcessor::date($data->date);
         $slot = MealType::from($data->slot);
         $recipe = $this->entityManager->find(Recipe::class, Uuid::fromString($data->recipe));
-        if (null === $recipe || !$recipe->getHousehold()->getId()->equals($household->getId())) {
+        if (null === $recipe || !$this->library->inLibrary($household, $recipe)) {
             throw new UnprocessableEntityHttpException('That recipe is not in your library.');
         }
 

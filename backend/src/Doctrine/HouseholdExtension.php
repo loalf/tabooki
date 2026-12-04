@@ -9,6 +9,10 @@ use ApiPlatform\Doctrine\Orm\Extension\QueryItemExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
 use App\Entity\HouseholdOwned;
+use App\Entity\LibraryEntry;
+use App\Entity\MealPlanEntry;
+use App\Entity\Recipe;
+use App\Enum\LibraryEntryState;
 use App\Security\CurrentHousehold;
 use Doctrine\ORM\QueryBuilder;
 
@@ -24,12 +28,56 @@ final readonly class HouseholdExtension implements QueryCollectionExtensionInter
 
     public function applyToCollection(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, string $resourceClass, ?Operation $operation = null, array $context = []): void
     {
+        if (Recipe::class === $resourceClass) {
+            $this->library($queryBuilder, $queryNameGenerator, item: false);
+
+            return;
+        }
         $this->restrict($queryBuilder, $queryNameGenerator, $resourceClass);
     }
 
     public function applyToItem(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, string $resourceClass, array $identifiers, ?Operation $operation = null, array $context = []): void
     {
+        if (Recipe::class === $resourceClass) {
+            $this->library($queryBuilder, $queryNameGenerator, item: true);
+
+            return;
+        }
         $this->restrict($queryBuilder, $queryNameGenerator, $resourceClass);
+    }
+
+    /**
+     * Recipes are the household's when they are in its library (its own, and those of the packs it
+     * added): lists show those. One recipe can also be read when the household has hidden it or
+     * left its pack but one of its meals still has it, so past menus keep opening.
+     */
+    private function library(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, bool $item): void
+    {
+        $household = $this->current->householdOrNull();
+        if (null === $household) {
+            $queryBuilder->andWhere('1 = 0');
+
+            return;
+        }
+        $alias = $queryBuilder->getRootAliases()[0];
+        $entry = $queryNameGenerator->generateJoinAlias('entry');
+        $parameter = $queryNameGenerator->generateParameterName('household');
+        $queryBuilder->setParameter($parameter, $household->getId(), 'uuid');
+        if (!$item) {
+            $visible = $queryNameGenerator->generateParameterName('visible');
+            $queryBuilder
+                ->innerJoin(LibraryEntry::class, $entry, 'WITH', \sprintf('%1$s.recipe = %2$s AND %1$s.household = :%3$s AND %1$s.state = :%4$s', $entry, $alias, $parameter, $visible))
+                ->setParameter($visible, LibraryEntryState::Visible->value);
+
+            return;
+        }
+        $meal = $queryNameGenerator->generateJoinAlias('meal');
+        $plan = $queryNameGenerator->generateJoinAlias('plan');
+        $queryBuilder->andWhere(\sprintf(
+            'EXISTS (SELECT 1 FROM %1$s %2$s WHERE %2$s.recipe = %3$s AND %2$s.household = :%4$s)
+             OR EXISTS (SELECT 1 FROM %5$s %6$s JOIN %6$s.plan %7$s WHERE (%6$s.recipe = %3$s OR %6$s.side = %3$s) AND %7$s.household = :%4$s)',
+            LibraryEntry::class, $entry, $alias, $parameter, MealPlanEntry::class, $meal, $plan,
+        ));
     }
 
     private function restrict(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, string $resourceClass): void

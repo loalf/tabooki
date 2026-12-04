@@ -6,6 +6,7 @@ namespace App\Command;
 
 use App\Entity\Household;
 use App\Entity\User;
+use App\Enum\HouseholdKind;
 use App\Repository\HouseholdRepository;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -70,7 +71,7 @@ final readonly class CreateUserCommand
 
         // Anyone can sign up with Google, each in a household of their own: never join one of
         // theirs by mistake because it happens to have the same name.
-        $matches = $this->households->findBy(['name' => $household]);
+        $matches = $this->households->findBy(['name' => $household, 'kind' => HouseholdKind::Household]);
         if (\count($matches) > 1) {
             $io->error(\sprintf('%d households are called "%s". Rename yours in the database, or pick another name.', \count($matches), $household));
 

@@ -1,0 +1,109 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Library;
+
+use App\Entity\Pack;
+use App\Entity\PackRecipe;
+use App\Enum\Language;
+use App\Enum\PackRecipeStatus;
+use Doctrine\ORM\EntityManagerInterface;
+
+/**
+ * Writing a recipe pack (for the back office, and the console until it exists): its links go
+ * through the same extraction as any household's, in the pack's own household; each recipe is
+ * then checked and marked ready, and publishing sends what is ready to the households that have
+ * the pack (Packs::publish()).
+ */
+final readonly class PackAuthoring
+{
+    public function __construct(
+        private EntityManagerInterface $entityManager,
+        private LinkSaver $links,
+        private Packs $packs,
+    ) {
+    }
+
+    public function create(string $title, Language $language, string $description = ''): Pack
+    {
+        $pack = new Pack(trim($title), $language);
+        $pack->setDescription($description);
+        $next = $this->entityManager->getConnection()->fetchOne('SELECT COALESCE(MAX(position) + 1, 0) FROM pack');
+        $pack->setPosition(is_numeric($next) ? (int) $next : 0);
+        $this->entityManager->persist($pack);
+        $this->entityManager->flush();
+
+        return $pack;
+    }
+
+    /**
+     * Saves the links in the pack (and queues their extraction). A link the pack already has is
+     * left as it is.
+     *
+     * @param list<string> $urls
+     *
+     * @return array{added: list<PackRecipe>, already: list<string>, invalid: list<string>}
+     */
+    public function addLinks(Pack $pack, array $urls): array
+    {
+        $result = ['added' => [], 'already' => [], 'invalid' => []];
+        foreach ($urls as $url) {
+            $url = trim($url);
+            if ('' === $url) {
+                continue;
+            }
+            try {
+                [$source, $saved] = $this->links->saveFor($pack->getHousehold(), null, $url);
+            } catch (\InvalidArgumentException) {
+                $result['invalid'][] = $url;
+                continue;
+            }
+            if (!$saved) {
+                $result['already'][] = $url;
+                continue;
+            }
+            $packRecipe = new PackRecipe($pack, $source);
+            $this->entityManager->persist($packRecipe);
+            $result['added'][] = $packRecipe;
+        }
+        $this->entityManager->flush();
+
+        return $result;
+    }
+
+    /** Checked by an admin: the next publish sends it. */
+    public function markReady(PackRecipe $packRecipe): void
+    {
+        $packRecipe->markReady();
+        $packRecipe->recipe()?->setNeedsReview(false);
+        $this->entityManager->flush();
+    }
+
+    /** @return int how many extracted drafts are now ready */
+    public function markAllReady(Pack $pack): int
+    {
+        $ready = 0;
+        foreach ($pack->getRecipes() as $packRecipe) {
+            if (PackRecipeStatus::Draft === $packRecipe->getStatus() && null !== $packRecipe->recipe()) {
+                $this->markReady($packRecipe);
+                ++$ready;
+            }
+        }
+
+        return $ready;
+    }
+
+    /** It leaves the households' libraries (and menus from today on) with the next publish. */
+    public function retireOnPublish(PackRecipe $packRecipe): void
+    {
+        $packRecipe->retireOnPublish();
+        $this->entityManager->flush();
+    }
+
+    /** @return array{added: int, retired: int} */
+    public function publish(Pack $pack): array
+    {
+        return $this->packs->publish($pack);
+    }
+}
