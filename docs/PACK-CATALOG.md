@@ -14,7 +14,7 @@ titles fit 100 characters and descriptions 300.
 |---|------|--------|
 | 1 | La semana resuelta | Built in dev, published there (2026-12-04). Still to do: cover, export, import into prod, publish, move to position 1. |
 | 2 | Cuchara de toda la vida | To build |
-| 3 | Cenas en 20 minutos | Built in dev, published there with its cover (2026-12-04). Still to do: import into prod, publish, move to position 2. |
+| 3 | Cenas en 20 minutos | Live in prod, second in the picker, 21 recipes with its cover (2026-12-04). |
 | 4 | Batch cooking del domingo | To build |
 | 5 | Que los peques coman de todo | To build |
 | 6 | Pescado dos veces por semana | To build |
