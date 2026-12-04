@@ -159,3 +159,70 @@ board "Portada · Cenas en 20 minutos" 1200x800 #C04A15
     line Marca11 328.0,177.3 324.0,170.3 stroke=#3A2213/3 cap=round
     line Aguja 370,250 437.5,289 stroke=#3A2213/6 cap=round
     circle Centro 370,250 9 #3A2213
+
+# Cuchara de toda la vida: a clay cazuela of garbanzos and chorizo seen from above, a bay leaf, the
+# wooden spoon resting in it and loose beans on the cloth. The tablecloth in the brown of the stew.
+board "Portada · Cuchara de toda la vida" 1200x800 #7A5E4A
+  rect "Cuadros V" 20,0 40x800 #FFF6E6@0.12 repeat=15,80,0
+  rect "Cuadros H" 0,20 1200x40 #FFF6E6@0.12 repeat=10,0,80
+  group Legumbres
+    ellipse Alubia0 268,600 34x22 #FFFDF8 stroke=#3A2213/3 rotate=-20
+    ellipse Alubia1 318,640 34x22 #FFFDF8 stroke=#3A2213/3 rotate=30
+    ellipse Alubia2 262,665 34x22 #FFFDF8 stroke=#3A2213/3 rotate=75
+    ellipse Pinta0 920,170 34x22 #B8332A stroke=#3A2213/3 rotate=15
+    ellipse Pinta1 965,212 34x22 #B8332A stroke=#3A2213/3 rotate=-40
+    circle Garbanzo 905,225 12 #F2C66D stroke=#3A2213/2.5
+    circle Lenteja0 300,190 7 #5E3818
+    circle Lenteja1 322,176 7 #5E3818
+    circle Lenteja2 316,202 7 #5E3818
+  group Cazuela
+    ellipse "Sombra asa izquierda" 332,399 70x46 #3A2213
+    ellipse "Sombra asa derecha" 822,399 70x46 #3A2213
+    ellipse "Asa izquierda" 320,387 70x46 #B5552B stroke=#3A2213/6
+    ellipse "Asa derecha" 810,387 70x46 #B5552B stroke=#3A2213/6
+    circle Sombra 612,422 232 #3A2213
+    circle Barro 600,410 232 #B5552B stroke=#3A2213/7
+    circle "Barro dentro" 600,410 204 #8F3F1E stroke=#3A2213/4
+    circle Caldo 600,410 188 #D9822B
+    circle "Caldo brillo" 600,410 176 none stroke=#F3A81C@0.35/5
+    circle Garbanzo0 510,350 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo1 560,300 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo2 630,320 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo3 700,375 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo4 728,440 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo5 650,515 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo6 595,540 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo7 510,505 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo8 455,370 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo9 590,395 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo10 625,445 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo11 525,425 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo12 450,460 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo13 680,300 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo14 600,270 12 #F2C66D stroke=#3A2213/2.5
+    circle Garbanzo15 745,505 12 #F2C66D stroke=#3A2213/2.5
+    circle Chorizo0 535,335 22 #B8332A stroke=#3A2213/3
+    circle "Chorizo0 grasa" 529,330 4 #F6A08A
+    circle "Chorizo0 grasa2" 542,341 3 #F6A08A
+    circle Chorizo1 660,360 22 #B8332A stroke=#3A2213/3
+    circle "Chorizo1 grasa" 654,355 4 #F6A08A
+    circle "Chorizo1 grasa2" 667,366 3 #F6A08A
+    circle Chorizo2 560,475 22 #B8332A stroke=#3A2213/3
+    circle "Chorizo2 grasa" 554,470 4 #F6A08A
+    circle "Chorizo2 grasa2" 567,481 3 #F6A08A
+    circle Chorizo3 470,415 22 #B8332A stroke=#3A2213/3
+    circle "Chorizo3 grasa" 464,410 4 #F6A08A
+    circle "Chorizo3 grasa2" 477,421 3 #F6A08A
+    ellipse Laurel 640,395 78x28 #6F9A3B stroke=#3A2213/3 rotate=-35
+    line "Laurel nervio" 651,429 707,390 stroke=#3A2213/2 cap=round
+  group Cuchara
+    line "Sombra mango" 762,542 1002,742 stroke=#3A2213/30 cap=round
+    line Mango 752,532 992,732 stroke=#C8955A/26 cap=round
+    line "Mango veta" 830,602 940,694 stroke=#A8743F/4 cap=round
+    ellipse "Sombra pala" 702,492 96x66 #3A2213 rotate=40
+    ellipse Pala 694,484 96x66 #C8955A stroke=#3A2213/5 rotate=40
+    ellipse "Pala hueco" 709,497 66x40 #A8743F rotate=40
+  group Vapor
+    path Vapor1 "M520,150 c-14,-16 14,-30 0,-48" none stroke=#FFF6E6/6 cap=round
+    path Vapor2 "M600,140 c-14,-16 14,-30 0,-48" none stroke=#FFF6E6/6 cap=round
+    path Vapor3 "M680,150 c-14,-16 14,-30 0,-48" none stroke=#FFF6E6/6 cap=round

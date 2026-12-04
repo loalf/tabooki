@@ -12,8 +12,8 @@ titles fit 100 characters and descriptions 300.
 
 | # | Pack | Status |
 |---|------|--------|
-| 1 | La semana resuelta | Built in dev, published there (2026-12-04). Still to do: cover, export, import into prod, publish, move to position 1. |
-| 2 | Cuchara de toda la vida | To build |
+| 1 | La semana resuelta | Live in prod, first in the picker, with its cover (2026-12-04). |
+| 2 | Cuchara de toda la vida | Built in dev, 26 recipes reviewed and ready, published there with its cover (2026-12-04). Still to do: import into prod, check its foods there, publish, move to position 3. |
 | 3 | Cenas en 20 minutos | Live in prod, second in the picker, 21 recipes with its cover (2026-12-04). |
 | 4 | Batch cooking del domingo | To build |
 | 5 | Que los peques coman de todo | To build |
@@ -141,7 +141,16 @@ What needed a look in pack 3, on top of those:
 - **Quantities per serving.** The extraction is faithful, so a page's odd portion comes through
   as it is. Read each recipe as a cook: is it enough, or far too much, for the servings it says?
 - **A new canonical key's food.** The model describes a new food on its own, but may describe it
-  cooked when the recipe weighs it raw (or the other way round). Check its kcal in `food`.
+  cooked when the recipe weighs it raw (or the other way round). Check its kcal in `food`. Prod
+  describes its own foods, so check them again there after the import.
+
+What needed a look in pack 2, on top of those:
+- **Dry legumes with cooked figures**: a dry legume should be 300–380 kcal/100 g. Run
+  `select key, kcal from food where key in (…)` over the pack's legume keys.
+- **Bones, shells and soaking water weighed as food.** Bones and soaking water (salt, baking soda)
+  weigh 0 g; shellfish weigh what's eaten.
+- **A stock the recipe makes and also lists as an ingredient** counts twice.
+- **Big pots.** Stews feed more than the page says; compare meat and legume per serving.
 
 **Fixing without the back office.** Without the admin password you can do the same fixes with
 bundles: `app:pack export "<pack>" /tmp/x.zip`, edit `recipes/*.json` (and `ingredients.json` for a
@@ -208,7 +217,7 @@ and 14 dinner-type recipes, alternating in the list. Sources: 13 Rechupete, 10 C
 | 27 | Judías verdes con tomate | https://www.abc.es/recetasderechupete/judias-verdes-con-tomate-una-receta-casera-y-deliciosa/115147/ |
 | 28 | Pollo al limón a la griega | https://www.directoalpaladar.com/recetas-de-carnes-y-aves/pollo-al-limon-a-griega-sencillo-jugoso-lleno-sabor |
 
-## 2. Cuchara de toda la vida
+## 2. Cuchara de toda la vida (built)
 
 > Legumbres y guisos de los de siempre. Cocina una vez, come dos: casi todos aguantan bien en la nevera y se congelan.
 
@@ -219,8 +228,70 @@ and 14 dinner-type recipes, alternating in the list. Sources: 13 Rechupete, 10 C
 - **Slots:** mostly lunch. That's fine; the pack is for *comidas*.
 - **Avoid:** pack 1's lentejas estofadas, garbanzos con espinacas, guiso de judías blancas and
   estofado de ternera. Use other legume dishes, or clearly different versions.
-- **Note:** the dev database already has a test pack, "Cuchara de siempre" (3 recipes). Replace it
-  or build this one separately; check its links.
+- **Note:** the dev database already has a test pack, "Cuchara de siempre" (3 recipes, Instagram
+  links only). It was left alone: no link is shared.
+
+Built in dev on 2026-12-04 from 26 links, all extracted, at about $0.13 in AI: 10 Rechupete,
+9 Directo al Paladar, 7 Cocina Casera. All but the pochas, garbanzos con pulpo, porrusalda, sopa de
+ajo and fogonero are lunch-only. Cover: "Portada · Cuchara de toda la vida" in
+`docs/design/kaku/portadas.kaku`. Left out: olla gitana (no JSON-LD), Rechupete's "potaje con
+bacalao" (it is garbanzos con bacalao y espinacas, too close to pack 1), and to keep the cocidos and
+bean dishes few, olla podrida, berza malagueña, alubias rojas con verduras and verdinas con
+langostinos.
+
+The review changed:
+- **Foods with cooked figures for dry legumes:** `chickpeas` (164 kcal/100 g), `tolosa_beans` (100)
+  and `judiones_la_granja` (120) were described as cooked while every recipe weighs them dry.
+  Corrected to USDA's dry figures (378, 341, 338) and re-weighed with `app:foods`. Pochas (fresh)
+  had the dry `white_beans`; they're `fresh_white_beans` now. Canned alubias had dry `white_beans`
+  too (392 kcal a serving from the beans alone); they're `white_beans_canned`.
+- **What isn't eaten counted as food:** ham, knee and marrow bones, the puchero's salted bones
+  (3 g of salt a serving), the baking soda of the soaking water (2.2 g of salt a serving in the
+  cocido montañés), clams weighed in their shells. Bones and soaking water now weigh 0 g; the clams
+  weigh what's eaten.
+- **Counted twice:** the marmitako listed a homemade fumet and the 1.5 l of "fumet o agua" it makes,
+  with 100 g of oil in the fumet (1060 kcal). The fumet is a tip in the notes now: 776 kcal.
+- **Servings:** pots that feed more than the page says: the cocido (2.1 kg of meat, 6 → 8), the
+  judiones (8), fabada, judías pintas con arroz, michirones and cocido montañés (4 → 6), and the
+  guiso de costillas (2 → 3).
+- **Text:** minutes on 13 recipes; the cocido's morcilla, which the steps cook but the list left
+  out (the page's too); the ternera the puchero's steps never added; "cantidad no indicada" in the
+  callos; 700 ml of water for 400 g of garbanzos; the oil for the tortillitas; a stray `»,`; wrong
+  tags ("pescado" on the sopa de ajo, "rápida" on an 80-minute potaje).
+
+Still heavy, and true to the dishes: sopa de ajo (868 kcal and 8 g of salt a serving: chorizo,
+jamón ibérico, fried bread and broth), patatas a la riojana (6 g of salt), cocido (1023 kcal).
+
+**Don't reuse these links:**
+
+| # | Recipe | Link |
+|---|--------|------|
+| 1 | Cocido madrileño tradicional | https://www.abc.es/recetasderechupete/cocido-madrileno/6531/ |
+| 2 | Marmitako de bonito | https://cocina-casera.com/marmitako-de-bonito/ |
+| 3 | Lentejas con chorizo | https://cocina-casera.com/lentejas-con-chorizo/ |
+| 4 | Sopa de ajo castellana | https://www.directoalpaladar.com/recetas-de-sopas-y-cremas/como-hacer-sopa-ajo-receta-sopa-castellana-tradicional |
+| 5 | Fabada asturiana | https://cocina-casera.com/fabada-asturiana/ |
+| 6 | Patatas a la riojana con chorizo | https://www.abc.es/recetasderechupete/patatas-a-la-riojana-o-guiso-de-patatas-con-chorizo/7094/ |
+| 7 | Garbanzos guisados con pulpo | https://www.directoalpaladar.com/recetas-de-legumbres-y-verduras/garbanzos-guisados-pulpo-receta-facil-cuchareo-para-comer-bien-dar-bienvenida-al-frio |
+| 8 | Caldo gallego | https://www.abc.es/recetasderechupete/caldo-gallego-receta-tradicional-gallega/4365/ |
+| 9 | Pochas frescas a la navarra | https://www.directoalpaladar.com/recetas-de-legumbres-y-verduras/como-cocinar-pochas-frescas-a-la-navarra-receta |
+| 10 | Guiso de pollo con garbanzos al pimentón | https://www.directoalpaladar.com/recetas-de-legumbres-y-verduras/guiso-de-pollo-con-garbanzos-al-pimenton-receta |
+| 11 | Porrusalda de bacalao | https://www.abc.es/recetasderechupete/porrusalda-con-bacalao/12218/ |
+| 12 | Judías pintas con arroz | https://www.abc.es/recetasderechupete/judias-pintas-con-arroz/112477/ |
+| 13 | Callos a la madrileña | https://www.directoalpaladar.com/recetas-de-carnes-y-aves/callos-a-la-madrilena-receta-tradicional |
+| 14 | Potaje de vigilia con tortillitas de San José | https://www.abc.es/recetasderechupete/potaje-de-vigilia-con-tortillitas-de-san-jose/56922/ |
+| 15 | Guiso de patatas con costillas | https://cocina-casera.com/guiso-de-patatas-con-costillas/ |
+| 16 | Alubias de Tolosa con sus sacramentos | https://www.directoalpaladar.com/recetas-de-legumbres-y-verduras/alubias-tolosa-clasico-plato-cuchara-gastronomia-vasca |
+| 17 | Sopa de picadillo | https://www.abc.es/recetasderechupete/sopa-de-picadillo/18549/ |
+| 18 | Fabes con almejas | https://www.abc.es/recetasderechupete/fabes-con-almejas-receta-asturiana-paso-a-paso/5456/ |
+| 19 | Puchero andaluz | https://cocina-casera.com/puchero-andaluz/ |
+| 20 | Garbanzos con chorizo a la sidra y calabaza | https://www.directoalpaladar.com/recetas-de-legumbres-y-verduras/garbanzos-con-chorizo-a-la-sidra-y-calabaza-receta-de-cuchara-para-llamar-al-frio |
+| 21 | Patatas guisadas con fogonero | https://www.directoalpaladar.com/recetas-de-pescados-y-mariscos/patatas-guisadas-fogonero-sencillo-plato-casero-cuchara-lleno-sabor |
+| 22 | Michirones murcianos | https://www.abc.es/recetasderechupete/michirones-murcianos-un-guiso-tradicional-de-habas-secas/131476/ |
+| 23 | Potaje canario (potaje de berros) | https://cocina-casera.com/potaje-canario/ |
+| 24 | Judiones de La Granja | https://www.abc.es/recetasderechupete/judiones-de-la-granja/23697/ |
+| 25 | Alubias guisadas con calamar | https://www.directoalpaladar.com/recetas-de-legumbres-y-verduras/guisote-de-alubias-con-calamar-receta |
+| 26 | Cocido montañés (potaje de berza) | https://cocina-casera.com/cocido-montanes/ |
 
 ## 3. Cenas en 20 minutos (built)
 
@@ -304,7 +375,8 @@ The original plan for this pack:
 - **Why:** batch cooking is huge in Spain right now, and these recipes cover several slots each.
 - **In it:** albóndigas en salsa, salsa boloñesa, pollo en pepitoria, pisto, hummus, crema de
   puerros, croquetas para congelar, lentejas, carrillada al vino, ragú de ternera, caldo casero,
-  canelones, empanada gallega, guiso de pollo con patatas, verduras asadas.
+  canelones, empanada gallega, guiso de pollo con patatas, verduras asadas. Pack 2 has lentejas con
+  chorizo and several caldos: pick lentejas another way (con verduras, con arroz).
 - **Avoid:** pack 1 already has albóndigas en salsa de almendras, boloñesa, pisto murciano and
   lentejas estofadas. Pick other versions (albóndigas en salsa de tomate, pisto manchego…), or
   leave those dishes out.
@@ -334,8 +406,9 @@ The original plan for this pack:
   bacalao al pil pil, caballa al horno.
 - **Avoid:** pack 1 already has merluza en salsa verde, merluza a la plancha, lubina al horno,
   bonito encebollado and salmón al horno. Leave those dishes out. Pack 3 has salmón a la plancha,
-  sepia a la plancha and a revuelto de setas y gambas: pick other dishes, or
-  clearly different versions.
+  sepia a la plancha and a revuelto de setas y gambas, and pack 2 has marmitako, porrusalda de
+  bacalao, patatas con fogonero, alubias con calamar, garbanzos con pulpo and fabes con almejas:
+  pick other dishes, or clearly different versions.
 - **Slots:** mix lunch and dinner. Favour boneless fish and frozen-friendly recipes, as the
   description promises.
 
@@ -363,8 +436,9 @@ The original plan for this pack:
   a lo pobre, lentejas con arroz, tortilla de calabacín, pasta con atún y tomate, migas,
   arroz al horno.
 - **Avoid:** pack 1's guiso de judías blancas, judías verdes con tomate and the tortilla de patatas
-  link. Check the pack 2 list too, once it exists: legumes overlap there. Pack 3 has an ensalada
-  de lentejas and an ensalada de judías pintas.
+  link. Pack 2 has a sopa de ajo (sopa castellana: leave it out), lentejas con chorizo, judías
+  pintas con arroz and potaje de vigilia. Pack 3 has an ensalada de lentejas and an ensalada de
+  judías pintas.
 
 ## Later ideas
 
