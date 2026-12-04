@@ -18,6 +18,7 @@ use App\Enum\FoodGroup;
 use App\Enum\Heaviness;
 use App\Enum\Language;
 use App\Enum\SourceStatus;
+use App\Library\Bundle\PackBundle;
 use App\Media\MediaStorage;
 use App\Message\AnnotateRecipe;
 use App\Message\ExtractSource;
@@ -203,6 +204,27 @@ final class AdminPackBundlesTest extends ApiTestCase
         $packs = $this->admin->request('GET', '/api/admin/packs')->toArray();
         self::assertSame(['Cenas rápidas'], array_column($packs, 'title'), 'no pack was made');
         self::assertSame(['review'], array_column($this->call('GET', '/api/admin/packs/'.$pack['id'])['recipes'], 'state'));
+    }
+
+    public function testABundleIsReadWithTheMemoryItsFilesTake(): void
+    {
+        $png = (string) base64_decode(self::PNG, true);
+        $files = ['ingredients.json' => '{}'];
+        $recipes = [];
+        for ($i = 1; $i <= 40; ++$i) {
+            $name = \sprintf('recipes/%02d-receta', $i);
+            $files[$name.'.png'] = $png;
+            $files[$name.'.json'] = json_encode(['state' => 'link', 'source' => ['url' => 'https://recetas.example/'.$i, 'thumbnail' => $name.'.png']]);
+            $recipes[] = $name.'.json';
+        }
+        $files['pack.json'] = json_encode(['format' => 'tabooki-pack', 'version' => 1, 'pack' => ['title' => 'Con fotos', 'language' => 'es'], 'recipes' => $recipes]);
+        $path = $this->zip($files);
+
+        $before = memory_get_usage();
+        $bundle = PackBundle::read($path);
+        self::assertCount(40, $bundle->recipes);
+        self::assertNotNull($bundle->recipes[39]->thumbnail);
+        self::assertLessThan(16 * 1024 * 1024, memory_get_usage() - $before, 'not 8 MB set aside per image');
     }
 
     // —— Helpers ————————————————————————————————————————————————

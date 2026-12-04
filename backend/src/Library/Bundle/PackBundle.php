@@ -239,8 +239,12 @@ final readonly class PackBundle
         if ($stat['size'] > $maxBytes) {
             throw new BundleException(\sprintf('%s is larger than %d MB.', $file, intdiv($maxBytes, 1024 * 1024)));
         }
-        $contents = $zip->getFromName($prefix.$file, $maxBytes + 1);
-        if (false === $contents || \strlen($contents) > $maxBytes) {
+        if (0 === $stat['size']) {
+            return '';
+        }
+        // Exactly its size: ZipArchive allocates the whole length asked for, whatever the file holds.
+        $contents = $zip->getFromName($prefix.$file, $stat['size']);
+        if (false === $contents || \strlen($contents) !== $stat['size']) {
             throw new BundleException(\sprintf('%s can\'t be read from the zip.', $file));
         }
 
