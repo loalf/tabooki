@@ -1,0 +1,104 @@
+# Pack covers: illustrations in the app's colours (tokens in tabooki.kaku, "Olla"), no text: the
+# app writes the title next to them. 1200x800, everything that matters in the middle 700x600, so
+# the 80x80 square of the pack lists, the 3:2 banner of the pack screen and the 16:9 box of the
+# back office all show it. Export: kaku portadas.kaku -n "<board>" -e cover.jpg
+
+# La semana resuelta: the olla (the app's pot) on a tray, seven plates around it, one a day.
+board "Portada · La semana resuelta" 1200x800 #F3A81C
+  rect "Cuadros V" 20,0 40x800 #FFF6E6@0.22 repeat=15,80,0
+  rect "Cuadros H" 0,20 1200x40 #FFF6E6@0.22 repeat=10,0,80
+  circle "Sombra bandeja" 610,422 300 #3A2213
+  circle Bandeja 600,410 300 #FFF6E6 stroke=#3A2213/8
+  circle "Bandeja borde" 600,410 272 none stroke=#FBE3D2/6
+  group "Plato lentejas"
+    circle Sombra 605,206 56 #3A2213
+    circle Plato 600,200 56 #FFFDF8 stroke=#3A2213/5
+    circle Borde 600,200 44 none stroke=#FFF6E6/4
+    circle Caldo 600,200 36 #8A5428 stroke=#3A2213/3
+    circle Lenteja0 586,190 5 #5E3818
+    circle Lenteja1 606,184 5 #5E3818
+    circle Lenteja2 616,204 5 #5E3818
+    circle Lenteja3 596,210 5 #5E3818
+    circle Lenteja4 582,208 5 #5E3818
+    circle Lenteja5 610,218 5 #5E3818
+    circle Lenteja6 600,198 5 #5E3818
+    rect Zanahoria0 590,172 9x9 #EE8A2C r=2 stroke=#3A2213/1.5
+    rect Zanahoria1 616,188 9x9 #EE8A2C r=2 stroke=#3A2213/1.5
+    rect Zanahoria2 574,192 9x9 #EE8A2C r=2 stroke=#3A2213/1.5
+    rect Zanahoria3 602,218 9x9 #EE8A2C r=2 stroke=#3A2213/1.5
+  group "Plato tortilla"
+    circle Sombra 769,285 56 #3A2213
+    circle Plato 764,279 56 #FFFDF8 stroke=#3A2213/5
+    circle Borde 764,279 44 none stroke=#FFF6E6/4
+    circle Tortilla 764,279 38 #F6C64B stroke=#3A2213/3
+    line Corte1 728,279 800,279 stroke=#3A2213/3 cap=round
+    line Corte2 764,243 764,315 stroke=#3A2213/3 cap=round
+    circle Tostado0 746,261 4 #F3A81C
+    circle Tostado1 780,259 4 #F3A81C
+    circle Tostado2 782,295 4 #F3A81C
+    circle Tostado3 748,297 4 #F3A81C
+  group "Plato pescado"
+    circle Sombra 810,463 56 #3A2213
+    circle Plato 805,457 56 #FFFDF8 stroke=#3A2213/5
+    circle Borde 805,457 44 none stroke=#FFF6E6/4
+    ellipse Cuerpo 771,440 54x34 #A9C1C9 stroke=#3A2213/3
+    poly Cola 821,457 843,441 843,473 #A9C1C9 stroke=#3A2213/3
+    circle Ojo 785,453 3.5 #3A2213
+    path Limon "M797,479 a14,14 0 0,0 28,0 Z" #F6C64B stroke=#3A2213/3
+  group "Plato ensalada"
+    circle Sombra 696,605 56 #3A2213
+    circle Plato 691,599 56 #FFFDF8 stroke=#3A2213/5
+    circle Borde 691,599 44 none stroke=#FFF6E6/4
+    ellipse Hoja0 660,577 34x20 #6F9A3B stroke=#3A2213/2.5 rotate=-30
+    ellipse Hoja1 686,575 34x20 #8DB651 stroke=#3A2213/2.5 rotate=25
+    ellipse Hoja2 662,601 34x20 #6F9A3B stroke=#3A2213/2.5 rotate=35
+    ellipse Hoja3 688,599 34x20 #8DB651 stroke=#3A2213/2.5 rotate=-20
+    ellipse Hoja4 674,589 34x20 #6F9A3B stroke=#3A2213/2.5 rotate=80
+    circle Tomate0 687,573 8 #D9462B stroke=#3A2213/2.5
+    circle Tomate1 715,601 8 #D9462B stroke=#3A2213/2.5
+    circle Tomate2 667,603 8 #D9462B stroke=#3A2213/2.5
+    circle Tomate3 697,623 8 #D9462B stroke=#3A2213/2.5
+  group "Plato macarrones"
+    circle Sombra 514,605 56 #3A2213
+    circle Plato 509,599 56 #FFFDF8 stroke=#3A2213/5
+    circle Borde 509,599 44 none stroke=#FFF6E6/4
+    circle Salsa 509,599 36 #D9462B stroke=#3A2213/3
+    rect Macarron0 484,582 22x10 #F2B544 r=5 stroke=#3A2213/2.5 rotate=20
+    rect Macarron1 508,578 22x10 #F2B544 r=5 stroke=#3A2213/2.5 rotate=-40
+    rect Macarron2 514,600 22x10 #F2B544 r=5 stroke=#3A2213/2.5 rotate=60
+    rect Macarron3 492,606 22x10 #F2B544 r=5 stroke=#3A2213/2.5 rotate=-10
+    rect Macarron4 478,600 22x10 #F2B544 r=5 stroke=#3A2213/2.5 rotate=80
+    rect Macarron5 502,592 22x10 #F2B544 r=5 stroke=#3A2213/2.5 rotate=45
+  group "Plato pollo"
+    circle Sombra 400,463 56 #3A2213
+    circle Plato 395,457 56 #FFFDF8 stroke=#3A2213/5
+    circle Borde 395,457 44 none stroke=#FFF6E6/4
+    circle Patata1 377,475 10 #F6C64B stroke=#3A2213/2.5
+    circle Patata2 399,481 9 #F6C64B stroke=#3A2213/2.5
+    ellipse Muslo 367,431 46x38 #EE8A2C stroke=#3A2213/3 rotate=-30
+    line Hueso 403,455 421,471 stroke=#3A2213/9 cap=round
+    line "Hueso claro" 403,455 421,471 stroke=#FFFDF8/4 cap=round
+  group "Plato crema"
+    circle Sombra 441,285 56 #3A2213
+    circle Plato 436,279 56 #FFFDF8 stroke=#3A2213/5
+    circle Borde 436,279 44 none stroke=#FFF6E6/4
+    circle Crema 436,279 37 #EE8A2C stroke=#3A2213/3
+    path Nata "M422,275 c6,-12 22,-10 22,2 c0,10 -14,12 -16,4" none stroke=#FFFDF8/4 cap=round
+    circle Picatoste0 420,293 4.5 #F6C64B stroke=#3A2213/1.5
+    circle Picatoste1 450,295 4.5 #F6C64B stroke=#3A2213/1.5
+    circle Picatoste2 454,265 4.5 #F6C64B stroke=#3A2213/1.5
+  group Olla
+    path Vapor1 "M552,308 c-14,-16 14,-30 0,-48" none stroke=#3A2213/6 cap=round
+    path Vapor2 "M600,300 c-14,-16 14,-30 0,-48" none stroke=#3A2213/6 cap=round
+    path Vapor3 "M648,308 c-14,-16 14,-30 0,-48" none stroke=#3A2213/6 cap=round
+    rect "Asa izquierda" 468,408 40x26 #D2531A r=13 stroke=#3A2213/6
+    rect "Asa derecha" 692,408 40x26 #D2531A r=13 stroke=#3A2213/6
+    rect "Sombra cuerpo" 502,390 206x136 #3A2213 r=48
+    rect Cuerpo 496,384 208x136 #D2531A r=48 stroke=#3A2213/7
+    rect Brillo 520,404 14x50 #FFFDF8@0.35 r=7
+    path "Ojo izquierdo" "M554,446 q14,-16 28,0" none stroke=#3A2213/6 cap=round
+    path "Ojo derecho" "M618,446 q14,-16 28,0" none stroke=#3A2213/6 cap=round
+    circle "Moflete izquierdo" 548,468 9 #FBE3D2@0.8
+    circle "Moflete derecho" 652,468 9 #FBE3D2@0.8
+    ellipse Tapa 482,360 236x40 #D2531A stroke=#3A2213/7
+    circle Pomo 600,356 14 #D2531A stroke=#3A2213/6

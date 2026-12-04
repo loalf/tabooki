@@ -134,10 +134,9 @@ Then add a **cover** ("Poner portada": JPEG, PNG or WebP up to 5 MB) and publish
    about 4 MB.
 2. Prod must run commit `d6d5ce0` or later. See `docs/DEPLOY.md` and the `REVISION` file it
    describes.
-3. Import it on admin.tabooki.xyz with "Importar pack". PHP's default upload limit (2 MB, with an
-   8 MB `post_max_size`) rejects bigger files; raise them or use the console:
-   `app:pack import <file>` inside the prod `php` container (DEPLOY.md shows the ssh and
-   `docker compose` lines).
+3. Import it on admin.tabooki.xyz with "Importar pack". Uploads take up to 200 MB
+   (`backend/frankenphp/conf.d/10-app.ini`). The console works too: `app:pack import <file>`
+   inside the prod `php` container (DEPLOY.md shows the ssh and `docker compose` lines).
 4. Publish it in prod and drag it to its place in the picker order.
 
 **Gotcha:** after adding a backend route, dev answers "No route found" until you run

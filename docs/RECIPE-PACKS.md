@@ -201,7 +201,7 @@ ingredients.json   {canonicalKey: {nameEs, nameEn, aisle, staple}}
 - **Import as a new pack**: a draft, at the end of the list, with the recipes `ready` or in review as the file says.
 - **Update a pack**: recipes are matched by link (the stored normalized link, or the link normalized again). The title, description, language and cover are applied right away, like an edit. A new link is added. An unpublished recipe is replaced. A published recipe that differs gets the difference as **corrections**. A published recipe the file doesn't have gets **retire on publish**. An unpublished recipe the file doesn't have stays. Nothing reaches households before **Publicar**, and **Descartar cambios** undoes everything except the replaced drafts. A link retired from the pack is skipped.
 - **Checks**: every recipe goes through `RecipeFields`, the PATCH validation, before anything is written. One invalid recipe rejects the file and names it. The zip is never unpacked to disk: only the files `pack.json` names are read, they must be `recipes/NAME.json` or images, and there are size and count limits. Images must be JPEG, PNG or WebP. They aren't re-encoded, because the image has no GD. Links that another pack also has are reported, because a household with both packs would see them twice.
-- **Uploads** go through PHP's `upload_max_filesize` and `post_max_size`. Raise them for big packs.
+- **Uploads** go through PHP's `upload_max_filesize` (200M) and `post_max_size` (210M), set in `backend/frankenphp/conf.d/10-app.ini` to match the 200 MB a bundle may unpack to.
 
 ## Pieces that change
 
