@@ -2,6 +2,8 @@
 
 A recipe pack is a list of recipes chosen by hand and maintained by tabooki's admins, for example "Cenas rápidas" or "Batch cooking de domingo". Any household can add a pack to its library. The pack's recipes then show up in Recetas like the household's own, and the household can plan them, shop for them and rate them. When an admin adds, fixes or removes recipes in the pack, every household that added it sees the change.
 
+Which packs to offer, what goes in each, and the steps for building one are in [PACK-CATALOG.md](PACK-CATALOG.md).
+
 Packs matter most for **onboarding**: since open Google sign-up, every new account starts in an empty household, and an empty library gives the planner nothing to work with. With a pack, a new household can plan its first week within a minute of signing in.
 
 Agreed 2026-12-04. Status: the backend is built, both the household side and the admin API (admin accounts with `app:admin:create`, `app:pack` for the console). Not built yet: the back office app (`backoffice/`) and its hosting on admin.tabooki.xyz, the origin filter, and the mobile screens.
