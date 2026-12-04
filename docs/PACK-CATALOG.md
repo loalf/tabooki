@@ -14,7 +14,7 @@ titles fit 100 characters and descriptions 300.
 |---|------|--------|
 | 1 | La semana resuelta | Built in dev, published there (2026-12-04). Still to do: cover, export, import into prod, publish, move to position 1. |
 | 2 | Cuchara de toda la vida | To build |
-| 3 | Cenas en 20 minutos | To build (next: second in the picker) |
+| 3 | Cenas en 20 minutos | Built in dev as a draft, 22 recipes reviewed and fixed (2026-12-04). Still to do: remove 2 recipes (see its section), mark ready, cover, publish, export, import into prod, move to position 2. |
 | 4 | Batch cooking del domingo | To build |
 | 5 | Que los peques coman de todo | To build |
 | 6 | Pescado dos veces por semana | To build |
@@ -67,7 +67,10 @@ Filter out articles that aren't recipes: slugs with `como-`, `trucos`, `errores`
 
 Fetch each page and keep it only if it answers 200 **and** has JSON-LD with `"@type": "Recipe"`
 and `"recipeIngredient"`. Extraction reads that first, and it's what makes results reliable. Also
-look at the `<title>`, to be sure it's the dish you meant.
+look at the `<title>`, to be sure it's the dish you meant. The JSON-LD's `totalTime` (`PT15M`, or
+`P0DT0H15M` on Directo al Paladar) is a quick first filter when a pack has a time limit, as pack 3
+does. JSON-LD doesn't guarantee a good extraction: Directo al Paladar's quesadillas de mango has it
+and still failed ("No hemos encontrado ninguna receta").
 
 ### 3. Check links already in packs
 
@@ -123,6 +126,24 @@ What needed a look in pack 1:
   "Ensalada de pasta integral al estilo mediterráneo»," still has one.
 - **Calorie counts that don't fit the dish**, such as 42 kcal for merluza en salsa verde.
 - **Servings of 2** when the page says 4. Compare with the source.
+
+What needed a look in pack 3, on top of those:
+- **Minutes missing**: 10 of 23 had no prep or cook time, even where the page gives a total. The
+  extractor puts the page's total in the notes ("Tiempo total indicado: 15 minutos"); split it into
+  prep and cook.
+- **Steps that break the promise**: a lettuce resting 30 minutes, prawns thawed "al día siguiente",
+  rice boiled from raw in a fried-rice recipe. Reword them so they're optional or done ahead.
+- **Ingredients the steps use but the list leaves out**, such as the tortillas in the wraps.
+- **Cooked legumes classified as dry.** "Lentejas cocidas" got `lentils`, BEDCA's dry lentils at
+  309 kcal/100 g, so a salad came out at 824 kcal a serving. Moving it to `lentils_cooked` brought it
+  to 535. Check the canonical key of any cooked or canned legume (`chickpeas_cooked`,
+  `pinto_beans_canned` and `lentils_cooked` exist).
+
+**Fixing without the back office.** Without the admin password you can do the same fixes with
+bundles: `app:pack export "<pack>" /tmp/x.zip`, edit `recipes/*.json` (and `ingredients.json` for a
+new canonical key), zip it again and `app:pack import /tmp/x.zip --into="<pack>"`. Unpublished
+recipes are replaced and go through the same validation. Only the changed text is translated and
+annotated again. A recipe left out of the file **stays in the pack**; remove it in the back office.
 
 Then add a **cover** ("Poner portada": JPEG, PNG or WebP up to 5 MB) and publish.
 
@@ -195,9 +216,53 @@ and 14 dinner-type recipes, alternating in the list. Sources: 13 Rechupete, 10 C
 - **Note:** the dev database already has a test pack, "Cuchara de siempre" (3 recipes). Replace it
   or build this one separately; check its links.
 
-## 3. Cenas en 20 minutos
+## 3. Cenas en 20 minutos (built)
 
 > Cenas ligeras para entre semana, listas en lo que se pone la mesa. Pocos ingredientes y casi nada que fregar.
+
+Built in dev on 2026-12-04 from 24 links: 23 extracted, at about $0.11 in AI. Sources of the 22
+kept: 9 Rechupete, 9 Cocina Casera, 4 Directo al Paladar. Every recipe takes 20 minutes or less,
+going by the page's own times; the arroz frito needs rice cooked ahead, and says so. The
+recipes are still "Por revisar": the review pass is done and the fixes are in, so they can be marked
+ready together after a look. **Remove these two in the back office** before publishing: a recipe
+left out of a bundle stays in the pack.
+- #8 Quesadillas de mango (Directo al Paladar): extraction failed.
+- #19 Rape a la plancha con tomillo y romero (Rechupete): the potatoes take 15–20 minutes in the
+  microwave and then rest 5, so it doesn't fit 20 minutes.
+
+**Don't reuse these links:**
+
+| # | Recipe | Link |
+|---|--------|------|
+| 1 | Revuelto de setas y gambas | https://www.abc.es/recetasderechupete/revuelto-de-setas-gambas/89207/ |
+| 2 | Ensalada César con pollo | https://www.abc.es/recetasderechupete/receta-de-ensalada-cesar/681/ |
+| 3 | Noodles con tallo de brócoli, cúrcuma y cebolleta | https://www.directoalpaladar.com/recetas-vegetarianas/noodles-fideos-asiaticos-tallo-brocoli-curcuma-cebolleta-fresca-receta-lista-20-minutos-casi-cocinar |
+| 4 | Salmón a la plancha con patatas al microondas | https://www.abc.es/recetasderechupete/salmon-a-la-plancha-con-patatas-al-microondas/141077/ |
+| 5 | Wraps de pollo con salsa de yogur al curry | https://cocina-casera.com/wraps-pollo-la-plancha/ |
+| 6 | Ensalada de lentejas | https://cocina-casera.com/ensalada-de-lentejas/ |
+| 7 | Tortilla de champiñones al ajillo | https://www.abc.es/recetasderechupete/tortilla-de-champinones/82248/ |
+| 9 | Gambas al ajillo | https://www.abc.es/recetasderechupete/gambas-al-ajillo/19825/ |
+| 10 | Pechugas de pollo en salsa de limón | https://cocina-casera.com/pechugas-de-pollo-en-salsa-de-limon/ |
+| 11 | Espaguetis de calabacín con pesto genovés | https://www.abc.es/recetasderechupete/calabacines-con-pesto/24458/ |
+| 12 | Ensalada griega | https://cocina-casera.com/ensalada-griega/ |
+| 13 | Sepia a la plancha con ajo y perejil | https://www.abc.es/recetasderechupete/sepia-a-la-plancha-con-ajo-y-perejil-una-receta-lista-en-10-minutos/88579/ |
+| 14 | Hamburguesa de pollo baja en calorías | https://cocina-casera.com/hamburguesa-de-pollo-baja-en-calorias/ |
+| 15 | Revuelto de espinacas | https://www.directoalpaladar.com/recetas-vegetarianas/revuelto-espinaca-receta-que-te-puede-salvar-almuerzo-cena-10-minutos |
+| 16 | Ñoquis con tomate cherry y albahaca | https://cocina-casera.com/noquis-con-tomate-cherry-y-albahaca/ |
+| 17 | Sándwich club | https://www.abc.es/recetasderechupete/sandwich-club-receta-facil-paso-a-paso/9810/ |
+| 18 | Ensalada de cuscús con tomates asados, feta y albahaca | https://www.directoalpaladar.com/recetas-vegetarianas/ensalada-cuscus-tomates-asados-queso-feta-albahaca-receta-complicaciones-deliciosa-que-se-hace-15-minutos |
+| 20 | Solomillos de ternera a la plancha | https://cocina-casera.com/solomillos-de-ternera-plancha/ |
+| 21 | Arroz frito con ajo | https://www.abc.es/recetasderechupete/arroz-frito-con-ajo/142867/ |
+| 22 | Ensalada de judías pintas | https://www.directoalpaladar.com/recetas-vegetarianas/ensalada-judias-pintas-receta-facil-nutritiva-lista-15-minutos |
+| 23 | Sándwich de aguacate y huevo escalfado | https://cocina-casera.com/sandwich-de-aguacate/ |
+| 24 | Ensalada caprese | https://cocina-casera.com/ensalada-caprese/ |
+
+Left out on purpose: crema de verduras (no cream checked came in under 20 minutes), huevos a la
+flamenca (45), tortilla francesa rellena (38), quesadillas de pollo (45), and merluza en papillote
+(none found). Gambas al ajillo comes out at 920 kcal a serving, because the page uses 20
+tablespoons of oil. That's true to the recipe, but it doesn't fit "ligeras".
+
+The original plan for this pack:
 
 - **Why:** dinner is the slot families struggle with most on weekdays. Second in the picker.
 - **In it:** merluza en papillote, revuelto de setas y gambas, crema de verduras, tortilla francesa
@@ -248,7 +313,9 @@ and 14 dinner-type recipes, alternating in the list. Sources: 13 Rechupete, 10 C
   lenguado a la plancha, atún con tomate, mejillones a la marinera, pescadilla rebozada,
   bacalao al pil pil, caballa al horno.
 - **Avoid:** pack 1 already has merluza en salsa verde, merluza a la plancha, lubina al horno,
-  bonito encebollado and salmón al horno. Leave those dishes out.
+  bonito encebollado and salmón al horno. Leave those dishes out. Pack 3 has salmón a la plancha,
+  sepia a la plancha, gambas al ajillo and a revuelto de setas y gambas: pick other dishes, or
+  clearly different versions.
 - **Slots:** mix lunch and dinner. Favour boneless fish and frozen-friendly recipes, as the
   description promises.
 
@@ -276,7 +343,8 @@ and 14 dinner-type recipes, alternating in the list. Sources: 13 Rechupete, 10 C
   a lo pobre, lentejas con arroz, tortilla de calabacín, pasta con atún y tomate, migas,
   arroz al horno.
 - **Avoid:** pack 1's guiso de judías blancas, judías verdes con tomate and the tortilla de patatas
-  link. Check the pack 2 list too, once it exists: legumes overlap there.
+  link. Check the pack 2 list too, once it exists: legumes overlap there. Pack 3 has an ensalada
+  de lentejas and an ensalada de judías pintas.
 
 ## Later ideas
 
