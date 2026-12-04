@@ -109,7 +109,7 @@ Households read the live row, so fixes to a recipe that's already published are 
 
 ## Household side (mobile/, which also serves the web)
 
-Every screen is designed in `docs/design/tabooki.pen` first (real 390×844 frames, Zen Maru), checked across all its states, and only then built.
+Every screen is designed in `docs/design/kaku/tabooki.kaku` first (real 390×844 frames, Zen Maru), checked across all its states, and only then built.
 
 ### Screens and states
 
