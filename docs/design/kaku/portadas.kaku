@@ -102,3 +102,60 @@ board "Portada · La semana resuelta" 1200x800 #F3A81C
     circle "Moflete derecho" 652,468 9 #FBE3D2@0.8
     ellipse Tapa 482,360 236x40 #D2531A stroke=#3A2213/7
     circle Pomo 600,356 14 #D2531A stroke=#3A2213/6
+
+# Cenas en 20 minutos: a frying pan with an egg, tomatoes and spinach, a kitchen timer with its first
+# 20 minutes (a third of the dial) in yolk, and the evening moon. The tablecloth of La semana
+# resuelta, in the deeper paprika of the evening.
+board "Portada · Cenas en 20 minutos" 1200x800 #C04A15
+  rect "Cuadros V" 20,0 40x800 #FFF6E6@0.14 repeat=15,80,0
+  rect "Cuadros H" 0,20 1200x40 #FFF6E6@0.14 repeat=10,0,80
+  group Noche
+    path Luna "M900,136 A56,56 0 1,0 948,224 A46,46 0 1,1 900,136 Z" #F3A81C stroke=#3A2213/5
+    circle Estrella0 812,128 6 #FFF6E6
+    circle Estrella1 980,300 5 #FFF6E6
+    circle Estrella2 1000,150 4 #FFF6E6
+  group Sartén
+    line "Sombra mango" 812,602 972,722 stroke=#3A2213/46 cap=round
+    line Mango 802,594 962,714 stroke=#3A2213/40 cap=round
+    line "Mango brillo" 880,650 938,694 stroke=#7A5E4A/8 cap=round
+    circle Sombra 652,470 210 #3A2213
+    circle Borde 640,460 210 #3A2213
+    circle Fondo 640,460 182 #7A5E4A
+    circle Aceite 640,460 166 none stroke=#3A2213@0.3/4
+    path Clara "M520,430 c0,-60 50,-90 100,-80 c40,-30 100,0 90,50 c30,40 0,100 -60,95 c-40,30 -120,20 -130,-65 Z" #FFFDF8 stroke=#3A2213/4
+    circle Yema 612,425 33 #F3A81C stroke=#3A2213/4
+    circle "Yema brillo" 600,412 8 #FFFDF8@0.7
+    ellipse Hoja0 490,530 60x34 #6F9A3B stroke=#3A2213/3 rotate=-25
+    ellipse Hoja1 540,566 60x34 #8DB651 stroke=#3A2213/3 rotate=20
+    ellipse Hoja2 596,592 60x34 #6F9A3B stroke=#3A2213/3 rotate=-10
+    ellipse Hoja3 484,474 56x32 #8DB651 stroke=#3A2213/3 rotate=70
+    ellipse Hoja4 640,630 56x32 #8DB651 stroke=#3A2213/3 rotate=15
+    circle Tomate0 736,520 24 #D9462B stroke=#3A2213/3
+    circle "Tomate0 dentro" 736,520 12 #F6A08A
+    circle Tomate1 690,575 22 #D9462B stroke=#3A2213/3
+    circle "Tomate1 dentro" 690,575 11 #F6A08A
+    circle Tomate2 770,452 20 #D9462B stroke=#3A2213/3
+    circle "Tomate2 dentro" 770,452 10 #F6A08A
+    circle Perejil0 668,360 5 #6F9A3B
+    circle Perejil1 700,410 4 #6F9A3B
+    circle Perejil2 560,380 4 #6F9A3B
+    circle Perejil3 650,500 5 #6F9A3B
+  group Temporizador
+    rect Pomo 356,132 28x24 #3A2213 r=6
+    circle Sombra 380,260 100 #3A2213
+    circle Esfera 370,250 100 #FFFDF8 stroke=#3A2213/7
+    path "20 minutos" "M370,250 L370,172 A78,78 0 0,1 437.5,289 Z" #F3A81C stroke=#3A2213/3
+    line Marca0 370.0,166.0 370.0,158.0 stroke=#3A2213/5 cap=round
+    line Marca1 412.0,177.3 416.0,170.3 stroke=#3A2213/3 cap=round
+    line Marca2 442.7,208.0 449.7,204.0 stroke=#3A2213/3 cap=round
+    line Marca3 454.0,250.0 462.0,250.0 stroke=#3A2213/5 cap=round
+    line Marca4 442.7,292.0 449.7,296.0 stroke=#3A2213/3 cap=round
+    line Marca5 412.0,322.7 416.0,329.7 stroke=#3A2213/3 cap=round
+    line Marca6 370.0,334.0 370.0,342.0 stroke=#3A2213/5 cap=round
+    line Marca7 328.0,322.7 324.0,329.7 stroke=#3A2213/3 cap=round
+    line Marca8 297.3,292.0 290.3,296.0 stroke=#3A2213/3 cap=round
+    line Marca9 286.0,250.0 278.0,250.0 stroke=#3A2213/5 cap=round
+    line Marca10 297.3,208.0 290.3,204.0 stroke=#3A2213/3 cap=round
+    line Marca11 328.0,177.3 324.0,170.3 stroke=#3A2213/3 cap=round
+    line Aguja 370,250 437.5,289 stroke=#3A2213/6 cap=round
+    circle Centro 370,250 9 #3A2213

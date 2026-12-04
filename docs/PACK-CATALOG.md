@@ -14,7 +14,7 @@ titles fit 100 characters and descriptions 300.
 |---|------|--------|
 | 1 | La semana resuelta | Built in dev, published there (2026-12-04). Still to do: cover, export, import into prod, publish, move to position 1. |
 | 2 | Cuchara de toda la vida | To build |
-| 3 | Cenas en 20 minutos | Built in dev, 21 recipes reviewed twice and marked ready (2026-12-04). Still to do: delete the rape in the back office, cover, publish, export, import into prod, move to position 2. |
+| 3 | Cenas en 20 minutos | Built in dev, published there with its cover (2026-12-04). Still to do: import into prod, publish, move to position 2. |
 | 4 | Batch cooking del domingo | To build |
 | 5 | Que los peques coman de todo | To build |
 | 6 | Pescado dos veces por semana | To build |
@@ -230,9 +230,9 @@ Built in dev on 2026-12-04 from 24 links: 23 extracted, at about $0.11 in AI. So
 kept: 8 Rechupete, 9 Cocina Casera, 4 Directo al Paladar. Every recipe takes 20 minutes or less,
 going by the page's own times; the arroz frito needs rice cooked ahead, and says so. All 21 are
 reviewed, fixed and marked ready. Quesadillas de mango (extraction failed) and gambas al ajillo
-(920 kcal a serving from 20 tablespoons of oil) were deleted. **Still to delete in the back
-office** before publishing: Rape a la plancha con tomillo y romero (Rechupete), whose potatoes
-take 15–20 minutes in the microwave and then rest 5.
+(920 kcal a serving from 20 tablespoons of oil) were deleted, and so was Rape a la plancha con tomillo y romero (Rechupete), whose potatoes take
+15–20 minutes in the microwave and then rest 5. Published in dev with its cover ("Portada · Cenas
+en 20 minutos" in `docs/design/kaku/portadas.kaku`).
 
 **Don't reuse these links:**
 
