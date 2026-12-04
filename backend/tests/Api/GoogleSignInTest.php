@@ -162,6 +162,64 @@ final class GoogleSignInTest extends ApiTestCase
         $this->signInWithGoogle(['sub' => 'g-1', 'email' => 'person1@gmail.com']);
     }
 
+    public function testTheAppOnTheWebGetsAOneTimeCodeForItsToken(): void
+    {
+        $authorize = $this->startSignIn(locale: 'es', app: true);
+        $this->mockGoogle(['nonce' => $authorize['nonce'], 'sub' => 'g-1', 'email' => 'marta@gmail.com', 'given_name' => 'Marta']);
+        $this->client->request('GET', '/api/auth/google/callback?'.http_build_query(['code' => 'the-code', 'state' => $authorize['state']]));
+
+        self::assertResponseRedirects();
+        self::assertSame(1, preg_match('#^/sign-in\?google=([\w-]{43})$#', $this->location(), $match), $this->location());
+        $code = $match[1] ?? '';
+        self::assertNull($this->client->getCookieJar()->get('REMEMBERME'), 'no session: the app uses its token');
+        $this->assertSignedOut();
+
+        $this->client->request('POST', '/api/app/google', ['json' => ['code' => $code, 'device' => 'web']]);
+        self::assertResponseStatusCodeSame(201);
+        $token = $this->client->getResponse()?->toArray()['token'] ?? null;
+        self::assertIsString($token);
+        $this->client->request('GET', '/api/me', ['headers' => ['Authorization' => 'Bearer '.$token]]);
+        self::assertJsonContains(['email' => 'marta@gmail.com', 'householdName' => 'Casa de Marta', 'locale' => 'es', 'google' => true]);
+
+        // A code works once.
+        $this->client->request('POST', '/api/app/google', ['json' => ['code' => $code]]);
+        self::assertResponseStatusCodeSame(401);
+        self::assertJsonEquals(['error' => 'google']);
+    }
+
+    public function testAnUnknownCodeGetsNoToken(): void
+    {
+        $this->client->request('POST', '/api/app/google', ['json' => ['code' => 'made-up']]);
+
+        self::assertResponseStatusCodeSame(401);
+    }
+
+    public function testTheAppIsSentBackToItsSignInWhenGoogleSaysNo(): void
+    {
+        $this->startSignIn(app: true);
+        $this->client->request('GET', '/api/auth/google/callback?error=access_denied&state=app.whatever');
+        self::assertResponseRedirects('/sign-in');
+
+        $authorize = $this->startSignIn(app: true);
+        $this->mockGoogle(['nonce' => $authorize['nonce'], 'sub' => 'g-1', 'email' => 'marta@gmail.com', 'email_verified' => false]);
+        $this->client->request('GET', '/api/auth/google/callback?'.http_build_query(['code' => 'c', 'state' => $authorize['state']]));
+        self::assertResponseRedirects('/sign-in?error=google');
+        self::assertNull($this->users()->findOneByEmail('marta@gmail.com'));
+    }
+
+    public function testTheAppToldWhenTooManyAccountsWereMadeFromHere(): void
+    {
+        for ($i = 1; $i <= 5; ++$i) {
+            $this->signInWithGoogle(['sub' => 'g-'.$i, 'email' => "person{$i}@gmail.com"]);
+            $this->client->request('POST', '/api/logout');
+        }
+
+        $authorize = $this->startSignIn(app: true);
+        $this->mockGoogle(['nonce' => $authorize['nonce'], 'sub' => 'g-6', 'email' => 'person6@gmail.com']);
+        $this->client->request('GET', '/api/auth/google/callback?'.http_build_query(['code' => 'c', 'state' => $authorize['state']]));
+        self::assertResponseRedirects('/sign-in?error=google-limit');
+    }
+
     /**
      * Presses "Continue with Google", "signs in" there, and comes back.
      *
@@ -199,9 +257,9 @@ final class GoogleSignInTest extends ApiTestCase
     }
 
     /** @return array<string, string> the query of the authorize URL */
-    private function startSignIn(string $target = '/', string $locale = 'en'): array
+    private function startSignIn(string $target = '/', string $locale = 'en', bool $app = false): array
     {
-        $this->client->request('GET', '/api/auth/google?'.http_build_query(['target' => $target, 'locale' => $locale]));
+        $this->client->request('GET', '/api/auth/google?'.http_build_query(['target' => $target, 'locale' => $locale, ...($app ? ['app' => '1'] : [])]));
         $location = $this->location();
         self::assertStringStartsWith(GoogleSignIn::AUTHORIZE_URL.'?', $location);
         parse_str((string) parse_url($location, \PHP_URL_QUERY), $query);

@@ -20,7 +20,8 @@ use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPasspor
 
 /**
  * Signs in whoever Google sends back to /api/auth/google/callback (see GoogleSignIn), then lands
- * the browser in the SPA: where they were going, or back on /login with what went wrong.
+ * the browser in the SPA: where they were going, or back on /login with what went wrong. A sign-in
+ * the app started is left to SecurityController::googleCallback, which gives no session.
  */
 final class GoogleAuthenticator extends AbstractAuthenticator
 {
@@ -35,7 +36,8 @@ final class GoogleAuthenticator extends AbstractAuthenticator
 
     public function supports(Request $request): bool
     {
-        return '/api/auth/google/callback' === $request->getPathInfo() && $request->isMethod('GET') && $this->google->isEnabled();
+        return '/api/auth/google/callback' === $request->getPathInfo() && $request->isMethod('GET') && $this->google->isEnabled()
+            && !GoogleSignIn::isForApp($request);
     }
 
     public function authenticate(Request $request): Passport

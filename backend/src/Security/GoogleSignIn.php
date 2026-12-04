@@ -17,7 +17,9 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  * "Continue with Google": the OpenID Connect authorization code flow, with PKCE.
  *
  * start() sends the browser to Google; Google sends it back to /api/auth/google/callback, where
- * GoogleAuthenticator calls finish(). The state, nonce and PKCE verifier wait in the session.
+ * GoogleAuthenticator calls finish() (the old site: a session cookie), or SecurityController for a
+ * sign-in the app started (a one-time code for its token, GoogleSignInCodes). The state, nonce and
+ * PKCE verifier wait in the session.
  * Off until GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set (docs/DEPLOY.md).
  */
 final readonly class GoogleSignIn
@@ -25,6 +27,8 @@ final readonly class GoogleSignIn
     public const string AUTHORIZE_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
     public const string TOKEN_URL = 'https://oauth2.googleapis.com/token';
     private const string SESSION_KEY = '_google_sign_in';
+    /** Starts the state of a sign-in the app started; random states never have a dot. */
+    private const string APP_STATE = 'app.';
 
     public function __construct(
         #[Autowire(service: 'google.http_client')]
@@ -48,12 +52,13 @@ final readonly class GoogleSignIn
      *
      * @param string|null $target the SPA path to land on afterwards
      * @param string|null $locale the SPA's language, for an account created on the way
+     * @param bool        $forApp the app (mobile/ on the web) asked: it gets a code for a token, not a session
      */
-    public function start(Request $request, ?string $target, ?string $locale): string
+    public function start(Request $request, ?string $target, ?string $locale, bool $forApp = false): string
     {
         $verifier = self::random();
         $pending = [
-            'state' => self::random(),
+            'state' => ($forApp ? self::APP_STATE : '').self::random(),
             'nonce' => self::random(),
             'verifier' => $verifier,
             'target' => self::safeTarget($target),
@@ -118,6 +123,12 @@ final readonly class GoogleSignIn
         // The token comes straight from Google's token endpoint over TLS, so its signature needs
         // no checking (OpenID Connect Core 3.1.3.7, step 6); the claims still do.
         return $this->idTokens->identity(GoogleIdTokens::claims($idToken), $pending['nonce'], $pending['target'], $pending['locale']);
+    }
+
+    /** Google's answer is for a sign-in the app started (its state says so). */
+    public static function isForApp(Request $request): bool
+    {
+        return str_starts_with($request->query->getString('state'), self::APP_STATE);
     }
 
     private function redirectUri(): string

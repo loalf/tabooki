@@ -24,6 +24,8 @@ use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPasspor
  * "Continue with Google" in the phone app. The app signs in with Google's native SDK (configured
  * with GOOGLE_CLIENT_ID as its web/server client id) and posts the ID token it got:
  * POST /api/app/google {"idToken": "…", "device": "iPhone 17", "locale": "es"}.
+ * On the web the app goes through Google's pages instead and posts the one-time code it came back
+ * with: {"code": "…", "device": "web"} (GoogleSignInCodes).
  * Answers with an app token, like the password sign-in (AppSignInSuccess).
  */
 final class AppGoogleAuthenticator extends AbstractAuthenticator
@@ -31,6 +33,7 @@ final class AppGoogleAuthenticator extends AbstractAuthenticator
     public function __construct(
         private readonly GoogleIdTokens $idTokens,
         private readonly GoogleAccounts $accounts,
+        private readonly GoogleSignInCodes $codes,
         private readonly AppSignInSuccess $success,
         private readonly LoggerInterface $logger,
         #[Autowire('%env(GOOGLE_CLIENT_ID)%')]
@@ -50,10 +53,17 @@ final class AppGoogleAuthenticator extends AbstractAuthenticator
         } catch (JsonException) {
             throw new CustomUserMessageAuthenticationException('Send a JSON body with "idToken".');
         }
+        $code = $payload->get('code');
+        if (\is_string($code) && '' !== $code) {
+            $identifier = $this->codes->redeem($code)
+                ?? throw new CustomUserMessageAuthenticationException('The Google sign-in code is unknown, used or expired.');
+
+            return new SelfValidatingPassport(new UserBadge($identifier));
+        }
         $idToken = $payload->get('idToken');
         $locale = $payload->get('locale');
         if (!\is_string($idToken) || '' === $idToken) {
-            throw new CustomUserMessageAuthenticationException('Send a JSON body with "idToken".');
+            throw new CustomUserMessageAuthenticationException('Send a JSON body with "idToken" or "code".');
         }
 
         $identity = $this->idTokens->verify($idToken, \in_array($locale, User::LOCALES, true) ? $locale : null);

@@ -79,6 +79,29 @@ export function signInWithGoogle(idToken: string, locale: string): Promise<void>
 }
 
 /**
+ * "Continuar con Google" on the web goes through Google's pages: the server comes back to
+ * /sign-in?google=CODE (or ?error=google / google-limit), and the code, good once for two minutes,
+ * is traded here for the token.
+ */
+export function googleSignInUrl(locale: string): string {
+  return `${API_URL}/api/auth/google?${new URLSearchParams({ app: '1', locale })}`;
+}
+
+export function signInWithGoogleCode(code: string): Promise<void> {
+  return signIn('/api/app/google', { code });
+}
+
+/** Whether the server has Google sign-in set up (GOOGLE_CLIENT_ID and _SECRET). */
+export async function googleOffered(): Promise<boolean> {
+  try {
+    const response = await fetch(`${API_URL}/api/auth/options`, { headers: { Accept: 'application/json' } });
+    return response.ok && ((await response.json()) as { google?: boolean }).google === true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Why a new account from an invite didn't work: the email has an account already, a field is
  * wrong, the invite no longer works, too many tries from here, or no connection.
  */

@@ -20,3 +20,6 @@
 /www/node_modules/
 /www/dist/
 /www/.astro/
+
+# Google OAuth client downloads (secrets)
+/client_secret_*.json

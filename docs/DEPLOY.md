@@ -216,7 +216,7 @@ one and signs them out everywhere:
 
 ## Sign in with Google
 
-With a Google OAuth client set up, the sign-in page shows **Continue with Google**. Anyone can
+With a Google OAuth client set up, the sign-in page shows **Continue with Google** (on the web app; the phone apps need native sign-in first, docs/PLAN.md). Anyone can
 sign up this way: someone new gets an account in a household of their own (named "Casa de Ana" or
 "Ana's home"), and their recipes are extracted with Tabooki's Bedrock and OpenRouter keys, so
 watch **Settings → AI costs** and the server log (`New account from Google sign-in`). One IP can
